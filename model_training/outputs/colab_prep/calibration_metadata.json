@@ -1,0 +1,13 @@
+{
+  "images_per_class": 20,
+  "total_images": 100,
+  "random_seed": 42,
+  "classes": [
+    "Alternaria_Leaf",
+    "Bacterial_Blight",
+    "Fusarium_Wilt",
+    "Healthy_Leaf",
+    "Verticillium_Wilt"
+  ],
+  "purpose": "INT8 quantization calibration for TFLite conversion"
+}

@@ -1,0 +1,626 @@
+{
+  "total_operator_occurrences": 113,
+  "unique_operators": [
+    {
+      "name": "ADD",
+      "code": 0,
+      "version": 1,
+      "count": 6
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1,
+      "count": 41
+    },
+    {
+      "name": "DEPTHWISE_CONV_2D",
+      "code": 4,
+      "version": 1,
+      "count": 11
+    },
+    {
+      "name": "FULLY_CONNECTED",
+      "code": 9,
+      "version": 5,
+      "count": 2
+    },
+    {
+      "name": "HARD_SWISH",
+      "code": 117,
+      "version": 1,
+      "count": 19
+    },
+    {
+      "name": "MEAN",
+      "code": 40,
+      "version": 1,
+      "count": 10
+    },
+    {
+      "name": "MUL",
+      "code": 18,
+      "version": 1,
+      "count": 18
+    },
+    {
+      "name": "PAD",
+      "code": 34,
+      "version": 1,
+      "count": 5
+    },
+    {
+      "name": "TRANSPOSE",
+      "code": 39,
+      "version": 1,
+      "count": 1
+    }
+  ],
+  "operators": [
+    {
+      "name": "TRANSPOSE",
+      "code": 39,
+      "version": 1
+    },
+    {
+      "name": "PAD",
+      "code": 34,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "HARD_SWISH",
+      "code": 117,
+      "version": 1
+    },
+    {
+      "name": "PAD",
+      "code": 34,
+      "version": 1
+    },
+    {
+      "name": "DEPTHWISE_CONV_2D",
+      "code": 4,
+      "version": 1
+    },
+    {
+      "name": "MEAN",
+      "code": 40,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "MUL",
+      "code": 18,
+      "version": 1
+    },
+    {
+      "name": "MUL",
+      "code": 18,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "PAD",
+      "code": 34,
+      "version": 1
+    },
+    {
+      "name": "DEPTHWISE_CONV_2D",
+      "code": 4,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "DEPTHWISE_CONV_2D",
+      "code": 4,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "ADD",
+      "code": 0,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "HARD_SWISH",
+      "code": 117,
+      "version": 1
+    },
+    {
+      "name": "PAD",
+      "code": 34,
+      "version": 1
+    },
+    {
+      "name": "DEPTHWISE_CONV_2D",
+      "code": 4,
+      "version": 1
+    },
+    {
+      "name": "HARD_SWISH",
+      "code": 117,
+      "version": 1
+    },
+    {
+      "name": "MEAN",
+      "code": 40,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "MUL",
+      "code": 18,
+      "version": 1
+    },
+    {
+      "name": "MUL",
+      "code": 18,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "HARD_SWISH",
+      "code": 117,
+      "version": 1
+    },
+    {
+      "name": "DEPTHWISE_CONV_2D",
+      "code": 4,
+      "version": 1
+    },
+    {
+      "name": "HARD_SWISH",
+      "code": 117,
+      "version": 1
+    },
+    {
+      "name": "MEAN",
+      "code": 40,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "MUL",
+      "code": 18,
+      "version": 1
+    },
+    {
+      "name": "MUL",
+      "code": 18,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "ADD",
+      "code": 0,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "HARD_SWISH",
+      "code": 117,
+      "version": 1
+    },
+    {
+      "name": "DEPTHWISE_CONV_2D",
+      "code": 4,
+      "version": 1
+    },
+    {
+      "name": "HARD_SWISH",
+      "code": 117,
+      "version": 1
+    },
+    {
+      "name": "MEAN",
+      "code": 40,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "MUL",
+      "code": 18,
+      "version": 1
+    },
+    {
+      "name": "MUL",
+      "code": 18,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "ADD",
+      "code": 0,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "HARD_SWISH",
+      "code": 117,
+      "version": 1
+    },
+    {
+      "name": "DEPTHWISE_CONV_2D",
+      "code": 4,
+      "version": 1
+    },
+    {
+      "name": "HARD_SWISH",
+      "code": 117,
+      "version": 1
+    },
+    {
+      "name": "MEAN",
+      "code": 40,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "MUL",
+      "code": 18,
+      "version": 1
+    },
+    {
+      "name": "MUL",
+      "code": 18,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "HARD_SWISH",
+      "code": 117,
+      "version": 1
+    },
+    {
+      "name": "DEPTHWISE_CONV_2D",
+      "code": 4,
+      "version": 1
+    },
+    {
+      "name": "HARD_SWISH",
+      "code": 117,
+      "version": 1
+    },
+    {
+      "name": "MEAN",
+      "code": 40,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "MUL",
+      "code": 18,
+      "version": 1
+    },
+    {
+      "name": "MUL",
+      "code": 18,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "ADD",
+      "code": 0,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "HARD_SWISH",
+      "code": 117,
+      "version": 1
+    },
+    {
+      "name": "PAD",
+      "code": 34,
+      "version": 1
+    },
+    {
+      "name": "DEPTHWISE_CONV_2D",
+      "code": 4,
+      "version": 1
+    },
+    {
+      "name": "HARD_SWISH",
+      "code": 117,
+      "version": 1
+    },
+    {
+      "name": "MEAN",
+      "code": 40,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "MUL",
+      "code": 18,
+      "version": 1
+    },
+    {
+      "name": "MUL",
+      "code": 18,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "HARD_SWISH",
+      "code": 117,
+      "version": 1
+    },
+    {
+      "name": "DEPTHWISE_CONV_2D",
+      "code": 4,
+      "version": 1
+    },
+    {
+      "name": "HARD_SWISH",
+      "code": 117,
+      "version": 1
+    },
+    {
+      "name": "MEAN",
+      "code": 40,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "MUL",
+      "code": 18,
+      "version": 1
+    },
+    {
+      "name": "MUL",
+      "code": 18,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "ADD",
+      "code": 0,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "HARD_SWISH",
+      "code": 117,
+      "version": 1
+    },
+    {
+      "name": "DEPTHWISE_CONV_2D",
+      "code": 4,
+      "version": 1
+    },
+    {
+      "name": "HARD_SWISH",
+      "code": 117,
+      "version": 1
+    },
+    {
+      "name": "MEAN",
+      "code": 40,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "MUL",
+      "code": 18,
+      "version": 1
+    },
+    {
+      "name": "MUL",
+      "code": 18,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "ADD",
+      "code": 0,
+      "version": 1
+    },
+    {
+      "name": "CONV_2D",
+      "code": 3,
+      "version": 1
+    },
+    {
+      "name": "HARD_SWISH",
+      "code": 117,
+      "version": 1
+    },
+    {
+      "name": "MEAN",
+      "code": 40,
+      "version": 1
+    },
+    {
+      "name": "FULLY_CONNECTED",
+      "code": 9,
+      "version": 5
+    },
+    {
+      "name": "HARD_SWISH",
+      "code": 117,
+      "version": 1
+    },
+    {
+      "name": "FULLY_CONNECTED",
+      "code": 9,
+      "version": 5
+    }
+  ]
+}

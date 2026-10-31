@@ -42,15 +42,27 @@ datasets/raw/plantvillage_organized/
 datasets/processed/
 datasets/cache/
 
+# But keep metadata and structure markers (small, important for structure)
+!datasets/metadata/
+!datasets/processed/.gitkeep
+
 # Model files (large, regenerate from training)
 *.pt
 *.pth
 *.h5
 *.keras
-*.tflite
 *.onnx
 *.pkl
 *.joblib
+
+# TFLite models (keep placeholder in git, ignore actual trained model)
+model_deployment/SD_CARD_FILES/plant_ai/model/cotton_disease.tflite
+model_deployment/SD_CARD_FILES/plant_ai/model/labels.txt
+model_deployment/SD_CARD_FILES/plant_ai/model/model_config.json
+
+# Training outputs
+model_training/results/
+model_training/exports/
 
 # Inspection data (temporary)
 inspections/

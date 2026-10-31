@@ -1,0 +1,29 @@
+# Conversion Feasibility Test Requirements
+# Python 3.11 on Linux (Ubuntu/WSL2)
+#
+# This file contains compatible package versions for testing TFLite conversion
+# of the trained MobileNetV3-Small model.
+#
+# Note: This is for CONVERSION TESTING only, not for retraining.
+# The trained checkpoint was created with PyTorch 2.15.0+cpu and torchvision 0.29.2.
+
+# PyTorch (matches training environment)
+# PyTorch 2.15 supports Python >=3.11, <=3.15
+# TorchVision 0.29.2 is compatible with PyTorch >=2.14
+torch==2.15.0
+torchvision==0.29.2
+
+# TensorFlow (only if needed for TFLite verification)
+# TensorFlow 2.16+ supports Python 3.11
+# Only install if conversion approach requires TFLite interpreter
+tensorflow==2.16.1
+
+# LiteRT Torch (for PyTorch -> TFLite conversion)
+# Requires Python >=3.10, Linux only
+# Compatible with PyTorch 2.4.0 to <2.15.0
+# Note: PyTorch 2.15 is at the upper boundary
+litert-torch==0.10.0
+
+# Additional dependencies
+numpy>=1.26.0
+pillow>=10.0.0
