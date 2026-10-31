@@ -1,0 +1,474 @@
+/**
+ * API Client Implementation
+ * Uses WiFiClient directly for HTTP communication
+ */
+
+#include "api_client.h"
+#include <SD_MMC.h>
+
+APIClient::APIClient() {
+  _initialized = false;
+  _timeoutMs = API_TIMEOUT_MS;
+  _serverPort = 8000;
+
+  // Load configuration
+  strncpy(_serverURL, SERVER_URL, sizeof(_serverURL) - 1);
+  strncpy(_deviceToken, DEVICE_TOKEN, sizeof(_deviceToken) - 1);
+  parseServerURL();
+  _initialized = true;
+}
+
+void APIClient::parseServerURL() {
+  // Parse server URL to extract host and port
+  // Example: http://192.168.1.100:8000
+  String urlStr = String(_serverURL);
+
+  // Remove protocol
+  int protocolEnd = urlStr.indexOf("://");
+  if (protocolEnd >= 0) {
+    urlStr = urlStr.substring(protocolEnd + 3);
+  }
+
+  // Extract port if present
+  int portStart = urlStr.indexOf(':');
+  if (portStart >= 0) {
+    _serverPort = urlStr.substring(portStart + 1).toInt();
+    strncpy(_serverHost, urlStr.substring(0, portStart).c_str(), sizeof(_serverHost) - 1);
+  } else {
+    _serverPort = 80;
+    strncpy(_serverHost, urlStr.c_str(), sizeof(_serverHost) - 1);
+  }
+
+  Serial.printf("[API] Parsed server: %s:%d\n", _serverHost, _serverPort);
+}
+
+void APIClient::setServerURL(const char* url) {
+  strncpy(_serverURL, url, sizeof(_serverURL) - 1);
+  parseServerURL();
+}
+
+void APIClient::setDeviceToken(const char* token) {
+  strncpy(_deviceToken, token, sizeof(_deviceToken) - 1);
+}
+
+void APIClient::setTimeout(unsigned long timeoutMs) {
+  _timeoutMs = timeoutMs;
+}
+
+bool APIClient::healthCheck() {
+  if (!_initialized) {
+    setLastError("API client not initialized");
+    return false;
+  }
+
+  if (WiFi.status() != WL_CONNECTED) {
+    setLastError("Wi-Fi not connected");
+    return false;
+  }
+
+  WiFiClient client;
+  if (!client.connect(_serverHost, _serverPort)) {
+    setLastError("Failed to connect to server");
+    return false;
+  }
+
+  client.println("GET /api/v1/health HTTP/1.1");
+  client.printf("Host: %s\r\n", _serverHost);
+  client.println("Connection: close");
+  client.println();
+
+  unsigned long startTime = millis();
+  while (client.available() == 0) {
+    if (millis() - startTime > _timeoutMs) {
+      client.stop();
+      setLastError("Health check timeout");
+      return false;
+    }
+    delay(10);
+  }
+
+  // Read response
+  String response = "";
+  while (client.available()) {
+    response += (char)client.read();
+  }
+  client.stop();
+
+  if (response.indexOf("200 OK") >= 0 || response.indexOf("\"status\":\"healthy\"") >= 0) {
+    Serial.println("[API] Health check successful");
+    Serial.printf("[API] Response: %s\n", response.c_str());
+    return true;
+  } else {
+    setLastError("Health check failed");
+    Serial.printf("[API] Response: %s\n", response.c_str());
+    return false;
+  }
+}
+
+bool APIClient::healthCheckWithRetry(int maxRetries) {
+  Serial.printf("[API] Health check with %d retries\n", maxRetries);
+
+  for (int attempt = 1; attempt <= maxRetries; attempt++) {
+    Serial.printf("[API] Attempt %d/%d\n", attempt, maxRetries);
+
+    if (healthCheck()) {
+      return true;
+    }
+
+    if (attempt < maxRetries) {
+      Serial.printf("[API] Retrying in 2 seconds...\n");
+      delay(2000);
+    }
+  }
+
+  Serial.printf("[API] Health check failed after %d attempts\n", maxRetries);
+  return false;
+}
+
+bool APIClient::startInspection(const char* deviceId, const char* captureMode, int plannedImageCount, char* inspectionId, size_t idLength) {
+  if (!_initialized) {
+    setLastError("API client not initialized");
+    return false;
+  }
+
+  if (WiFi.status() != WL_CONNECTED) {
+    setLastError("Wi-Fi not connected");
+    return false;
+  }
+
+  WiFiClient client;
+  if (!client.connect(_serverHost, _serverPort)) {
+    setLastError("Failed to connect to server");
+    return false;
+  }
+
+  // Create JSON request body
+  StaticJsonDocument<256> doc;
+  doc["device_id"] = deviceId;
+  doc["capture_mode"] = captureMode;
+  doc["planned_image_count"] = plannedImageCount;
+
+  String requestBody;
+  serializeJson(doc, requestBody);
+
+  Serial.printf("[API] Starting inspection for device %s\n", deviceId);
+
+  client.println("POST /api/v1/inspection/start HTTP/1.1");
+  client.printf("Host: %s\r\n", _serverHost);
+  client.println("Content-Type: application/json");
+  client.printf("Authorization: Bearer %s\r\n", _deviceToken);
+  client.printf("Content-Length: %d\r\n", requestBody.length());
+  client.println("Connection: close");
+  client.println();
+  client.println(requestBody);
+
+  unsigned long startTime = millis();
+  while (client.available() == 0) {
+    if (millis() - startTime > _timeoutMs) {
+      client.stop();
+      setLastError("Start inspection timeout");
+      return false;
+    }
+    delay(10);
+  }
+
+  // Read response
+  String response = "";
+  while (client.available()) {
+    response += (char)client.read();
+  }
+  client.stop();
+
+  // Check for HTTP 201 Created
+  if (response.indexOf("201 Created") >= 0) {
+    Serial.println("[API] Inspection started successfully");
+    return parseStartInspectionResponse(response, inspectionId, idLength);
+  } else {
+    setLastError("Start inspection failed");
+    Serial.printf("[API] Response: %s\n", response.c_str());
+    return false;
+  }
+}
+
+bool APIClient::uploadImage(const char* inspectionId, int sequenceNumber, const char* captureMode, uint8_t* imageData, size_t imageSize) {
+  if (!_initialized) {
+    setLastError("API client not initialized");
+    return false;
+  }
+
+  if (WiFi.status() != WL_CONNECTED) {
+    setLastError("Wi-Fi not connected");
+    return false;
+  }
+
+  WiFiClient client;
+  if (!client.connect(_serverHost, _serverPort)) {
+    setLastError("Failed to connect to server");
+    return false;
+  }
+
+  Serial.printf("[API] Uploading image %d (%d bytes)\n", sequenceNumber, imageSize);
+
+  // Build multipart/form-data boundary
+  String boundary = "----WebKitFormBoundary7MA4YWxkTrZu0gW";
+
+  // Calculate content length
+  String header = "--" + boundary + "\r\n";
+  header += "Content-Disposition: form-data; name=\"image\"; filename=\"image.jpg\"\r\n";
+  header += "Content-Type: image/jpeg\r\n\r\n";
+
+  String middle = "\r\n--" + boundary + "\r\n";
+  middle += "Content-Disposition: form-data; name=\"sequence_number\"\r\n\r\n";
+  middle += String(sequenceNumber) + "\r\n";
+
+  String middle2 = "--" + boundary + "\r\n";
+  middle2 += "Content-Disposition: form-data; name=\"capture_mode\"\r\n\r\n";
+  middle2 += String(captureMode) + "\r\n";
+
+  String footer = "--" + boundary + "--\r\n";
+
+  size_t contentLength = header.length() + imageSize + middle.length() + middle2.length() + footer.length();
+
+  client.println("POST /api/v1/inspection/" + String(inspectionId) + "/image HTTP/1.1");
+  client.printf("Host: %s\r\n", _serverHost);
+  client.println("Content-Type: multipart/form-data; boundary=" + boundary);
+  client.printf("Authorization: Bearer %s\r\n", _deviceToken);
+  client.printf("Content-Length: %d\r\n", contentLength);
+  client.println("Connection: close");
+  client.println();
+
+  // Send multipart data
+  client.print(header);
+  client.write(imageData, imageSize);
+  client.print(middle);
+  client.print(middle2);
+  client.print(footer);
+
+  unsigned long startTime = millis();
+  while (client.available() == 0) {
+    if (millis() - startTime > _timeoutMs) {
+      client.stop();
+      setLastError("Upload timeout");
+      return false;
+    }
+    delay(10);
+  }
+
+  // Read response
+  String response = "";
+  while (client.available()) {
+    response += (char)client.read();
+  }
+  client.stop();
+
+  if (response.indexOf("201 Created") >= 0) {
+    Serial.printf("[API] Image %d uploaded successfully\n", sequenceNumber);
+    return true;
+  } else {
+    setLastError("Upload failed");
+    Serial.printf("[API] Response: %s\n", response.c_str());
+    return false;
+  }
+}
+
+bool APIClient::parseStartInspectionResponse(const String& responseBody, char* inspectionId, size_t idLength) {
+  // Find JSON body (skip HTTP headers)
+  int jsonStart = responseBody.indexOf("{");
+  if (jsonStart < 0) {
+    setLastError("No JSON in response");
+    return false;
+  }
+
+  String jsonBody = responseBody.substring(jsonStart);
+
+  StaticJsonDocument<512> doc;
+  DeserializationError error = deserializeJson(doc, jsonBody);
+
+  if (error) {
+    setLastError("Failed to parse JSON response");
+    return false;
+  }
+
+  const char* id = doc["inspection_id"];
+  if (id) {
+    strncpy(inspectionId, id, idLength - 1);
+    inspectionId[idLength - 1] = '\0';
+    Serial.printf("[API] Inspection ID: %s\n", inspectionId);
+    return true;
+  }
+
+  setLastError("No inspection_id in response");
+  return false;
+}
+
+bool APIClient::parseUploadResponse(const String& responseBody) {
+  // Find JSON body
+  int jsonStart = responseBody.indexOf("{");
+  if (jsonStart < 0) {
+    return false;
+  }
+
+  String jsonBody = responseBody.substring(jsonStart);
+
+  StaticJsonDocument<512> doc;
+  DeserializationError error = deserializeJson(doc, jsonBody);
+
+  if (error) {
+    return false;
+  }
+
+  const char* status = doc["status"];
+  if (status && strcmp(status, "uploaded") == 0) {
+    return true;
+  }
+
+  return false;
+}
+
+bool APIClient::uploadImageFromSD(const char* inspectionId, int sequenceNumber, const char* captureMode, const char* imagePath) {
+  if (!_initialized) {
+    setLastError("API client not initialized");
+    return false;
+  }
+
+  if (WiFi.status() != WL_CONNECTED) {
+    setLastError("Wi-Fi not connected");
+    return false;
+  }
+
+  Serial.printf("[API] Uploading image from SD: %s\n", imagePath);
+
+  // Open file from SD card
+  File file = SD_MMC.open(imagePath, FILE_READ);
+  if (!file) {
+    setLastError("Failed to open SD file");
+    return false;
+  }
+
+  size_t fileSize = file.size();
+  if (fileSize == 0) {
+    file.close();
+    setLastError("File is empty");
+    return false;
+  }
+
+  if (fileSize > SD_MAX_FILE_SIZE) {
+    file.close();
+    setLastError("File too large");
+    return false;
+  }
+
+  Serial.printf("[API] File size: %d bytes\n", fileSize);
+
+  // Connect to server
+  WiFiClient client;
+  if (!client.connect(_serverHost, _serverPort)) {
+    file.close();
+    setLastError("Failed to connect to server");
+    return false;
+  }
+
+  // Build multipart/form-data boundary
+  String boundary = "----WebKitFormBoundary7MA4YWxkTrZu0gW";
+
+  // Calculate content length
+  String header = "--" + boundary + "\r\n";
+  header += "Content-Disposition: form-data; name=\"image\"; filename=\"image.jpg\"\r\n";
+  header += "Content-Type: image/jpeg\r\n\r\n";
+
+  String middle = "\r\n--" + boundary + "\r\n";
+  middle += "Content-Disposition: form-data; name=\"sequence_number\"\r\n\r\n";
+  middle += String(sequenceNumber) + "\r\n";
+
+  String middle2 = "--" + boundary + "\r\n";
+  middle2 += "Content-Disposition: form-data; name=\"capture_mode\"\r\n\r\n";
+  middle2 += String(captureMode) + "\r\n";
+
+  String footer = "--" + boundary + "--\r\n";
+
+  size_t contentLength = header.length() + fileSize + middle.length() + middle2.length() + footer.length();
+
+  client.println("POST /api/v1/inspection/" + String(inspectionId) + "/image HTTP/1.1");
+  client.printf("Host: %s\r\n", _serverHost);
+  client.println("Content-Type: multipart/form-data; boundary=" + boundary);
+  client.printf("Authorization: Bearer %s\r\n", _deviceToken);
+  client.printf("Content-Length: %d\r\n", contentLength);
+  client.println("Connection: close");
+  client.println();
+
+  // Send multipart data
+  client.print(header);
+
+  // Send image data in chunks with timeout protection
+  const size_t chunkSize = 4096;
+  uint8_t buffer[chunkSize];
+  size_t sent = 0;
+  unsigned long sendStartTime = millis();
+  while (sent < fileSize) {
+    // Check for timeout during sending
+    if (millis() - sendStartTime > _timeoutMs) {
+      file.close();
+      client.stop();
+      setLastError("Upload timeout during data transfer");
+      return false;
+    }
+
+    size_t toSend = (fileSize - sent > chunkSize) ? chunkSize : (fileSize - sent);
+    int readBytes = file.read(buffer, toSend);
+    if (readBytes > 0) {
+      client.write(buffer, readBytes);
+      sent += readBytes;
+      // Reset timeout timer on successful send
+      sendStartTime = millis();
+    }
+    delay(1);
+  }
+
+  client.print(middle);
+  client.print(middle2);
+  client.print(footer);
+
+  file.close();
+
+  // Wait for response
+  unsigned long startTime = millis();
+  while (client.available() == 0) {
+    if (millis() - startTime > _timeoutMs) {
+      client.stop();
+      setLastError("Upload timeout");
+      return false;
+    }
+    delay(10);
+  }
+
+  // Read response
+  String response = "";
+  while (client.available()) {
+    response += (char)client.read();
+  }
+  client.stop();
+
+  Serial.printf("[API] Response: %s\n", response.substring(0, 200).c_str());
+
+  if (response.indexOf("201 Created") >= 0) {
+    Serial.printf("[API] Image %d uploaded successfully\n", sequenceNumber);
+    return true;
+  } else {
+    setLastError("Upload failed");
+    Serial.printf("[API] Error: %s\n", response.c_str());
+    return false;
+  }
+}
+
+bool APIClient::isConnected() {
+  return WiFi.status() == WL_CONNECTED;
+}
+
+String APIClient::getLastErrorMessage() {
+  return _lastError;
+}
+
+void APIClient::setLastError(const char* error) {
+  _lastError = String(error);
+  Serial.printf("[API] Error: %s\n", error);
+}

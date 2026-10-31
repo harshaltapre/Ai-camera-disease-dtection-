@@ -1,0 +1,50 @@
+{
+  "dataset_name": "Cotton Leaf Disease Classification",
+  "source": "Project-AgML/cotton_leaf_disease_classification",
+  "license": "cc-by-nc-4.0",
+  "total_images": 1373,
+  "splits": {
+    "train": {
+      "count": 959,
+      "ratio": 0.7
+    },
+    "val": {
+      "count": 207,
+      "ratio": 0.15
+    },
+    "test": {
+      "count": 207,
+      "ratio": 0.15
+    }
+  },
+  "classes": {
+    "0": "Alternaria_Leaf",
+    "1": "Bacterial_Blight",
+    "2": "Fusarium_Wilt",
+    "3": "Healthy_Leaf",
+    "4": "Verticillium_Wilt"
+  },
+  "class_distribution": {
+    "train": {
+      "Alternaria_Leaf": 121,
+      "Verticillium_Wilt": 218,
+      "Healthy_Leaf": 233,
+      "Fusarium_Wilt": 235,
+      "Bacterial_Blight": 152
+    },
+    "val": {
+      "Alternaria_Leaf": 26,
+      "Verticillium_Wilt": 47,
+      "Healthy_Leaf": 50,
+      "Fusarium_Wilt": 51,
+      "Bacterial_Blight": 33
+    },
+    "test": {
+      "Alternaria_Leaf": 26,
+      "Verticillium_Wilt": 47,
+      "Healthy_Leaf": 50,
+      "Fusarium_Wilt": 51,
+      "Bacterial_Blight": 33
+    }
+  }
+}
