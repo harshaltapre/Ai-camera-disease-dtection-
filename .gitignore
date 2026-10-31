@@ -38,6 +38,7 @@ ENV/
 # Large datasets (regenerate from scripts)
 datasets/raw/cotton/
 datasets/raw/plantvillage/
+datasets/raw/plantvillage_organized/
 datasets/processed/
 datasets/cache/
 
