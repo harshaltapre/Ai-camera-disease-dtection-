@@ -148,8 +148,9 @@ This is a local Edge AI device for plant disease identification. Unlike the orig
 5. Healthy
 
 **Status:**
-- ❌ Not yet downloaded
-- Scripts available: `scripts/download_cotton.py`, `scripts/process_cotton.py`
+- ✅ Downloaded (1,373 images)
+- ✅ Processed into train/val/test splits
+- ✅ Metadata generated
 
 ### Backup Dataset: PlantVillage
 
@@ -178,8 +179,9 @@ Plant_Disease_Identifier -loacal/
 ├── datasets/                          # Training datasets
 │   ├── raw/
 │   │   ├── plantvillage/              # PlantVillage (downloaded)
-│   │   └── cotton/                    # Cotton (to download)
-│   └── classification/                # Organized train/val/test
+│   │   └── cotton/                    # Cotton (downloaded)
+│   ├── processed/                     # Organized train/val/test
+│   └── metadata/                      # Dataset metadata
 ├── scripts/                           # Dataset scripts
 │   ├── download_cotton.py
 │   ├── process_cotton.py
@@ -205,18 +207,18 @@ Plant_Disease_Identifier -loacal/
 - [ ] Integrate button handler
 - [ ] Test complete capture workflow
 
-### Phase 2: Project Restructuring 🔄
+### Phase 2: Project Restructuring ✅
 - [x] Archive server components
 - [x] Archive obsolete documentation
-- [ ] Rewrite main documentation
-- [ ] Update project status
+- [x] Rewrite main documentation
+- [x] Update project status
 
-### Phase 3: Cotton Dataset Preparation
-- [ ] Download cotton dataset
-- [ ] Process parquet to images
-- [ ] Organize into train/val/test
-- [ ] Check for corrupted images
-- [ ] Verify class distribution
+### Phase 3: Cotton Dataset Preparation ✅
+- [x] Download cotton dataset
+- [x] Process parquet to images
+- [x] Organize into train/val/test
+- [x] Check for corrupted images
+- [x] Verify class distribution
 
 ### Phase 4: Machine Learning
 - [ ] Train MobileNetV3-Small on cotton
@@ -383,7 +385,7 @@ The original server-based architecture has been archived in `archive/server_back
 
 This project uses the following datasets:
 - PlantVillage: CC-BY-SA-3.0
-- Project-AgML Cotton: Open license
+- Project-AgML Cotton: CC-BY-NC-4.0
 
 ---
 
@@ -397,5 +399,5 @@ This project uses the following datasets:
 
 ---
 
-**Status:** Phase 2 - Project Restructuring in Progress
+**Status:** Phase 3 Complete - Cotton Dataset Ready
 **Last Updated:** October 31, 2026
