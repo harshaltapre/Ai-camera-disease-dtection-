@@ -1,0 +1,7 @@
+{
+    "quantization": "Full INT8 (Strict)",
+    "compatibility_esp32_s3": "Perfect / Highly Compatible with TFLM (TensorFlow Lite Micro) and ESP-NN optimizations.",
+    "recommended_flash_size_mb": 4,
+    "requires_psram": true,
+    "optimized_size_mb": 1.63
+}

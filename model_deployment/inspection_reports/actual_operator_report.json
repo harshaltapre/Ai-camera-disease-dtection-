@@ -1,0 +1,570 @@
+{
+  "model_size_bytes": 6195700,
+  "operators": [
+    {
+      "name": "UNKNOWN_39",
+      "builtin_code": 39,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_34",
+      "builtin_code": 34,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_117",
+      "builtin_code": 117,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_34",
+      "builtin_code": 34,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_4",
+      "builtin_code": 4,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_40",
+      "builtin_code": 40,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_18",
+      "builtin_code": 18,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_18",
+      "builtin_code": 18,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_34",
+      "builtin_code": 34,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_4",
+      "builtin_code": 4,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_4",
+      "builtin_code": 4,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_0",
+      "builtin_code": 0,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_117",
+      "builtin_code": 117,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_34",
+      "builtin_code": 34,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_4",
+      "builtin_code": 4,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_117",
+      "builtin_code": 117,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_40",
+      "builtin_code": 40,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_18",
+      "builtin_code": 18,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_18",
+      "builtin_code": 18,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_117",
+      "builtin_code": 117,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_4",
+      "builtin_code": 4,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_117",
+      "builtin_code": 117,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_40",
+      "builtin_code": 40,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_18",
+      "builtin_code": 18,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_18",
+      "builtin_code": 18,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_0",
+      "builtin_code": 0,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_117",
+      "builtin_code": 117,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_4",
+      "builtin_code": 4,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_117",
+      "builtin_code": 117,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_40",
+      "builtin_code": 40,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_18",
+      "builtin_code": 18,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_18",
+      "builtin_code": 18,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_0",
+      "builtin_code": 0,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_117",
+      "builtin_code": 117,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_4",
+      "builtin_code": 4,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_117",
+      "builtin_code": 117,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_40",
+      "builtin_code": 40,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_18",
+      "builtin_code": 18,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_18",
+      "builtin_code": 18,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_117",
+      "builtin_code": 117,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_4",
+      "builtin_code": 4,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_117",
+      "builtin_code": 117,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_40",
+      "builtin_code": 40,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_18",
+      "builtin_code": 18,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_18",
+      "builtin_code": 18,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_0",
+      "builtin_code": 0,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_117",
+      "builtin_code": 117,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_34",
+      "builtin_code": 34,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_4",
+      "builtin_code": 4,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_117",
+      "builtin_code": 117,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_40",
+      "builtin_code": 40,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_18",
+      "builtin_code": 18,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_18",
+      "builtin_code": 18,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_117",
+      "builtin_code": 117,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_4",
+      "builtin_code": 4,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_117",
+      "builtin_code": 117,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_40",
+      "builtin_code": 40,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_18",
+      "builtin_code": 18,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_18",
+      "builtin_code": 18,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_0",
+      "builtin_code": 0,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_117",
+      "builtin_code": 117,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_4",
+      "builtin_code": 4,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_117",
+      "builtin_code": 117,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_40",
+      "builtin_code": 40,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_18",
+      "builtin_code": 18,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_18",
+      "builtin_code": 18,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_0",
+      "builtin_code": 0,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_3",
+      "builtin_code": 3,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_117",
+      "builtin_code": 117,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_40",
+      "builtin_code": 40,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_9",
+      "builtin_code": 9,
+      "version": 5
+    },
+    {
+      "name": "UNKNOWN_117",
+      "builtin_code": 117,
+      "version": 1
+    },
+    {
+      "name": "UNKNOWN_9",
+      "builtin_code": 9,
+      "version": 5
+    }
+  ]
+}

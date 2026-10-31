@@ -1,0 +1,9 @@
+{
+    "conversion_success": true,
+    "prediction_validation_passed": true,
+    "max_absolute_error": 1.621246337890625e-05,
+    "mean_absolute_error": 5.484374469233444e-06,
+    "prediction_agreement_percentage": 100.0,
+    "model_size_bytes": 6195700,
+    "esp32_s3_micro_compatibility": "Questionable. MobileNetV3 features complex operators (Hardswish, HardSigmoid) which are not fully optimized in standard TFLM (TensorFlow Lite Micro) without specialized kernel support. Resource usage (flash/RAM) will exceed standard ESP32 limits, requiring an ESP32-S3 with PSRAM."
+}
