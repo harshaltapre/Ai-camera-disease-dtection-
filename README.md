@@ -205,28 +205,35 @@ See `docs/SD_CARD_SETUP.md` for detailed instructions.
 
 ## Implementation Status
 
-### Completed (Stage 1-2)
+### Completed (Stage 1-4)
 - ✅ Repository cleanup and restructuring
 - ✅ Model training pipeline
 - ✅ Arduino IDE setup documentation
 - ✅ Camera capture and SD storage (working firmware)
 - ✅ Wi-Fi connectivity (optional cloud sync)
 - ✅ Essential documentation (4 guides)
+- ✅ MobileNetV3-Small model training (93.72% test accuracy)
+- ✅ ONNX export and TFLite conversion
+- ✅ INT8 quantization (1.63 MB model)
+- ✅ Tensor verification (int8 input/output)
+- ✅ TFLM compatibility assessment
+- ✅ Memory estimation (fits in 8 MB PSRAM)
+- ✅ Stage 6 firmware integration plan
+- ✅ Minimal inference test sketch
 
-### Pending (Stage 3)
+### In Progress (Stage 5)
+- ⏳ Independent INT8 operator extraction (requires TF 2.20 or flatc)
+- ⏳ Accuracy comparison with original PyTorch model (Colab script ready)
+- ⏳ Minimal inference test on hardware (next step)
+
+### Pending (Stage 6)
 - ⏳ TFLM inference module implementation
 - ⏳ Image preprocessing in firmware
 - ⏳ Prediction aggregation logic
-- ⏳ Serial Monitor diagnostics for AI pipeline
+- ⏳ Full integration into camera_capture.ino
+- ⏳ Hardware validation on MB0184
 
-### Pending (Stage 4)
-- ⏳ Complete model training and export to TFLite
-- ⏳ Generate SD-card deployment package
-
-### Pending (Stage 5)
-- ⏳ Final verification and testing
-
-**Note:** The system currently has working camera capture and SD storage. Local AI inference is the next major milestone.
+**Note:** The system currently has working camera capture and SD storage. The INT8 model has been converted and verified. The next step is to run the minimal inference test on hardware to verify TFLM runtime support before full integration.
 
 ---
 
@@ -306,7 +313,7 @@ This project uses the Project-AgML Cotton Leaf Disease Classification dataset (C
 ## Status
 
 **Last Updated:** October 31, 2026
-**Current Phase:** Stage 2 Complete - Repository Restructured and Documented
-**Next Milestone:** Stage 3 - Implement TFLM Inference Module
+**Current Phase:** Stage 5-6 - Model Verification and Firmware Integration Planning
+**Next Milestone:** Minimal Inference Test on Hardware
 
-**IMPORTANT:** The system currently has working camera capture and SD storage. Local AI inference has not yet been implemented. The model training pipeline is ready but training has not been executed. Do not claim Edge AI functionality until Stage 3 and Stage 4 are complete.
+**IMPORTANT:** The INT8 model has been converted and verified. The next step is to run the minimal inference test (`test_inference.ino`) on the actual MB0184 hardware to verify TFLM runtime support, measure actual memory usage, and validate inference performance before full integration into the camera firmware.

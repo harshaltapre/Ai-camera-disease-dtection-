@@ -29,6 +29,7 @@ public:
   bool startInspection(const char* deviceId, const char* captureMode, int plannedImageCount, char* inspectionId, size_t idLength);
   bool uploadImage(const char* inspectionId, int sequenceNumber, const char* captureMode, uint8_t* imageData, size_t imageSize);
   bool uploadImageFromSD(const char* inspectionId, int sequenceNumber, const char* captureMode, const char* imagePath);
+  bool triggerAnalysis(const char* inspectionId, int imageCount);
 
   // Status
   bool isConnected();
