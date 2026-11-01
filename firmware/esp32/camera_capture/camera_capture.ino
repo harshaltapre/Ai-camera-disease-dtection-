@@ -48,6 +48,7 @@ void setup() {
   Serial.println("\n========================================");
   Serial.println("  PLANT DISEASE IDENTIFICATION SYSTEM");
   Serial.println("  Phase 2D: Camera + SD + Wi-Fi + Multi-Image Upload");
+  Serial.println("  Firmware Version: 2.1.0 (API Debug Build)");
   Serial.println("========================================");
 
   // Print system information
@@ -91,6 +92,7 @@ void setup() {
 
     if (api.healthCheckWithRetry(3)) {
       Serial.println("[API] Server connection successful");
+      delay(1000); // Allow connection to close properly
     } else {
       Serial.println("[API] Server connection failed");
       Serial.println("[API] Device will continue without server connection");
@@ -274,6 +276,9 @@ bool testImageUpload() {
     return false;
   }
 
+  // Allow time for previous connections to close
+  delay(1000);
+
   // Start inspection on server first with planned 5 images
   char serverInspectionId[64];
   if (!api.startInspection(DEVICE_ID, "sequence", 5, serverInspectionId, sizeof(serverInspectionId))) {
@@ -321,7 +326,7 @@ bool testImageUpload() {
 
     // Delay between uploads to give server time to process
     if (i < 5) {
-      delay(2000);
+      delay(3000);
     }
   }
 
@@ -333,6 +338,14 @@ bool testImageUpload() {
 
   if (allSuccess) {
     Serial.println("[UPLOAD] All images uploaded successfully");
+
+    // Trigger analysis on server
+    Serial.println("[UPLOAD] Triggering analysis on server...");
+    if (api.triggerAnalysis(serverInspectionId, uploadedCount)) {
+      Serial.println("[UPLOAD] Analysis triggered successfully");
+    } else {
+      Serial.printf("[UPLOAD] Failed to trigger analysis: %s\n", api.getLastErrorMessage().c_str());
+    }
   } else {
     Serial.println("[UPLOAD] Some images failed to upload");
   }

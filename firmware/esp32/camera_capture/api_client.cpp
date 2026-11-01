@@ -56,6 +56,8 @@ void APIClient::setTimeout(unsigned long timeoutMs) {
 }
 
 bool APIClient::healthCheck() {
+  Serial.println(">>> HEALTH_CHECK_ENTRY_POINT <<<");
+
   if (!_initialized) {
     setLastError("API client not initialized");
     return false;
@@ -65,6 +67,8 @@ bool APIClient::healthCheck() {
     setLastError("Wi-Fi not connected");
     return false;
   }
+
+  Serial.printf("[API] Health check - Server: %s:%d\n", _serverHost, _serverPort);
 
   WiFiClient client;
   if (!client.connect(_serverHost, _serverPort)) {
@@ -126,21 +130,48 @@ bool APIClient::healthCheckWithRetry(int maxRetries) {
 }
 
 bool APIClient::startInspection(const char* deviceId, const char* captureMode, int plannedImageCount, char* inspectionId, size_t idLength) {
+  Serial.println("========================================");
+  Serial.println(">>> START_INSPECTION v2.1.0 DEBUG <<<");
+  Serial.println("========================================");
+
   if (!_initialized) {
+    Serial.println("[DEBUG] ERROR: API client not initialized");
     setLastError("API client not initialized");
     return false;
   }
 
   if (WiFi.status() != WL_CONNECTED) {
+    Serial.println("[DEBUG] ERROR: Wi-Fi not connected");
     setLastError("Wi-Fi not connected");
     return false;
   }
 
+  Serial.printf("[DEBUG] Wi-Fi status: Connected\n");
+  Serial.printf("[DEBUG] ESP32 IP: %s\n", WiFi.localIP().toString().c_str());
+  Serial.printf("[DEBUG] Server host: [%s]\n", _serverHost);
+  Serial.printf("[DEBUG] Server port: %d\n", _serverPort);
+  Serial.printf("[DEBUG] Timeout: %lu ms\n", _timeoutMs);
+
+  Serial.println("[DEBUG] Creating WiFiClient...");
   WiFiClient client;
-  if (!client.connect(_serverHost, _serverPort)) {
+  Serial.println("[DEBUG] WiFiClient created");
+
+  Serial.printf("[DEBUG] Attempting client.connect(%s, %d)...\n", _serverHost, _serverPort);
+
+  unsigned long connectStartTime = millis();
+  bool connected = client.connect(_serverHost, _serverPort);
+  unsigned long connectDuration = millis() - connectStartTime;
+
+  Serial.printf("[DEBUG] connect() returned: %s\n", connected ? "TRUE" : "FALSE");
+  Serial.printf("[DEBUG] Connection attempt duration: %lu ms\n", connectDuration);
+
+  if (!connected) {
+    Serial.printf("[DEBUG] ERROR: Connection failed\n");
     setLastError("Failed to connect to server");
     return false;
   }
+
+  Serial.printf("[DEBUG] Connected to server successfully\n");
 
   // Create JSON request body
   StaticJsonDocument<256> doc;
@@ -152,6 +183,8 @@ bool APIClient::startInspection(const char* deviceId, const char* captureMode, i
   serializeJson(doc, requestBody);
 
   Serial.printf("[API] Starting inspection for device %s\n", deviceId);
+  Serial.printf("[API] Request URL: POST /api/v1/inspection/start\n");
+  Serial.printf("[API] Request body: %s\n", requestBody.c_str());
 
   client.println("POST /api/v1/inspection/start HTTP/1.1");
   client.printf("Host: %s\r\n", _serverHost);
@@ -162,11 +195,14 @@ bool APIClient::startInspection(const char* deviceId, const char* captureMode, i
   client.println();
   client.println(requestBody);
 
+  Serial.printf("[API] Request sent, waiting for response...\n");
+
   unsigned long startTime = millis();
   while (client.available() == 0) {
     if (millis() - startTime > _timeoutMs) {
       client.stop();
       setLastError("Start inspection timeout");
+      Serial.printf("[API] Timeout after %lu ms\n", _timeoutMs);
       return false;
     }
     delay(10);
@@ -179,13 +215,16 @@ bool APIClient::startInspection(const char* deviceId, const char* captureMode, i
   }
   client.stop();
 
+  Serial.printf("[API] Response received (%d bytes)\n", response.length());
+  Serial.printf("[API] Response: %s\n", response.substring(0, 300).c_str());
+
   // Check for HTTP 201 Created
   if (response.indexOf("201 Created") >= 0) {
     Serial.println("[API] Inspection started successfully");
     return parseStartInspectionResponse(response, inspectionId, idLength);
   } else {
     setLastError("Start inspection failed");
-    Serial.printf("[API] Response: %s\n", response.c_str());
+    Serial.printf("[API] HTTP status not 201 Created\n");
     return false;
   }
 }
@@ -208,6 +247,7 @@ bool APIClient::uploadImage(const char* inspectionId, int sequenceNumber, const 
   }
 
   Serial.printf("[API] Uploading image %d (%d bytes)\n", sequenceNumber, imageSize);
+  Serial.printf("[API] Upload URL: POST /api/v1/inspection/%s/image\n", inspectionId);
 
   // Build multipart/form-data boundary
   String boundary = "----WebKitFormBoundary7MA4YWxkTrZu0gW";
@@ -221,13 +261,15 @@ bool APIClient::uploadImage(const char* inspectionId, int sequenceNumber, const 
   middle += "Content-Disposition: form-data; name=\"sequence_number\"\r\n\r\n";
   middle += String(sequenceNumber) + "\r\n";
 
-  String middle2 = "--" + boundary + "\r\n";
+  String middle2 = "\r\n--" + boundary + "\r\n";
   middle2 += "Content-Disposition: form-data; name=\"capture_mode\"\r\n\r\n";
   middle2 += String(captureMode) + "\r\n";
 
   String footer = "--" + boundary + "--\r\n";
 
   size_t contentLength = header.length() + imageSize + middle.length() + middle2.length() + footer.length();
+
+  Serial.printf("[API] Content-Length: %d\n", contentLength);
 
   client.println("POST /api/v1/inspection/" + String(inspectionId) + "/image HTTP/1.1");
   client.printf("Host: %s\r\n", _serverHost);
@@ -261,12 +303,22 @@ bool APIClient::uploadImage(const char* inspectionId, int sequenceNumber, const 
   }
   client.stop();
 
-  if (response.indexOf("201 Created") >= 0) {
+  // Extract HTTP status code
+  int statusCode = 0;
+  int spacePos = response.indexOf(' ');
+  if (spacePos > 0) {
+    statusCode = response.substring(spacePos + 1, spacePos + 4).toInt();
+  }
+
+  Serial.printf("[API] HTTP Status Code: %d\n", statusCode);
+  Serial.printf("[API] Response: %s\n", response.substring(0, 300).c_str());
+
+  if (statusCode == 201) {
     Serial.printf("[API] Image %d uploaded successfully\n", sequenceNumber);
     return true;
   } else {
     setLastError("Upload failed");
-    Serial.printf("[API] Response: %s\n", response.c_str());
+    Serial.printf("[API] Upload failed with status %d\n", statusCode);
     return false;
   }
 }
@@ -337,11 +389,15 @@ bool APIClient::uploadImageFromSD(const char* inspectionId, int sequenceNumber, 
   }
 
   Serial.printf("[API] Uploading image from SD: %s\n", imagePath);
+  Serial.printf("[API] Upload URL: POST /api/v1/inspection/%s/image\n", inspectionId);
+  Serial.printf("[API] Sequence number: %d\n", sequenceNumber);
+  Serial.printf("[API] Capture mode: %s\n", captureMode);
 
   // Open file from SD card
   File file = SD_MMC.open(imagePath, FILE_READ);
   if (!file) {
     setLastError("Failed to open SD file");
+    Serial.printf("[API] ERROR: Cannot open file %s\n", imagePath);
     return false;
   }
 
@@ -349,12 +405,14 @@ bool APIClient::uploadImageFromSD(const char* inspectionId, int sequenceNumber, 
   if (fileSize == 0) {
     file.close();
     setLastError("File is empty");
+    Serial.printf("[API] ERROR: File is empty\n");
     return false;
   }
 
   if (fileSize > SD_MAX_FILE_SIZE) {
     file.close();
     setLastError("File too large");
+    Serial.printf("[API] ERROR: File too large (%d bytes)\n", fileSize);
     return false;
   }
 
@@ -380,13 +438,15 @@ bool APIClient::uploadImageFromSD(const char* inspectionId, int sequenceNumber, 
   middle += "Content-Disposition: form-data; name=\"sequence_number\"\r\n\r\n";
   middle += String(sequenceNumber) + "\r\n";
 
-  String middle2 = "--" + boundary + "\r\n";
+  String middle2 = "\r\n--" + boundary + "\r\n";
   middle2 += "Content-Disposition: form-data; name=\"capture_mode\"\r\n\r\n";
   middle2 += String(captureMode) + "\r\n";
 
   String footer = "--" + boundary + "--\r\n";
 
   size_t contentLength = header.length() + fileSize + middle.length() + middle2.length() + footer.length();
+
+  Serial.printf("[API] Content-Length: %d\n", contentLength);
 
   client.println("POST /api/v1/inspection/" + String(inspectionId) + "/image HTTP/1.1");
   client.printf("Host: %s\r\n", _serverHost);
@@ -448,14 +508,22 @@ bool APIClient::uploadImageFromSD(const char* inspectionId, int sequenceNumber, 
   }
   client.stop();
 
-  Serial.printf("[API] Response: %s\n", response.substring(0, 200).c_str());
+  // Extract HTTP status code
+  int statusCode = 0;
+  int spacePos = response.indexOf(' ');
+  if (spacePos > 0) {
+    statusCode = response.substring(spacePos + 1, spacePos + 4).toInt();
+  }
 
-  if (response.indexOf("201 Created") >= 0) {
+  Serial.printf("[API] HTTP Status Code: %d\n", statusCode);
+  Serial.printf("[API] Response: %s\n", response.substring(0, 300).c_str());
+
+  if (statusCode == 201) {
     Serial.printf("[API] Image %d uploaded successfully\n", sequenceNumber);
     return true;
   } else {
     setLastError("Upload failed");
-    Serial.printf("[API] Error: %s\n", response.c_str());
+    Serial.printf("[API] Upload failed with status %d\n", statusCode);
     return false;
   }
 }
@@ -471,4 +539,66 @@ String APIClient::getLastErrorMessage() {
 void APIClient::setLastError(const char* error) {
   _lastError = String(error);
   Serial.printf("[API] Error: %s\n", error);
+}
+
+bool APIClient::triggerAnalysis(const char* inspectionId, int imageCount) {
+  if (!_initialized) {
+    setLastError("API client not initialized");
+    return false;
+  }
+
+  if (WiFi.status() != WL_CONNECTED) {
+    setLastError("Wi-Fi not connected");
+    return false;
+  }
+
+  Serial.printf("[API] Triggering analysis for inspection %s (%d images)\n", inspectionId, imageCount);
+
+  WiFiClient client;
+  if (!client.connect(_serverHost, _serverPort)) {
+    setLastError("Failed to connect to server");
+    return false;
+  }
+
+  // Build JSON request body
+  StaticJsonDocument<64> doc;
+  doc["image_count"] = imageCount;
+  String requestBody;
+  serializeJson(doc, requestBody);
+
+  client.println("POST /api/v1/inspection/" + String(inspectionId) + "/analyze HTTP/1.1");
+  client.printf("Host: %s\r\n", _serverHost);
+  client.println("Content-Type: application/json");
+  client.printf("Authorization: Bearer %s\r\n", _deviceToken);
+  client.printf("Content-Length: %d\r\n", requestBody.length());
+  client.println("Connection: close");
+  client.println();
+  client.print(requestBody);
+
+  unsigned long startTime = millis();
+  while (client.available() == 0) {
+    if (millis() - startTime > _timeoutMs) {
+      client.stop();
+      setLastError("Analysis trigger timeout");
+      return false;
+    }
+    delay(10);
+  }
+
+  String response = "";
+  while (client.available()) {
+    response += (char)client.read();
+  }
+  client.stop();
+
+  Serial.printf("[API] Analysis trigger response: %s\n", response.substring(0, 200).c_str());
+
+  if (response.indexOf("202 Accepted") >= 0) {
+    Serial.printf("[API] Analysis triggered successfully\n");
+    return true;
+  } else {
+    setLastError("Analysis trigger failed");
+    Serial.printf("[API] Error: %s\n", response.c_str());
+    return false;
+  }
 }
