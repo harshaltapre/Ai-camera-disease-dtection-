@@ -13,7 +13,6 @@
 #include <tensorflow/lite/micro/micro_interpreter.h>
 #include <tensorflow/lite/micro/micro_mutable_op_resolver.h>
 #include <tensorflow/lite/schema/schema_generated.h>
-#include <tensorflow/lite/micro/micro_error_reporter.h>
 
 // ============================================================
 // CONFIGURATION
@@ -36,27 +35,11 @@ const tflite::Model* model = nullptr;
 tflite::MicroInterpreter* interpreter = nullptr;
 tflite::MicroMutableOpResolver<32> resolver;  // Reduced from 64
 
-tflite::ErrorReporter* error_reporter = nullptr;
-
 char labels[NUM_LABELS][32];  // Fixed-size char arrays instead of String
 
 #define SD_CLK_GPIO 39
 #define SD_CMD_GPIO 38
 #define SD_D0_GPIO 40
-
-// Custom error reporter to capture detailed messages
-class SerialErrorReporter : public tflite::ErrorReporter {
- public:
-  int Report(const char* format, va_list args) override {
-    char buffer[256];
-    vsnprintf(buffer, sizeof(buffer), format, args);
-    Serial.print("[TFLITE ERROR] ");
-    Serial.println(buffer);
-    return 0;
-  }
-};
-
-SerialErrorReporter serial_error_reporter;
 
 void setup() {
   Serial.begin(115200);
@@ -190,7 +173,7 @@ void setup() {
   Serial.println("[6/6] Building interpreter and allocating tensors...");
   Serial.println("  Creating interpreter...");
   
-  static tflite::MicroInterpreter static_interpreter(model, resolver, tensor_arena, TENSOR_ARENA_SIZE, &serial_error_reporter);
+  static tflite::MicroInterpreter static_interpreter(model, resolver, tensor_arena, TENSOR_ARENA_SIZE);
   interpreter = &static_interpreter;
   
   Serial.println("  Calling AllocateTensors()...");
@@ -210,7 +193,6 @@ void setup() {
   // Get input/output details
   Serial.println("INPUT TENSOR DETAILS:");
   TfLiteTensor* input = interpreter->input(0);
-  Serial.printf("  Name: %s\n", input->name);
   Serial.printf("  Type: %d\n", input->type);
   Serial.printf("  Dimensions: %d\n", input->dims->size);
   for (int i = 0; i < input->dims->size; i++) {
@@ -222,7 +204,6 @@ void setup() {
 
   Serial.println("OUTPUT TENSOR DETAILS:");
   TfLiteTensor* output = interpreter->output(0);
-  Serial.printf("  Name: %s\n", output->name);
   Serial.printf("  Type: %d\n", output->type);
   Serial.printf("  Dimensions: %d\n", output->dims->size);
   for (int i = 0; i < output->dims->size; i++) {

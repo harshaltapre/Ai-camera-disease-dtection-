@@ -27,6 +27,7 @@ venv/
 env/
 ENV/
 .venv
+venv_espdl/
 
 # IDE
 .vscode/
@@ -52,6 +53,7 @@ datasets/cache/
 *.h5
 *.keras
 *.onnx
+*.onnx.data
 *.pkl
 *.joblib
 
@@ -63,6 +65,11 @@ model_deployment/SD_CARD_FILES/plant_ai/model/model_config.json
 # Training outputs
 model_training/results/
 model_training/exports/
+model_training/outputs/
+
+# Model deployment investigation outputs
+model_deployment/espdl_output/
+model_deployment/espdl_w8a16_output/
 
 # Inspection data (temporary)
 inspections/
