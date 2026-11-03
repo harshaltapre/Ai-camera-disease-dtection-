@@ -1,0 +1,38 @@
+{
+  "espdl_model": "model_deployment/baseline_w8a8_optimized/cotton_disease_espdl_w8a8_optimized.espdl",
+  "test_dataset": {
+    "samples": 207,
+    "split": "test (held-out)"
+  },
+  "output_range": {
+    "pytorch": {
+      "min": -15.418150901794434,
+      "max": 43.02598571777344
+    },
+    "espdl_int8": {
+      "min": -2,
+      "max": 1
+    },
+    "espdl_dequantized": {
+      "min": -2.0,
+      "max": 1.984375
+    }
+  },
+  "clipping": {
+    "clipped_neg128": 0,
+    "clipped_pos127": 0,
+    "total_clipped": 0,
+    "total_values": 1035,
+    "clipping_percentage": 0.0
+  },
+  "predictions": {
+    "pytorch_accuracy": 0.21272375084599407,
+    "espdl_accuracy": 0.15942028985507245,
+    "agreement": 0.14009661835748793,
+    "accuracy_difference": 0.05330346099092162
+  },
+  "quantization_config": {
+    "scale": null,
+    "zero_point": 0.0
+  }
+}

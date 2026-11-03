@@ -1,0 +1,220 @@
+{
+  "accuracy": 0.463768115942029,
+  "macro_precision": 0.44039178213091257,
+  "macro_recall": 0.5180321555790892,
+  "macro_f1": 0.41966085872929904,
+  "confusion_matrix": [
+    [
+      24,
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      5,
+      22,
+      5,
+      0,
+      1
+    ],
+    [
+      3,
+      9,
+      38,
+      0,
+      1
+    ],
+    [
+      0,
+      4,
+      46,
+      0,
+      0
+    ],
+    [
+      14,
+      15,
+      6,
+      0,
+      12
+    ]
+  ],
+  "per_class": [
+    {
+      "class": "Alternaria_Leaf",
+      "precision": 0.5217391304347826,
+      "recall": 0.9230769230769231,
+      "f1": 0.6666666666666667,
+      "support": 26
+    },
+    {
+      "class": "Bacterial_Blight",
+      "precision": 0.4230769230769231,
+      "recall": 0.6666666666666666,
+      "f1": 0.5176470588235295,
+      "support": 33
+    },
+    {
+      "class": "Fusarium_Wilt",
+      "precision": 0.4,
+      "recall": 0.7450980392156863,
+      "f1": 0.5205479452054794,
+      "support": 51
+    },
+    {
+      "class": "Healthy_Leaf",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 50
+    },
+    {
+      "class": "Verticillium_Wilt",
+      "precision": 0.8571428571428571,
+      "recall": 0.2553191489361702,
+      "f1": 0.3934426229508196,
+      "support": 47
+    }
+  ],
+  "split": "val",
+  "samples": 207,
+  "prediction_agreement": 0.45893719806763283,
+  "pytorch_accuracy": 0.9565217391304348,
+  "logit_pearson_correlation": 0.4518958733787007,
+  "output_quantization": {
+    "scale": 0.03125,
+    "exponent": -5,
+    "zero_point": 0.0,
+    "dequantized_min": -4.0,
+    "dequantized_max": 3.96875,
+    "int8_min": -128,
+    "int8_max": 127,
+    "distinct_int8_values": 238,
+    "clipped_negative_values": 166,
+    "clipped_positive_values": 113,
+    "total_values": 1035,
+    "images_with_positive_rail": 109,
+    "images_with_argmax_tie": 6,
+    "executor_output_note": "TorchExecutor returns dequantized fake-quant logits; int8 values are recovered by dividing by the output scale."
+  },
+  "intermediate_activations": {
+    "node_Conv_506": {
+      "samples_aggregated": 25,
+      "values": 5017600,
+      "min": -68.0,
+      "max": 74.0,
+      "mean": 1.160625,
+      "std": 2.4539281539778632,
+      "scale": 2.0,
+      "rail_percentage": 0.0,
+      "subset_images": 25
+    },
+    "node_conv2d_18": {
+      "samples_aggregated": 25,
+      "values": 1600,
+      "min": -1.87890625,
+      "max": 3.384765625,
+      "mean": 0.2479638671875,
+      "std": 0.8079132771449593,
+      "scale": 0.0625,
+      "rail_percentage": 0.0,
+      "subset_images": 25
+    },
+    "node_linear": {
+      "samples_aggregated": 25,
+      "values": 25600,
+      "min": -2.0,
+      "max": 1.984375,
+      "mean": -0.1640985107421875,
+      "std": 0.749938579994563,
+      "scale": 0.015625,
+      "rail_percentage": 1.01171875,
+      "subset_images": 25
+    },
+    "node_linear_1": {
+      "samples_aggregated": 25,
+      "values": 125,
+      "min": -4.0,
+      "max": 3.96875,
+      "mean": -0.774,
+      "std": 2.8822033021631213,
+      "scale": 0.03125,
+      "rail_percentage": 34.4,
+      "subset_images": 25
+    }
+  },
+  "configuration": {
+    "name": "E03_minmax_eq_tqt_300",
+    "onnx": "mobilenet_v3_small.onnx",
+    "protected_sha256": {
+      "onnx": "418a30abb08d4d0b6cacb133510cc63f4b5fcbf7021a02093d1e9c747d1154f5",
+      "checkpoint": "af830de18e2e543e296652aab8448602b4c3abdb4bac7cc8d4343e874c899a4a"
+    },
+    "class_mapping": "class_mapping.json",
+    "calibration": {
+      "split": "train",
+      "samples": 300,
+      "algorithm": "minmax",
+      "selection": "deterministic class-balanced prefix; full manifest for 959"
+    },
+    "validation": {
+      "split": "val",
+      "samples": 207,
+      "selection_use": true
+    },
+    "test": {
+      "used": false
+    },
+    "target": "esp32s3",
+    "quant_type": "w8a8",
+    "weight_policy": "per_tensor",
+    "equalization": {
+      "enabled": true,
+      "iterations": 4,
+      "value_threshold": 0.1,
+      "opt_level": 2
+    },
+    "tqt": {
+      "enabled": true,
+      "lr": 5e-05,
+      "steps": 800,
+      "block_size": 4,
+      "is_scale_trainable": true,
+      "gamma": 0.0,
+      "int_lambda": 0.0,
+      "device": "cpu"
+    },
+    "output_recalibration": false,
+    "seed": 0
+  },
+  "compatibility": {
+    "operations": 122,
+    "per_channel_weight_operations": 0,
+    "negative_requantize_shift_violations": [
+      {
+        "operation": "node_Conv_508",
+        "type": "Conv",
+        "minimum_shift": -2,
+        "violating_channels": 1
+      },
+      {
+        "operation": "node_conv2d_2",
+        "type": "Conv",
+        "minimum_shift": -9,
+        "violating_channels": 1
+      },
+      {
+        "operation": "node_conv2d_13",
+        "type": "Conv",
+        "minimum_shift": -17,
+        "violating_channels": 1
+      }
+    ],
+    "pc_export_compatible": true,
+    "espdl_sha256": "23254cb9c0b55a17f3111005fac239f1b212121af19160553ca57cd956ecc741",
+    "espdl_size_bytes": 1787824,
+    "input_tensor_bytes": 150528,
+    "output_tensor_bytes": 5
+  }
+}

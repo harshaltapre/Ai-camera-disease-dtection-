@@ -1,0 +1,86 @@
+{
+  "accuracy": 0.9565217391304348,
+  "macro_precision": 0.9543254090166533,
+  "macro_recall": 0.9535167794241637,
+  "macro_f1": 0.9535719845569461,
+  "confusion_matrix": [
+    [
+      25,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      30,
+      1,
+      0,
+      2
+    ],
+    [
+      0,
+      0,
+      49,
+      0,
+      2
+    ],
+    [
+      0,
+      0,
+      0,
+      50,
+      0
+    ],
+    [
+      2,
+      1,
+      0,
+      0,
+      44
+    ]
+  ],
+  "per_class": [
+    {
+      "class": "Alternaria_Leaf",
+      "precision": 0.9259259259259259,
+      "recall": 0.9615384615384616,
+      "f1": 0.9433962264150944,
+      "support": 26
+    },
+    {
+      "class": "Bacterial_Blight",
+      "precision": 0.967741935483871,
+      "recall": 0.9090909090909091,
+      "f1": 0.9374999999999999,
+      "support": 33
+    },
+    {
+      "class": "Fusarium_Wilt",
+      "precision": 0.98,
+      "recall": 0.9607843137254902,
+      "f1": 0.9702970297029702,
+      "support": 51
+    },
+    {
+      "class": "Healthy_Leaf",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 50
+    },
+    {
+      "class": "Verticillium_Wilt",
+      "precision": 0.8979591836734694,
+      "recall": 0.9361702127659575,
+      "f1": 0.9166666666666666,
+      "support": 47
+    }
+  ],
+  "checkpoint": {
+    "epoch": 23,
+    "val_acc": 95.65217391304348
+  },
+  "split": "val",
+  "samples": 207
+}

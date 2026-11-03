@@ -1,0 +1,72 @@
+{
+  "checkpoint": "mobilenet_v3_small_best.pt",
+  "checkpoint_epoch": 23,
+  "checkpoint_val_acc": 95.65217391304348,
+  "test_images": 207,
+  "accuracy": 93.71980676328502,
+  "global_statistics": {
+    "min": -15.418150901794434,
+    "max": 43.02598571777344,
+    "mean": -0.309587299823761,
+    "std": 7.6636810302734375,
+    "range": 58.44413661956787
+  },
+  "per_class_statistics": [
+    {
+      "class": "Alternaria_Leaf",
+      "count": 26,
+      "min": -8.140240669250488,
+      "max": 22.439800262451172,
+      "mean": -0.19719438254833221,
+      "std": 6.923669815063477
+    },
+    {
+      "class": "Bacterial_Blight",
+      "count": 33,
+      "min": -15.017117500305176,
+      "max": 24.844985961914062,
+      "mean": -0.8560500741004944,
+      "std": 5.32833194732666
+    },
+    {
+      "class": "Fusarium_Wilt",
+      "count": 51,
+      "min": -14.561150550842285,
+      "max": 25.491485595703125,
+      "mean": -1.029905915260315,
+      "std": 8.209064483642578
+    },
+    {
+      "class": "Healthy_Leaf",
+      "count": 50,
+      "min": -15.418150901794434,
+      "max": 43.02598571777344,
+      "mean": 0.8690129518508911,
+      "std": 10.410662651062012
+    },
+    {
+      "class": "Verticillium_Wilt",
+      "count": 47,
+      "min": -7.76315450668335,
+      "max": 10.966959953308105,
+      "mean": -0.46028298139572144,
+      "std": 4.638331413269043
+    }
+  ],
+  "quantization_analysis": {
+    "required_scale": 0.3387872891163263,
+    "current_kl_scale": 0.015625,
+    "current_minmax_scale": 0.03125,
+    "kl_scale_covers_range": false,
+    "minmax_scale_covers_range": false,
+    "kl_range": [
+      -2.0,
+      1.984375
+    ],
+    "minmax_range": [
+      -4.0,
+      3.96875
+    ]
+  },
+  "recommendation": "use_kl"
+}

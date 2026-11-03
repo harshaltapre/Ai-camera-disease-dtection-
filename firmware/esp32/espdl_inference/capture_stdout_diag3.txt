@@ -1,0 +1,2151 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x13ec
+load:0x403c8700,len:0xccc
+load:0x403cb700,len:0x2edc
+entry 0x403c8918
+I (24) boot: ESP-IDF v5.5.6 2nd stage bootloader
+I (25) boot: compile time Nov  3 2026 12:59:28
+I (25) boot: chip revision: v0.2
+I (25) boot.esp32s3: Boot SPI Speed : 80MHz
+I (29) boot.esp32s3: SPI Mode       : DIO
+I (32) boot.esp32s3: SPI Flash Size : 16MB
+I (36) boot: Partition Table:
+I (39) boot: ## Label            Usage          Type ST Offset   Length
+I (45) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (52) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (58) boot:  2 factory          factory app      00 00 00010000 00400000
+I (65) esp_image: segment 0: paddr=00010020 vaddr=3c120020 size=20e68h (134760) map
+I (96) esp_image: segment 1: paddr=00030e90 vaddr=3fc98e00 size=05f98h ( 24472) load
+I (102) esp_image: segment 2: paddr=00036e30 vaddr=40374000 size=091e8h ( 37352) load
+I (110) esp_image: segment 3: paddr=00040020 vaddr=42000020 size=11a1fch (1155580) map
+I (318) esp_image: segment 4: paddr=0015a224 vaddr=4037d1e8 size=0bbcch ( 48076) load
+I (329) esp_image: segment 5: paddr=00165df8 vaddr=50000000 size=00020h (    32) load
+I (338) boot: Loaded app from partition at offset 0x10000
+I (344) octal_psram: vendor id    : 0x0d (AP)
+I (344) octal_psram: dev id       : 0x02 (generation 3)
+I (344) octal_psram: density      : 0x03 (64 Mbit)
+I (346) octal_psram: good-die     : 0x01 (Pass)
+I (350) octal_psram: Latency      : 0x01 (Fixed)
+I (354) octal_psram: VCC          : 0x01 (3V)
+I (359) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (363) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+I (368) octal_psram: BurstLen     : 0x01 (32 Byte)
+I (373) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (378) octal_psram: DriveStrength: 0x00 (1/1)
+I (382) MSPI Timing: Enter psram timing tuning
+I (387) esp_psram: Found 8MB PSRAM device
+I (390) esp_psram: Speed: 80MHz
+I (393) cpu_start: Multicore app
+I (829) esp_psram: SPI SRAM memory test OK
+I (837) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+I (838) cpu_start: Pro cpu start user code
+I (838) cpu_start: cpu freq: 160000000 Hz
+I (839) app_init: Application information:
+I (843) app_init: Project name:     espdl_inference
+I (848) app_init: App version:      c68ee90f
+I (852) app_init: Compile time:     Nov  3 2026 15:07:52
+I (857) app_init: ELF file SHA256:  27d6e0f44...
+I (861) app_init: ESP-IDF:          v5.5.6
+I (865) efuse_init: Min chip rev:     v0.0
+I (869) efuse_init: Max chip rev:     v0.99 
+I (873) efuse_init: Chip rev:         v0.2
+I (877) heap_init: Initializing. RAM available for dynamic allocation:
+I (883) heap_init: At 3FCA2028 len 000476E8 (285 KiB): RAM
+I (888) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (893) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (898) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (904) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator
+I (911) spi_flash: detected chip: boya
+I (914) spi_flash: flash io: dio
+I (917) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (923) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (930) main_task: Started on CPU0
+I (950) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (950) main_task: Calling app_main()
+I (950) espdl_inference: ========================================
+I (960) espdl_inference: Phase 6.3: Camera-to-Model Local Inference
+I (970) espdl_inference: Phase 4 test + Phase 5 benchmark + Phase 6.1 camera + Phase 6.2 preprocessing
+I (970) espdl_inference: ========================================
+I (980) espdl_inference: boot: free internal=332835 B, free PSRAM=8386156 B
+I (990) espdl_inference: Phase 6.1: Initializing SD card...
+I (990) storage_manager: Initializing SD card...
+I (1000) storage_manager: Pins: CLK=39 CMD=38 D0=40 (1-bit SDMMC)
+I (1030) storage_manager: SD card mounted at /sdcard
+Name: 00000
+Type: SDHC
+Speed: 20.00 MHz (limit: 20.00 MHz)
+Size: 3790MB
+CSD: ver=2, sector_size=512, capacity=7761920 read_bl_len=9
+SSR: bus_width=1
+I (1040) storage_manager: Free space available on SD card
+I (1070) espdl_inference: Model file: /sdcard/plant_ai/model/cotton_disease_espdl_w8a8_optimized.espdl (1788944 bytes)
+I (1090) espdl_inference: Model magic: 'EDL2'
+I (1090) espdl_inference: before model load: free internal=331499 B, free PSRAM=8358960 B
+I (1090) espdl_inference: Loading model from SD card ...
+I (4770) espdl_inference: Model load time: 3670.81 ms
+I (4770) espdl_inference: Model loaded: 1 input(s), 1 output(s)
+I (4770) espdl_inference: input 'input': shape=[1, 224, 224, 3] dtype=int8 exponent=-6 bytes=150528
+I (4780) espdl_inference: output 'output': shape=[1, 5] dtype=int8 exponent=-6 bytes=5
+I (4780) espdl_inference: memory fbs_model      internal=0 B psram=1788928 B flash=0 B
+I (4790) espdl_inference: memory others         internal=35680 B psram=27096 B flash=0 B
+I (4800) espdl_inference: memory parameter      internal=0 B psram=1551504 B flash=0 B
+I (4810) espdl_inference: memory parameter_copy internal=0 B psram=0 B flash=0 B
+I (4810) espdl_inference: memory total          internal=35680 B psram=2167256 B flash=0 B
+I (4820) espdl_inference: memory variable       internal=0 B psram=351232 B flash=0 B
+I (4830) espdl_inference: after model load: free internal=291115 B, free PSRAM=6191704 B
+I (4840) espdl_inference: Running model->test() on the embedded reference input ...
+
+I (4840) dl::Model: Test max_error = 0.0005 (default)
+I (5170) dl::Model: Testing output output.
+I (5170) dl::Model: Test Pass!
+I (5170) espdl_inference: Model test result: ESP_OK
+I (5170) espdl_inference: Phase 4 model execution test PASSED
+I (5180) espdl_inference: Phase 5: benchmark (3 warm-up + 20 measured, single core)
+I (5180) espdl_inference: CPU frequency: 160 MHz
+I (6120) espdl_inference: warm-up output: output=[-24,127,-128,-128,-6] exponent=-6
+I (6120) espdl_inference: before benchmark: free internal=291051 B, free PSRAM=6151152 B
+I (6420) espdl_inference: iteration  1/20: 293274 us | free internal=291051 B free PSRAM=6151152 B
+I (6730) espdl_inference: iteration  2/20: 293331 us | free internal=291051 B free PSRAM=6151152 B
+I (7040) espdl_inference: iteration  3/20: 293257 us | free internal=291051 B free PSRAM=6151152 B
+I (7350) espdl_inference: iteration  4/20: 293305 us | free internal=291051 B free PSRAM=6151152 B
+I (7660) espdl_inference: iteration  5/20: 293259 us | free internal=291051 B free PSRAM=6151152 B
+I (7970) espdl_inference: iteration  6/20: 293287 us | free internal=291051 B free PSRAM=6151152 B
+I (8280) espdl_inference: iteration  7/20: 293282 us | free internal=291051 B free PSRAM=6151152 B
+I (8590) espdl_inference: iteration  8/20: 293288 us | free internal=291051 B free PSRAM=6151152 B
+I (8900) espdl_inference: iteration  9/20: 293257 us | free internal=291051 B free PSRAM=6151152 B
+I (9210) espdl_inference: iteration 10/20: 293303 us | free internal=291051 B free PSRAM=6151152 B
+I (9520) espdl_inference: iteration 11/20: 293244 us | free internal=291051 B free PSRAM=6151152 B
+I (9830) espdl_inference: iteration 12/20: 293302 us | free internal=291051 B free PSRAM=6151152 B
+I (10140) espdl_inference: iteration 13/20: 293276 us | free internal=291051 B free PSRAM=6151152 B
+I (10450) espdl_inference: iteration 14/20: 293272 us | free internal=291051 B free PSRAM=6151152 B
+I (10760) espdl_inference: iteration 15/20: 293261 us | free internal=291051 B free PSRAM=6151152 B
+I (11070) espdl_inference: iteration 16/20: 293300 us | free internal=291051 B free PSRAM=6151152 B
+I (11380) espdl_inference: iteration 17/20: 293244 us | free internal=291051 B free PSRAM=6151152 B
+I (11690) espdl_inference: iteration 18/20: 293302 us | free internal=291051 B free PSRAM=6151152 B
+I (12000) espdl_inference: iteration 19/20: 293276 us | free internal=291051 B free PSRAM=6151152 B
+I (12310) espdl_inference: iteration 20/20: 293272 us | free internal=291051 B free PSRAM=6151152 B
+I (12320) espdl_inference: final output: output=[-24,127,-128,-128,-6] exponent=-6
+I (12320) espdl_inference: after benchmark: free internal=291051 B, free PSRAM=6151152 B
+I (12320) espdl_inference: Phase 5 summary: min=293.24 ms max=293.33 ms avg=293.28 ms throughput=3.4 FPS output_variations=0
+I (12330) espdl_inference: before camera init: free internal=291067 B, free PSRAM=6151152 B
+I (12340) espdl_inference: Phase 6.1: Initializing camera...
+I (12350) camera_driver: Initializing OV3660 camera
+I (12350) camera_driver: Pins: SIOD=4 SIOC=5 VSYNC=6 HREF=7 XCLK=15 PCLK=13 PWDN=-1 RESET=-1
+I (12360) camera_driver: Data pins: D0/Y2=11 D1/Y3=9 D2/Y4=8 D3/Y5=10 D4/Y6=12 D5/Y7=18 D6/Y8=17 D7/Y9=16
+I (12370) camera_driver: Config: SVGA 800x600, JPEG quality 10, 262144-byte JPEG buffers, 2 PSRAM frame buffers, GRAB_LATEST, XCLK 20 MHz
+I (12380) s3 ll_cam: DMA Channel=0
+I (12380) cam_hal: cam init ok
+I (12390) sccb-ng: pin_sda 4 pin_scl 5
+I (12390) sccb-ng: sccb_i2c_port=1
+I (12400) ov3640: Mismatch PID=0x3660
+I (12400) camera: Camera PID=0x3660 VER=0x00 MIDL=0x00 MIDH=0x00
+I (12400) camera: Detected OV3660 camera
+I (12410) camera: Detected camera at address=0x3c
+I (12710) cam_hal: PSRAM DMA mode disabled
+I (12710) cam_hal: buffer_size: 16384, half_buffer_size: 1024, node_buffer_size: 1024, node_cnt: 16, total_cnt: 256
+I (12710) cam_hal: Allocating 262144 Byte frame buffer in PSRAM
+I (12710) cam_hal: Allocating 262144 Byte frame buffer in PSRAM
+I (12720) cam_hal: cam config ok
+I (12740) ov3660: Calculated VCO: 200000000 Hz, PLLCLK: 200000000 Hz, SYSCLK: 50000000 Hz, PCLK: 10000000 Hz
+I (12750) camera_driver: Sensor PID: 0x3660, framesize: 11, JPEG quality: 10
+I (12750) camera_driver: OV3660 camera initialized successfully
+I (12760) espdl_inference: after camera init: free internal=268175 B, free PSRAM=5626328 B
+I (12760) espdl_inference: Phase 6.1: Capturing image...
+I (12900) camera_driver: Frame captured in 129.82 ms
+I (12900) camera_driver: Image width: 800
+I (12900) camera_driver: Image height: 600
+I (12900) camera_driver: Pixel format: 4 (JPEG=4)
+I (12900) camera_driver: Frame buffer length: 15293 bytes
+I (12910) camera_driver: JPEG signature: 0xff 0xd8 (valid SOI)
+I (12920) espdl_inference: Phase 6.1: Saving image to SD card as phase61_test_capture.jpg...
+I (12920) storage_manager: Saving file to /sdcard/phase61_test_capture.jpg (15293 bytes)
+W (12940) storage_manager: File already exists, will overwrite: /sdcard/phase61_test_capture.jpg
+I (13060) storage_manager: File saved successfully: /sdcard/phase61_test_capture.jpg (15293 bytes)
+I (13060) espdl_inference: Phase 6.1: Verifying saved image...
+I (13080) espdl_inference: Phase 6.1: Saved image verified: 15293 bytes
+I (13100) espdl_inference: Model file still accessible after camera test: 1788944 bytes
+I (13100) espdl_inference: final: free internal=267999 B, free PSRAM=5626328 B
+I (13100) espdl_inference: ========================================
+I (13110) espdl_inference: Phase 6.1 COMPLETE
+I (13110) espdl_inference: ========================================
+I (13120) espdl_inference: Camera: Initialized and captured successfully
+I (13120) espdl_inference: SD Card: Image saved and verified
+I (13130) espdl_inference: ESP-DL Model: Loaded and tested successfully
+I (13130) espdl_inference: Benchmark: Completed successfully
+I (13140) espdl_inference: ========================================
+I (13150) espdl_inference: Phase 6.2: Preprocessing Validation
+I (13150) espdl_inference: ========================================
+W (13190) espdl_inference: Fixed test image missing: /sdcard/plant_ai/test/ov3660_800x600.jpg
+W (13190) espdl_inference: Falling back to phase61_test_capture.jpg captured this boot
+I (13200) espdl_inference: Phase 6.2: Test JPEG: /sdcard/phase61_test_capture.jpg (15293 bytes)
+I (13210) storage_manager: Reading file /sdcard/phase61_test_capture.jpg (15293 bytes)
+I (13250) storage_manager: File read successfully: /sdcard/phase61_test_capture.jpg (15293 bytes)
+I (13250) espdl_inference: Phase 6.2: JPEG bytes=15293 FNV-1a=0xd7cd0943
+I (13260) espdl_inference: Phase 6.2: Model input shape=[1, 224, 224, 3] exponent=-6 zero_point=0 bytes=150528
+I (13270) storage_manager: Saving file to /sdcard/plant_ai/test/phase62_source.jpg (15293 bytes)
+W (13290) storage_manager: File already exists, will overwrite: /sdcard/plant_ai/test/phase62_source.jpg
+I (13410) storage_manager: File saved successfully: /sdcard/plant_ai/test/phase62_source.jpg (15293 bytes)
+I (13410) espdl_inference: before preprocessing: free internal=252635 B, free PSRAM=5626328 B
+I (13520) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (14200) espdl_inference: Phase 6.2: decoded=800x600 resized=224x224x3
+I (14200) storage_manager: Saving file to /sdcard/plant_ai/test/phase62_tensor_int8.bin (150528 bytes)
+W (14220) storage_manager: File already exists, will overwrite: /sdcard/plant_ai/test/phase62_tensor_int8.bin
+I (14500) storage_manager: File saved successfully: /sdcard/plant_ai/test/phase62_tensor_int8.bin (150528 bytes)
+I (14500) storage_manager: Saving file to /sdcard/plant_ai/test/phase62_resized_rgb.bin (150528 bytes)
+W (14520) storage_manager: File already exists, will overwrite: /sdcard/plant_ai/test/phase62_resized_rgb.bin
+I (14760) storage_manager: File saved successfully: /sdcard/plant_ai/test/phase62_resized_rgb.bin (150528 bytes)
+I (14760) espdl_inference: Phase 6.2: Dumps written to /sdcard/plant_ai/test
+I (14770) espdl_inference: run  1/10: decode=106.86 ms resize=380.72 ms quantize=20.59 ms total=508.24 ms hash=0x7bea6807 free_internal=252635 B free_psram=5626328 B
+I (14890) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (15310) espdl_inference: run  2/10: decode=106.78 ms resize=380.95 ms quantize=20.57 ms total=508.38 ms hash=0x7bea6807 free_internal=252635 B free_psram=5626328 B
+I (15420) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (15830) espdl_inference: run  3/10: decode=106.73 ms resize=381.00 ms quantize=20.56 ms total=508.38 ms hash=0x7bea6807 free_internal=252635 B free_psram=5626328 B
+I (15940) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (16360) espdl_inference: run  4/10: decode=106.79 ms resize=381.24 ms quantize=20.35 ms total=508.47 ms hash=0x7bea6807 free_internal=252483 B free_psram=5626328 B
+I (16470) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (16880) espdl_inference: run  5/10: decode=106.76 ms resize=380.92 ms quantize=20.56 ms total=508.32 ms hash=0x7bea6807 free_internal=252483 B free_psram=5626328 B
+I (16990) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (17410) espdl_inference: run  6/10: decode=106.79 ms resize=381.09 ms quantize=20.27 ms total=508.24 ms hash=0x7bea6807 free_internal=252483 B free_psram=5626328 B
+I (17520) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (17940) espdl_inference: run  7/10: decode=106.75 ms resize=380.86 ms quantize=20.56 ms total=508.25 ms hash=0x7bea6807 free_internal=252483 B free_psram=5626328 B
+I (18050) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (18460) espdl_inference: run  8/10: decode=106.73 ms resize=381.24 ms quantize=20.35 ms total=508.41 ms hash=0x7bea6807 free_internal=252483 B free_psram=5626328 B
+I (18570) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (18990) espdl_inference: run  9/10: decode=106.83 ms resize=381.15 ms quantize=20.36 ms total=508.42 ms hash=0x7bea6807 free_internal=252483 B free_psram=5626328 B
+I (19100) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (19510) espdl_inference: run 10/10: decode=106.74 ms resize=380.96 ms quantize=20.43 ms total=508.20 ms hash=0x7bea6807 free_internal=252483 B free_psram=5626328 B
+I (19520) espdl_inference: Phase 6.2 tensor first16: -121 -87 -98 -121 -87 -98 -121 -87 -98 -121 -87 -98 -121 -88 -97 -121
+I (19530) espdl_inference: Phase 6.2 tensor strided: -121 -115 -115 -46 -53 -47 -54 -51
+I (19540) espdl_inference: Phase 6.2 tensor last16: -52 -75 -32 -51 -75 -32 -50 -75 -32 -50 -76 -33 -51 -76 -33 -51
+I (19550) espdl_inference: Phase 6.2 tensor: min=-128 max=61 mean=-80.421 stddev=40.646 neg128=13950 (9.27%) pos127=0 (0.00%) zero=191
+I (19560) espdl_inference: Phase 6.2 timing: decode avg=106.78 min=106.73 max=106.86 ms | resize avg=381.01 min=380.72 max=381.24 ms | quantize avg=20.46 min=20.27 max=20.59 ms | total avg=508.33 min=508.20 max=508.47 ms
+I (19580) espdl_inference: Phase 6.2 memory: internal free before=252635 B peak used=0 B | PSRAM free before=5626328 B peak used=1591560 B
+I (19590) espdl_inference: Phase 6.2 stability: runs=10 hashes=identical psram_after_first=5626328 B psram_after_last=5626328 B delta=0 B
+I (19600) espdl_inference: Phase 6.2 format: JPEG -> RGB888 -> antialiased bilinear 224x224 -> ImageNet normalize -> int8 (floor(x*2^6 + 0.5), clamp [-128,127]) NHWC
+I (19620) espdl_inference: Phase 6.2 checks: dimensions=PASS determinism=PASS memory=PASS saturation=PASS
+I (19620) espdl_inference: Phase 6.2 RESULT: PASS
+I (19630) espdl_inference: Phase 6.2 stats:
+phase62_stats
+jpeg_path=/sdcard/phase61_test_capture.jpg
+jpeg_bytes=15293
+jpeg_hash=0xd7cd0943
+decoded=800x600
+resized=224x224x3
+input_exponent=-6
+input_zero_point=0
+tensor_bytes=150528
+tensor_hash=0x7bea6807
+tensor_min=-128
+tensor_max=61
+tensor_mean=-80.421490
+tensor_stddev=40.645679
+tensor_neg128=13950
+tensor_pos127=0
+tensor_zero=191
+runs=10
+deterministic=1
+decode_ms=106.863
+resize_ms=380.720
+quantize_ms=20.590
+total_ms=508.240
+internal_free_before=252635
+psram_free_before=5626328
+internal_peak_used=0
+psram_peak_used=1591560
+
+I (19680) storage_manager: Saving file to /sdcard/plant_ai/test/phase62_stats.txt (533 bytes)
+W (19710) storage_manager: File already exists, will overwrite: /sdcard/plant_ai/test/phase62_stats.txt
+I (19810) storage_manager: File saved successfully: /sdcard/plant_ai/test/phase62_stats.txt (533 bytes)
+I (19810) espdl_inference: after preprocessing: free internal=267847 B, free PSRAM=5626328 B
+I (19820) espdl_inference: ========================================
+I (19830) espdl_inference: Phase 6.2 COMPLETE
+I (19830) espdl_inference: ========================================
+I (19840) espdl_inference: Artifacts: plant_ai/test/phase62_source.jpg, plant_ai/test/phase62_tensor_int8.bin, plant_ai/test/phase62_resized_rgb.bin, plant_ai/test/phase62_stats.txt
+I (19850) espdl_inference: No inference was run on the preprocessed camera image.
+I (19860) espdl_inference: ========================================
+I (19870) espdl_inference: Phase 6.3: Camera-to-Model Local Inference
+I (19870) espdl_inference: ========================================
+I (19880) espdl_inference: Phase 6.3: Input shape=[1, 224, 224, 3] exponent=-6 bytes=150528
+I (19890) espdl_inference: Phase 6.3: Output shape=[1, 5] dtype=int8 exponent=-6 bytes=5
+I (19890) espdl_inference: Phase 6.3: Will perform 5 inference runs on captured images
+I (19900) espdl_inference: Phase 6.3: Reposition camera for each test image
+I (19910) espdl_inference: ========================================
+I (19910) espdl_inference: Phase 6.3: Inference run 1/5
+I (19920) espdl_inference: ========================================
+I (19930) espdl_inference: before capture: free internal=267847 B, free PSRAM=5626328 B
+I (19930) espdl_inference: Phase 6.3: Capturing image from camera...
+I (19940) camera_driver: Captured 800x600 JPEG 60984 bytes in 3.97 ms (fb_get failures=0)
+I (19950) espdl_inference: Phase 6.3: Captured 800x600 JPEG (60984 bytes) in 7.90 ms (retries=0)
+I (19960) espdl_inference: after capture: free internal=267847 B, free PSRAM=5564884 B
+I (19960) espdl_inference: Phase 6.3: Preprocessing captured image...
+I (20080) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (20480) espdl_inference: Phase 6.3: Preprocessed 800x600 -> 224x224x3 in 511.93 ms
+I (20490) espdl_inference: Phase 6.3: Input tensor hash=0x20fa8c9d (should change between runs)
+I (20500) espdl_inference: Phase 6.3: Input tensor first8: -53 -38 -26 -53 -38 -26 -54 -40
+I (20500) espdl_inference: after preprocessing: free internal=267847 B, free PSRAM=5626328 B
+I (20510) espdl_inference: Phase 6.3: Running ESP-DL inference...
+I (20820) espdl_inference: Phase 6.3: Inference completed in 307.55 ms
+I (20820) espdl_inference: after inference: free internal=267847 B, free PSRAM=5626328 B
+I (20830) espdl_inference: Phase 6.3: Raw output values (int8, exponent=-6):
+I (20830) espdl_inference:   [0] Alternaria_Leaf: 3 (dequantized: 0.046875)
+I (20840) espdl_inference:   [1] Bacterial_Blight: 127 (dequantized: 1.984375)
+I (20850) espdl_inference:   [2] Fusarium_Wilt: -128 (dequantized: -2.000000)
+I (20850) espdl_inference:   [3] Healthy_Leaf: -128 (dequantized: -2.000000)
+I (20860) espdl_inference:   [4] Verticillium_Wilt: 118 (dequantized: 1.843750)
+I (20870) espdl_inference: Phase 6.3: Predicted class: Bacterial_Blight (index 1, raw value 127)
+I (20880) espdl_inference: Phase 6.3: Timing summary - capture=7.90 ms, preprocessing=511.93 ms, inference=307.55 ms, total=827.39 ms
+I (20890) espdl_inference: Phase 6.3: Waiting 5 seconds before next capture (reposition camera now)...
+I (25900) espdl_inference: ========================================
+I (25900) espdl_inference: Phase 6.3: Inference run 2/5
+I (25900) espdl_inference: ========================================
+I (25900) espdl_inference: before capture: free internal=267847 B, free PSRAM=5626328 B
+I (25910) espdl_inference: Phase 6.3: Capturing image from camera...
+I (25920) camera_driver: Captured 800x600 JPEG 19344 bytes in 1.75 ms (fb_get failures=0)
+I (25920) espdl_inference: Phase 6.3: Captured 800x600 JPEG (19344 bytes) in 7.90 ms (retries=0)
+I (25930) espdl_inference: after capture: free internal=267847 B, free PSRAM=5606868 B
+I (25940) espdl_inference: Phase 6.3: Preprocessing captured image...
+I (26050) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (26460) espdl_inference: Phase 6.3: Preprocessed 800x600 -> 224x224x3 in 511.84 ms
+I (26470) espdl_inference: Phase 6.3: Input tensor hash=0xbeb4fb3e (should change between runs)
+I (26470) espdl_inference: Phase 6.3: Input tensor first8: -52 -33 -22 -54 -35 -24 -56 -36
+I (26480) espdl_inference: after preprocessing: free internal=267847 B, free PSRAM=5626328 B
+I (26480) espdl_inference: Phase 6.3: Running ESP-DL inference...
+I (26800) espdl_inference: Phase 6.3: Inference completed in 307.02 ms
+I (26800) espdl_inference: after inference: free internal=267847 B, free PSRAM=5626328 B
+I (26800) espdl_inference: Phase 6.3: Raw output values (int8, exponent=-6):
+I (26810) espdl_inference:   [0] Alternaria_Leaf: 12 (dequantized: 0.187500)
+I (26810) espdl_inference:   [1] Bacterial_Blight: 127 (dequantized: 1.984375)
+I (26820) espdl_inference:   [2] Fusarium_Wilt: -128 (dequantized: -2.000000)
+I (26830) espdl_inference:   [3] Healthy_Leaf: -128 (dequantized: -2.000000)
+I (26830) espdl_inference:   [4] Verticillium_Wilt: 119 (dequantized: 1.859375)
+I (26840) espdl_inference: Phase 6.3: Predicted class: Bacterial_Blight (index 1, raw value 127)
+I (26850) espdl_inference: Phase 6.3: Timing summary - capture=7.90 ms, preprocessing=511.84 ms, inference=307.02 ms, total=826.76 ms
+I (26860) espdl_inference: Phase 6.3: Waiting 5 seconds before next capture (reposition camera now)...
+I (31870) espdl_inference: ========================================
+I (31870) espdl_inference: Phase 6.3: Inference run 3/5
+I (31870) espdl_inference: ========================================
+I (31870) espdl_inference: before capture: free internal=267847 B, free PSRAM=5626328 B
+I (31880) espdl_inference: Phase 6.3: Capturing image from camera...
+I (31890) camera_driver: Captured 800x600 JPEG 19138 bytes in 1.73 ms (fb_get failures=0)
+I (31890) espdl_inference: Phase 6.3: Captured 800x600 JPEG (19138 bytes) in 7.90 ms (retries=0)
+I (31900) espdl_inference: after capture: free internal=267847 B, free PSRAM=5606868 B
+I (31910) espdl_inference: Phase 6.3: Preprocessing captured image...
+I (32020) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (32430) espdl_inference: Phase 6.3: Preprocessed 800x600 -> 224x224x3 in 511.95 ms
+I (32440) espdl_inference: Phase 6.3: Input tensor hash=0xd221f40f (should change between runs)
+I (32440) espdl_inference: Phase 6.3: Input tensor first8: -23 -3 8 -37 -17 -6 -45 -25
+I (32450) espdl_inference: after preprocessing: free internal=267847 B, free PSRAM=5626328 B
+I (32450) espdl_inference: Phase 6.3: Running ESP-DL inference...
+I (32770) espdl_inference: Phase 6.3: Inference completed in 307.84 ms
+I (32770) espdl_inference: after inference: free internal=267847 B, free PSRAM=5626328 B
+I (32770) espdl_inference: Phase 6.3: Raw output values (int8, exponent=-6):
+I (32780) espdl_inference:   [0] Alternaria_Leaf: 4 (dequantized: 0.062500)
+I (32780) espdl_inference:   [1] Bacterial_Blight: 127 (dequantized: 1.984375)
+I (32790) espdl_inference:   [2] Fusarium_Wilt: -128 (dequantized: -2.000000)
+I (32800) espdl_inference:   [3] Healthy_Leaf: -128 (dequantized: -2.000000)
+I (32810) espdl_inference:   [4] Verticillium_Wilt: 71 (dequantized: 1.109375)
+I (32810) espdl_inference: Phase 6.3: Predicted class: Bacterial_Blight (index 1, raw value 127)
+I (32820) espdl_inference: Phase 6.3: Timing summary - capture=7.90 ms, preprocessing=511.95 ms, inference=307.84 ms, total=827.69 ms
+I (32830) espdl_inference: Phase 6.3: Waiting 5 seconds before next capture (reposition camera now)...
+I (37840) espdl_inference: ========================================
+I (37840) espdl_inference: Phase 6.3: Inference run 4/5
+I (37840) espdl_inference: ========================================
+I (37840) espdl_inference: before capture: free internal=267847 B, free PSRAM=5626328 B
+I (37850) espdl_inference: Phase 6.3: Capturing image from camera...
+I (37860) camera_driver: Captured 800x600 JPEG 19071 bytes in 1.98 ms (fb_get failures=0)
+I (37860) espdl_inference: Phase 6.3: Captured 800x600 JPEG (19071 bytes) in 7.90 ms (retries=0)
+I (37870) espdl_inference: after capture: free internal=267847 B, free PSRAM=5606868 B
+I (37880) espdl_inference: Phase 6.3: Preprocessing captured image...
+I (37990) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (38400) espdl_inference: Phase 6.3: Preprocessed 800x600 -> 224x224x3 in 511.88 ms
+I (38410) espdl_inference: Phase 6.3: Input tensor hash=0xcb9c6b7c (should change between runs)
+I (38410) espdl_inference: Phase 6.3: Input tensor first8: -39 -27 -20 -41 -31 -22 -43 -33
+I (38420) espdl_inference: after preprocessing: free internal=267847 B, free PSRAM=5626328 B
+I (38420) espdl_inference: Phase 6.3: Running ESP-DL inference...
+I (38740) espdl_inference: Phase 6.3: Inference completed in 307.66 ms
+I (38740) espdl_inference: after inference: free internal=267847 B, free PSRAM=5626328 B
+I (38740) espdl_inference: Phase 6.3: Raw output values (int8, exponent=-6):
+I (38750) espdl_inference:   [0] Alternaria_Leaf: 63 (dequantized: 0.984375)
+I (38760) espdl_inference:   [1] Bacterial_Blight: 127 (dequantized: 1.984375)
+I (38760) espdl_inference:   [2] Fusarium_Wilt: -128 (dequantized: -2.000000)
+I (38770) espdl_inference:   [3] Healthy_Leaf: -128 (dequantized: -2.000000)
+I (38780) espdl_inference:   [4] Verticillium_Wilt: 38 (dequantized: 0.593750)
+I (38780) espdl_inference: Phase 6.3: Predicted class: Bacterial_Blight (index 1, raw value 127)
+I (38790) espdl_inference: Phase 6.3: Timing summary - capture=7.90 ms, preprocessing=511.88 ms, inference=307.66 ms, total=827.44 ms
+I (38800) espdl_inference: Phase 6.3: Waiting 5 seconds before next capture (reposition camera now)...
+I (43810) espdl_inference: ========================================
+I (43810) espdl_inference: Phase 6.3: Inference run 5/5
+I (43810) espdl_inference: ========================================
+I (43810) espdl_inference: before capture: free internal=267847 B, free PSRAM=5626328 B
+I (43820) espdl_inference: Phase 6.3: Capturing image from camera...
+I (43830) camera_driver: Captured 800x600 JPEG 19170 bytes in 1.92 ms (fb_get failures=0)
+I (43830) espdl_inference: Phase 6.3: Captured 800x600 JPEG (19170 bytes) in 7.90 ms (retries=0)
+I (43840) espdl_inference: after capture: free internal=267847 B, free PSRAM=5606868 B
+I (43850) espdl_inference: Phase 6.3: Preprocessing captured image...
+I (43960) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (44370) espdl_inference: Phase 6.3: Preprocessed 800x600 -> 224x224x3 in 511.79 ms
+I (44380) espdl_inference: Phase 6.3: Input tensor hash=0xb83bec24 (should change between runs)
+I (44380) espdl_inference: Phase 6.3: Input tensor first8: -49 -34 -22 -49 -34 -22 -50 -35
+I (44390) espdl_inference: after preprocessing: free internal=267847 B, free PSRAM=5626328 B
+I (44390) espdl_inference: Phase 6.3: Running ESP-DL inference...
+I (44710) espdl_inference: Phase 6.3: Inference completed in 307.39 ms
+I (44710) espdl_inference: after inference: free internal=267847 B, free PSRAM=5626328 B
+I (44710) espdl_inference: Phase 6.3: Raw output values (int8, exponent=-6):
+I (44720) espdl_inference:   [0] Alternaria_Leaf: 43 (dequantized: 0.671875)
+I (44730) espdl_inference:   [1] Bacterial_Blight: 127 (dequantized: 1.984375)
+I (44730) espdl_inference:   [2] Fusarium_Wilt: -128 (dequantized: -2.000000)
+I (44740) espdl_inference:   [3] Healthy_Leaf: -128 (dequantized: -2.000000)
+I (44750) espdl_inference:   [4] Verticillium_Wilt: 115 (dequantized: 1.796875)
+I (44750) espdl_inference: Phase 6.3: Predicted class: Bacterial_Blight (index 1, raw value 127)
+I (44760) espdl_inference: Phase 6.3: Timing summary - capture=7.90 ms, preprocessing=511.79 ms, inference=307.39 ms, total=827.08 ms
+I (44770) espdl_inference: ========================================
+I (44780) espdl_inference: Phase 6.3A: Camera Stability Validation
+I (44780) espdl_inference: ========================================
+I (44790) espdl_inference: before stability blocks: free internal=267847 B, free PSRAM=5626328 B
+I (44800) espdl_inference: Phase 6.3A: block '10' starting (10 consecutive captures)
+I (44810) camera_driver: Captured 800x600 JPEG 19384 bytes in 1.98 ms (fb_get failures=0)
+I (44920) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (44930) camera_driver: Captured 800x600 JPEG 19366 bytes in 1.90 ms (fb_get failures=0)
+I (45040) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (45040) camera_driver: Captured 800x600 JPEG 40241 bytes in 2.74 ms (fb_get failures=0)
+I (45150) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (45150) camera_driver: Captured 800x600 JPEG 19034 bytes in 2.05 ms (fb_get failures=0)
+I (45260) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (45270) camera_driver: Captured 800x600 JPEG 19156 bytes in 1.94 ms (fb_get failures=0)
+I (45380) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (45380) camera_driver: Captured 800x600 JPEG 19347 bytes in 1.89 ms (fb_get failures=0)
+I (45490) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (45490) camera_driver: Captured 800x600 JPEG 19071 bytes in 1.91 ms (fb_get failures=0)
+I (45600) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (45600) camera_driver: Captured 800x600 JPEG 19108 bytes in 1.95 ms (fb_get failures=0)
+I (45710) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (45720) camera_driver: Captured 800x600 JPEG 19266 bytes in 1.91 ms (fb_get failures=0)
+I (45830) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (45830) camera_driver: Captured 800x600 JPEG 18982 bytes in 2.07 ms (fb_get failures=0)
+I (45940) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (45940) espdl_inference: Phase 6.3A: block '10' progress 10/10 (captured=10 fail=0 decode_fail=0)
+I (45940) espdl_inference: Phase 6.3A SUMMARY block=10 requested=10 captured=10 capture_fail=0 fb_get_retries=0 decode_fail=0 dim_mismatch=0 jpeg_min=18982 jpeg_max=40241 jpeg_avg=21295 internal_free_before=267847 internal_free_min=267847 psram_free_before=5626328 psram_free_min=5626328 elapsed_ms=1135.86 result=PASS
+I (45970) espdl_inference: Phase 6.3A: block '50' starting (50 consecutive captures)
+I (45980) camera_driver: Captured 800x600 JPEG 18879 bytes in 1.89 ms (fb_get failures=0)
+I (46090) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (46100) camera_driver: Captured 800x600 JPEG 19229 bytes in 1.94 ms (fb_get failures=0)
+I (46210) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (46210) camera_driver: Captured 800x600 JPEG 19383 bytes in 1.90 ms (fb_get failures=0)
+I (46320) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (46320) camera_driver: Captured 800x600 JPEG 19430 bytes in 1.85 ms (fb_get failures=0)
+I (46430) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (46440) camera_driver: Captured 800x600 JPEG 18999 bytes in 2.00 ms (fb_get failures=0)
+I (46550) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (46550) camera_driver: Captured 800x600 JPEG 19654 bytes in 2.14 ms (fb_get failures=0)
+I (46660) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (46660) camera_driver: Captured 800x600 JPEG 19591 bytes in 2.16 ms (fb_get failures=0)
+I (46770) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (46770) camera_driver: Captured 800x600 JPEG 19149 bytes in 1.89 ms (fb_get failures=0)
+I (46880) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (46890) camera_driver: Captured 800x600 JPEG 19564 bytes in 2.17 ms (fb_get failures=0)
+I (47000) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (47000) camera_driver: Captured 800x600 JPEG 19038 bytes in 1.97 ms (fb_get failures=0)
+I (47110) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (47110) espdl_inference: Phase 6.3A: block '50' progress 10/50 (captured=10 fail=0 decode_fail=0)
+I (47120) camera_driver: Captured 800x600 JPEG 18910 bytes in 2.01 ms (fb_get failures=0)
+I (47230) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (47230) camera_driver: Captured 800x600 JPEG 18976 bytes in 2.00 ms (fb_get failures=0)
+I (47340) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (47350) camera_driver: Captured 800x600 JPEG 19043 bytes in 1.99 ms (fb_get failures=0)
+I (47460) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (47460) camera_driver: Captured 800x600 JPEG 19020 bytes in 1.99 ms (fb_get failures=0)
+I (47570) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (47570) camera_driver: Captured 800x600 JPEG 19193 bytes in 1.95 ms (fb_get failures=0)
+I (47680) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (47680) camera_driver: Captured 800x600 JPEG 18569 bytes in 2.10 ms (fb_get failures=0)
+I (47790) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (47800) camera_driver: Captured 800x600 JPEG 18828 bytes in 2.04 ms (fb_get failures=0)
+I (47900) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (47910) camera_driver: Captured 800x600 JPEG 18985 bytes in 2.14 ms (fb_get failures=0)
+I (48020) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (48020) camera_driver: Captured 800x600 JPEG 40416 bytes in 2.74 ms (fb_get failures=0)
+I (48130) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (48130) camera_driver: Captured 800x600 JPEG 19431 bytes in 1.89 ms (fb_get failures=0)
+I (48240) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (48240) espdl_inference: Phase 6.3A: block '50' progress 20/50 (captured=20 fail=0 decode_fail=0)
+I (48250) camera_driver: Captured 800x600 JPEG 19248 bytes in 1.92 ms (fb_get failures=0)
+I (48360) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (48370) camera_driver: Captured 800x600 JPEG 19190 bytes in 1.95 ms (fb_get failures=0)
+I (48480) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (48480) camera_driver: Captured 800x600 JPEG 19132 bytes in 1.96 ms (fb_get failures=0)
+I (48590) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (48590) camera_driver: Captured 800x600 JPEG 19267 bytes in 2.10 ms (fb_get failures=0)
+I (48700) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (48700) camera_driver: Captured 800x600 JPEG 19222 bytes in 1.93 ms (fb_get failures=0)
+E (48810) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (48810) task_wdt:  - IDLE0 (CPU 0)
+E (48810) task_wdt: Tasks currently running:
+E (48810) task_wdt: CPU 0: main
+E (48810) task_wdt: CPU 1: IDLE1
+E (48810) task_wdt: Print CPU 0 (current core) backtrace
+
+
+Backtrace: 0x4209A75A:0x3FC9A270 0x4209AB74:0x3FC9A290 0x4037741D:0x3FC9A2C0 0x420A4008:0x3FCA5470 0x420A5E77:0x3FCA54C0 0x420A3873:0x3FCA54F0 0x4205FFAD:0x3FCA5530 0x420223BB:0x3FCA5590 0x4200C27B:0x3FCA55F0 0x4200EB63:0x3FCA5720 0x42119363:0x3FCA5C60 0x403803DD:0x3FCA5C90
+
+cam_hal: NO-SOI - JPEG start marker missing
+cam_hal: NO-SOI - JPEG start marker missing
+I (48860) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (48870) camera_driver: Captured 800x600 JPEG 2799 bytes in 0.32 ms (fb_get failures=0)
+E (48970) dl_image_jpeg: Failed to decode jpeg.
+E (48970) preprocessing: sw_decode_jpeg failed
+I (48970) storage_manager: Saving file to /sdcard/plant_ai/test/phase63a_decode_fail_50_026.jpg (2799 bytes)
+I (49080) storage_manager: File saved successfully: /sdcard/plant_ai/test/phase63a_decode_fail_50_026.jpg (2799 bytes)
+E (49080) espdl_inference: Phase 6.3A: block '50' decode 26/50 FAILED (ESP_FAIL), jpeg=2799 bytes hash=0x66b79ab2 saved=plant_ai/test/phase63a_decode_fail_50_026.jpg
+I (49100) espdl_inference: HEXDUMP_BEGIN 50 2799
+I (49100) espdl_inference: HEX 0000 ffd8ffe000104a46494600010101000000000000ffdb0043000a07080908060a
+I (49110) espdl_inference: HEX 0020 0908090b0b0a0c0f19100f0e0e0f1f161712192420262624202322282d3a3128
+I (49120) espdl_inference: HEX 0040 2b362b2223324433363b3d4041402730474c463f4b3a3f403effdb0043010b0b
+I (49130) espdl_inference: HEX 0060 0b0f0d0f1d10101d3e2923293e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e
+I (49140) espdl_inference: HEX 0080 3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3effc4
+I (49140) espdl_inference: HEX 00a0 001f0000010501010101010100000000000000000102030405060708090a0bff
+I (49150) espdl_inference: HEX 00c0 c400b5100002010303020403050504040000017d010203000411051221314106
+I (49160) espdl_inference: HEX 00e0 13516107227114328191a1082342b1c11552d1f02433627282090a161718191a
+I (49170) espdl_inference: HEX 0100 25262728292a3435363738393a434445464748494a535455565758595a636465
+I (49180) espdl_inference: HEX 0120 666768696a737475767778797a838485868788898a92939495969798999aa2a3
+I (49190) espdl_inference: HEX 0140 a4a5a6a7a8a9aab2b3b4b5b6b7b8b9bac2c3c4c5c6c7c8c9cad2d3d4d5d6d7d8
+I (49200) espdl_inference: HEX 0160 d9dae1e2e3e4e5e6e7e8e9eaf1f2f3f4f5f6f7f8f9faffc4001f010003010101
+I (49210) espdl_inference: HEX 0180 0101010101010000000000000102030405060708090a0bffc400b51100020102
+I (49220) espdl_inference: HEX 01a0 0404030407050404000102770001020311040521310612415107617113223281
+I (49220) espdl_inference: HEX 01c0 08144291a1b1c109233352f0156272d10a162434e125f11718191a262728292a
+I (49230) espdl_inference: HEX 01e0 35363738393a434445464748494a535455565758595a636465666768696a7374
+I (49240) espdl_inference: HEX 0200 75767778797a82838485868788898a92939495969798999aa2a3a4a5a6a7a8a9
+I (49250) espdl_inference: HEX 0220 aab2b3b4b5b6b7b8b9bac2c3c4c5c6c7c8c9cad2d3d4d5d6d7d8d9dae2e3e4e5
+I (49260) espdl_inference: HEX 0240 e6e7e8e9eaf2f3f4f5f6f7f8f9faffc000110802580320030121000211010311
+I (49270) espdl_inference: HEX 0260 01ffda000c03010002110311003f00762ab5d5be46683332648cab542d486328
+I (49280) espdl_inference: HEX 0280 a0625262900da4c530128a40253681098a6d50c43494200a4a42128a0620a702
+I (49290) espdl_inference: HEX 02a0 41a606ee9377d11ab747228285c502900b450018a2801714940c314629882931
+I (49300) espdl_inference: HEX 02c0 40c5a29009462800a5a630c518a420a2800a5a00292800a2801b8a867e10d023
+I (49300) espdl_inference: HEX 02e0 8cd4a4df70f8e99acf2d484309e6a3e68175346c13804d5b92802a31a687a0a4
+I (49310) espdl_inference: HEX 0300 215cd5770734c64b0e6ac34795a00cf994eee951e48a422ec2f95a1e9d8640e9
+I (49320) espdl_inference: HEX 0320 9a81d1a95ec290c2a7149cd4ee2b0fcf149f36298583076f5a050110e714a38a
+I (49330) espdl_inference: HEX 0340 24343a90e6944637e6a500e2a857d45c9a4524f6a5b020e7eb4bcd341711724f
+I (49340) espdl_inference: HEX 0360 34fea68b6b70b8c24f4147cdeb47412880c83ed4983ce69c4a1546452857a5b0
+I (49350) espdl_inference: HEX 0380 ba172d607ef5a01714988edb14559052bbb7ee2b2e54e690c808a6914c06d148
+I (49360) espdl_inference: HEX 03a0 04a4a0621a286210d34d201b4da630a6d310525480868a63128e680268a4c373
+I (49370) espdl_inference: HEX 03c0 cd751a75d79b18a0668d14c618a280168a40262971400518a003146281898a29
+I (49370) espdl_inference: HEX 03e0 805148031462800c52d0014500068c50018a2980518a431b597ac4fb63d83a9a
+I (49380) espdl_inference: HEX 0400 04721707e6354c9a0cc6d3a319340cd089b6ae29f34994a0929b362a12fcd050
+I (49390) espdl_inference: HEX 0420 e8e539ab180c29140abcd591f7699652b95aaa4526431f13d5bfbcb40c8cd359
+I (49400) espdl_inference: HEX 0440 0e298b72bb834cc1a401cede45339dd400a3e94ee339a5e8021fd28c9f4a767d
+I (49410) espdl_inference: HEX 0460 409067148734ae3b094d209e29a10ee718a5a4019e69379a0404f1480375aa0b
+I (49420) espdl_inference: HEX 0480 8e192690fb548c3f0a4cf3d29ab86e8947d2adc1167b52b88ba89b450d408ee3
+I (49430) espdl_inference: HEX 04a0 14b8ad0911a3dcb8accba8306a40ce75c54268b143690d0212928189494084a6
+I (49440) espdl_inference: HEX 04c0 9a602534d21853681094940c4a2800a4a06157ac2e4c320a00eaed6612c62ac5
+I (49450) espdl_inference: HEX 04e0 030c518a60145200a5a601462800c514804a2818628c500262969805148028a0
+I (49450) espdl_inference: HEX 0500 028a63168c521098a4a00631c0ae6355ba5372fcf4e2811cfc8c0b52ac1bb9a4
+I (49460) espdl_inference: HEX 0520 4959c1df8a9635c53132d2531a90c6be2ab48bdc530433a54d1c94148b48d9a9
+I (49470) espdl_inference: HEX 0540 68190ce3e5aa4681119c0ab30bf6a8ea087b8ee29aadeb56315864556da43734
+I (49480) espdl_inference: HEX 0560 6831afcd354d4b64e8078a6f7e29295c4c5eb4bd38dd56f605a8b9a79fad4a65
+I (49490) espdl_inference: HEX 0580 6c378a4e3d695c49876a5e0d58085b9ea7f2a5e0d4ecc189c0a4ddcd36161d91
+I (49500) espdl_inference: HEX 05a0 8a335217007e6a07dee2b4b8172de2df5a0a816b3602b1a88b5224efb1456c48
+I (49510) espdl_inference: HEX 05c0 ea8a7877ad2198d7306d35458628b886d35a8189498a431b486801293145c437
+I (49520) espdl_inference: HEX 05e0 bd140c69a6914c62525020a4a40368a62168070684336b49bcd8fb49e2ba5439
+I (49530) espdl_inference: HEX 0600 19a0a1f462800a5a0031462900514c05a4c5030c525200a5c500251400628a00
+I (49530) espdl_inference: HEX 0620 297140098a5c5030a3140094c91828a04616a5aaac6a550f35ca4f2991f3412f
+I (49540) espdl_inference: HEX 0640 41b1c459c568cf1f93081dea468cfdb96a555cb5512c98295a649408849a6bb0
+I (49550) espdl_inference: HEX 0660 db8a5b81071d29690c7c7262aec520614cb884c2aa32d313440ea284f96a43a9
+I (49560) espdl_inference: HEX 0680 750864a8a45c550c6a3f3cd4a5430a3602bba547814dd89686f3de8edd2a7a87
+I (49570) espdl_inference: HEX 06a0 287f3a4146c0b463b1487d681d8781c536a90342f51ed4bf4a912b89d5b9a140
+I (49580) espdl_inference: HEX 06c0 a63b09fc5463346e4ea0129d8e695d752921dd78a9ededfe6a69e81634e38f60
+I (49590) espdl_inference: HEX 06e0 a71a811013cd464f34c0f45a315a1214bf5a4229dec1b9735893261a90c808a6
+I (49600) espdl_inference: HEX 0700 9a63129a69090da4a0614d3400da2801b4da004a4a62129290c29298c28ed484
+I (49610) espdl_inference: HEX 0720 3e27d8735d4e9179e62ed279a6346bd2d030a290052d03128a62169290c28a00
+I (49610) espdl_inference: HEX 0740 3145301296900514c6145210b49400b462818c6e2b0759d43cb42a879a047253
+I (49620) espdl_inference: HEX 0760 c85cd449f7a820d6d363f32e56a6d487ef88f4a928ce55f9a9e170d4c8247e95
+I (49630) espdl_inference: HEX 0780 5e45e298c81d6a1c5480cc734d2298ee14f8e4c1a52d0132e4726e14c953d299
+I (49640) espdl_inference: HEX 07a0 65761511dd9a092685b6d5961b9681a2a3ae29f1bd004a46e1503a526808f1c7
+I (49650) espdl_inference: HEX 07c0 14ce684ae2e829a31c54809db9a5fe1e2a98730a0f1d29a73e944063b9e2949c
+I (49660) espdl_inference: HEX 07e0 74a56010d007cd4c2e18f4a08a680503bd2fd2909b27b688b1e6b5628f62d2d8
+I (49670) espdl_inference: HEX 0800 945300a6e690094d2681094da06252531099a6e69084cd3734c06d2500277a43
+I (49680) espdl_inference: HEX 0820 401777534b53311829e0d21922d4c28024069d9a002826818b9a375030cd19a0
+I (49680) espdl_inference: HEX 0840 0334b9a06373466800cd19a0619a4cd200cd26698c4cd2669006692980669334
+I (49690) espdl_inference: HEX 0860 862669290066933408293341426690d021293340c290d0030a29ea2ab4da7db4
+I (49700) espdl_inference: HEX 0880 9f7a2534019771e18b09b9f2f6b7b5655c78390f30ccc3d8d01632ae3c2f7f1f
+I (49710) espdl_inference: HEX 08a0 dc40e2b2a7d3eee23fbc81c50056db4dc5310b4b8a408d5d234c92ee4c81f28a
+I (49720) espdl_inference: HEX 08c0 eff4eb44b3b611a8fad032d514009534079a632c53c5200a7530145140c78a76
+I (49730) espdl_inference: HEX 08e0 6810b9e28cd0026ea5a062e6928105266900869ac70b4c4450f73eb52d218b49
+I (49740) espdl_inference: HEX 0900 9a043734530128a403690d500869b48434d25318dcd25210530d020a6d003692
+I (49750) espdl_inference: HEX 0920 980949408b1ba8cd0662669e0d02255a941a063c1a5dd400bba93340c3752e68
+I (49760) espdl_inference: HEX 0940 18668dd408334a4f140c3346686019a4cd2186693340099a3341426693348033
+I (49760) espdl_inference: HEX 0960 466980669334862519a006e68cd31084d26690c28a00693452b00514c029a690
+I (49770) espdl_inference: HEX 0980 c4a4a006902a378d1c608a60675d68d69703e6896b267f095bb7faa768e9815c
+I (49780) espdl_inference: HEX 09a0 7847e7e67622afdaf86ad6170cdf352036a0b78e05c463152d200cd2500152c4
+I (49790) espdl_inference: HEX 09c0 7e6a6058069ca698c7669e3a521899a334c43f34ecd218b9a434c422d3f34006
+I (49800) espdl_inference: HEX 09e0 68cd00266834804cd4370dfbba0021ff005629f40828cd301a6933400668cf14
+I (49810) espdl_inference: HEX 0a00 00da4a620cd333cd0021a4cd201a4d2531310d266801ac69290094da621290d0
+I (49820) espdl_inference: HEX 0a20 04b49ce68b99d85e6a55145c0996a5140ec2d2f340c28e681d839a5e6810b450
+I (49830) espdl_inference: HEX 0a40 025140c39a2801296a42c27349cd51560a290ec27341a420a281894734c2c273
+I (49840) espdl_inference: HEX 0a60 49482c1cd27340c4a2800e6939a004a30690582928010e6939a006d1cd016130
+I (49840) espdl_inference: HEX 0a80 6939a2e0251cd0026292818525310949405829533ba828b6334f145c2c3a9568
+I (49850) espdl_inference: HEX 0aa0 0b0ea6f39a005e6a4a056168a630a5a0028a004a39a04254138ce05202503e5a
+I (49860) espdl_inference: HEX 0ac0 5e680b087345021bcd2734c029280139a4a056129b40ec14d34086d2521d8434
+I (49870) espdl_inference: HEX 0ae0 da64894940c4a4a0560a69a108ffd9
+I (49880) espdl_inference: HEXDUMP_END 50
+I (49880) camera_driver: Captured 800x600 JPEG 19193 bytes in 1.91 ms (fb_get failures=0)
+I (50000) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (50000) camera_driver: Captured 800x600 JPEG 19670 bytes in 2.15 ms (fb_get failures=0)
+I (50110) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (50110) camera_driver: Captured 800x600 JPEG 19595 bytes in 2.16 ms (fb_get failures=0)
+I (50220) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (50230) camera_driver: Captured 800x600 JPEG 19358 bytes in 1.92 ms (fb_get failures=0)
+I (50340) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (50340) espdl_inference: Phase 6.3A: block '50' progress 30/50 (captured=30 fail=0 decode_fail=1)
+I (50340) camera_driver: Captured 800x600 JPEG 40224 bytes in 2.74 ms (fb_get failures=0)
+I (50460) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (50460) camera_driver: Captured 800x600 JPEG 19737 bytes in 2.20 ms (fb_get failures=0)
+I (50570) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (50570) camera_driver: Captured 800x600 JPEG 19775 bytes in 2.10 ms (fb_get failures=0)
+I (50680) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (50690) camera_driver: Captured 800x600 JPEG 19427 bytes in 1.90 ms (fb_get failures=0)
+I (50800) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (50800) camera_driver: Captured 800x600 JPEG 19724 bytes in 2.20 ms (fb_get failures=0)
+I (50910) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (50910) camera_driver: Captured 800x600 JPEG 41038 bytes in 2.85 ms (fb_get failures=0)
+I (51020) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (51030) camera_driver: Captured 800x600 JPEG 19567 bytes in 2.15 ms (fb_get failures=0)
+I (51140) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (51140) camera_driver: Captured 800x600 JPEG 19832 bytes in 2.09 ms (fb_get failures=0)
+I (51250) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (51250) camera_driver: Captured 800x600 JPEG 41481 bytes in 2.79 ms (fb_get failures=0)
+I (51360) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (51370) camera_driver: Captured 800x600 JPEG 19799 bytes in 2.10 ms (fb_get failures=0)
+I (51480) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (51480) espdl_inference: Phase 6.3A: block '50' progress 40/50 (captured=40 fail=0 decode_fail=1)
+I (51480) camera_driver: Captured 800x600 JPEG 19212 bytes in 1.93 ms (fb_get failures=0)
+I (51600) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (51600) camera_driver: Captured 800x600 JPEG 19681 bytes in 2.15 ms (fb_get failures=0)
+I (51710) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (51720) camera_driver: Captured 800x600 JPEG 61509 bytes in 3.87 ms (fb_get failures=0)
+I (51830) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (51830) camera_driver: Captured 800x600 JPEG 19575 bytes in 2.16 ms (fb_get failures=0)
+I (51940) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (51940) camera_driver: Captured 800x600 JPEG 19420 bytes in 2.02 ms (fb_get failures=0)
+I (52050) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (52050) camera_driver: Captured 800x600 JPEG 40043 bytes in 2.86 ms (fb_get failures=0)
+I (52160) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (52160) camera_driver: Captured 800x600 JPEG 19352 bytes in 1.90 ms (fb_get failures=0)
+I (52280) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (52280) camera_driver: Captured 800x600 JPEG 19196 bytes in 1.95 ms (fb_get failures=0)
+I (52390) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (52390) camera_driver: Captured 800x600 JPEG 19229 bytes in 1.93 ms (fb_get failures=0)
+I (52500) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (52500) camera_driver: Captured 800x600 JPEG 19413 bytes in 1.89 ms (fb_get failures=0)
+I (52610) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (52610) espdl_inference: Phase 6.3A: block '50' progress 50/50 (captured=50 fail=0 decode_fail=1)
+I (52620) espdl_inference: Phase 6.3A SUMMARY block=50 requested=50 captured=50 capture_fail=0 fb_get_retries=0 decode_fail=1 dim_mismatch=0 jpeg_min=2799 jpeg_max=61509 jpeg_avg=21963 internal_free_before=267847 internal_free_min=267847 psram_free_before=5626328 psram_free_min=5626328 elapsed_ms=6639.86 result=FAIL
+I (52650) espdl_inference: Phase 6.3A: block '100' starting (100 consecutive captures)
+I (52660) camera_driver: Captured 800x600 JPEG 19739 bytes in 2.11 ms (fb_get failures=0)
+I (52770) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (52770) camera_driver: Captured 800x600 JPEG 18859 bytes in 2.02 ms (fb_get failures=0)
+I (52880) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (52890) camera_driver: Captured 800x600 JPEG 19126 bytes in 1.98 ms (fb_get failures=0)
+I (53000) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (53000) camera_driver: Captured 800x600 JPEG 18980 bytes in 2.01 ms (fb_get failures=0)
+I (53110) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (53110) camera_driver: Captured 800x600 JPEG 18908 bytes in 2.03 ms (fb_get failures=0)
+I (53220) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (53220) camera_driver: Captured 800x600 JPEG 19080 bytes in 1.98 ms (fb_get failures=0)
+I (53330) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (53340) camera_driver: Captured 800x600 JPEG 18975 bytes in 2.02 ms (fb_get failures=0)
+I (53450) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (53450) camera_driver: Captured 800x600 JPEG 18970 bytes in 2.01 ms (fb_get failures=0)
+I (53560) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (53560) camera_driver: Captured 800x600 JPEG 18807 bytes in 2.22 ms (fb_get failures=0)
+I (53670) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (53670) camera_driver: Captured 800x600 JPEG 18909 bytes in 2.02 ms (fb_get failures=0)
+I (53780) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (53780) espdl_inference: Phase 6.3A: block '100' progress 10/100 (captured=10 fail=0 decode_fail=0)
+I (53790) camera_driver: Captured 800x600 JPEG 40471 bytes in 2.73 ms (fb_get failures=0)
+I (53900) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (53910) camera_driver: Captured 800x600 JPEG 19033 bytes in 2.00 ms (fb_get failures=0)
+I (54020) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (54020) camera_driver: Captured 800x600 JPEG 40554 bytes in 2.71 ms (fb_get failures=0)
+E (54090) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (54090) task_wdt:  - IDLE0 (CPU 0)
+E (54090) task_wdt: Tasks currently running:
+E (54090) task_wdt: CPU 0: main
+E (54090) task_wdt: CPU 1: IDLE1
+E (54090) task_wdt: Print CPU 0 (current core) backtrace
+
+
+Backtrace: 0x4209A75A:0x3FC9A270 0x4209AB74:0x3FC9A290 0x4037741D:0x3FC9A2C0 0x4037851D:0x3FCA5470 0x420AEF13:0x3FCA5490 0x420A5F1F:0x3FCA54C0 0x420A3873:0x3FCA54F0 0x4205FFAD:0x3FCA5530 0x420223BB:0x3FCA5590 0x4200C27B:0x3FCA55F0 0x4200EB73:0x3FCA5720 0x42119363:0x3FCA5C60 0x403803DD:0x3FCA5C90
+
+I (54170) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+cam_hal: NO-EOI - JPEG end marker missing
+I (54180) camera_driver: Captured 800x600 JPEG 19094 bytes in 6.60 ms (fb_get failures=0)
+I (54290) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (54290) camera_driver: Captured 800x600 JPEG 18910 bytes in 2.02 ms (fb_get failures=0)
+I (54400) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (54400) camera_driver: Captured 800x600 JPEG 18791 bytes in 2.11 ms (fb_get failures=0)
+I (54510) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (54510) camera_driver: Captured 800x600 JPEG 18715 bytes in 2.07 ms (fb_get failures=0)
+I (54620) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (54630) camera_driver: Captured 800x600 JPEG 18741 bytes in 2.06 ms (fb_get failures=0)
+I (54740) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (54740) camera_driver: Captured 800x600 JPEG 18683 bytes in 2.08 ms (fb_get failures=0)
+I (54850) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (54850) camera_driver: Captured 800x600 JPEG 19284 bytes in 1.93 ms (fb_get failures=0)
+I (54960) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (54960) espdl_inference: Phase 6.3A: block '100' progress 20/100 (captured=20 fail=0 decode_fail=0)
+I (54970) camera_driver: Captured 800x600 JPEG 18825 bytes in 2.02 ms (fb_get failures=0)
+I (55080) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (55090) camera_driver: Captured 800x600 JPEG 19053 bytes in 2.00 ms (fb_get failures=0)
+I (55200) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (55200) camera_driver: Captured 800x600 JPEG 19183 bytes in 1.96 ms (fb_get failures=0)
+I (55310) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (55310) camera_driver: Captured 800x600 JPEG 18909 bytes in 2.04 ms (fb_get failures=0)
+I (55420) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (55420) camera_driver: Captured 800x600 JPEG 18901 bytes in 2.01 ms (fb_get failures=0)
+I (55530) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (55540) camera_driver: Captured 800x600 JPEG 18807 bytes in 2.04 ms (fb_get failures=0)
+I (55650) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (55650) camera_driver: Captured 800x600 JPEG 18985 bytes in 2.00 ms (fb_get failures=0)
+I (55760) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (55760) camera_driver: Captured 800x600 JPEG 19011 bytes in 2.05 ms (fb_get failures=0)
+I (55870) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (55870) camera_driver: Captured 800x600 JPEG 18896 bytes in 2.03 ms (fb_get failures=0)
+I (55980) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (55990) camera_driver: Captured 800x600 JPEG 18964 bytes in 2.02 ms (fb_get failures=0)
+I (56100) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (56100) espdl_inference: Phase 6.3A: block '100' progress 30/100 (captured=30 fail=0 decode_fail=0)
+I (56100) camera_driver: Captured 800x600 JPEG 18993 bytes in 1.99 ms (fb_get failures=0)
+I (56220) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (56220) camera_driver: Captured 800x600 JPEG 18716 bytes in 2.08 ms (fb_get failures=0)
+I (56330) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (56330) camera_driver: Captured 800x600 JPEG 18897 bytes in 2.04 ms (fb_get failures=0)
+I (56440) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (56440) camera_driver: Captured 800x600 JPEG 19245 bytes in 1.93 ms (fb_get failures=0)
+I (56550) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (56560) camera_driver: Captured 800x600 JPEG 18916 bytes in 2.02 ms (fb_get failures=0)
+I (56670) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (56670) camera_driver: Captured 800x600 JPEG 18639 bytes in 2.08 ms (fb_get failures=0)
+I (56780) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (56780) camera_driver: Captured 800x600 JPEG 18866 bytes in 2.03 ms (fb_get failures=0)
+I (56890) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (56890) camera_driver: Captured 800x600 JPEG 18940 bytes in 2.01 ms (fb_get failures=0)
+I (57000) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (57010) camera_driver: Captured 800x600 JPEG 18978 bytes in 2.01 ms (fb_get failures=0)
+I (57120) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (57120) camera_driver: Captured 800x600 JPEG 18777 bytes in 2.06 ms (fb_get failures=0)
+I (57230) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (57230) espdl_inference: Phase 6.3A: block '100' progress 40/100 (captured=40 fail=0 decode_fail=0)
+I (57240) camera_driver: Captured 800x600 JPEG 19063 bytes in 2.10 ms (fb_get failures=0)
+I (57350) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (57350) camera_driver: Captured 800x600 JPEG 18794 bytes in 2.05 ms (fb_get failures=0)
+I (57460) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (57470) camera_driver: Captured 800x600 JPEG 38195 bytes in 2.96 ms (fb_get failures=0)
+E (57590) dl_image_jpeg: Failed to decode jpeg.
+E (57590) preprocessing: sw_decode_jpeg failed
+I (57590) storage_manager: Saving file to /sdcard/plant_ai/test/phase63a_decode_fail_100_043.jpg (38195 bytes)
+I (57730) storage_manager: File saved successfully: /sdcard/plant_ai/test/phase63a_decode_fail_100_043.jpg (38195 bytes)
+E (57730) espdl_inference: Phase 6.3A: block '100' decode 43/100 FAILED (ESP_FAIL), jpeg=38195 bytes hash=0x43f37245 saved=plant_ai/test/phase63a_decode_fail_100_043.jpg
+I (57750) espdl_inference: HEXDUMP_BEGIN 100 38195
+I (57750) espdl_inference: HEX 0000 ffd8ffe000104a46494600010101000000000000ffdb0043000a07080908060a
+I (57760) espdl_inference: HEX 0020 0908090b0b0a0c0f19100f0e0e0f1f161712192420262624202322282d3a3128
+I (57770) espdl_inference: HEX 0040 2b362b2223324433363b3d4041402730474c463f4b3a3f403effdb0043010b0b
+I (57780) espdl_inference: HEX 0060 0b0f0d0f1d10101d3e2923293e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e
+I (57790) espdl_inference: HEX 0080 3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3effc4
+I (57800) espdl_inference: HEX 00a0 001f0000010501010101010100000000000000000102030405060708090a0bff
+I (57800) espdl_inference: HEX 00c0 c400b5100002010303020403050504040000017d010203000411051221314106
+I (57810) espdl_inference: HEX 00e0 13516107227114328191a1082342b1c11552d1f02433627282090a161718191a
+I (57820) espdl_inference: HEX 0100 25262728292a3435363738393a434445464748494a535455565758595a636465
+I (57830) espdl_inference: HEX 0120 666768696a737475767778797a838485868788898a92939495969798999aa2a3
+I (57840) espdl_inference: HEX 0140 a4a5a6a7a8a9aab2b3b4b5b6b7b8b9bac2c3c4c5c6c7c8c9cad2d3d4d5d6d7d8
+I (57850) espdl_inference: HEX 0160 d9dae1e2e3e4e5e6e7e8e9eaf1f2f3f4f5f6f7f8f9faffc4001f010003010101
+I (57860) espdl_inference: HEX 0180 0101010101010000000000000102030405060708090a0bffc400b51100020102
+I (57870) espdl_inference: HEX 01a0 0404030407050404000102770001020311040521310612415107617113223281
+I (57880) espdl_inference: HEX 01c0 08144291a1b1c109233352f0156272d10a162434e125f11718191a262728292a
+I (57880) espdl_inference: HEX 01e0 35363738393a434445464748494a535455565758595a636465666768696a7374
+I (57890) espdl_inference: HEX 0200 75767778797a82838485868788898a92939495969798999aa2a3a4a5a6a7a8a9
+I (57900) espdl_inference: HEX 0220 aab2b3b4b5b6b7b8b9bac2c3c4c5c6c7c8c9cad2d3d4d5d6d7d8d9dae2e3e4e5
+I (57910) espdl_inference: HEX 0240 e6e7e8e9eaf2f3f4f5f6f7f8f9faffc000110802580320030121000211010311
+I (57920) espdl_inference: HEX 0260 01ffda000c03010002110311003f00e728c5020a4a04368a431b494c04a69a42
+I (57930) espdl_inference: HEX 0280 1293bd0014da0029280128a02e15a9a64fb5b6934c674519ca8a9690c28a6014
+I (57940) espdl_inference: HEX 02a0 5200a29805148614b408292818b4940051400514005148028a6014b400525002
+I (57950) espdl_inference: HEX 02c0 d140094b400525318951cc762126901c76ad3196726b289e6912349a1466901a
+I (57960) espdl_inference: HEX 02e0 50e15052cc70b4c45166a6798690d12a3e6864aa287c40d4eeb94a4333e64e6a
+I (57960) espdl_inference: HEX 0300 1da7b52b88b313f6a91a98c8cae6a36152d011114ce94226c2739e697e94f77a
+I (57970) espdl_inference: HEX 0320 80b83487352314714fa042d37f8a98d0367d6900345f40d439a5ce454d862608
+I (57980) espdl_inference: HEX 0340 e68fe75a49895c4e71cf5a5e6913603ef464d0ac090bc8e6814d5995a86d3eb4
+I (57990) espdl_inference: HEX 0360 05e692d3628b70459abc1768a4432fd256840536800a6d24021a4c500369314c
+I (58000) espdl_inference: HEX 0380 606994084a28012929005140094f898ab66819d369b71e62633cd68d03169698
+I (58010) espdl_inference: HEX 03a0 107d8ed7fe7da1ff00be054f48028a0028a630a28105140c28a420a281851400
+I (58020) espdl_inference: HEX 03c0 94b400945002d140c28a090a2994145210514009599abcfb63d80f5a00e4ae9b
+I (58030) espdl_inference: HEX 03e0 f786a96dc9a448c3d7153c3d2802c6ec0a8ddcb50042d515161dc6ab6d357637
+I (58030) espdl_inference: HEX 0400 c8e68044aa39a97b50514ee073554d48855e0d5b53b96981137dea775a686452
+I (58040) espdl_inference: HEX 0420 2f15174140087d699834a22b8ee6834c039a33f2f4a7b8c334ea2c8621a5cf14
+I (58050) espdl_inference: HEX 0440 9a40140a3410b8e6999e684ae03b1de94f4a871b8b984cf1c0a5fad36ac31186
+I (58060) espdl_inference: HEX 0460 68fad38ec3b8e1c9ab70c79a4437a1754002918d1611a1495a58414da000d369
+I (58070) espdl_inference: HEX 0480 0c4a4a006d21a042534d00368a6021a4a0028a40369698176c2e3c996ba981c4
+I (58080) espdl_inference: HEX 04a0 894144b4b48028a0029680128a602d25002f6a290c28a0028a000d2500145001
+I (58090) espdl_inference: HEX 04c0 450014500145031692810b49400525032b4d3ac6324d72bab5ff009b3e54f4a0
+I (58100) espdl_inference: HEX 04e0 9664e4bb55c117971e5aa5814d946e269c94c19376a89b86a092362334c7c0a4
+I (58110) espdl_inference: HEX 0500 32234a1b0d40cb704d567ad32c825aaa54517248d8e3a54d0be3ad4d8099fd6a
+I (58110) espdl_inference: HEX 0520 0dd83549012706a364a0642c2929b420e290f3d6a404e3af34ec0c75a4c63ba5
+I (58120) espdl_inference: HEX 0540 2f146e3138a0e0d34260dd293e946e084ce1a9dc66818a76f5a43cd67d491293
+I (58130) espdl_inference: HEX 0560 f1ad3410bc7bd3c608a5ca5327822c9ad044c0a44f414d444d311b0e3151d684
+I (58140) espdl_inference: HEX 0580 b1293bd0021a4a43129b40098a4c0a062534d0036929884ef4503b0949408292
+I (58150) espdl_inference: HEX 05a0 818e1c1addd22f3908d4846f0c11c514ca0a2800a280168a40252d300a290052
+I (58160) espdl_inference: HEX 05c0 5002d140c4a28105140c28a06251400b45020a5a004a5a6310d55bab95850e6a
+I (58170) espdl_inference: HEX 05e0 44727a86a0d2b100f15959dcd408bb6706e940a9efbae290ca2129f1ad5123d9
+I (58180) espdl_inference: HEX 0600 71d2ab3f5a42226c535b148a198a4c5021738ab50cb48a44cd861555d698da21
+I (58190) espdl_inference: HEX 0620 e86978a5e622cc6db8734c9568b8c8c3735370c28e6190c91d464555c436978a
+I (58190) espdl_inference: HEX 0640 8401818a69c77a627b0ee31cd2f1da98c434bc5002f6a403d29680215a500669
+I (58200) espdl_inference: HEX 0660 395861b69738a5a0842a2818cf34b9aec2cc7e3754d1439356836468471055a7
+I (58210) espdl_inference: HEX 0680 1a1b248d8d425a803a49d315548ad081b4940c4a6d2010d3698094948434d368
+I (58220) espdl_inference: HEX 06a0 b0c6d140843494c62525030a2800a92190c6e0d00751a75df9b1804f35a140c2
+I (58230) espdl_inference: HEX 06c0 96800a5a40251da980514862d2500145301692900b450014940051da800a2818
+I (58240) espdl_inference: HEX 06e0 5140828a0614b40114adb1735c96af7c6490a83c5224c53cd22f5a5611b5a48f
+I (58250) espdl_inference: HEX 0700 9b26997a32e68195956942f354488fc3735138c9a0640e95198fe5a40478a422
+I (58260) espdl_inference: HEX 0720 9586262906477a8ea05a8a5f5a91977735a0caeea735191536b00f8db06ac9f9
+I (58260) espdl_inference: HEX 0740 969a1d8a8cb839a723628b089c7ce2a274e69b020714cef4b701e290e6856180
+I (58270) espdl_inference: HEX 0760 eb4b43017ad250021cee1e94e3914bc84276e4d182286ac0283454d8a1187cb4
+I (58280) espdl_inference: HEX 0780 0a697542be858b78cb569c51ecaa64ee3c9a858d401131a8da803b7bb878aca7
+I (58290) espdl_inference: HEX 07a0 420d6c410e29280129b4141494084c536900da69a602521e948068a281894940
+I (58300) espdl_inference: HEX 07c0 0945020a28196ecee0c520aeaad2712a6453196296801296800a29009453017b
+I (58310) espdl_inference: HEX 07e0 5148028a0614500252d002514005140051400525318b41a40028340187addff9
+I (58320) espdl_inference: HEX 0800 60c6a79ae4a46cf7a9248a9c879a62356c9b6ad3e6ebcd20231f780a91d401c5
+I (58330) espdl_inference: HEX 0820 311049cd41839a06447fd6d12f5c5219060134d3d2b37a8c8cfeb4d39a6f7108
+I (58340) espdl_inference: HEX 0840 01f5ab114b8ea6ab9ae512f0f513a50c44278ab10bf6a68a1f22d57618352f71
+I (58340) espdl_inference: HEX 0860 1244d52e335432074a8b65204376fbd388a371b131e941071c1a00503de9690a
+I (58350) espdl_inference: HEX 0880 e1484555d116129c3a75a96eecab06da31ef4ca40a2a6863dcd52266a410ed14
+I (58360) espdl_inference: HEX 08a0 e734ccc8c9a858d03199a677a407a2ca991591731e18d6c4149a9b400da4a2c3
+I (58370) espdl_inference: HEX 08c0 10d36810521a4319498a621b8a6d218869298094500c6d1400514805cd6b6937
+I (58380) espdl_inference: HEX 08e0 6524da7a5303a446dc29f48a0a29805140094b48028a0028a602d14863696800
+I (58390) espdl_inference: HEX 0900 a4a062d25021692800a28016928016aadfce2de02c680387be9da79998d52348
+I (58400) espdl_inference: HEX 0920 41daac5bc3bf9a2c234d176ad3247dcd8a6218dc53f395c54d8063f02a076e94
+I (58410) espdl_inference: HEX 0940 c08dc7cb9a81b26958772220e69314acc771369a6b038a2c26c4c64734d6cf6a
+I (58420) espdl_inference: HEX 0960 4a23b8e4665a9d581abb0263593be6998c352b0cb91fcc2a3963a3942e41822a
+I (58420) espdl_inference: HEX 0980 688f34ec32564aafb08e94ec04654efa42a734ad61dc76de38a6e0d4d9922807
+I (58430) espdl_inference: HEX 09a0 bff3a5db9a76019b594fa8a77cde94b94771a431a52b815403a9bb4d4f28ee4a
+I (58440) espdl_inference: HEX 09c0 91935a56d06d5c9a2c4f31649e2abb54888cd43dfad3013149401e998cd51bc8
+I (58450) espdl_inference: HEX 09e0 32335a9998d3260d4540c42293145c63292801292818c346290869a4e2801a45
+I (58460) espdl_inference: HEX 0a00 2628b80da2980945210948681853d1b6b645033a7d26f0491ed63cd6a8e698c5
+I (58470) espdl_inference: HEX 0a20 a5a004a29005253017145200a2800a28189462800a2801692800a4a0028a005a
+I (58480) espdl_inference: HEX 0a40 2818572fe24bcdd20854f4eb484738f511a1122af2d8ad5b75d894013738aafd
+I (58490) espdl_inference: HEX 0a60 1e801ae7d29c94011b37cfcd44fd78a00693514bc2d005762734cef45c05cd1d
+I (58500) espdl_inference: HEX 0a80 ea10c0d4645305a86296a6e0ad70de7d69dbb8c553291344f8ab27e65e281b2a
+I (58500) espdl_inference: HEX 0aa0 48bcd09c536496a16cf7a59169945765a8cd2d09169314804fa52e28181e9487
+I (58510) espdl_inference: HEX 0ac0 a54f90c6ff00153b38eb56ecd8790a295579a9767a0ac695adbe064d5b2714c9
+I (58520) espdl_inference: HEX 0ae0 2066cd44cd52c4459a6d2284a28ea07a862a391770ae833322f21c3567914806
+I (58530) espdl_inference: HEX 0b00 534d031bda931400da43400c3d68a4025348a10c4c5348a6034d140843450312
+I (58540) espdl_inference: HEX 0b20 9281052521966d2730c80d75b6370b3c608a065ca280128a630c514805a4a601
+I (58550) espdl_inference: HEX 0b40 4500146280128a420c514c614520128a0028a602d14863266f2e32d5c05ecbe7
+I (58560) espdl_inference: HEX 0b60 5c33fa9a44b29375a6d022edac191bab45453101f979aaf21cb6690116314f52
+I (58570) espdl_inference: HEX 0b80 3bd03229473914c3f76988047fbb2d55e4a91959b19a68028b24007145218eed
+I (58570) espdl_inference: HEX 0ba0 4119a94844628239e2aec161303750d48698bf8d5bb7938c528944922d552b54
+I (58580) espdl_inference: HEX 0bc0 d8c7c476d5c1f32d2882229178aae57a5313034dc6690d06ce28dbcd527615c3
+I (58590) espdl_inference: HEX 0be0 1eb4b8acad7244dbf36691d41aa2ae3c267a55fb5b5ee69e82b978f038a81cf3
+I (58600) espdl_inference: HEX 0c00 408849a889a40253693430a43427615cf53a315b9056b9837ad61cf16d6a4056
+I (58610) espdl_inference: HEX 0c20 239a61140c4a4c5031b4940866292801292900869a698c6114940829b40c28a4
+I (58620) espdl_inference: HEX 0c40 2128a0602b4b4cbd304a01e94c773aab7996640454f8a4018a298062908a4018
+I (58630) espdl_inference: HEX 0c60 a298c4a29005140052500145002e292800a08a430a2980b453028eaefb34f97f
+I (58640) espdl_inference: HEX 0c80 ddae0e4eb8a92590e39a7c719dd4106b42984c0a97eead0030a96eb5130a4321
+I (58650) espdl_inference: HEX 0ca0 7a6d031557754127a5301dbb1162aac94584438f6a677e940c3a1e948dcd4318
+I (58650) espdl_inference: HEX 0cc0 51408534c22880d0d2314b8db4d830ed4a8486e29211a29f3ad46e98aa2c831c
+I (58660) espdl_inference: HEX 0ce0 d5989f14c091866abb8a0646d8e94dc71403179a0d2b584f60fad21e3a524f50
+I (58670) espdl_inference: HEX 0d00 179a72ae7ad26b9445eb5b6ef57fee8e281113b55776a40454c34ad700a3bd57
+I (58680) espdl_inference: HEX 0d20 90c292a6e23d571cd15d040d359d796f9e6901912c7835062801a69b8a004c52
+I (58690) espdl_inference: HEX 0d40 1a063690d031b4da0426290d201b8a4c50021a4c503128a0437145318500e0d2
+I (58700) espdl_inference: HEX 0d60 034f4ed45a0383d2ba3b5bf8e6ef4c65deb45200a28185253105148029281852
+I (58710) espdl_inference: HEX 0d80 5002d140c28a004a281052d0014b40cc7d7987d9f677ae3260779a44b238f97a
+I (58720) espdl_inference: HEX 0da0 d248f09d29925db7438e69fe566900c9385aaa734864254eea497814010ad1b6
+I (58730) espdl_inference: HEX 0dc0 8b811c9d2a0ce4d26808ce6a3aa18868cd4b1446b74a051ad86296a43f5a3a05
+I (58730) espdl_inference: HEX 0de0 c29307bd4b245a4e714157268a52a6acb10cb5772881b340ce6a50d1710e56a0
+I (58740) espdl_inference: HEX 0e00 93ad5011301476a5a884ed4739a9dc61cd2734e235a8aa0eeabf6d064d364c8d
+I (58750) espdl_inference: HEX 0e20 0e10546cd4892bb1a849a4c061eb4548c28a35dc42514c0f55a4ae92429a4035
+I (58760) espdl_inference: HEX 0e40 22332f6d3bad65491e0d00425714dc5002534d031b8a6d031b8a4c5021314dc5
+I (58770) espdl_inference: HEX 0e60 0025250312928013145201314d23340098c514c05152c53b467e538a4336acb5
+I (58780) espdl_inference: HEX 0e80 8c603d6bc37f138eb4c0b2922b77a7d0014b4862514c000a0d200a3140c31462
+I (58790) espdl_inference: HEX 0ea0 800a4a005c52530168a4018a6b61572680394bd98dccccff00c3dab1ee072691
+I (58800) espdl_inference: HEX 0ec0 2416cbfbead5814bc8169926918f8c53d106de6a40ab2f26a9c83148640fd2a0
+I (58800) espdl_inference: HEX 0ee0 90f14ee3205273526695c056e6ab32d311130c53314c4d0dc534643522a22e33
+I (58810) espdl_inference: HEX 0f00 d69a6a1008738a31dcd56e4f505a08e38a10f94701c734629dc418a7c6d41489
+I (58820) espdl_inference: HEX 0f20 4f34dfad2289e33c52b2e684045b69a5453b83131914014ae2b06da50b517197
+I (58830) espdl_inference: HEX 0f40 6dadf7b569ac61178aa1113d40dc77a00aec6a3a2e20eb405a9b0c290d16b005
+I (58840) espdl_inference: HEX 0f60 14ee23d3fe6a3e6ad881bf35186a063f6e579acdbdb5c722908ca65c53314c06
+I (58850) espdl_inference: HEX 0f80 e29b8a006e29b8a431b8a6914021314869942526290098e29280131498a04252
+I (58860) espdl_inference: HEX 0fa0 62900869315401498a43169eb230ef401663d4258fa355c8b589075e68034ed3
+I (58870) espdl_inference: HEX 0fc0 57490e1b835aaaeae3834c07d140c28a0618a314083146290c28c50018a5c500
+I (58880) espdl_inference: HEX 0fe0 2e293140076acbd62e7c8d3e520fcc46d1f8d0073b18c5ad54953ad22195ed87
+I (58880) espdl_inference: HEX 1000 efab774f8b8df498175855539dded4008e955a68f6d2033a5fbd55db9a0634af
+I (58890) espdl_inference: HEX 1020 a5140878e4546cb54042f4d238a4318579a615a0046e2936f140c4e82918714b
+I (58900) espdl_inference: HEX 1040 515800a70f6a2c02e39a5db492068318a4c67da96c0878c835253b9603ad584e
+I (58910) espdl_inference: HEX 1060 569a018eb50b0aa0171454809ed566dad8bb5049ad1a088714d66a422bbb5566
+I (58920) espdl_inference: HEX 1080 3400c3462a0618a4a6037a9a5c5500b8a315223d5b613da9361cf4ae83317c86
+I (58930) espdl_inference: HEX 10a0 34790f4804103e6925b52eb8a181857966d1b74aa04628286e39a61a0069a6d1
+I (58940) espdl_inference: HEX 10c0 615c434dc5218da4a0625262818da2810d2292980945201b450c6368a4025250
+I (58950) espdl_inference: HEX 10e0 01de93348076e23a56958ea8f0900f4a680e92cb508ae17af357c53186296818
+I (58960) espdl_inference: HEX 1100 5140062971400628c50018a5c5030c518a0423f02b92f114999917f1a44b2b63
+I (58960) espdl_inference: HEX 1120 fe25e0fe3553219a802ac27139aec6cadb6db47c75506908268b9aaef0f22810
+I (58970) espdl_inference: HEX 1140 c64f9aabde27eef340cc1b83cd4340c5a6d030ce29d906988615a89866a4008e
+I (58980) espdl_inference: HEX 1160 2a3354030914545808cfcc69d4db244eb4abc50d8c70eb4b45c6031475a3700a
+I (58990) espdl_inference: HEX 1180 0301d692ec3487834f49314ee31e4e6a36f6aa1876a315371162083cc6ad48d4
+I (59000) espdl_inference: HEX 11a0 44b43258d67a85da9015dcf151d2b8242507ad2b8c0518a57013a52d3b809450
+I (59010) espdl_inference: HEX 11c0 07b2c8b86a8c673d2ba0c49973e9460fa5210c39f4a8f0e28190dd5b79d1d735
+I (59020) espdl_inference: HEX 11e0 776fe5bd052299151e281884536810da6d0310ad37140c4a4a431b45310da6d4
+I (59030) espdl_inference: HEX 1200 809494c029281894629001a6e280129314009494013c170f0b654d747a66b008
+I (59040) espdl_inference: HEX 1220 0b29a608df8983ae453f140c5c5262818bb68c5300c514805c52d031314b408a
+I (59040) espdl_inference: HEX 1240 7a83f936ecfe95c5ea6ecf2ee34124eb32b69f1a9fbc1306b2dfa9a910cb64df
+I (59050) espdl_inference: HEX 1260 7483fda15e88b16d807d2802a48b4d31e7ad021860f9aa8ea9848f69a00e5ae7
+I (59060) espdl_inference: HEX 1280 efd3168287521a9b0c61a6679aa403b75277a040698d480888a4c5340308e697
+I (59070) espdl_inference: HEX 12a0 6fbd500b8a4c76a90b0e2b4aa3e5a5a806de2940a2e004518f96980a077a4ef5
+I (59080) espdl_inference: HEX 12c0 43240696931862a78202c6901a0a046b4d67a91111351134c430d37bd40c2814
+I (59090) espdl_inference: HEX 12e0 d6a20a29001e29b458628a4a047b51e69b5d0663b34b40c6e2931400d22b2f53
+I (59100) espdl_inference: HEX 1300 b4dcbb852039d963dad50eda06308a6914008453314086d18a0a1314c2280108
+I (59110) espdl_inference: HEX 1320 a6d218869b4008452502128a062628a402629314980629b40062908a602629c0
+I (59110) espdl_inference: HEX 1340 953c5006de8fab18584729f93f9575904ab2a654d3193629314006297140c4a3
+I (59120) espdl_inference: HEX 1360 140c5c518a042628a606578809fb01f7e2b969b0f1f3daa49654b73972b5130c
+I (59130) espdl_inference: HEX 1380 48ea7a838a449634a5cea51fd6bd1e61fb80698194c0b3e2adc706e4e68013ca
+I (59140) espdl_inference: HEX 13a0 c678ae6fc41d57e9480e5a4fbf4829143c50d48646dd2a334c02931408752632
+I (59150) espdl_inference: HEX 13c0 698c4205336d2106de6976e2860211e9498ef4c008cd0ab8a180e14ea0042293
+I (59160) espdl_inference: HEX 13e0 da96e171c0535a8b808b528e69945db6b5cf26ae6d545c526c45576e6a32d528
+I (59170) espdl_inference: HEX 1400 4349e29b4c62518a56017b5369085a314c05c5376d2430c5262a847b5914def5
+I (59180) espdl_inference: HEX 1420 b103e8e2801290d210ca8e44deb401ce6a56db5cf159acb8a0ab9111cd34d310
+I (59190) espdl_inference: HEX 1440 c34dc71486371498a0618a69a40369b400c3494c04a4a43128a40149408534da
+I (59190) espdl_inference: HEX 1460 9189494c04a2801293bd1700ce2b574cd5a4b47009ca5303b1b2bc8ee630c8d5
+I (59200) espdl_inference: HEX 1480 6a98c5c518a431314b8a601498a00314628194f51b7f3edcad71b7b88a461488
+I (59210) espdl_inference: HEX 14a0 66596d926e149bf7c85bd6908bba2ffc84377a2e6bd1ecff00d22c10fb536229
+I (59220) espdl_inference: HEX 14c0 98f6ce462aeaae22a422b3c802d721ad1259b340d1ccbfdea674a65169398ea3
+I (59230) espdl_inference: HEX 14e0 71490c84d30b5020069dc5200a5a4d00ec0a66da602628a6806d3684217da945
+I (59240) espdl_inference: HEX 1500 31a034a290077a28482e3fb544e39e28044b1404d5d86201b9a6c65ef3542605
+I (59250) espdl_inference: HEX 1520 40ed9a81159ea3a006d06818ea4c52b8828a000514ac01475a60145007b6e38a
+I (59260) espdl_inference: HEX 1540 889e6ba0cc4cd14863b069c23f5a042f974ed94019fa8da6e8c9c572b731ec6c
+I (59270) espdl_inference: HEX 1560 548caa4536980c229a45031a452500369a690c4a61a063692810ded4940c4a4a
+I (59270) espdl_inference: HEX 1580 402d277a0029290052628013149400da0d0036969817f4fbf92d64041e2bb1d3
+I (59280) espdl_inference: HEX 15a0 f528ee93de98cd21d296818514005140052500358715c46bf16dbb38e8690998
+I (59290) espdl_inference: HEX 15c0 32d468df3d049afe1f01af671ff4cbfad775a04e0298dbf0a4c45b931f6aab0c
+I (59300) espdl_inference: HEX 15e0 9f2e2988c8931b985735acc5f7e4f53401cbc8bf39a615e282d13d9e0c814f7a
+I (59310) espdl_inference: HEX 1600 d4d574ff00b2431bff00cf4a00c62b5132d481174a514211252d218038a5aa01
+I (59320) espdl_inference: HEX 1620 b4c34c0414efc2a49034da650869451601d4ea6242d5886df2326a1a193fca9c
+I (59330) espdl_inference: HEX 1640 0a89a5a6033cda512715231ac734da2e02e29314201d4530034628e824252524
+I (59340) espdl_inference: HEX 1660 02d1400b494d01edd4c68f9ad8cc7795c53d63a0076ca753010d3690c8dfe652
+I (59350) espdl_inference: HEX 1680 2b98d5adf0e4e29018ec2a3340c61a6500369b40094940c6e2908a901869b4c0
+I (59350) espdl_inference: HEX 16a0 6d2500252503128ef400502a4028a006d250025250026292800ab36b74f0480a
+I (59360) espdl_inference: HEX 16c0 9a633b7d22f96e6115ab40c4c52e2a8028a430a4a006b0e2b8bf102959f69f5a
+I (59370) espdl_inference: HEX 16e0 44b39e90557e8f41268e97379334adfdf005755a4ce7c98d87df2ffd69058e81
+I (59380) espdl_inference: HEX 1700 db2c18f6abb2bffa3d049cede4bb5b8acfb80258b0d40ec73535b10c6abcf115
+I (59390) espdl_inference: HEX 1720 8e82915d0ec706b6ee750fb759c51b1ff5740198c2a265a0ab1014a66295c428
+I (59400) espdl_inference: HEX 1740 14ea042d1400d3519a6039453a900da314d00e11134ff2695c2c1b314945c072
+I (59410) espdl_inference: HEX 1760 9c1a93cf3d2801a589a652b8053854a1852d306145021697a521d84a29dc560c
+I (59420) espdl_inference: HEX 1780 5151763b0506aee0252517158f6d435646d2bef5b9911e79c54ca2801c45478a
+I (59420) espdl_inference: HEX 17a0 0a1a6936d300db59ba9dbef8cd48ce52e23dad8aac56802334cc50030d25210d
+I (59430) espdl_inference: HEX 17c0 c5140c4a69a4318692818ca4a621290d218945001452003450036928013141a0
+I (59440) espdl_inference: HEX 17e0 06d1480434b4c0d0d32f5ad651cf15da58df2ce9d69dc668514ca0a2800a4a00
+I (59450) espdl_inference: HEX 1800 6b5739e25b7de1245ea28259c6cc083cd566a9b0896dce0d6cd95d342ea7d39a
+I (59460) espdl_inference: HEX 1820 406d5df88a3e0a039ef55d3c4ac7871c501ca4a6f52e4654d4265c1a0761b2a2
+I (59470) espdl_inference: HEX 1840 b0c8aa37b1a7d8d87f176a64184cb4d04af4a458f137ad49907a5091435d6a12
+I (59480) espdl_inference: HEX 1860 9cd310dc53a9085a4e0520b0d6a6e2988751b680268e066ab0b6eabd68d86231
+I (59490) espdl_inference: HEX 1880 03a5444d48c8cf5a4c51701a69284ac21c29d8a004c52e29201d45001494c05a
+I (59500) espdl_inference: HEX 18a0 5a4021a2800ed40a6c05a6e28014d25023db235a9bb574198c65cf4eb535bc9f
+I (59500) espdl_inference: HEX 18c0 c2fd6908b27150b75a063297140c361a64b0ee5a4072bab5a6d7cd6238c1a064
+I (59510) espdl_inference: HEX 18e0 66998a04348a6d003690d030a6639a901b4d340c653698c4a280129b48051452
+I (59520) espdl_inference: HEX 1900 00a5a006d25200a4a602525031314b4082aee9f7c6de6a00ed34ebf59d3ad690
+I (59530) espdl_inference: HEX 1920 aa285a280128a0621aa57d6e2584d02382d46dfcaeb592d41992db8cbd5b63b5
+I (59540) espdl_inference: HEX 1940 6a4a4405a93348a2cda4c524eb5a8df32e690c7432ff0009aaf78c01a6433227
+I (59550) espdl_inference: HEX 1960 396e2a0c530232314e0e45032412d3b20d3191922a3de2a4910b52669d861d4d
+I (59560) espdl_inference: HEX 1980 3fad0048066ac4507396a91161e40170b559a426914479a6d0036834086e28c5
+I (59570) espdl_inference: HEX 19a0 0028e29d40828a063a92900b455080d276a40145160168a3700a6d300a4a101e
+I (59580) espdl_inference: HEX 19c0 df3c4f1371442c5fad6c8ccb29131ed4e6b391b9039a6c4244af9d92706ae0b4
+I (59580) espdl_inference: HEX 19e0 a403bec947d9f14c62795c537cba40626b56d98c9ae2ee176b9a9195ea33400d
+I (59590) espdl_inference: HEX 1a00 a69a631b45201b4c3400da6f7a06329b4009450021a6d218bda8a40145201292
+I (59600) espdl_inference: HEX 1a20 980514804a4a630a3340094c271408d4d1ef8c526d278aed6c6ed6541cd3197b
+I (59610) espdl_inference: HEX 1a40 3453284a5a004a864a04727afc4bbce3d2b969929103adb8eb4b2365a90c6514
+I (59620) espdl_inference: HEX 1a60 863d3ef5743689e65b8a4313ecc55f27a551bad8652334c523326c2b533e53d2
+I (59630) espdl_inference: HEX 1a80 9b1113536818c34734b700c5369884a2905c9516a654cd302c2008291a4a8286
+I (59640) espdl_inference: HEX 1aa0 6690d1610ca4cd3b0087af14b48414940c4c529aadc05a5a90168a910506ac06
+I (59650) espdl_inference: HEX 1ac0 d3b348029298051490099a298212834981efd147f6b15a16da6c71f27ad6f731
+I (59650) espdl_inference: HEX 1ae0 45d10a0ed4ed8291a7295ae6d165191c37ad456ec47eedfa8a087a1608a8c8a6
+I (59660) espdl_inference: HEX 1b00 04645308a06666a49ba135c0ea2b899a90d140d36801869b400d34940c4a6d20
+I (59670) espdl_inference: HEX 1b20 2334da0634d34d002525001da9b400515231692801292801692800a290c4a4a1
+I (59680) espdl_inference: HEX 1b40 084278a8cf5a6001b6f4adfd1351da4231a633b0b6b8122559a6505275a002a1
+I (59690) espdl_inference: HEX 1b60 ba6db03b7a0a00e73501fe8a657ae5e75eb488641da9b52c02968192a0ad4d26
+I (59700) espdl_inference: HEX 1b80 eb6ddac4c786a00b1addf05fdd478f7ae7fcdf9bad201d751663df55421aa10c
+I (59710) espdl_inference: HEX 1ba0 6340c5300ef4ea40329a69809b78a7a474845845a9338a4521b9a69a430dd499
+I (59720) espdl_inference: HEX 1bc0 a44899a6d500a2969005148028a0614a2980b452105140c38a4a421692a800d1
+I (59730) espdl_inference: HEX 1be0 d6900dc52f7a004a3bd5203e87b63e4356a24a8e38615ab3288fc8a3348d6e2d
+I (59730) espdl_inference: HEX 1c00 57687f7bba8264890d4445048c3519a6051bd1988d701ab2e2e1a90ccb6a61a0
+I (59740) espdl_inference: HEX 1c20 630d37140098a6e29086d34d031a6986818d34d34806d1408434da431281400e
+I (59750) espdl_inference: HEX 1c40 a6d030a2800a290c4a314c065250218dcd369800a9237d8d914811d2695aa740
+I (59760) espdl_inference: HEX 1c60 c6ba5b7ba120eb5432df5a5a450556d406fb391477a00c9d453ccd29f6f42335
+I (59770) espdl_inference: HEX 1c80 c3bbe69123314520034a3ad0058fb8b9a97464f3b558fd172c6802aea331799c
+I (59780) espdl_inference: HEX 1ca0 fb9aa7006797028065f91b11ecaa8681588c8a5095416261153fcaa43b09e4d3
+I (59790) espdl_inference: HEX 1cc0 0c3cd242b07954eda05318b9a69a918ca4a0414b4802929885a4a90168c550c3
+I (59800) espdl_inference: HEX 1ce0 14b4802945001494c05ed45210629698c4a29084341a6806f7a4345c03b514ec
+I (59810) espdl_inference: HEX 1d00 07d2cb02b75152881076ad0ce283c95f7a704c505d87d21a0634d44683323351
+I (59810) espdl_inference: HEX 1d20 35302a5d7faa35c26b43f7e690cc634cc5031a69b400d34948061a69a0630d34
+I (59820) espdl_inference: HEX 1d40 d218d34c34086d2668b00869b40c28a0028a4014b4005140c4a434808d8d40d2
+I (59830) espdl_inference: HEX 1d60 53485723dc68cd5089908c529c5031c8fb0e54d6f699a937dd634868e9ed2f03
+I (59840) espdl_inference: HEX 1d80 8aba1b34ca169927cca4500616a33f93a5dd7aaa902b88a8245a2900d34e4eb4
+I (59850) espdl_inference: HEX 1da0 c6170d9e0569785b8d4e5ddd3c9fea298142e2ddccfcd2fcb12e13ad4ea0419c
+I (59860) espdl_inference: HEX 1dc0 9e68c500359d5693af34c0b11f4a973400869a6801b51934b7012929084a2800
+I (59870) espdl_inference: HEX 1de0 a2800a5a180945002d14841494c05a290c4a5a6800514805a0d50076a4cf3482
+I (59880) espdl_inference: HEX 1e00 e14d348001a4aa01b4e14311f4fe296b500a2800a4a0069a858d08cd913544d5
+I (59890) espdl_inference: HEX 1e20 40579ffd59ae1f5c5fdf1a91986d519a0634d36801a69b480434ca0634d36930
+I (59890) espdl_inference: HEX 1e40 18d4c3400ca280129b4c2e2d20a430a4a02e2d2d20129681894c66c5022ac8dc
+I (59900) espdl_inference: HEX 1e60 d33ad51218a31400519a004dd52c73b29c8a43342db579e123d2b76cfc44b9fd
+I (59910) espdl_inference: HEX 1e80 e0c5051b36fabdace3e590559fb421190698ce77c4f26cb5c0ff0096dc572752
+I (59920) espdl_inference: HEX 1ea0 2b8b4953600340e0d318d6e4d6c78721763772a7444da7db91436489a91dadb4
+I (59930) espdl_inference: HEX 1ec0 565352195b7ed6e691e724714022358cb1cd5d8e3e298c9c2d3b140c69e2a32d
+I (59940) espdl_inference: HEX 1ee0 48430d3690828a003145301314b48028a005a4a04141e940d862968109450014
+I (59950) espdl_inference: HEX 1f00 5030a5a04252d26170a4a63129b4ec20ef450014e14c0fa7a8ad0028a004a6d0
+I (59960) espdl_inference: HEX 1f20 2236351934c82226a26a604127dd35c7ebe9f3548ce71a99414369a690869a69
+I (59960) espdl_inference: HEX 1f40 a00653681894da4030d30d003292801a692980b4952c62d250002969801a2900
+I (59970) espdl_inference: HEX 1f60 d355e638a60422940c9e29924eb6f4efb38a4491b5b9a8cc46828611498a5718
+I (59980) espdl_inference: HEX 1f80 538486985c7f9e6a517d320f9646fce98c47b996e3fd6b134d150c2c14948614
+I (59990) espdl_inference: HEX 1fa0 0a0056aea3c0d7b6f643538e71933c7f2ff2a60635fe4cec4fad506a572888a6
+I (60000) espdl_inference: HEX 1fc0 ea72dbd324b0b085a7f140c01a466a40424e69b4084a4a005a2810518a062514
+I (60010) espdl_inference: HEX 1fe0 804ed45500514805a295c0297ad0210d2531899a5a900a4aa01692810b466818
+I (60020) espdl_inference: HEX 2000 deb455084ef4a2900e0b5661b6790f029d80fa528ab00a69a04c696a8cb50411
+I (60030) espdl_inference: HEX 2020 b35444d30185aa32681913f4ae675e4f96901ca3f5a8cd031b4d3484369a698c
+I (60040) espdl_inference: HEX 2040 69a8e900d34948636986801948698c4a290094da0075148028a004a4a004355e
+I (60040) espdl_inference: HEX 2060 7eb4c191638ab30ae28249a9e3a521094dc5301a545446214806793519888a07
+I (60050) espdl_inference: HEX 2080 723c6293bd30265a7d4942515230a29811c8fcd59b1b8f26e03fe14c48d3b941
+I (60060) espdl_inference: HEX 20a0 27cc2a93415258df282d04edaab010493fa541e6b134089d3a7346681094540c
+I (60070) espdl_inference: HEX 20c0 4a4a621692900b453012929805252105140c053a8b009494030a4a003bd2d001
+I (60080) espdl_inference: HEX 20e0 498a602d25200a4aa105252431e054f1c05ea846c5868ef230c8e2ba7b2d2238
+I (60090) espdl_inference: HEX 2100 1738e698367ab5266a857109a8d9a8218c67a88b530232d4c27340c8f34d2698
+I (60100) espdl_inference: HEX 2120 0c26b1b598f7446a40e3261873509a0a18692810cc521a4036986900c34d3401
+I (60110) espdl_inference: HEX 2140 1d21e940c61a4a000d36818521a002969005148029a68189de8b887f73e65302
+I (60120) espdl_inference: HEX 2160 977ab91fdda641376a693412c667d2973400945002525488695cd46d18aa290c
+I (60120) espdl_inference: HEX 2180 a70a468149520213466811564397a4ce0d508b297922f7a97ede7bd0313ed60d
+I (60130) espdl_inference: HEX 21a0 46d2e7bd031a066a654c5218ea2908434503034948901450014940c292810941
+I (60140) espdl_inference: HEX 21c0 a005c514804a5a6014940c29298052d2109453b80525002d14c05a91222d4c0d
+I (60150) espdl_inference: HEX 21e0 3b1d39a5238aea74fd191172c39a60cd982d553a55a095449db9a6e68248d9a9
+I (60160) espdl_inference: HEX 2200 8c6988849a616a631b9a61a431a699400daa5a847be13498ce22f63db31aa645
+I (60170) espdl_inference: HEX 2220 003692801869b48630d21a0061a8cd210d34c340c6d1400534d031290d00028a
+I (60180) espdl_inference: HEX 2240 005ed4948029280248d7736055fd76dfecba5c0a7abb0a686ce7d7ef55b5e941
+I (60190) espdl_inference: HEX 2260 03fb542c4e69122ad3a98094531052548c5a6353020a70a934169b4806b534e7
+I (60190) espdl_inference: HEX 2280 6d086573494fa121d4d262a90ee1cd28a4d017621f2548690c6e29690094b480
+I (60200) espdl_inference: HEX 22a0 28a4014502129280128a630a4a2c20ef4bda818525001453402514085a4a4004
+I (60210) espdl_inference: HEX 22c0 514c62d14c05c5382e681176daca495b8526ba0b1d1718320ab0376d6cc2e302
+I (60220) espdl_inference: HEX 22e0 b551302810fa2811d9532a88232698681919a8f3400d3486818d34c340c6d453
+I (60230) espdl_inference: HEX 2300 7fab34981c6eae9894d656280187ad34d0034d30d218d22986908691519a0069
+I (60240) espdl_inference: HEX 2320 a61a06369298c29a690828a431b45002d2d0021a00a066be8367f69bf507ee8e
+I (60250) espdl_inference: HEX 2340 4d3bc72f8beb583fbb1963f5a6267309d6ac06c50486ea4cd162037519a06251
+I (60260) espdl_inference: HEX 2360 9a6019a01a4019a47340222029c0549a0b8a4c5218d34d34010ba5466a891b49
+I (60270) espdl_inference: HEX 2380 834c40375588577734b6196e8cd494145218514c41452109453b005250312928
+I (60270) espdl_inference: HEX 23a0 1077a2800a2800a2801297b500275a4a602d1482e252d002d2edcd5a02cc36ee
+I (60280) espdl_inference: HEX 23c0 fd8d6d69fa33c8773702901d15ad82c23a5694510ab1169571da9f4840692803
+I (60290) espdl_inference: HEX 23e0 b06a61aa33186a36a0a23269b4c069a69a431b8a6e29006c3e948d0b14e940ce
+I (60300) espdl_inference: HEX 2400 575c8369e95ceb503236a6d00348a69a4034d30d20236a6d310c34d34806d250
+I (60310) espdl_inference: HEX 2420 310d25031296801a4525003e8a4014e5193401dbf85ac7cbb53330e5ab91f17c
+I (60320) espdl_inference: HEX 2440 de6f88ae07f730298998a952531094502169280128a002969084a46a452014a2
+I (60330) espdl_inference: HEX 2460 958b1692a4043484530184542eb4d0991d155624075ab91f02a595125a6d4941
+I (60340) espdl_inference: HEX 2480 4ea09014ea000d368284a4a620a2a404a4aa10502800a290c0d253061494c414
+I (60350) espdl_inference: HEX 24a0 5002d1400629d8a604a9113d2b5ac34a79fb50074d63a32c4bd39ad6b7b50a6a
+I (60350) espdl_inference: HEX 24c0 80b5e58a72a014c42d140869141a433afda4d2f966a88b079269bf67a2e3b07d
+I (60360) espdl_inference: HEX 24e0 928fb20a43b0bf654a516d1fa5003becf1fa52f9318fe114085d8be94d741b7a
+I (60370) espdl_inference: HEX 2500 502394f11c3fbb3c570d2f5a4344269b4ca1b4da4030d34d3111b531a90c6534
+I (60380) espdl_inference: HEX 2520 d201b494c00d3690094b40c3b533a5201e29d400e0b56f4eb637176918ee6819
+I (60390) espdl_inference: HEX 2540 e936f10b7b555c70a2bc8b5693cfd5aee4f5931f95324aab4ecd3244a2800a28
+I (60400) espdl_inference: HEX 2560 10868a401466818a291a90d00e94f5a450ea290c651400c3513f34200f2a9420
+I (60410) espdl_inference: HEX 2580 a2e2b12f9628d9e940c7e29714804229474a00776a414005140c69a4a1121494
+I (60420) espdl_inference: HEX 25a0 00525030c52d310945200a4a6805a4aa00c52e290062942f34c094464f6ad1b3
+I (60430) espdl_inference: HEX 25c0 d3249d8616803a2b3d0c201bc735b7676423ed540682a53f6e2980b498a40262
+I (60430) espdl_inference: HEX 25e0 8a6210d36901dc514c614500145001450025140828a0461eb907996ec2bce2f2
+I (60440) espdl_inference: HEX 2600 3db2914848a8690d318c34dc54942546d41242d4c26a806134d35231a68a620a
+I (60450) espdl_inference: HEX 2620 4a431296818b4d22801052ef02900be70ae9bc19e53df3e586e0b91cd3067697
+I (60460) espdl_inference: HEX 2640 8e22b299ff00ba86bc532599d8ff0013b37eb4c9168a602d254884a3b5300a29
+I (60470) espdl_inference: HEX 2660 005140585a2801075a7ad49a12506a46371494c446698a32d4c09a9a7834012a
+I (60480) espdl_inference: HEX 2680 d3b149806292a404c7140a631f4c3484145301b45300ed4da42169298c28a4c4
+I (60490) espdl_inference: HEX 26a0 0692a805a4a004a7500029d8a603c255ab7b47918614d08674da7687d1a4ae8e
+I (60500) espdl_inference: HEX 26c0 d6ce3897818a622dac55304aa01d8a4a004a4a420c53714009498a00eda8a630
+I (60500) espdl_inference: HEX 26e0 a2800a2800a2800a2800a2802b5dc5e6446bccb5e87cabc23d6820c7a6d031a6
+I (60510) espdl_inference: HEX 2700 8a918c351b70280206a88d0030d36a8069a2800cd148029690c5a2802373daa2
+I (60520) espdl_inference: HEX 2720 a004a547646ca9208f4a00d987c4d7c9632dacc44c8ea572dd4573878e2842b0
+I (60530) espdl_inference: HEX 2740 99a5dd4c42e69334084a5a00292900668a63169290801a9475a965c49052d228
+I (60540) espdl_inference: HEX 2760 298450031e9a94124948c2818b1f5a96801690d4884a298c293b500368a000d2
+I (60550) espdl_inference: HEX 2780 0a6014520128a620a4a18c28140ae2d18aa18629d8a40285a9a388b1c0a6237b
+I (60560) espdl_inference: HEX 27a0 4ad124b871b87cb5d4dae8eb00185a606ac506d5a97cba603c20145300a6e290
+I (60570) espdl_inference: HEX 27c0 098a4a004a08a0426290d00767453185140051400514005140051400d7fbb5c1
+I (60580) espdl_inference: HEX 27e0 f8aadf077d049c8375a65031a69b5202535a802261519a00888a6500369b8a60
+I (60580) espdl_inference: HEX 2800 2525030a5a402e6973c50042dc9a6d0025148069a89d698888d15420cd266800
+I (60590) espdl_inference: HEX 2820 a5cd200a2800345020cd7c559bd8676e4e172c7007735c3d6b0bbd04ceec1daa
+I (60600) espdl_inference: HEX 2840 49e00ef5c78aded724ecb21464f415c7d3484760e401b89c62b8d6acd2ec0762
+I (60610) espdl_inference: HEX 2860 70a0962001deb8d14ed719d9310ab963803bd717df8a16a076a480093c015c7d
+I (60620) espdl_inference: HEX 2880 5211d83615724802b8fa00ec3200249c015c754dae0762c400492001deb8ca56
+I (60630) espdl_inference: HEX 28a0 b8cecdb017248005717496a08ecf851963815c61a56be80766485c96381dcd71
+I (60640) espdl_inference: HEX 28c0 74d0ced090aa49200ae2cd095c4768c76824f0057194240766c70b92700735c6
+I (60650) espdl_inference: HEX 28e0 534ae51d9f00649c0ee6b8e15a25711d8bf1c93802b9cb481247c34b1aff00bc
+I (60660) espdl_inference: HEX 2900 d8afb3c0e170d0fb6bef28e93e95d7dbc516ef91d4fd0d7d73b25a8ce3d41240
+I (60660) espdl_inference: HEX 2920 51927b577d49d96ac0e0402c42a8c93d2bbda96d2d58ce0802cd81c93c62bbaa
+I (60670) espdl_inference: HEX 2940 9bdb711c300490aa324f4aed9aa5d96a33880093851926bb6a96edb88e2402c7
+I (60680) espdl_inference: HEX 2960 0bc935da54bb2038b4567754452cec70001d6bd96beb6525157633c6d159dc22
+I (60690) espdl_inference: HEX 2980 29666380077af64a25251576078da2b3b84452ccc7000ef5ec944a4a2aec0f1b
+I (60700) espdl_inference: HEX 29a0 45677088a5998e001debd928949455d81e368acee1114b331c003bd7b2512928
+I (60710) espdl_inference: HEX 29c0 abb03c6d159dc2229666380077af64a25251576078da2b3b84452ccc7000ef5e
+I (60720) espdl_inference: HEX 29e0 c95e366bec5d3f7a4078cb7b536700487041afcd4438d54a802df6e6a89acec4
+I (60730) espdl_inference: HEX 2a00 97ab28f5ac466b70393dab08d738cdb271cf6ae7aa7703a227032781ef5cd548
+I (60740) espdl_inference: HEX 2a20 1d29202e4f4ae62a4475190064f4ae62ad01d3920024f15ca3e335cfe80756c4
+I (60740) espdl_inference: HEX 2a40 01963803ad72028b08ebf85e49c015c89a8dc0eb9c80b963802b8a6db5cf6be8
+I (60750) espdl_inference: HEX 2a60 8a4766c428c92001d49ae16a6cde807707080b1381dcd70d4257d00eed8855dc
+I (60760) espdl_inference: HEX 2a80 c70057094926f440772c405c93851d4d70f4f7d101dc1c2a96270075ae1e95af
+I (60770) espdl_inference: HEX 2aa0 a211dc64282c4e00ea6b86ab8dfa08eeb3b79270a3a9ae416ba908ecf202e49c
+I (60780) espdl_inference: HEX 2ac0 015c8d3449d7120724e00ae4290cebd885192703bd71d45ae23b16381963803a
+I (60790) espdl_inference: HEX 2ae0 d7186b348676648504b1c01deb8fad04762c70b9270077ae3a97a01d81214124
+I (60800) espdl_inference: HEX 2b00 e0571d45867639daa493803bd7194b703b3276ae5b803bd7166a50cecc90a096
+I (60810) espdl_inference: HEX 2b20 e00ef5c6d16bb11d913804920015c6d3b5c67647e5e58e00ef5c6f18a495c0ec
+I (60810) espdl_inference: HEX 2b40 9c80b963803bd71b4d203b2276a924e00eb5c7015695c0ec4fca092700572800
+I (60820) espdl_inference: HEX 2b60 f515ebe0b0d4ea4bde924347599c2926ba6d26d6c624ff00479a27ff0075f35f
+I (60830) espdl_inference: HEX 2b80 a65e095c6732a0b3600249e0015e83c5394b955d8cf3e552cc154649e82bbfa4
+I (60840) espdl_inference: HEX 2ba0 ecb519c0282c4050493d8577d52da5ab03800a588551927a0aef0d43b2d581c1
+I (60850) espdl_inference: HEX 2bc0 8059b0a324f615dcd26d2d581c300598051927d2bb8a86ec070e0163851926bb
+I (60860) espdl_inference: HEX 2be0 5a96eda88e2914c8ea88a59c9c003a9af65afac949455d8cf1b45677088a5998
+I (60870) espdl_inference: HEX 2c00 e001debd928949455d81e368acee1114b331c003bd7b2512928abb03c6d159dc
+I (60880) espdl_inference: HEX 2c20 2229666380077af64a25251576078da2b3b84452ccc7000ef5ec944a4a2aec0f
+I (60890) espdl_inference: HEX 2c40 1b45677088a5998e001debd928949455d81e368acee1114b331c003bd7b25638
+I (60890) espdl_inference: HEX 2c60 97154df3303c6baf03ad59d5d516f24d8eac09ec6bf231156aa9acc116aa9135
+I (60900) espdl_inference: HEX 2c80 222e8acd3588cd3e0026b11ab9981b4c70bcd73b5981d0e70335ce51b81d213b
+I (60910) espdl_inference: HEX 2ca0 473d2b99a811d3138193c0ae62981d4670327a5734704726b1f211d2b101493c
+I (60920) espdl_inference: HEX 2cc0 015c7d34075e4e064f00572748475a4e012dc571c6b3b5c6760d80bb89c01d6b
+I (60930) espdl_inference: HEX 2ce0 8a217d45616be8347664850589c01deb86a9d5e886772e40196e00e6b85a495f
+I (60940) espdl_inference: HEX 2d00 4407724840589e07535c2d249bd108eedb0aa598803deb84a7abd101dde40425
+I (60950) espdl_inference: HEX 2d20 8e00ea6b84a566f440776c405c9e00eb5c4c44fa1aec5a899dd038425b8fad72
+I (60960) espdl_inference: HEX 2d40 15a220ec320025b81deb90a5b81d73100124e00ae3e92433b0276a927803bd71
+I (60970) espdl_inference: HEX 2d60 d536b88ec490aa4b1c0ae3455203b26c05273c571f408ec090065b802b8ea95a
+I (60970) espdl_inference: HEX 2d80 94760c428c93c0ae3cd024760c4004b1c015c6d2b5c67644e1493c0ae371401d
+I (60980) espdl_inference: HEX 2da0 91200cb1c01d6b8ea7b81d8938c96e00ae3685a8cec9fe55c93802b8ea6b503b
+I (60990) espdl_inference: HEX 2dc0 1c85e5b802b9215aa5703ad2703278155743b1b479435d5d40a3d1a415faad18
+I (61000) espdl_inference: HEX 2de0 d08c6ea48a2d804b00a0924f0057a20031c1aef764aec679daa966c28249e805
+I (61010) espdl_inference: HEX 2e00 7a254c9a5ab19e7603336d50493c0af40a57495d88f3e552582a8c93d00af413
+I (61020) espdl_inference: HEX 2e20 52da5ab19e7e0162028c93d8577950ddb711c1004b05519278aeeea5bb6ac670
+I (61030) espdl_inference: HEX 2e40 aa0b10a0649ed5dc54b76dc470db77300a324d76f52dd80e21119dc2202ccc70
+I (61040) espdl_inference: HEX 2e60 00ef5ecb5f552928abb19e368acee1114b331c003bd7b2512928abb03c6d159d
+I (61040) espdl_inference: HEX 2e80 c2229666380077af64a25251576078da2b3b84452ccc7000ef5ec944a4a2aec0
+I (61050) espdl_inference: HEX 2ea0 f1b45677088a5998e001debd928949455d81e368acee1114b331c003bd7b2512
+I (61060) espdl_inference: HEX 2ec0 928abb03c6d159dc2229666380077af64a53928abb03c682973b5412c780056f
+I (61070) espdl_inference: HEX 2ee0 78ad61fb67c92a37ae1abf1f11cf8e9558d6432d1e9540d6622fd65d45846a9f
+I (61080) espdl_inference: HEX 2f00 bb9ac76ae66346b1e3ad73d59d80e849c0c9ae72a00e8f38193c62b9aa16a074
+I (61090) espdl_inference: HEX 2f20 d9c2927802b98a5611d41381935cd2d54e29ec074a48084b7005721deb0dc93a
+I (61100) espdl_inference: HEX 2f40 e240049e00ae4e8b0ceb7202924e315c8d16be823ae240525b802b91e2a2d7d0
+I (61110) espdl_inference: HEX 2f60 675ac55572cc001cd714c17d45735afa219d9b10a0b31000ef5c2d42577a1477
+I (61120) espdl_inference: HEX 2f80 4e70a598e00ee6b84a695dd908ef18ed5dc7803924d7054ad7d10d9de310aa49
+I (61120) espdl_inference: HEX 2fa0 381dcd707492bec23bc25514962001dcd707f4ae9a777a033bfced1b8f03bd71
+I (61130) espdl_inference: HEX 2fc0 e057458ccec7700327803bd7254c475a7014963815c8d4dae075cdc0cb1c015c
+I (61140) espdl_inference: HEX 2fe0 851b81d7b10012c702b8fa4b519d81f94124e00ef5c79a1211d7920727802b8f
+I (61150) espdl_inference: HEX 3000 a4b5d86760c405249c015c7d34ae076070012c700571f480ec18e064f00571f4
+I (61160) espdl_inference: HEX 3020 580ec33804b7007ad71f4257d8a3b02400493c571f4d2b88ec49daa493802b91
+I (61170) espdl_inference: HEX 3040 c0f5ad10ceb7200c9e077ae61002792057d265b85a174ea4d7de33a8ed5dfda2
+I (61180) espdl_inference: HEX 3060 db88c792d1e3fd935fa23692bb19c02a9660abc93d07ad7a4526d2576079c282
+I (61190) espdl_inference: HEX 3080 c42a8249e001debd16b39596ac679ca82cc154649e8057a1d2765ab11e78a199
+I (61200) espdl_inference: HEX 30a0 82a8cb1e302bd04d4b696ac679f052cc154649e80577d50ddb560702a0921546
+I (61200) espdl_inference: HEX 30c0 49f4aef2a5bb2d4470601380a324d77352ddb56070a0124051927b577149b4b5
+I (61210) espdl_inference: HEX 30e0 038855691c2229663c003bd7b257d44a4a2aec678da2b3b84452ccc7000ef5ec
+I (61220) espdl_inference: HEX 3100 944a4a2aec0f1b45677088a5998e001debd928949455d81e368acee1114b331c
+I (61230) espdl_inference: HEX 3120 003bd7b2512928abb03c6d159dc2229666380077af64a25251576078da2b3b84
+I (61240) espdl_inference: HEX 3140 452ccc7000ef5ec944a4a2aec0f1b45677088a5998e001debd9289351576078d
+I (61250) espdl_inference: HEX 3160 aab3b84452ccdc003bd76fe33103c4bfbd8fcc5fe1dc335f90480e1455735808
+I (61260) espdl_inference: HEX 3180 b354f8a91177a5661acc0d2eded590d5ce06bb1c7d2b9e358dae33a0380324d7
+I (61270) espdl_inference: HEX 31a0 3750074b9c0c9e82b97a407504e324f4ae5e901d3b70b9ce05732b5d31d74259
+I (61280) espdl_inference: HEX 31c0 d4670bf374ae5e755ecc2b8011d393b4124f02b925abdc0ebb38524f00572745
+I (61280) espdl_inference: HEX 31e0 ae23ac6c0c92702b91a9dc0eb8901496e00f5ae3cd676b8cebd8855258800727
+I (61290) espdl_inference: HEX 3200 35c4155f515cfcb7d10ced58855dcc4051d6b85dbef428df44077590a3731c28
+I (61300) espdl_inference: HEX 3220 f5ae148a8b5dd90ceecb0519738039c9ae069257d108ef998004b101473935c0
+I (61310) espdl_inference: HEX 3240 5542ede8077e4e393c015c7a671cd77224ecf200c9e00ae46a893af242ae5ba5
+I (61320) espdl_inference: HEX 3260 721482c75d9da0963c0ae3e8b01d8310392700571f4b703b02405249c62b8f34
+I (61330) espdl_inference: HEX 3280 80ebc950327802b8fa56b8cec490a0963815c7d3dc475ec71c9e0571f425728e
+I (61340) espdl_inference: HEX 32a0 c09c649381deb8f34580ec33b5493d3bd7214f703af6200c9e95c8d54501d713
+I (61350) espdl_inference: HEX 32c0 8049e00ef5cb66b6846ec0ea4e02e4f4ab3e1dd36c0e259eeed77ff73cc19afd
+I (61350) espdl_inference: HEX 32e0 821ece31dcb200a5df6a8249e00af4aad9b5157633cd429660aa092780057a45
+I (61360) espdl_inference: HEX 3300 43696ac479b852c42a8258f402bd16a5b4b5633ce402cc154124f000af44a96e
+I (61370) espdl_inference: HEX 3320 dab11e76a199b0a092780057a11a86d2576079e80ccc028249e80577d52dd95d
+I (61380) espdl_inference: HEX 3340 8ce054166014124f18aef2a1b4b511c10058ed0324f15ddd26d2d58ce1402480
+I (61390) espdl_inference: HEX 3360 a324f402bb73537b6ac470e8acee1114b337000ef5ecb5f512928abb19e368ac
+I (61400) espdl_inference: HEX 3380 ee1114b331c003bd7b2512928abb03c6d159dc2229666380077af64a25251576
+I (61410) espdl_inference: HEX 33a0 078da2b3b84452ccc7000ef5ec944a4a2aec0f1b45677088a5998e001debd928
+I (61420) espdl_inference: HEX 33c0 949455d81e368acee1114b331c003bd7b2512928abb03c6d159dc22296663800
+I (61430) espdl_inference: HEX 33e0 77af64a25251576078da2b3b84452ccc7000ef5ea5ad8b77b1749e58e3cf4dcc
+I (61430) espdl_inference: HEX 3400 057e4f5a093b01e55dcd406b88458aa75022efd6b349ac80d1f5ac763ed5ce06
+I (61440) espdl_inference: HEX 3420 c13eb5cf9acc66fe768c9e95cdd67b8ce94903e627a572f516b88ea18e393d05
+I (61450) espdl_inference: HEX 3440 72b46e23aa240c93d057282b7a5703acce39ac61b41e715e8e6180a0a9c6ae1e
+I (61460) espdl_inference: HEX 3460 a27e57570365d805c9e07735c7d7888475e4e0127815c9d023ad6202e4f15c95
+I (61470) espdl_inference: HEX 3480 2dc0eb49c2e49c015c7d2b5c67604855cb1c01deb8d38a84ae23b262aa092400
+I (61480) espdl_inference: HEX 34a0 3bd719c5095c67664a85258800571842fa8a5ca9bb08ec98a8525880a3ae6b89
+I (61490) espdl_inference: HEX 34c0 658ffbcbf9d63ecd3d101da9daa0b12001d4d704507f7851085d9677c4aae589
+I (61500) espdl_inference: HEX 34e0 000ae3fb5752d4ccec49017278c57215623b0240cb31000eb5c8d023af6200cb
+I (61510) espdl_inference: HEX 3500 1c01deb8fa433af380324f02b90e296e075e480327815c7d203b02c1412781eb
+I (61510) espdl_inference: HEX 3520 5c750b528ec4901492702b8fa1211d8121572c78ae3e8b5c675e48504f6ae3a8
+I (61520) espdl_inference: HEX 3540 f403b12c00cb702b8f14d2bb19d8642e4f6ae52b4dc0eac90a327a7ad7330a06
+I (61530) espdl_inference: HEX 3560 6eabf89afb0cab09858fbd39afbd0ce9abd2a108231b0ae3dabef1b495d8cf37
+I (61540) espdl_inference: HEX 3580 552ec15412c780057a5d4c9a4aec679a052cc15412c780057a4d4c9a4aec479a
+I (61550) espdl_inference: HEX 35a0 852c42a8249e0015e8f52da4aec679c052cc15412c7a015e886b36edab11e768
+I (61560) espdl_inference: HEX 35c0 a490aa324f000af42a96d257633cf402c42a8249e82bbfa86eda81e7e01670aa
+I (61570) espdl_inference: HEX 35e0 324f000aef6a5bb6ac0e094166014649f4aeeea5bb2038400b36d0324f415dcd
+I (61580) espdl_inference: HEX 3600 26eda88e1d14bb848d4b3b1c003bd7b257d44a4a2aec678da2b3b84452ccc700
+I (61580) espdl_inference: HEX 3620 0ef5ec944a4a2aec0f1b45677088a5998e001debd928949455d81e368acee111
+I (61590) espdl_inference: HEX 3640 4b331c003bd7b2512928abb03c6d159dc2229666380077af64a25251576078da
+I (61600) espdl_inference: HEX 3660 2b3b84452ccc7000ef5ec944a4a2aec0f1b45677088a5998e001debd92894945
+I (61610) espdl_inference: HEX 3680 5d81e368acee1114b331c003bd7b19c639af99cd68e16b2e68cd5fd40f1a34db
+I (61620) espdl_inference: HEX 36a0 950b21c329fa1af8024774aa5590174f02b2185735866b9e064d609158d80dd3
+I (61630) espdl_inference: HEX 36c0 c75e95ced408e8ce00c935cd5033a4ce064f02b9a35023a6240049ae52a56a33
+I (61640) espdl_inference: HEX 36e0 ab385192781deb94aba77b9275838e6b1c722bf43c6374b24f7b7b0236252ab1
+I (61650) espdl_inference: HEX 3700 e5880073cd7151e56351e82bf34451da6540c938f5ae4aaf720eb890064f02b9
+I (61660) espdl_inference: HEX 3720 2a0475d90a093d077ae3ea4675e485049e82b8fa5b81d8b10ab93c0ef5c6d1be
+I (61660) espdl_inference: HEX 3740 c0762d81cb1c0ef5c753dc0ecb21464f0075ae3f3408ec09032490077ae34d25
+I (61670) espdl_inference: HEX 3760 aec0762485192700571c684afb01d91214124e0571f57603b0276824f415c8d5
+I (61680) espdl_inference: HEX 3780 6e075c480093c015c952123ae240193c015c85203ae2428249c0f5ae3e96e33b
+I (61690) espdl_inference: HEX 37a0 024282588c571f46e075e480093c015c8516b8cec321532dc0ae429a03aec800
+I (61700) espdl_inference: HEX 37c0 963802b91a1203ae240193c62b9218aa433adc81927a0ae56b7a70e67611d512
+I (61710) espdl_inference: HEX 37e0 a064f4ad7f0c5858c0cb2b5ddabc9e9e60afd8a3ece2ae5994aa5dc2aa924f00
+I (61720) espdl_inference: HEX 3800 62bd3ab56d47560798aa96655504b1e001debd2cd43692bb03cd029760aa0927
+I (61730) espdl_inference: HEX 3820 80057a4d4c9a4aec0f360a5c85504b1e0015e8d53276576079c2a972154658f0
+I (61740) espdl_inference: HEX 3840 00af45359b696ac0f3b50588550493d07ad7a0d4b692bb03cf71b98051963c60
+I (61740) espdl_inference: HEX 3860 577f52da5ab038050588551927b577952ddb5633830371daa32c7a577550ddb5
+I (61750) espdl_inference: HEX 3880 6238551b880064f602bb7a96eda81c3aab3b84452ccc7000ef5ecb5f532928ab
+I (61760) espdl_inference: HEX 38a0 b19e368acee1114b331c003bd7b2512928abb03c6d159dc2229666380077af64
+I (61770) espdl_inference: HEX 38c0 a25251576078da2b3b84452ccc7000ef5ec944a4a2aec0f1b45677088a5998e0
+I (61780) espdl_inference: HEX 38e0 01debd928949455d81e368acee1114b331c003bd7b2512928abb03c6d159dc22
+I (61790) espdl_inference: HEX 3900 29666380077af64a25251576078da2b3b84452ccc7000ef5ec94a728c55e4078
+I (61800) espdl_inference: HEX 3920 d0058ed0324f6aeb7c556ba74a8d35b5d5af9ddd7cd15f8f311c88e9546b124b
+I (61810) espdl_inference: HEX 3940 f59a6b111a3db9ac6358dae3364e0735cf902b0b147404e064f4ae66a00e9b81
+I (61820) espdl_inference: HEX 3960 c93802b9735223a83c0c93815c9b542bf403abfbbcb74ef5c9739a237e8075f9
+I (61820) espdl_inference: HEX 3980 c0e7a5736b24bb71b1f1f4afabcd71b39e551c34a9ca2f4e8074721db1e58e00
+I (61830) espdl_inference: HEX 39a0 e79ae2abe3e31b8d9da70b9624003ad7240569624ebc90a32c781deb8fa40762
+I (61840) espdl_inference: HEX 39c0 4850493802b8da4b511d81c282c4e057214d2b88ec0901327815c7d095c0ec09
+I (61850) espdl_inference: HEX 39e0 c292c700571e45095c0ec0e02ee270075ae4295ae075ec76ae49c015c752b0ce
+I (61860) espdl_inference: HEX 3a00 c5b01492700571c2aac23b1e1572c70075ae3c552d447644ed5c93802b8fa633
+I (61870) espdl_inference: HEX 3a20 af271c93803ad7234b711d696c024f005723401d79c05249c572149219d71c0f
+I (61880) espdl_inference: HEX 3a40 998e00ae46981d73101324e077ae4297a0cebcf009278ae428dc0ebf855cb1c0
+I (61890) espdl_inference: HEX 3a60 1d4d7234d203ae240c93c015c98ab4ae33ac6385c938ae6e140cdcb01f535f75
+I (61890) espdl_inference: HEX 3a80 936130b0f7e5357f519d2a82781c935e9cb8c715f6926a2aec6799052ec15012
+I (61900) espdl_inference: HEX 3aa0 c78c0af4da893b6ac0f320a5982a0cb13c015e95532692bb03cd554b1014658f
+I (61910) espdl_inference: HEX 3ac0 1815e915327657633cdd14b1daa324f402bd12a5b495d81e74aa588551963c00
+I (61920) espdl_inference: HEX 3ae0 3bd7a1d449a5ab11e7982c42a8cb1ec2bd02a1bb2bb19e7ea0b1daa32c7d2bbe
+I (61930) espdl_inference: HEX 3b00 a4da4aec4702a0b3614649e95ddd66ddb5607080166c28c93c6057706a5b496a
+I (61940) espdl_inference: HEX 3b20 238600b300a324f4aedcd4b76433894567902229666380077af64afaa949455d
+I (61950) espdl_inference: HEX 3b40 8cf1b45677088a5998e001debd928949455d81e368acee1114b331c003bd7b25
+I (61960) espdl_inference: HEX 3b60 12928abb03c6d159dc2229666380077af64a25251576078da2b3b84452ccc700
+I (61970) espdl_inference: HEX 3b80 0ef5ec944a4a2aec0f1b45677088a5998e001debd928949455d81e368acee111
+I (61970) espdl_inference: HEX 3ba0 4b331c003bd7b2512928abb03c6d159dc2229666380077af64a25251576078da
+I (61980) espdl_inference: HEX 3bc0 2b3b84452ccc7000ef5ebd7262111f3dd157fda38afcdb37a1463539a8c93423
+I (61990) espdl_inference: HEX 3be0 c7fbd536af9f1176b30d66234fb5641acc0d7e8093584715801b848039e95cd1
+I (62000) espdl_inference: HEX 3c00 ac37d8a3a4270327a572d51a81d4938193c0ef5c91a9b5c0eb490bc93c0ae3cd
+I (62010) espdl_inference: HEX 3c20 4ad40ec09c025b803bd7222aad7d093af270b963802b93017d455a423ad24052
+I (62020) espdl_inference: HEX 3c40 49c7bd72946e0758480b92718ae4aa44758c428c92302b8e3596af428ec58ed1
+I (62030) espdl_inference: HEX 3c60 9270057182ad6a23b3ce012c703bd723daaac075ec40193c57254c475a4ed193
+I (62040) espdl_inference: HEX 3c80 c01d6b91a56b9275ac70327815c8d219d73101727803ad72146e33b024004b70
+I (62050) espdl_inference: HEX 3ca0 077ae3684ae33b2276824f02b92abdc475c4e1492700572152075a480092702b
+I (62050) espdl_inference: HEX 3cc0 90ef40cec18e0124e07ad721480eb89c0258e05723401d7138e58e00ae40d0bb
+I (62060) espdl_inference: HEX 3ce0 01d81200c9381eb5c7d0075ec7682c4f02b90aab01d7e70324e00ae56ba211b9
+I (62070) espdl_inference: HEX 3d00 47547001278abbe17b1b327cc9ee6df77f0a798335fb2c79611b815006770aa0
+I (62080) espdl_inference: HEX 3d20 92780077af4eaa6d455d8cf31552ec1501663c002bd30d43765760799805d82a
+I (62090) espdl_inference: HEX 3d40 0249e0015e9350dd95d81e6c819982a8258f0057a354b692bb03ce114b361412
+I (62100) espdl_inference: HEX 3d60 4f402bd12a5bb2bb19e76033305519278c0af42a86edab03cf54162154124f40
+I (62110) espdl_inference: HEX 3d80 2bbfa96edab11c02a96601412c78c0aef6a5bb6ac0e080666014124f402bba35
+I (62120) espdl_inference: HEX 3da0 0ddb56070a0162001927a577150ddb56338600b360724f615dad27a08e2d14c9
+I (62120) espdl_inference: HEX 3dc0 204452cec7000ea6bd92beae525157633c6d159dc2229666380077af64a25251
+I (62130) espdl_inference: HEX 3de0 576078da2b3b84452ccc7000ef5ec944a4a2aec0f1b45677088a5998e001debd
+I (62140) espdl_inference: HEX 3e00 928949455d81e368acee1114b331c003bd7b2512928abb03c6d159dc22296663
+I (62150) espdl_inference: HEX 3e20 80077af64a25251576078da2b3b84452ccc7000ef5ec944a4a2aec0f1b456770
+I (62160) espdl_inference: HEX 3e40 88a5998e001debd928949455d81e368acee1114b331c003bd7b257063beaf287
+I (62170) espdl_inference: HEX 3e60 255924078c9a9356b486dee58437114a9d8a3835f930860f535966b211a9d3af
+I (62180) espdl_inference: HEX 3e80 4ac8a811afc01588d5881b4d80327a5736d5cf6b8ce90e00249e2b99c2fad16b
+I (62190) espdl_inference: HEX 3ea0 88e9c95519278ae5fe5a56b88ea1880324e00ae4b8cd4a433acc85e49e3d6b97
+I (62200) espdl_inference: HEX 3ec0 e2aec23a9381ce702b97a2c23a9240193c015cad4ee33aa2405c9e077ae528b5
+I (62200) espdl_inference: HEX 3ee0 c4754c70327802b8f7ae6b7604760c42ae49c01d6b8b5ab5a8ced090ab927005
+I (62210) espdl_inference: HEX 3f00 71f5680ec1881c9e0572955b92758480324e00eb5c9d1b88eac90064f02b93a9
+I (62220) espdl_inference: HEX 3f20 b0ceb5880b963815c8516b81d793b412781deb8da480ecc950324e0572356075
+I (62230) espdl_inference: HEX 3f40 cc405cb70077ae42a7703ae62146e278ef5c754ee51d8e40049e00ea6b8ea623
+I (62240) espdl_inference: HEX 3f60 b0242824f0057214219d8120292c700571d4ad703b06c0e49c0ae3e9a5703b16
+I (62250) espdl_inference: HEX 3f80 200249c0ae4862b55a8ceb0e00c93802b9950335f4b9461684a5cd564bef03a7
+I (62260) espdl_inference: HEX 3fa0 af49b658d6102320afb57e90da8abb28f37552ec1501666e0015e9b52df2abb0
+I (62270) espdl_inference: HEX 3fc0 3cc954b38550493d00af4a350df2abb03cd429760a809627000af48350da5ab0
+I (62280) espdl_inference: HEX 3fe0 3cdd46f60a80963d00af45352dd95c0f39552cc154162780057a1d4b76d581e7
+I (62280) espdl_inference: HEX 4000 801670aa0927802bd00d66ddb56079f805982a8c93d0577b49bb6ac0e0802cc1
+I (62290) espdl_inference: HEX 4020 54124f00577752ddb56070806e202f2c7b577350ddb503855059b00124f6aedc
+I (62300) espdl_inference: HEX 4040 d4b76dc0e24025c00324d76752da4238b55677088a599b80077af65afac94945
+I (62310) espdl_inference: HEX 4060 5d9478da2b3b84452ccc7000ef5ec944a4a2aec0f1b45677088a5998e001debd
+I (62320) espdl_inference: HEX 4080 928949455d81e368acee1114b331c003bd7b2512928abb03c6d159dc22296663
+I (62330) espdl_inference: HEX 40a0 80077af64a25251576078da2b3b84452ccc7000ef5ec944a4a2aec0f1b456770
+I (62340) espdl_inference: HEX 40c0 88a5998e001debd928949455d81e368acee1114b331c003bd7b2512928abb03c
+I (62350) espdl_inference: HEX 40e0 6d159dc2229666380077af64a25251576078daab3b84405998e001debd335a1a
+I (62360) espdl_inference: HEX 4100 74d018eeee6d90f6df2015f926328469ced195c4cf30e99f4ace35e608d33efc
+I (62360) espdl_inference: HEX 4120 5631a824d9c815886b2036f200e6b9d2067ad48ce88e31926b9e38a5611d09e0
+I (62370) espdl_inference: HEX 4140 73c0ae6ea7703a4240193d2b98e2a7d00e9ce0724e315cc52b5c474f901727a5
+I (62380) espdl_inference: HEX 4160 72f480ea090064f4ae48e6925703ad380a49e00ae5e9d80ea490a327802b8b99
+I (62390) espdl_inference: HEX 4180 8e7a1ae35a94766e40cb31c01deb89156b5d0476c70132dc015c6d5ab88ec890
+I (62400) espdl_inference: HEX 41a0 bc9e315c977ad0475c4803278ae4a84075bb828c9e95c951603ad6200c93802b
+I (62410) espdl_inference: HEX 41c0 91a9b5c0eb5880092718ae42901d8121464f415c80aadc0ebdce0649e0572153
+I (62420) espdl_inference: HEX 41e0 b8ceb98855cb7007ad71f53b81d8138192700571f46e33b02405c93815c7d1b8
+I (62430) espdl_inference: HEX 4200 1d81c019270077ae3a84ae076270b924e00ae3aad2b8cec4e00c9381eb5cb0ad
+I (62430) espdl_inference: HEX 4220 56a33a92401cf4154744b4867b81e7cf0c6bfedb815fafe1952a74fdd7a01a00
+I (62440) espdl_inference: HEX 4240 17708a0927a015e995d6dd95d94799aa9660a80963c002bd2ea64ecaec0f3450
+I (62450) espdl_inference: HEX 4260 5d82a8258f000ef5e9351276d581e6c016601012c4e0015e8e6a5bb6ac93ce00
+I (62460) espdl_inference: HEX 4280 2ec028c93c002bd0ea64ecaec0f3c505980519278c0af40a86edab19e7c0166c
+I (62470) espdl_inference: HEX 42a0 28c93c002bbfa96ecaec670006e2154649e315ddd4b7657623840bb98051927b
+I (62480) espdl_inference: HEX 42c0 0aeeaa64ecaec0e1402cd80324d76f50dd80e1f1bb0aa324f415dad4376dc0e2
+I (62490) espdl_inference: HEX 42e0 9416214724d76552d8338d55692454405998e001debd96beba525157633c6d15
+I (62500) espdl_inference: HEX 4300 9dc2229666380077af64a25251576078da2b3b84452ccc7000ef5ec944a4a2ae
+I (62510) espdl_inference: HEX 4320 c0f1b45677088a5998e001debd928949455d81e368acee1114b331c003bd7b25
+I (62510) espdl_inference: HEX 4340 12928abb03c6d159dc2229666380077af64a25251576078da2b3b84452ccc700
+I (62520) espdl_inference: HEX 4360 0ef5ec944a4a2aec0f1b45677088a5998e001debd928949455d81e368acee111
+I (62530) espdl_inference: HEX 4380 4b331c003bd7b25126a2aec0f1b45677088a5998e001debd8cfbd78f99430956
+I (62540) espdl_inference: HEX 43a0 3c956697cc0f196a5d56ce18273e4dcc32a7fb0e0d7e54d102e78c9ac5ac40da
+I (62550) espdl_inference: HEX 43c0 e31cd615488dde0726b0290cdf38039ae7aa04742785cf6ae72a44746481c9ed
+I (62560) espdl_inference: HEX 43e0 5cd5481d29202e49c62b97a433a9240193c572b51b88ea4900658e00ae493ad6
+I (62570) espdl_inference: HEX 4400 88675a480093c0ae60d72cf99e88674e5b6a127a0ea6b816eb5cd14efa1477ac
+I (62580) espdl_inference: HEX 4420 400589c01d6b88ad15de849dc1215727803bd7155a2d40ed7700093c015c78ad
+I (62590) espdl_inference: HEX 4440 110763901493c015c8d5203aec81c9e00ae468dc0eb8900124f15c8d203aec85
+I (62590) espdl_inference: HEX 4460 525b815c854d868ebc901727815c7d55ae075ec401963802b91a9dc475c4855c
+I (62600) espdl_inference: HEX 4480 93802b8ea4b519d892a0162702b8ea4b519d8b101724e31cd71b45ae076676a8
+I (62610) espdl_inference: HEX 44a0 cb1c01deb8daa480ec5881924e00ef5c90ad50ceb4e14649e0572d5db86a5cf3
+I (62620) espdl_inference: HEX 44c0 b5c0ea78ea6bb5d0edad21b45fb34b1c9ea5581afd75b495d9471880bb055196
+I (62630) espdl_inference: HEX 44e0 3c002bd2a872b2bb19e6aaa5982a02cc4f0057a41a96ecaec479b052e42a8c93
+I (62640) espdl_inference: HEX 4500 c002bd22a64edab03ce029660aa324f403bd7a2d449a4aec0f39552ce028c93d
+I (62650) espdl_inference: HEX 4520 00af41a96edab03cfc02cc154649e80577f50ddb519c0282c42a8249e00aef69
+I (62660) espdl_inference: HEX 4540 3692bb11c080598050493c62bbba96edab038300b3000649ed5dcd449d90ce19
+I (62670) espdl_inference: HEX 4560 5773617927b0aedfb54376dc4710012700649e95d9f7a4ddb5038c5058800727
+I (62670) espdl_inference: HEX 4580 d2bb1359bd00e3d559dd52352cc780077af64afb0949455d8cf1b45677088a59
+I (62680) espdl_inference: HEX 45a0 98e001debd928949455d81e368acee1114b331c003bd7b2512928abb03c6d159
+I (62690) espdl_inference: HEX 45c0 dc2229666380077af64a25251576078da2b3b84452ccc7000ef5ec944a4a2aec
+I (62700) espdl_inference: HEX 45e0 0f1b45677088a5998e001debd928949455d81e368acee1114b331c003bd7b251
+I (62710) espdl_inference: HEX 4600 2928abb03c6d159dc2229666380077af64a25251576078da2b3b84452ccc7000
+I (62720) espdl_inference: HEX 4620 ef5ec944a4a2aec0f1b45691c2229666380077af63a52928abc80f1b552ec150
+I (62730) espdl_inference: HEX 4640 1666e001debd3b57fb049098eeae2d933fdf702bf27cc30b4e94bf7724fe623c
+I (62740) espdl_inference: HEX 4660 bc71d7a5643dE (62740) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (62740) task_wdt:  - IDLE0 (CPU 0)
+E (62740) task_wdt: Tasks currently running:
+E (62740) task_wdt: CPU 0: main
+E (62740) task_wdt: CPU 1: IDLE1
+E (62740) task_wdt: Print CPU 0 (current core) backtrace
+
+
+Backtrace: 0x4209A75A:0x3FC9A270 0x4209AB74:0x3FC9A290 0x4037741D:0x3FC9A2C0 0x4200878A:0x3FCA5000 0x420096D1:0x3FCA5030 0x4200B0C2:0x3FCA5060 0x420BB376:0x3FCA5080 0x4200A9B1:0x3FCA50A0 0x4200B0C2:0x3FCA50C0 0x420B9EF2:0x3FCA50E0 0x420B9449:0x3FCA5100 0x420B949B:0x3FCA5120 0x420B9B4D:0x3FCA5140 0x420C4487:0x3FCA5170 0x420C437E:0x3FCA5190 0x420B9F69:0x3FCA54B0 0x403863B7:0x3FCA54E0 0x4200C045:0x3FCA5540 0x4200C316:0x3FCA55F0 0x4200EB73:0x3FCA5720 0x42119363:0x3FCA5C60 0x403803DD:0x3FCA5C90
+
+78823649c75ac0a4846fe401f3573f5023a0e8327a573b5233a3
+I (62820) espdl_inference: HEX 4680 240ebc015cd5492749c0c92718ae6696e074c78192700572b500754480092718
+I (62820) espdl_inference: HEX 46a0 ae539aced71a3ab38009270077ae4d38aa6e4f6433ac638049e95c536f3d41ae
+I (62830) espdl_inference: HEX 46c0 4b5f403b42c02e58e00ea4d70a7159f2ddd90cee490a0963803bd7078a1733d1
+I (62840) espdl_inference: HEX 46e0 01dd92172cc70075ae1416f4ab5ccc0ef495504e70075ae2327d0d6aae49db93
+I (62850) espdl_inference: HEX 4700 81963802b8dcfb1ad15d88ecc90a327a0ae3e9ee0762480324e075ae3a8dc476
+I (62860) espdl_inference: HEX 4720 0485192700571f46e0760700649c015c75219d8700658e2b90a3719d79c0c963
+I (62870) espdl_inference: HEX 4740 815c6d4a11d91c004b1c015c653b5f603b32405249c015c6d095c0ec890a324f
+I (62880) espdl_inference: HEX 4760 03a9ae3ead219d86400493815c98ab48a3ac2428258f15cfd9c22698299117dd
+I (62890) espdl_inference: HEX 4780 9b15fa5e55430b421eec9303a2552d8450493d00af49af7a4ecaec679b282c42
+I (62900) espdl_inference: HEX 47a0 a8258f402bd26893495d81e6caa5982a8249e0015e8f52dd95d81e700167daa0
+I (62900) espdl_inference: HEX 47c0 92780057a2d4b76d581e74a0b300a09278c0af43a86d2d58cf3b0373850324f0
+I (62910) espdl_inference: HEX 47e0 057a0d4b76d588f3e00b36d50493d315e8149bb6ac0f3f00b10aa324f4c57795
+I (62920) espdl_inference: HEX 4800 0ddb503830092154649e8057746a1bb2bb19c28059805193d8576f50ddb50388
+I (62930) espdl_inference: HEX 4820 0371da0649e95da1a96ecae0716a32e00e4f6aec4d4bd37038d0096c28c93d2b
+I (62940) espdl_inference: HEX 4840 b0a86238f4567902229666380077af65afb1949455d8cf1b45677088a5998e00
+I (62950) espdl_inference: HEX 4860 1debd928949455d81e368acee1114b331c003bd7b2512928abb03c6d159dc222
+I (62960) espdl_inference: HEX 4880 9666380077af64a25251576078da2b3b84452ccc7000ef5ec944a4a2aec0f1b4
+I (62970) espdl_inference: HEX 48a0 5677088a5998e001debd928949455d81e368acee1114b331c003bd7b2512928a
+I (62980) espdl_inference: HEX 48c0 bb03c6d159dc2229666380077af64a25251576078da2b3b84452ccc7000ef5ec
+I (62980) espdl_inference: HEX 48e0 944a4a2aec0f1b45677088a5998e001debd928949455d81e34aad2384452ccc7
+I (62990) espdl_inference: HEX 4900 000ef5ec75e663561e51e5ab24078cd59d774eb4858b5ade5ac8be8b2835f90b
+I (63000) espdl_inference: HEX 4920 449076cf4c561356206f13815cf5211d0e7032dd2b9cef4ac23a3ce064f6ae6e
+I (63010) espdl_inference: HEX 4940 a00e9380339c0ae62a40e9f3b4127a572a6b3b01d51380493802b92a5e833ade
+I (63020) espdl_inference: HEX 4960 00249c0f5ae34826b0e5b81d9390aa492303bd71581eb472df403b3242ae58e0
+I (63030) espdl_inference: HEX 4980 0ae2702b34afa219dbb10a84b1000ef5c2607ad4a8ddd901dd9daabb9d8003ae
+I (63040) espdl_inference: HEX 49a0 6b85da3d45528df4449dd31014b31000ae2368f514f96fa203b8e14162401d6b
+I (63050) espdl_inference: HEX 49c0 85c50b9b640774c428249000ef5c4827d0d6cb503b62405258e315c78ad1211d
+I (63060) espdl_inference: HEX 49e0 8e70a4938ae428b01d812a149380077ae3aa6c07607039620015c6d16b8cecd8
+I (63060) espdl_inference: HEX 4a00 8519270077ae32a52b88ec8e154924015c6555ae33b22401963802b8fc734d46
+I (63070) espdl_inference: HEX 4a20 e3b9d81200249000ef5c95525711d6f0a0924002b94aecc351f6b2e5b8ceaf38
+I (63080) espdl_inference: HEX 4a40 196e2baaf0ed9585ac5882e6095fb94706bf5eba8abb28e5d14b305504b1e805
+I (63090) espdl_inference: HEX 4a60 7a4d0da4aec0f360a59c2af24f402bd2286d2576079baa962154124f000af47a
+I (63100) espdl_inference: HEX 4a80 96ecaec0f3850588550493c002bd12a5bb6ac0f3b552cc140249e82bd08d43d1
+I (63110) espdl_inference: HEX 4aa0 5d81e7aa0b3e14649e82bbea4dd95d81c005dcc154658f1815dfd4376d581c08
+I (63120) espdl_inference: HEX 4ac0 1b8850324f415dd77a96ecaec670a06e2028cb1ed5dc54376d588e194333600c
+I (63130) espdl_inference: HEX 4ae0 935db54b760389c6e381c93d05765dea1bb6a338c519200e735d954b7dc471b8
+I (63130) espdl_inference: HEX 4b00 cb61464d75f50f4039144323848c1673c003bd7b257d94a4a2aec678da2b3b84
+I (63140) espdl_inference: HEX 4b20 452ccc7000ef5ec944a4a2aec0f1b45677088a5998e001debd928949455d81e3
+I (63150) espdl_inference: HEX 4b40 68acee1114b331c003bd7b2512928abb03c6d159dc2229666380077af64a2525
+I (63160) espdl_inference: HEX 4b60 1576078da2b3b84452ccc7000ef5ec944a4a2aec0f1b45677088a5998e001deb
+I (63170) espdl_inference: HEX 4b80 d928949455d81e368acee1114b331c003bd7b2512928abb03c6d159dc2229666
+I (63180) espdl_inference: HEX 4ba0 380077af64a25251576078daab3b84452ccc7000ef5ec74a5251576078daab3b
+I (63190) espdl_inference: HEX 4bc0 aa229666380077af6335326a2aec0f1a55691c2229666380077af58bd6b6d9fe
+I (63200) espdl_inference: HEX 4be0 9324483fdb6c57e779ae0f0b27cd46a47ef423c9ba73dab21d707a83f4af8f11
+I (63210) espdl_inference: HEX 4c00 b471d49ae76a44744785c9ae72908e8f3b464f4ae6ea6c07484e1493c0ae6695
+I (63210) espdl_inference: HEX 4c20 80e989daa49e95ca9a819d51385cb1c0ef5c9d4dae23ac6c0049381eb5c8e2a6
+I (63220) espdl_inference: HEX 4c40 d703aeced04b700571f4ad703b03b4724802b8c6ac92b81d9921412c4002b8bc
+I (63230) espdl_inference: HEX 4c60 0f5a695c47684855c93803a9ae331ef556ec33b42428258e07a9ae368b5c4762
+I (63240) espdl_inference: HEX 4c80 e428c9e00ef5c59c565cb7d06768c42a9663803a9ae108150a37d867744855c9
+I (63250) espdl_inference: HEX 4ca0 3c0ef5c4806b75711dbe768cb1c015c7f35a2d40ec5980e4f0057214ec49d813
+I (63260) espdl_inference: HEX 4cc0 b4127802b8ec0a12b8cec49c02cdc015c75219d8310ab963802b8ea12b8cec09
+I (63270) espdl_inference: HEX 4ce0 c0249c63bd7222a8475cc703e6381eb5c9538a19d6b1c2e4f00560d8db2cf305
+I (63280) espdl_inference: HEX 4d00 69a38c7abb015fa7e59430b429fb92433a0552c4051927b0af491d2bdb6d455d
+I (63290) espdl_inference: HEX 4d20 8cf360a5d82a8249e8057a4526ecaec679baa9670aa0927a015e8f4a4ecaec47
+I (63290) espdl_inference: HEX 4d40 9c80ccc15412c780057a2d26d2d588f390a588551927a015e8752da4aec679e2
+I (63300) espdl_inference: HEX 4d60 a962154124f402bd06a1bb6ac0f3d50598051927a015dfd43765703805059b68
+I (63310) espdl_inference: HEX 4d80 0493d0577b52ddb560704aa49c01927a015dd54b765a81c280490aa0926bb8a9
+I (63320) espdl_inference: HEX 4da0 6edab0387504b00a339aed6a1bb01c50058e00c935d91a87a01c628c9000c93d
+I (63330) espdl_inference: HEX 4dc0 2bb1a96c671c06e2028c935d71a97e6239144677091a9666380077af65afb294
+I (63340) espdl_inference: HEX 4de0 9455d8cf1b45677088a5998e001debd928949455d81e368acee1114b331c003b
+I (63350) espdl_inference: HEX 4e00 d7b2512928abb03c6d159dc2229666380077af64a25251576078da2b3b84452c
+I (63360) espdl_inference: HEX 4e20 cc7000ef5ec944a4a2aec0f1b45677088a5998e001debd928949455d81e368ac
+I (63370) espdl_inference: HEX 4e40 ee1114b331c003bd7b2512928abb03c6d159dc2229666380077af64a25251576
+I (63370) espdl_inference: HEX 4e60 078da2b3b84452ccc7000ef5ec944a4a2aec0f1a55691d5114b337000ef5ec94
+I (63380) espdl_inference: HEX 4e80 a5251576078daab3b84452ccdc003bd7b154c9a8abb03c6d15a47088a5989c00
+I (63390) espdl_inference: HEX 4ea0 3bd7b01ae7ab2825efb03c78027a56ef89ecb4d94996daf6d7ccf4f387f8d7e3
+I (63400) espdl_inference: HEX 4ec0 128f424c4ce17e6e315cfd61603a138ea4e0573b8aab08e889c75e0573b50074
+I (63410) espdl_inference: HEX 4ee0 4481cb1e2b99359eac0e9db03927815ca7353b81d5370324e0572a29dae23aa3
+I (63420) espdl_inference: HEX 4f00 c0c93802b95a5611d51c01924002b93e295ae33ac242e49e057226a52ec075e4
+I (63430) espdl_inference: HEX 4f20 8519278f5ae438a56ec23af6200cb1e2b8fa1203b0276a924f15c8516b81d7e4
+I (63440) espdl_inference: HEX 4f40 01962001d735c6e2a77d00ec98855c9381dcd7127eb592433b562aab924003ad
+I (63440) espdl_inference: HEX 4f60 717c568b5d00ed0e00c93815c7552423b1621549270057214c0ebce15724e057
+I (63450) espdl_inference: HEX 4f80 215486760c428c93815c85219d7920292dc0ae4296ac475cc70b93c01deb90a2
+I (63460) espdl_inference: HEX 4fa0 2aec675ed8192c7815ca57650a7cf2b08eaf81939c0aeb7c3b69656d6c3ecf3c
+I (63470) espdl_inference: HEX 4fc0 32311f36c706bf616d455d94728aa5982a8258f000af49a24d257633cdd54bb8
+I (63480) espdl_inference: HEX 4fe0 5519627802bd1e93692bb03ce154b3ed41924e0015e8b49b495d81e7214bb855
+I (63490) espdl_inference: HEX 5000 1963d00af46352da5ab03ce5559982a8249e0015e8952da4aec0f3b00b385504
+I (63500) espdl_inference: HEX 5020 93d057a0d4b76d581e7c0331daa324f402bbf352ddb703cfd41660aa324f415d
+I (63510) espdl_inference: HEX 5040 ed449db560706a0b1000249ed5dcd4376d40e1554b300bc93d0576f49bb6ac0e
+I (63520) espdl_inference: HEX 5060 2002cc001927b576d50da5b81c40058e00c9ed5d9d43d35038d00b1000c9f4ae
+I (63520) espdl_inference: HEX 5080 bea5b480e3c024e00c93d2baea87a01c92ab484246a59d8e001d4d7b257d9ca4
+I (63530) espdl_inference: HEX 50a0 a2aec678da2b3b84452ccc7000ef5ec944a4a2aec0f1b45677088a5998e001de
+I (63540) espdl_inference: HEX 50c0 bd928949455d81e368acee1114b331c003bd7b2512928abb03c6d159dc222966
+I (63550) espdl_inference: HEX 50e0 6380077af64a25251576078da2b3b84452ccc7000ef5ec944a4a2aec0f1b4567
+I (63560) espdl_inference: HEX 5100 7088a5998e001debd928949455d81e36aacee1114b331c003bd7b250da8abb03
+I (63570) espdl_inference: HEX 5120 c6d559dc2229666380077af63a4e4a2aec0f1b55677091a9666380077af64a25
+I (63580) espdl_inference: HEX 5140 251576078daa9770880b337000ea6bd8aa24d455d81e36aad23aa202ccc7000e
+I (63590) espdl_inference: HEX 5160 a6bd86a24d455d81e3aa85dc2202ccdc003bd7acccd1853e632a8ff68d7c9e3f
+I (63600) espdl_inference: HEX 5180 0b97e23fe5e46fea8479374156a4d02c777cbacd8e3febbad78b4326c0dff798
+I (63600) espdl_inference: HEX 51a0 85f78cadbb6826badb7b7f0cc0bf2ddd8b7d6e16b9b38a3439f9e8493bf624e5
+I (63610) espdl_inference: HEX 51c0 01c72dd2b05b15f37611be480092715cb9ac80e9cfca324f15cb516b88ea785c
+I (63620) espdl_inference: HEX 51e0 92700572d408ea8e0724e00ae52840757c00493f5ae529584756485193c015c9
+I (63630) espdl_inference: HEX 5200 d203ac620724e077ae4a803adc851963c0ae4e8b5c675a70a32c702b92c51603
+I (63640) espdl_inference: HEX 5220 adfba09270077ae42a2d703af6214162700571840aced703b26214649c015c66
+I (63650) espdl_inference: HEX 5240 2a92bec076470abb89e3ad71f5480ec58ed5c93802b8fa00ec0b00a4b703b935
+I (63660) espdl_inference: HEX 5260 c7d097603b06200cb1c015c7d2b5c0ec0e15496381eb5c6d4dafb14762c40196
+I (63670) espdl_inference: HEX 5280 3802b8f55f7add203b0380324e05730b8afb7e1fc3d18af69392b81d4a296c2a
+I (63670) espdl_inference: HEX 52a0 e493c0c57a457d93692bb28f37552ce150124f402bd26893495d81e6e8a5982a
+I (63680) espdl_inference: HEX 52c0 824f602bd1e93696ac0f370a5dc2a8258f0057a3d26d2576079c2ab330550493
+I (63690) espdl_inference: HEX 52e0 c002bd18d4b692bb03ce402cc140cb1e8057a2543696ac479d2aee6014649ed5
+I (63700) espdl_inference: HEX 5300 e8549bb2bb19e7ca0b30550493d0577f52dd95d88f3f552cc028c927a0aefaa5
+I (63710) espdl_inference: HEX 5320 b4b56070217710aa324f415ddd43d356338400b3614649aedea1e9ab03890338
+I (63720) espdl_inference: HEX 5340 00649ed5da54b76dc0e29412d85193dabb2a86ec071b8dcd81c9f4aebea5bb01
+I (63730) espdl_inference: HEX 5360 c7804e00e49ed5d6d4376dc0e4955a46088a599b80077af65afb3949455d8cf1
+I (63740) espdl_inference: HEX 5380 b45677088a5998e001debd928949455d81e368acee1114b331c003bd7b251292
+I (63750) espdl_inference: HEX 53a0 8abb03c6d159dc2229666380077af64a25251576078da2b3b84452ccc7000ef5
+I (63750) espdl_inference: HEX 53c0 ec944a4a2aec0f1b45677088a5998e001debd928949455d81e368acee1114b33
+I (63760) espdl_inference: HEX 53e0 1c003bd7b25126a2aec0f1b446770880b337000ef5ec944a4a2aec0f1b456770
+I (63770) espdl_inference: HEX 5400 88a5998e001debd928949455d81e34aaceea88a5998e001debd92949a8abb03c
+I (63780) espdl_inference: HEX 5420 6d559d82229666e001debd8ea65251576078d2a99195101666380077af61359c
+I (63790) espdl_inference: HEX 5440 9a4aec0f1e552ee1501666380077af5cace4d25760791aab3b85504b1e001deb
+I (63800) espdl_inference: HEX 5460 d5ce2b26d257607942a9760a80966e0015ea66bcec74684e1c955a03cafa5676
+I (63810) espdl_inference: HEX 5480 a1124576eb1cab2283d54e6bf2920d538c64f15cd1ac6dd80e91b80493815cbd
+I (63820) espdl_inference: HEX 54a0 203a9380b93c62b9614127524e0127815cad2b01d51385c938c5729408eab381
+I (63830) espdl_inference: HEX 54c0 92702b94a903ac2405c938c5725425719d693b724f415c95080ebb38524f02b9
+I (63830) espdl_inference: HEX 54e0 414ec0756480327802b9234ad719d71200cb1c015c73566908ebd8855cb70057
+I (63840) espdl_inference: HEX 5500 1d5484760c76e49e057214ad719d7938525b802b8fa56b8cec0e072480057214
+I (63850) espdl_inference: HEX 5520 5ae076048504b1000ae3e9a4075ec70324e0571f4e31b8cec1880092700572e2
+I (63860) espdl_inference: HEX 5540 b6d581d43600ebc0aa3e1db0b7b9bb1f6ab8863407f8e40335fb143929c34d8a
+I (63870) espdl_inference: HEX 5560 3454166088096ec057a456ada4aec0f37505d82a8258f000af49a1b51d581e6a
+I (63880) espdl_inference: HEX 5580 aa5d82a8258f402bd22a5b51d581e70aa588541927a015e8f43692bb03cdd54b
+I (63890) espdl_inference: HEX 55a0 3614649e0015e8c6a5b495d81e72a0b30551963c015e8952dd95d81e74aa5980
+I (63900) espdl_inference: HEX 55c0 51963c002bd0ea5bb2bb03cf402cdb54124f402bbfa86d2d581e7ea0b1daa092
+I (63910) espdl_inference: HEX 55e0 7a577d53276d588e0402cc154124f415ddd437657633841966c28249aee2a5bb
+I (63910) espdl_inference: HEX 5600 6ac470e0162001927a0aedab3968338800b6157a9aecaa5e9b81c7004b600ce7
+I (63920) espdl_inference: HEX 5620 a575f52f4dc0e3f04900753dabada97a01c92ab48e1101666380077af65afb27
+I (63930) espdl_inference: HEX 5640 25157633c6d159dd5114b331c003bd7b2512928abb03c6d159dc222966638007
+I (63940) espdl_inference: HEX 5660 7af64a25251576078da2b3b84452ccc7000ef5ec944a4a2aec0f1b45677088a5
+I (63950) espdl_inference: HEX 5680 998e001debd928949455d81e368acee1114b331c003bd7b2512928abb03c6d15
+I (63960) espdl_inference: HEX 56a0 9dc2229666380077af64a1b51576078da2b3b84452ccc7000ef5ec943928abb0
+I (63970) espdl_inference: HEX 56c0 3c6d159dd5114b331c003bd7b2512928abb03c69559dc2202ccc7000ef5ec94a
+I (63980) espdl_inference: HEX 56e0 5251576078d85691c2229666380077af62a9949455d81e38aacec1114b331c00
+I (63980) espdl_inference: HEX 5700 3bd7b05672928abb03c7915a470aaa4b37000ef5eba6a24d257623c8d14bb844
+I (63990) espdl_inference: HEX 5720 0599b80077af58359b6a2aec67932297708a0b31e001debd50d65276d581e581
+I (64000) espdl_inference: HEX 5740 77300a324f40299aecab2ea53ffbd5f8e34664a385c93c57378ac40e909f9496
+I (64010) espdl_inference: HEX 5760 e0572e6a2d719d41c0192700572b4c4753d0649c0ae6298ac750c76af3d0572c
+I (64020) espdl_inference: HEX 5780 6a40ea738193c62b93a9b5c6758480327802b93a2d703ac2405258f02b92a12b
+I (64030) espdl_inference: HEX 57a0 81d71202e4f02b9515a81d4e70327815cbd6623a92428c93c0ae3ea2c075ec40
+I (64040) espdl_inference: HEX 57c0 1927005721425703ae2700963802b92a7e433ae2404249c0ae42958475e48519
+I (64050) espdl_inference: HEX 57e0 63803a9ae468480ebb202e4f0077ae408a695c675e481927802b935c569bec33
+I (64060) espdl_inference: HEX 5800 ac6e39278ae5d47bd7b996e028d695ead44be680ea380092715e81a6456715aa
+I (64060) espdl_inference: HEX 5820 ad9b46c83bab66bf4e6d257651c0a02ec1541663d315e94693696ac0f350a598
+I (64070) espdl_inference: HEX 5840 2a8258f000af4aa24d2d581e6814b305404b1e0015e9552da4aec0f355566601
+I (64080) espdl_inference: HEX 5860 412c7a015e9349b495d81e6c14b300a09627000af47a4da5ab03ce5416202825
+I (64090) espdl_inference: HEX 5880 8f1815e8b52da5ab03ce5416c2a8cb1e8057a1d4b696ac0f3c51bced504b1e82
+I (64100) espdl_inference: HEX 58a0 bd02a5bb2bb03cfd41660aa324f402bbeef50da5ab038000b30550493c015de9
+I (64110) espdl_inference: HEX 58c0 a9765ab038150598051927b577550ec95c0e1802cc001926bb6a86edb81c4004
+I (64120) espdl_inference: HEX 58e0 b00a0935da543692038c009381927d2bb0ed50ecb719c70049c01926baea9bd8
+I (64130) espdl_inference: HEX 5900 4722885e4558d4b3b1c003bd7b2d7d94a4a2aec678da2b3b84452ccc7000ef5e
+I (64140) espdl_inference: HEX 5920 c944a4a2aec0f1b45677088a5998e001debd928949455d81e368acee1114b331
+I (64140) espdl_inference: HEX 5940 c003bd7b2512928abb03c6d159dc2229666380077af64a25251576078da2b3b8
+I (64150) espdl_inference: HEX 5960 4452ccc7000ef5ec944a4a2aec0f1b45677088a5998e001debd928949455d81e
+I (64160) espdl_inference: HEX 5980 368acee1114b331c003bd7b250e4a2aec0f1b5567915114b337000ef5ec744a4
+I (64170) espdl_inference: HEX 59a0 a2aec0f1b55677088a5998e001debd9294a4a2aec0f1b5567654452ccc7000ef
+I (64180) espdl_inference: HEX 59c0 5ec7532928abb03c6d559dc2229666380077af61a89351576078ea2b3b844059
+I (64190) espdl_inference: HEX 59e0 98e001debd7aa24d455d81e448acf20540598f000ef5eb359c9a4aec0f25552e
+I (64200) espdl_inference: HEX 5a00 c1114b337000af56ac2abb45b03ca9064f1dea86a6fbf51988e7e6afc8a5a999
+I (64210) espdl_inference: HEX 5a20 a278193d2b9b6ae519d2120264f15cc1a903a7240193d2b96a9b5c475271d49c
+I (64210) espdl_inference: HEX 5a40 015ca63dea6c0754480093d3d6b916acd5c0ebb21464f4ae3be6f7a516f603b1
+I (64220) espdl_inference: HEX 5a60 ce0124e05725cd5ea33ade8b963815c893ec685703af6384c938ae4866ab5623
+I (64230) espdl_inference: HEX 5a80 adc80b93c5725cd2b5c475a480093c62b92a00eb49dab96381eb5c8d033ae242
+I (64240) espdl_inference: HEX 5aa0 ae49e0572346e075c4e1492700735c8e79a7a81d76768c93c572393495d81d69
+I (64250) espdl_inference: HEX 5ac0 3819cf15c9f34f5633ad2428c9ae50576e1b0deda56ba408eace02e49c015b9a
+I (64260) espdl_inference: HEX 5ae0 2699a159e3ccd46d2694ff00d365afd794a0a37e833111599c051963c002bd3e
+I (64270) espdl_inference: HEX 5b00 adb495d8cf32505d82a8249e8077af4ba4da4aec0f34405d82a8258f000af4aa
+I (64280) espdl_inference: HEX 5b20 1b51576079a052ec15412c780057a5526d2576079aaa9760aa0963c002bd26a5
+I (64290) espdl_inference: HEX 5b40 b4b56079aaa96215412c7a0af49c526ecaec0f3600b3055192780057a3d4b696
+I (64290) espdl_inference: HEX 5b60 ac0f38552cd851927a01debd10d4b696ac0f3b5059c2a8c93e95e8550ddb5607
+I (64300) espdl_inference: HEX 5b80 9e052ce020c93d00af40a96d2d588f3f00b300a32c7b0aefaa5bb6ac0e040248
+I (64310) espdl_inference: HEX 5ba0 0a324f615ddd43b2d58ce0c02cd80324d77150da5a81c3819381c93dabb5350d
+I (64320) espdl_inference: HEX 5bc0 db5038a507a2f24d76550dd8471a016380324f6aebea18ce41159dc2c6a59d8e
+I (64330) espdl_inference: HEX 5be0 0003ad7b2d7d94a4a2aec678da2b3b84452ccc7000ef5ec944a4a2aec0f1b456
+I (64340) espdl_inference: HEX 5c00 77088a5998e001debd928949455d81e368acee1114b331c003bd7b2512928abb
+I (64350) espdl_inference: HEX 5c20 03c6d159dc2229666380077af64a25251576078da2b3b84452ccc7000ef5ec94
+I (64360) espdl_inference: HEX 5c40 4a4a2aec0f1b45677088a5998e001debd928949455d81e368acee1114b331c00
+I (64370) espdl_inference: HEX 5c60 3bd7b2512928abb03c6d159dc2229666380077af63a1c9455d81e368acf20545
+I (64370) espdl_inference: HEX 5c80 2ccc7000ef5ec94a4d455d81e36aad2384452ccc7000ef5ec54a5251576078e2
+I (64380) espdl_inference: HEX 5ca0 2b3b84452ccc7000ef5ec559c9a8abb03c71159e455452cc4e001debd7ea64d4
+I (64390) espdl_inference: HEX 5cc0 55d81e428a5d82202ccc7000ef5eb46b393495d81e4aaacec1101663c003bd7a
+I (64400) espdl_inference: HEX 5ce0 b571e2e5cb464c967948ac59db7b927a9afc8e0ec49b8718c9e2b9d7c66b0b0c
+I (64410) espdl_inference: HEX 5d00 e889c727a57334ac49d3310065b8ae62811d3f00649e2b983536b8ce9b2072dc
+I (64420) espdl_inference: HEX 5d20 7bd72b59dae0754c405249c015c7363d6b051bec33b1c855cb70077ae30556e0
+I (64430) espdl_inference: HEX 5d40 76670a324e057174b5e833b4620024f00571993e947bc23b32428e4e00ef5c5e
+I (64440) espdl_inference: HEX 5d60 f7fee9a9bcdf419da16da096e95c49793fbad42e6623b62d85e781ea6b8c19ad
+I (64450) espdl_inference: HEX 5d80 12b81d9eedaa4b7005721556be823b0270b93c01d6b90a76b81d8310ab93c015
+I (64450) espdl_inference: HEX 5da0 c853b5c0eb73b572dc0ae4ead2b8ceb090065b8028f0e697a6bfefb50bfb541d
+I (64460) espdl_inference: HEX 5dc0 90caa0ff003afd8e83c3c61fbb6ac50f0a5df6aa924f418eb5e9b5d6da4aec67
+I (64470) espdl_inference: HEX 5de0 99286660aa0b31e001debd42949a4aec0f2f552ec15412c780057a6d26d47560
+I (64480) espdl_inference: HEX 5e00 7992a9665540493c002bd3a86d455d81e62159d82a8249e0015e9949b495d81e
+I (64490) espdl_inference: HEX 5e20 66aacc42a0249e001debd2e93692bb03cd141760aa0963c002bd2a949a4aec47
+I (64500) espdl_inference: HEX 5e40 99aa9660aa0963d00af49a893495d81e6caa5982a8249e0015e8d52da5ab03ce
+I (64510) espdl_inference: HEX 5e60 941660aa3731e0015e866a1b4b56079d8059f00124f402bd06a64edab03cf941
+I (64520) espdl_inference: HEX 5e80 66c28c93d07ad77e6a1b4b560700a0b1c01927b577951276d46704a0b1014124
+I (64520) espdl_inference: HEX 5ea0 f615dcd437603875049014649e95da54bb2dc0e2864b600c935d95437611c6e3
+I (64530) espdl_inference: HEX 5ec0 7300064f6aec3bd4b7619c7a2b48e1114b331c003a9af65afb0949455d8cf1b4
+I (64540) espdl_inference: HEX 5ee0 5677088a5998e001debd928949455d81e368acee1114b331c003bd7b2512928a
+I (64550) espdl_inference: HEX 5f00 bb03c6d159dc2229666380077af64a25251576078da2b3b84452ccc7000ef5ec
+I (64560) espdl_inference: HEX 5f20 944a4a2aec0f1b45677088a5998e001debd928949455d81e368acee1114b331c
+I (64570) espdl_inference: HEX 5f40 003bd7b2512928abb03c69519dc2229666380077af65a25251576078daab48ea
+I (64580) espdl_inference: HEX 5f60 88a5998e001debd9289351576078d22b3b84405998e001debd92949a8abb03c6
+I (64590) espdl_inference: HEX 5f80 d519dc2229666e001debd8e949a8abb03c6d519dc2460b331c003bd7b11a8935
+I (64600) espdl_inference: HEX 5fa0 1576078e2a33baa202cc4e001debd82a24d455d81e411ab3b84452cc780077af
+I (64600) espdl_inference: HEX 5fc0 5b35126a2aec0f2455676088a5989c003bd7ab1af1b399f2e1656133c9fa75e9
+I (64610) espdl_inference: HEX 5fe0 588dd857e5441be480b935ce678e6a56a33a3ce067a015cd5023a53c0249c0ae
+I (64620) espdl_inference: HEX 6000 66811d370a324f15cc5481d4138e4f005727500756480092702b93a56bec0756
+I (64630) espdl_inference: HEX 6020 4800963802b91e3d6a2c075d9da0b13802b8f38f5151cb719d8310172c700773
+I (64640) espdl_inference: HEX 6040 5c5e07ad45afa023b53b429663803d6b856c7a8ac6d7d10cee58855258e00ef5
+I (64650) espdl_inference: HEX 6060 c181ef5ac55c0eef800924003a9ae385742423b2e00258e00ae4c5588eb49c0c
+I (64660) espdl_inference: HEX 6080 9e00ae4e96e0758c700963802b92c53486758c70bc9c01deb9cb6884932a1911
+I (64670) espdl_inference: HEX 60a0 73dd8f15f7b96603014bdea9562dfaa28e97dabd31366c1e5e31db15f64da4ae
+I (64680) espdl_inference: HEX 60c0 ca3cd154b30540493c003bd7a753ba4aec4798a2b3b05504b1e0015ea14a4d47
+I (64680) espdl_inference: HEX 60e0 5607982a9660aa092dc002bd36936a2aec0f31452cc15012c7a015e9f4db5157
+I (64690) espdl_inference: HEX 6100 60797a2b330500963c003bd7a7d26d25760798aa9760aa0963d00ef5e9952da4
+I (64700) espdl_inference: HEX 6120 aec0f32552cc15012c780057a65293495d81e6614b30550493c003bd7a49a86d
+I (64710) espdl_inference: HEX 6140 257623cd954b90aa092780077af47a993495d81e70a0b30550493d00af45352d
+I (64720) espdl_inference: HEX 6160 a4aec679c805982a8249e302bd0eb36eda81e7801276a8dcc7a015dfd4b696ac
+I (64730) espdl_inference: HEX 6180 0e0002c42a8c93d0577b50ddb56070406e6c2f24d77352ddb503850a5982a8c9
+I (64740) espdl_inference: HEX 61a0 35dbd46dab11c4e371000c93dabb3351b6ac6716065801c935d8d4b7611c7223
+I (64750) espdl_inference: HEX 61c0 3baa202ccc7000ef5ecb5f5ee4a2aeca3c6d159dc2229666380077af64a25251
+I (64750) espdl_inference: HEX 61e0 576078da2b3baa229666380077af64a25251576078da2b3b84452ccc7000ef5e
+I (64760) espdl_inference: HEX 6200 c944a4a2aec0f1b45677088a5998e001debd928949455d81e368acee1114b331
+I (64770) espdl_inference: HEX 6220 c003bd7b2512928abb03c6d159dc2229666380077af64a24d455d81e3688d238
+I (64780) espdl_inference: HEX 6240 4405998e001debd9286d455d81e36a8d23aa202ccc7000ef5ec944a4a2aec0f1
+I (64790) espdl_inference: HEX 6260 b55677088a5998e001debd92936a2aec0f1a55691c2229666e001debd92949a8
+I (64800) espdl_inference: HEX 6280 abb03c6d559dc2229666380077af6135326a2aec0f1c452ee1514b331c003bd7
+I (64810) espdl_inference: HEX 62a0 b05436a2aec0f2055677088a599b80077af5c359c9a8abb03c89519d82a02cc4
+I (64820) espdl_inference: HEX 62c0 e001debd60d7cef117fba8a47938e0d623fdeafcd093789c0c9e95cc3572ebd0
+I (64830) espdl_inference: HEX 62e0 674c78c9ce05727f3fa1ab5297603acce064f4ae68367b1ad093a6270bcf15cc
+I (64830) espdl_inference: HEX 6300 9a911d3646dc9e2b96351603a86214124f15ca5080eb3214124f15c9d16b8ceb
+I (64840) espdl_inference: HEX 6320 49c0c9e057254ac23ad240524f02b9038a8b5c675e4ed04b1c01deb8c205616b
+I (64850) espdl_inference: HEX 6340 bd068ec58850598e00ae22ae2ae076d9da0963802b921d2b7423afce012dc0f5
+I (64860) espdl_inference: HEX 6360 ae569a11d5670093d2b94a695c6757f74649e0572a2bd1c1e1635a7672480eab
+I (64870) espdl_inference: HEX 6380 8eadc5767a0d9e976abb6cae2095fb9590135faedd455d9471caaccc1554963c
+I (64880) espdl_inference: HEX 63a0 002bd42a9b5157651e5eaa5d82a824b7000af4fa1b5157623cc02b3b0540493c
+I (64890) espdl_inference: HEX 63c0 002bd4a949a4aec679722b310aa0963c002bd3a86d257623cc154bb05504b1e0
+I (64900) espdl_inference: HEX 63e0 015ea14db5157623cc154b305504b1e0015e9f532692bb19e5caacefb506589c
+I (64910) espdl_inference: HEX 6400 003bd7a7d4b6a3ab03cc429760aa09627000af4ca1b495d81e64aa59c2a8249e
+I (64910) espdl_inference: HEX 6420 0015e9750da5ab03cd02b3b05504b1e0015e926a1b4b56079b00cce154658f00
+I (64920) espdl_inference: HEX 6440 0af46a96edab03ce406660aa324f402bd0eb3765ab19e760166c28c93d057a05
+I (64930) espdl_inference: HEX 6460 4376d4479f805880a0963d0577b52da5a81c128662154124f15dd54b696ac0e1
+I (64940) espdl_inference: HEX 6480 3966014649e2bb7ef59bd3519c42a92c00c926bb6a97e623891cb614649aec6a
+I (64950) espdl_inference: HEX 64a0 1d96e338e0ad24812352ccdc003bd7b2d7d7b6a2aec0f1b45677088a599b8007
+I (64960) espdl_inference: HEX 64c0 7af64a25251576078da2b3baa229666380077af64a25251576078da2b3b84452
+I (64970) espdl_inference: HEX 64e0 ccc7000ef5ec944a4a2aec0f1b45677088a5998e001debd928949455d81e368a
+I (64980) espdl_inference: HEX 6500 d2384452ccc7000ef5ec944a4a2aec0f1b4567754452ccc7000ef5ec944a4a2a
+I (64990) espdl_inference: HEX 6520 ec0f1b45677088a5998e001debd928949455d81e368acee1114b331c003bd7b2
+I (64990) espdl_inference: HEX 6540 512928abb03c6915a47088a5998e001debd9294a4a2aec0f1b4567754452ccc7
+I (65000) espdl_inference: HEX 6560 000ef5ec749b51576078daa33b85405998e001debd8e94a4a2aec0f1b4467708
+I (65010) espdl_inference: HEX 6580 80b331c003bd7b056726a2aec0f204567902a02cedc003bd7ae1ace4d455d81e
+I (65020) espdl_inference: HEX 65a0 44aacec1554b337000ef5eb15e1e7dcbf53926c4cf271c5623d7e5c41bbd0735
+I (65030) espdl_inference: HEX 65c0 cd374ae3dd948e91ce067381deb90a84ae33ae6c004b1000ae379cf1571e611d
+I (65040) espdl_inference: HEX 65e0 974c9cf15cc798ddd4fe55bad493a9ce06e6ed5ccd4dae23a8240193c015c9d4
+I (65050) espdl_inference: HEX 6600 a19d5b606493802b93a3703ad380a4938ae4c55a11d6120727815cb5203aa242
+I (65060) espdl_inference: HEX 6620 a927815c81c573b577619d6b150a598803deb8b007ad6915d8573b3380b92702
+I (65060) espdl_inference: HEX 6640 b93ab19d66400493802b95a3711d513c649c0ae5455c63703abe8a4b1c62ab68
+I (65070) espdl_inference: HEX 6660 9a5dadc4a1ee6fad6241d9a51935fae612386a54ff0074d58a2d80cee150124f
+I (65080) espdl_inference: HEX 6680 000ef5e9d5e93692bb28f32505d82a8258f000af50a1b515760797aa1770aa09
+I (65090) espdl_inference: HEX 66a0 63c002bd429b692bb03cbd14bb6d505989c003bd7a9512692bb19e58aa588540
+I (65100) espdl_inference: HEX 66c0 4b37000af51a1b5157623cb9159982a82c49e00ef5ea34a4d257607972a9760a
+I (65110) espdl_inference: HEX 66e0 80963c003bd7a8d26d257607972ab33aaa0249380057a852934b560797aab3b0
+I (65120) espdl_inference: HEX 6700 540493c002bd36a5b495d81e62aa5d82282589e00ef5e9b52da8abb03ccd4176
+I (65130) espdl_inference: HEX 6720 0aa092780057a4d4c9a5ab03cd402ec154124f0057a3d449a5ab11e708a59c2a
+I (65140) espdl_inference: HEX 6740 8c93c015e8759b696ac679e2a966014649e0015e8352ecb5623cf02ee7c20c93
+I (65140) espdl_inference: HEX 6760 d0577f50da5ab19c0a8dcc154649aeeea5bb2bb0383c6e6014649e95dd543696
+I (65150) espdl_inference: HEX 6780 ac0e171b8803926bb6359bb2dc0e2719601464d76550f4038d44324811016763
+I (65160) espdl_inference: HEX 67a0 8007535ec95f5f2928abb19e368acee1114b331c003bd7b2d0e4a2aec0f1b456
+I (65170) espdl_inference: HEX 67c0 7754452ccc7000ef5ec9436a2aec0f1b4467754452ccc7000ef5ec9449a8abb0
+I (65180) espdl_inference: HEX 67e0 3c6d15a47088a5998e001debd928949455d81e368aceea88a5998e001debd928
+I (65190) espdl_inference: HEX 6800 949455d81e36aacee1114b331c003bd7b2512928abb03c6d159dc22296663800
+I (65200) espdl_inference: HEX 6820 77af64a24d455d81e3688cee1101666380077af63a1c9455d81e368acee1114b
+I (65210) espdl_inference: HEX 6840 331c003bd7b252949455d81e368ad23aa229666380077af63a52928abb03c6d5
+I (65220) espdl_inference: HEX 6860 59dc246a5998e001debd8aa652e5576078e22b3b84452ccc7000ef5ec1512928
+I (65220) espdl_inference: HEX 6880 abb03c8114bb84452cc4e001debd72b393515760791a2b3b04452ccc7000ef5e
+I (65230) espdl_inference: HEX 68a0 b35c98ce5f632e7626792671cd655c2ec72bb81c7a57e3c49b3d393c5731274a
+I (65240) espdl_inference: HEX 68c0 e2b5c68e95c851927815c85676bec33ad6385cb1c015c6d4dafa203b2242825b
+I (65250) espdl_inference: HEX 68e0 a57198ab8a7d04766701727a572b1b38ea0fe55d8b511d6e70093c62b9722b34
+I (65260) espdl_inference: HEX 6900 847524e064f4f5ae5714580ea89dab9278ae5b00d5a423a9e00c93d2b97c7bd2
+I (65270) espdl_inference: HEX 6920 b0cea490064f415c9b5636b81d61215727815c88c56823ac2768c9ae56a06756
+I (65280) espdl_inference: HEX 6940 4e1727a77ae4eaf711d667032dd2b9eb68448e01745ff79b15f7595e07014bdf
+I (65290) espdl_inference: HEX 6960 a9522dfa948e8fe95e92850a7eecae3dabecdbb2bb28f3750599550162780057
+I (65300) espdl_inference: HEX 6980 a755b6a2aec6798aa97902a024b7000af51a6da5ab03cb5559dc228249e001de
+I (65300) espdl_inference: HEX 69a0 bd4a9b6a2aec47972ab3b2aa02cc780077af53a726a2aec6795852ec1541663c
+I (65310) espdl_inference: HEX 69c0 003bd7a954c9a8abb11e5caa5dc2a82ccdc002bd4686d455d81e5aaa5d82a825
+I (65320) espdl_inference: HEX 69e0 89c003bd7a9526d25760796852ec1501663c002bd46936a2aec0f2e456621541
+I (65330) espdl_inference: HEX 6a00 2cdc002bd3aa5b495d81e60aa59c2a02cc780057a754c9a5ab11e62aa5d82a0c
+I (65340) espdl_inference: HEX 6a20 b1e0015e946a24f975633cd154bb6d404b1e0015e93512692bb19e6ea1998050
+I (65350) espdl_inference: HEX 6a40 4b1e302bd12a24d2d588f3b00b30550493c6057a1543b2d58cf3c5058e14649e
+I (65360) espdl_inference: HEX 6a60 80577e6a5b4b56238000b1014649e8057786a1bb6a3382c166014649ed5dd543
+I (65370) espdl_inference: HEX 6a80 76d588e154316c28249e95dbd66f40388c162000493dabb3a96ec071815dd952
+I (65370) espdl_inference: HEX 6aa0 352ccc7000ef5ec95f5d2928abb19e368aceea88a5998e001debd92872515760
+I (65380) espdl_inference: HEX 6ac0 78da233b84452ccc7000ef5ecb44a4a2aec0f1a4567902229666e001debd9689
+I (65390) espdl_inference: HEX 6ae0 49455d81e348ad2384452ccc7000ef5ecb44a4a2aec0f1a45676088a599b8007
+I (65400) espdl_inference: HEX 6b00 7af64a25251576078da2b3b84452ccc7000ef5ecb44a4a2aec0f1a4567754452
+I (65410) espdl_inference: HEX 6b20 ccc7000ef5ecb44a4a2aec0f1b55677088a599b80077af63a1c9455d81e368ac
+I (65420) espdl_inference: HEX 6b40 ee1114b331c003bd7b252949455d81e368acee1514b331c003bd7b1d2949455d
+I (65430) espdl_inference: HEX 6b60 81e36aa5e40a80b331c003bd7b0d44a4a2aec0f1d8d59d82202ccdc003bd7afd
+I (65440) espdl_inference: HEX 6b80 66e5caaec0f205567754452ccdc003bd7ae54c9a8abb03c91159dc2282ccc700
+I (65450) espdl_inference: HEX 6ba0 0ef5eb159ce4a2aec4793632dc557d6bcb3a84c51948dfd41afc6482e1c05e7b
+I (65450) espdl_inference: HEX 6bc0 572f2d706e59d2c840e4e0015c81a8b01d69202e5b815c7d4a57d108ec0e1412
+I (65460) espdl_inference: HEX 6be0 4e00ae3a8b3633b12768cb703bd7186b4a7cfd0476b9c0cf615cd2c871f32d74
+I (65470) espdl_inference: HEX 6c00 6fb01d36ec024f00572c456693649d59202e5b815c8e0d34981d69e0127815cb
+I (65480) espdl_inference: HEX 6c20 734f516a7524e073c015ca500758480093c01deb93a06756d80324f15c9d45ae
+I (65490) espdl_inference: HEX 6c40 07584855c9e05726057a581c346b545194ac33ace8b93dabb0d06d74db48b659
+I (65500) espdl_inference: HEX 6c60 dc432bf72ae0d7eb77495cb391405d82a82cc4f0057a655b6a2aec479a2a9760
+I (65510) espdl_inference: HEX 6c80 aa0963c002bd3aadb495d8cf31452ec15012c7a01debd4a9b6a3ab03cb554bb8
+I (65520) espdl_inference: HEX 6ca0 540598f000ef5ea54db495d88f2d556670aa0963c002bd4ea9cb955d81e58aa5
+I (65530) espdl_inference: HEX 6cc0 dc2a0258f000ef5ea552da4aec0f2c0a5982a02cc4e001debd4a936a2aec0f2d
+I (65530) espdl_inference: HEX 6ce0 556760aa0b16380077af53a4da4aec0f2c542ec15412c780077af51a52692bb0
+I (65540) espdl_inference: HEX 6d00 3cb954b90aa0963d00ef5e9f5326a2aec0f2f556760aa0b31e0015e9b532924a
+I (65550) espdl_inference: HEX 6d20 ec0f32556621501663c002bd2ea1b4b560799aa9660a80963c002bd24d449a4a
+I (65560) espdl_inference: HEX 6d40 ec0f36552cc1402589e00af45350ddb56079d052cc154124f000af42a8934b56
+I (65570) espdl_inference: HEX 6d60 079ea82cc154124f415dfd4b76d581c02aee6014649e82bbc350da5ab038200b
+I (65580) espdl_inference: HEX 6d80 3e00c93d00aee8d4376d40e1402cc001927a576d517b01c4e3242a8c93dabb3a
+I (65590) espdl_inference: HEX 6da0 96eda8ce31559d82229666380077af64afac7251576078ca2bc8ea88a5998e00
+I (65600) espdl_inference: HEX 6dc0 03ad7b353949455d81e368acee1114b331c00075af64a25251576078da2b48e1
+I (65600) espdl_inference: HEX 6de0 114b331c003bd7b2512928abb03c6d159dc2229666380077af64a1c9455d81e3
+I (65610) espdl_inference: HEX 6e00 68ad248a88a5998e001debd968949455d81e34aad23aa229666380077af64a25
+I (65620) espdl_inference: HEX 6e20 251576078daab3b84452ccc7000ef5ec94a5251576078da2b3c81114b337000e
+I (65630) espdl_inference: HEX 6e40 f5ec744a4a2aec0f1b45677088a5998e001debd92a65251576078daab3c81114
+I (65640) espdl_inference: HEX 6e60 b3370001d6bd8a94a4a2aec0f1c456924088a5998e001debd86a65251576078f
+I (65650) espdl_inference: HEX 6e80 2233b05405998e001debd76b372515760791a297755552cc4e001debd64d4397
+I (65660) espdl_inference: HEX 6ea0 2abb03c99559dc2a02cc780077af56a894acaec4cf290096014649ed53f8a561
+I (65670) espdl_inference: HEX 6ec0 fed591e1963756feeb6715f8f488647c6dc938ae5e6e95e6dae51d2c981c93c0
+I (65680) espdl_inference: HEX 6ee0 ae42b3df619d770012c7005719cd24ae07644e1724e00ae36a6d719d9b10a0b1
+I (65680) espdl_inference: HEX 6f00 3802b8aaa8ab81da310172c700572356937b08eb9b804f415ca82c3b1ad96a49
+I (65690) espdl_inference: HEX 6f20 d6eec2e5b8c572a692d447579c2e4f02b95a76b88ea89c2e4f15cb552433a924
+I (65700) espdl_inference: HEX 6f40 05e4f4eb5cb1a9dc11d4938193c015c9d4a5719d61c2ae58f4ac1d2e28e6d460
+I (65710) espdl_inference: HEX 6f60 8e57548d9fe6663818afd6706b0b4e9fee5ab14742a0bb2aa8249e83d6bd1857
+I (65720) espdl_inference: HEX 6f80 a77495d8cf390a5d82a8258f000ef5e9754dd95d88f33556760aa0963d00ef5e
+I (65730) espdl_inference: HEX 6fa0 9d56da4aec6799206760a80963c002bd46a9b5157623cb9559df628258f000ef
+I (65740) espdl_inference: HEX 6fc0 5ea54db515760796aab3b8540598f000ef5ea7436a2aec0f2c0a5d82a82589e0
+I (65750) espdl_inference: HEX 6fe0 0ef5ea549b495d8cf2c556760aa0963c003bd7a6c8fb7f85bf2af3aa622aa5b1
+I (65760) espdl_inference: HEX 7000 279922191c2a8249380057a88af4252515760797286760a8a4b1380057a8d293
+I (65760) espdl_inference: HEX 7020 51d58cf2e019d82a292c780057a7d4c9d95d88f2f552ec15412cdc003bd7a69a
+I (65770) espdl_inference: HEX 7040 96d2d58cf32505d8228249e001debd2ea1bb6ac479a282c42a0258f000ef5e91
+I (65780) espdl_inference: HEX 7060 512696ac679b2a966014658f000af45a86d257623ce954b3617927a015e8550d
+I (65790) espdl_inference: HEX 7080 a4aec679ea82c42a0258f615df9a893b2bb03cfd4166000249e80577950ddb50
+I (65800) espdl_inference: HEX 70a0 38300b300a324f6aee6a1bb6a070d824855193e95db54376dc0e24024e14649a
+I (65810) espdl_inference: HEX 70c0 ecea5bb0ce3554bbaa202ccc7000ef5ec35f572928abb03c663567754452ccdc
+I (65820) espdl_inference: HEX 70e0 00075af66aa949455d81e351ab3b84452ccc70001d6bd9a8949455d81e351879
+I (65830) espdl_inference: HEX 7100 18222966638000eb5ecd43928abb03c6915a4915114b39e001debd969ca4a2ae
+I (65840) espdl_inference: HEX 7120 c0f1b45676088a5998e001debd9294a4a2aec0f1a45677088a5998e001debd92
+I (65840) espdl_inference: HEX 7140 94a4a2aec0f1b55691c2229666380077af64a25251576078d22b4922a2296627
+I (65850) espdl_inference: HEX 7160 000ef5ec94a5251576078daab48e1514b3b7000ef5ec549c9455d81e388a5d82
+I (65860) espdl_inference: HEX 7180 202ccc7000ee6bd8b3532972abb03c7515a47088a599b80077af60a8949455d8
+I (65870) espdl_inference: HEX 71a0 1e411ab3b84452cc780077af5b3512765760792a21770a80b337000ef5eaf52e
+I (65880) espdl_inference: HEX 71c0 4a2aec47942867754452cc780077af54350da4aec0f2b546760aa09627000ef5
+I (65890) espdl_inference: HEX 71e0 d8f8960b3ba87cb92ea08a65e577b8afca6b51b4ad724e414e139e00e6b2a4b0
+I (65900) espdl_inference: HEX 7200 4fb04d7125cdb8d8388fcd52cdf866bc3ea51a8e57927803d6b903595afb08eb
+I (65910) espdl_inference: HEX 7220 09014e4e07ad71942d4a3b4240193c003ad71b492be807639c0258e00f5ae328
+I (65910) espdl_inference: HEX 7240 57d908ed090065b815c7826af703ae6c00493815c8d0aef403afce1727a7ad72
+I (65920) espdl_inference: HEX 7260 5cd52b88eb49c75e07ad727f37bd1ef0ceb73b473d2b92f9bde8d40eb49c649e
+I (65930) espdl_inference: HEX 7280 05727f37bd3d447599c727a0ae5727d29be67b01d6138e4f03d699f0f2057d6a
+I (65940) espdl_inference: HEX 72a0 49988df1a7ca2bf66ba4aec64e8a588551963c002bd13bd6b7b6ac679da02cc1
+I (65950) espdl_inference: HEX 72c0 5412c78c0af4aab6ecaec0f35556760a80963d00af4caa6d257623ccd54b3854
+I (65960) espdl_inference: HEX 72e0 0598f000ef5ea156e5caaec0f2f552ee1501663c002bd429b6a2aec6797a2b3b
+I (65970) espdl_inference: HEX 7300 854058b1c002bd469b6a2aec0f2d552ee15016627000ef5ea46a5b495d88f2e5
+I (65980) espdl_inference: HEX 7320 52ec15412c780077af48916027f7853f1ac79e9475b88f36542cc1541663c003
+I (65990) espdl_inference: HEX 7340 bd7a856add95d94797aa9660a80b31e8057a7d26f955d81e60aa5dc2a8249e00
+I (65990) espdl_inference: HEX 7360 1debd37bd43925ab11e62aa5d82a8249e0015e994a4ecaec0f33552c42a0cb1e
+I (66000) espdl_inference: HEX 7380 001debd26a24ecaec0f35552c42a0258f000ef5e8f50dd95d81e7001621546e6
+I (66010) espdl_inference: HEX 73a0 3c002bd12a1bb2bb03cec2962154658f415e8150dd95d81e7e14b30551927b57
+I (66020) espdl_inference: HEX 73c0 7d50ddb56070017710aa324f1c577752ddb70384504b000649ec2bb8a86ec070
+I (66030) espdl_inference: HEX 73e0 e324800649ed5dad43d35038ac6ee00e4d76350dd80e39559d952352ccdc003b
+I (66040) espdl_inference: HEX 7400 d7af8afab725157633c69119dc246a5998e001debd9e9b928abb03c623569240
+I (66050) espdl_inference: HEX 7420 91ab33370001d6bd9e87251576078ca2b3baa46a59d8e001debd9e9ca4a2aec0
+I (66060) espdl_inference: HEX 7440 f1945791d5514b3b1c0503935ecd43972abb03c6915e490222b33370001d6bd9
+I (66070) espdl_inference: HEX 7460 693928abb03c66356924088a5998e001debd9694a4a2aec0f1b4567654452ccc
+I (66070) espdl_inference: HEX 7480 7000ef5ec74a52e55ccc0f1b456770a8a59d8e001debd8f3532972abb03c7511
+I (66080) espdl_inference: HEX 74a0 a470880966e001debd82894b955d81e3ea8eec1501666380077af5fa894b9756
+I (66090) espdl_inference: HEX 74c0 0790a29760a80b3b7000ef5eb752df2abb03c91159d82a02cc4e001debd62a64
+I (66100) espdl_inference: HEX 74e0 f955d81e50aacec1501663c002bd52a64d257623cad559dd5541663c002bd4aa
+I (66110) espdl_inference: HEX 7500 1cb955d81e5a159d82a02589c002bd38d62ea423d40f310a49c28c9ed5d1fc48
+I (66120) espdl_inference: HEX 7520 902e84aaad9dc464e7ad7e2db8d1cd670b92702b923596fa203ae620724f03ad
+I (66130) espdl_inference: HEX 7540 719516be884766485193c0f5ae329ee33b3c80a493803bd71745ae23b56c0196
+I (66140) espdl_inference: HEX 7560 2001eb5c5552d7403b36214649e0572145afb0ceb890012781eb5c8534ae075e
+I (66150) espdl_inference: HEX 7580 4e0649e057274ed703ae380b9270057214ad7d101d6b1c0249c015c90a76bec2
+I (66150) espdl_inference: HEX 75a0 3ad381924f4ae5295aeec33adc800ee3803bd6ef806148f4132ae0bcafce3b57
+I (66160) espdl_inference: HEX 75c0 ed17b6ac463aa962154658f6af4415ab76576079e282ec028258f61debd1eadb
+I (66170) espdl_inference: HEX 75e0 e5576079baa9660a832c780057a5f354ddb56079a2a9760a80963c002bd3aadc
+I (66180) espdl_inference: HEX 7600 b955d81e62aa5d82a8258f000ef5e9f437657607982a9621101258f0077af4fa
+I (66190) espdl_inference: HEX 7620 6dd95d8cf30552ee150124f000ef5e9f49cb955d88f30552ec15412c7a01debd
+I (66200) espdl_inference: HEX 7640 3a93928abb03cc954bb05504b1e0015e994a4edab03cc941660a80b31e001deb
+I (66210) espdl_inference: HEX 7660 d3694a565760798aa9760aa0963c002bd32949a4aec0f33505982a8249e0015e
+I (66220) espdl_inference: HEX 7680 9553276d581e6803310aa0963d00af48a86edab03cdd41660aa0963c002bd14d
+I (66220) espdl_inference: HEX 76a0 66ddb56079d282cc15412c7802bd0a949db56079e80c582a8249e98aefcd66dd
+I (66230) espdl_inference: HEX 76c0 95d81e7ea0b300a0927a0aef6a64d2d581c1e32c154649ed5dc54376d581c328
+I (66240) espdl_inference: HEX 76e0 2c4051926bb6a96eda81c4e373003926bb4acdbb01c5e096c0e49e82bb1a96ec
+I (66250) espdl_inference: HEX 7700 238e452ec1501666380077af5cafa972e557659e371a348e1114b331c003bd7b
+I (66260) espdl_inference: HEX 7720 35372e557623c6915a490246a59db80077af64a4e5caaec0f1c5569195114b33
+I (66270) espdl_inference: HEX 7740 1c003bd7b2537251576078e22b3baa229666380077af63269b972abb03c7155a
+I (66280) espdl_inference: HEX 7760 47088a5998e0003ad7b1f34a52e5576078ea2b3b85452ccc7000ef5ec3cd4ca5
+I (66290) espdl_inference: HEX 7780 caaec0f1f55691d5114b331c003bd7aff349cb955d81e408a5e454452ccdc003
+I (66300) espdl_inference: HEX 77a0 bd7aef7a1cb955d81e46885dd5501666380077af5ba994b955d81e488aceea8a
+I (66300) espdl_inference: HEX 77c0 a5998e001debd64e6a1cb955d81e4c8acf205452ccdc002bd5a8949455d81e54
+I (66310) espdl_inference: HEX 77e0 033b8445258f000ef5ea7935129595d81e588a5d82a292c780057a8f35329595
+I (66320) espdl_inference: HEX 7800 d88f2f5059c2aa9663c002bd3aa1bb2bb19e62aacce150649e0015e9751276d5
+I (66330) espdl_inference: HEX 7820 88f34552ec15412c780077aa9e277d4fed132ea3f6a1134a4a098103f0afc544
+I (66340) espdl_inference: HEX 7840 59ca85ce46057226b2df403af240196e00ae2e8b0ced18850493c0ae2aa6d7d0
+I (66350) espdl_inference: HEX 7860 476848009270075ae2bbd5eaf403b5276ae58f03ad7174a280ed1880a4b702b9
+I (66360) espdl_inference: HEX 7880 0aab5c0ebb200cf402b8fa495c6760485525ba5721de9a5703b0c80327802b8f
+I (66370) espdl_inference: HEX 78a0 a4937a08ebc90a093c0ae46a95d8cebd880b93c015c953a71e6958475d9c0c9a
+I (66380) espdl_inference: HEX 78c0 ed34d8bc8b18624e5557822bf64bdb563390505880a0927a015e802b5e6b6ac0
+I (66380) espdl_inference: HEX 78e0 f3f50ccc028249e001debd12a9cadab19e76a19d82a8249e0015e8fdaaf9acae
+I (66390) espdl_inference: HEX 7900 c479c229660aa0927a015e955727caaec0f35552ee15412c780077af4ba1bb6a
+I (66400) espdl_inference: HEX 7920 c6799a867701412c780057a6f34dcacaec4799282ec15549627000af4da4e4a2
+I (66410) espdl_inference: HEX 7940 aec0f32019d955412c7a015e9952e56576079a282ec150124f000ef5e95437ca
+I (66420) espdl_inference: HEX 7960 aec0f33505dc2804b1e001debd2cd26edab03cd554b38550493c002bd22a5cad
+I (66430) espdl_inference: HEX 7980 ab03cd829760aa0963c003bd7a41a5276576079b2a9660aa0927a01debd16a1b
+I (66440) espdl_inference: HEX 79a0 b2bb03cec02c42a8cb1e8057a0d43765703cf543310146493c015e8153276d58
+I (66450) espdl_inference: HEX 79c0 1e7e0166014649ec2bbda86ecaec0e0802cc028c93dabb9a86edab0386c6e60a
+I (66450) espdl_inference: HEX 79e0 a324f4aedcd4376d581c4004b614649aecea5bb6a07178dc70a324d76550dd80
+I (66460) espdl_inference: HEX 7a00 e371b9801c9f4aebea5bb01c828677088a5998e001debd5f9afa572e557651e4
+I (66470) espdl_inference: HEX 7a20 31a33b8540599b80a3bd7afd372b6ac0f21456770a8a5989c003bd7af50e5657
+I (66480) espdl_inference: HEX 7a40 623c85159c84452cec7000ef5ebfcd3949257633c81119dc2202ccdc003bd7af
+I (66490) espdl_inference: HEX 7a60 9a1cb955d81e408a5dc2229666380077af60a527caaec0f2045676088a5998e0
+I (66500) espdl_inference: HEX 7a80 01debd779a4e4a2aec479122b3b05452ccdc003bd7ae50e5caaec0f248d59dc2
+I (66510) espdl_inference: HEX 7aa0 a296627000ef5eb752e5caaec0f255567915114b331c003bd7ab9a529595d81e
+I (66520) espdl_inference: HEX 7ac0 50819dd5514b331c002bd5aa5cadab03ca9159dc2a82ccdc003bd7a954b76d58
+I (66530) espdl_inference: HEX 7ae0 1e5a8acce1501663c003bd7a8d4b95b5607972ab3b0540598f403bd7a7d26d25
+I (66530) espdl_inference: HEX 7b00 7623cc5159d8050493c002bd2cf4a86ecaec679aa2b330550493c002bd22a24e
+I (66540) espdl_inference: HEX 7b20 caec479b2e4f18e6ab78ae1b717a65b79e19048dfc0e0e2bf1802c31c2e4f005
+I (66550) espdl_inference: HEX 7b40 7207ad656bbd0675fbb6a962702b8e068b5f603b163b4649c01deb8ca56b88ec
+I (66560) espdl_inference: HEX 7b60 d8e1492702b8ca495f603b2276a924e00ae371ef57619d9138524f02b90a2d7d
+I (66570) espdl_inference: HEX 7b80 05a1d76768c9e00eb5c8516b8cebc9c64b70057234f7d8475c7eee4f18f5ae46
+I (66580) espdl_inference: HEX 7ba0 925760ceb8fca09270057254d6a3d0eb49c0cb703deb93af532684658b8b9741
+I (66590) espdl_inference: HEX 7bc0 1d8202cd80326bb6b7ce6bf50bd95d81c6a82c40504b1e82bbdad2f657607020
+I (66600) espdl_inference: HEX 7be0 1660aa324f1815e85cd5b7657633cf954b36d504b1380057a1d3bd95d81e76a0
+I (66610) espdl_inference: HEX 7c00 b305519627803bd7a4568dd95d88f3850ccc150124f402bd20536f955d81e6ea
+I (66610) espdl_inference: HEX 7c20 0b30550493c003bd7a4d47c2aec679aaa9670a832c780057a5553696ac479a85
+I (66620) espdl_inference: HEX 7c40 67902a8258f402bd269376d581e6caa5dc2a8249e8057a45272e5d581e6eaa59
+I (66630) espdl_inference: HEX 7c60 82a82c4f000af47a52692bb03cdc29660aa0927a015e8d49bb2bb03ce514b305
+I (66640) espdl_inference: HEX 7c80 50493d00af45a4ddb56079c852ee1546493c015e8759b76576079e60b3055049
+I (66650) espdl_inference: HEX 7ca0 3c62bd06a5bb6ac0f3e552c42a8249e80577d52dd95d88e04062c028249ec2bb
+I (66660) espdl_inference: HEX 7cc0 b350dd95d8ce0c02c70a09278aee2a24eda81c3aa9242af24d76b50ddb5038a5
+I (66670) espdl_inference: HEX 7ce0 058e14649ed5d954376dc671a0163b5475aebaa1e80722012d81c9aeb2a5e807
+I (66680) espdl_inference: HEX 7d00 26aacec1101663c003bd7a8f35f48e5657651e4eaacec1114b337000ef5eb5cd
+I (66690) espdl_inference: HEX 7d20 0e5caaec4792a2b3b05405989c003bd7ad7343972abb03c9515ddc2229666380
+I (66690) espdl_inference: HEX 7d40 077af5a1ef44a5657623c9d159dc2202cc780077af59aa72e5d58cf25456760a
+I (66700) espdl_inference: HEX 7d60 80b331c003bd7ad5272e557623c9914bb85452ccdc003bd7ac54ca5657607942
+I (66710) espdl_inference: HEX 7d80 29760aa0b31e001debd5a872495d81e508acee1514b127000ef5eaf49cadab03
+I (66720) espdl_inference: HEX 7da0 ca9159dc2a292c4e001debd4b9a4dd95d81e5a8a5982282598e001debd4a937c
+I (66730) espdl_inference: HEX 7dc0 aaec0f2f452cc1554b31380077af4ea86ecaec0f31552ec11012c780077af4b3
+I (66740) espdl_inference: HEX 7de0 49bb2bb03ccd14b3055058b1c002bd2b9a96f9756079baa9660aa0b31e001deb
+I (66750) espdl_inference: HEX 7e00 d1ea5bb6ac479ba82cc150124f000af45a994b955d81e76aa588550493c002ba
+I (66760) espdl_inference: HEX 7e20 8f104761730f9579710c6d8caef702bf21ad4b965ca9dc672a70158b1c0f7ae4
+I (66760) espdl_inference: HEX 7e40 4d725afa01d7121467a01deb8ca94ae23b33855dcc462b8ca2d7d00ecd880093
+I (66770) espdl_inference: HEX 7e60 c0ae4074ad16a075c4e012dc0ae4695ae33ae3855249c0ae4295ae23af276ae5
+I (66780) espdl_inference: HEX 7e80 b815c8516bec075cc405c93815c852b5c67604e1724e00ae3a9a57d04cec7eea
+I (66790) espdl_inference: HEX 7ea0 924e0571f4d6a23b0c855e7a7ad7206beb387211509d403b2419e1464d765067
+I (66800) espdl_inference: HEX 7ec0 7d7dadedab19c8282cc028c93dabbb15adedab19c2282cc154649ec2bd02adbb
+I (66810) espdl_inference: HEX 7ee0 2bb11e7e14b30550493d00af4214dbb6ac0f3c552ce028249e8057a355b76576
+I (66820) espdl_inference: HEX 7f00 079d052ce154124f402bd1b9a6dd95d81e72a19982a8258f000af47a1cacaec6
+I (66830) espdl_inference: HEX 7f20 79c202c42a8249e8057a3d26edab11e70a0b30550493c002bd1a86f955d88f38
+I (66840) espdl_inference: HEX 7f40 552cc15412c7a015e8d52dd95d8cf390acc42a8258f1815e894376576079d052
+I (66840) espdl_inference: HEX 7f60 cc028c93d00af44a4e56d581e7603310a8092780057a1d4b76d58cf3c452cc15
+I (66850) espdl_inference: HEX 7f80 4124f402bd02a1bb2bb11e7e0166daa0927a015ded4376d581c0a82cd851927a
+I (66860) espdl_inference: HEX 7fa0 0aef29376576070601242a8c935dc9350dd95d81c328dcd80324f4aed6a1bb6e
+I (66870) espdl_inference: HEX 7fc0 071432c405049aecea1bb6e338cc65b00649aec2a1e8238f00b3000649aeb2a5
+I (66880) espdl_inference: HEX 7fe0 bb01c98f99b00735d4d4dec8672a14b90a80963c002bd3abe85bb2bb19e56aa5
+I (66890) espdl_inference: HEX 8000 d82202ccdc002bd579a1bb2bb03cad54b38440598f000ef5eab439595d88f294
+I (66900) espdl_inference: HEX 8020 52ee15412c780077af56a6dd95d8cf2b452ec1501666e0015eab439595d88f2a
+I (66910) espdl_inference: HEX 8040 5567655505998e001debd50e686ecaec0f2c552ec1501666e001debd4aa5be55
+I (66920) espdl_inference: HEX 8060 7633cb154bb05504b1e001debd4a9b7657623cb914b3aaa02cc4e0015ea552e5
+I (66920) espdl_inference: HEX 8080 65760797282ec15412cdc002bd3e937657607982a9770aa0963c002bd373ed49
+I (66930) espdl_inference: HEX 80a0 bb2bb03cc9159982a02cc780057a654b76d581e6aa0bb85504b1e0015e934376
+I (66940) espdl_inference: HEX 80c0 d581e6c14b38540598f000af47a893b2bb03ce4297601412c780057a1d4b95b5
+I (66950) espdl_inference: HEX 80e0 623ced54b30551963d00af42a96ecaec0f3e5059b0a324f402bbe278e7a578f8
+I (66960) espdl_inference: HEX 8100 e8e12b2e4a935f781e7e4e0649c0159f7fa3db2736ba959bfb19d6bf39951b68
+I (66970) espdl_inference: HEX 8120 234090325b803bd723b463a8ac12bec075cdf2a92c4015c6d25e4523b2270324
+I (66980) espdl_inference: HEX 8140 e00ae3e9a5711d79c0524f18ef5c852b36075ec768c9e00ae3e84afb01d7e401
+I (66990) espdl_inference: HEX 8160 96e00ae4695ae075e481c9e00ae3a8b01d8938525b8c77ae3a849b19d91e1492
+I (66990) espdl_inference: HEX 8180 4002b8e154b526c7604ede4e315c79eb5fa1e5b08d2c246c0768a33c0ea6bac8
+I (67000) espdl_inference: HEX 81a0 f3bfa57b97b6ac6728a0b10a0124f4aee45697b6ac0e1d4333050324f6aef6ae
+I (67010) espdl_inference: HEX 81c0 fcbab03820a5982a8cb13c015e802a9bb6ac0e000cb6d41b98f000af41156dd9
+I (67020) espdl_inference: HEX 81e0 5d81e7ca0b30550493c002bd069decaec0f3d405982a8249ec2bd12872b2bb03
+I (67030) espdl_inference: HEX 8200 cec02cc154124f000af44a4da5ab03ced41660aa0963c015e8749bb2bb03cec2
+I (67040) espdl_inference: HEX 8220 9660aa32c7a015e8749bb6ac479e00cc42a8258f000af41e69376576079f282c
+I (67050) espdl_inference: HEX 8240 4281927a015e8349cadab19e7aaa59b0a0927802bd02a5bb2bb03cfc29660aa0
+I (67060) espdl_inference: HEX 8260 9278aefaa5bb6a0704012e028c93c6057766a5bb6a0706016601464d77352dd9
+I (67070) espdl_inference: HEX 8280 5c0e1402cd851927b0aedab36edab038900b360724f4aecea1cac86718016385
+I (67070) espdl_inference: HEX 82a0 1927d2bb1a893b08e3864b00a0926bada9930392192c00193dabaaa97a01ca01
+I (67080) espdl_inference: HEX 82c0 93c724d75351b08e5941660a8a4b1e0015e959afa072b6acd0f2f556760a80b3
+I (67090) espdl_inference: HEX 82e0 1e0015ea3439595d927972a976088a5989c002bd4a86edab03cbd01721514963
+I (67100) espdl_inference: HEX 8300 c003bd7a8734dbb6ac0f2f0a5982a02cc780077af50e69b9595d81e5eaacec15
+I (67110) espdl_inference: HEX 8320 54963c003bd7a85272b2bb03cc1559dc2a8258f000ef5e9d49cacaec0f3150ce
+I (67120) espdl_inference: HEX 8340 c15412c780057a750e565760799056770a80b13c002bd339a4ddb5607992ab3b
+I (67130) espdl_inference: HEX 8360 05504b1e0015e9949bb2bb03cd514b305504b1e8057a4d26ecaec0f360a5d82a
+I (67140) espdl_inference: HEX 8380 8258f000af47a4dd95d88f39552cc154649e8057a2d4b76d40f3a552cc15412c
+I (67150) espdl_inference: HEX 83a0 7a015e8752ddb519e7614b30550493d857a1526edab03cf954bb05032c4f0057
+I (67150) espdl_inference: HEX 83c0 7e6a5bb2bb11c0aa963851927a015de54b76d581c18059b681927a5772715cb3
+I (67160) espdl_inference: HEX 83e0 9d0fb4d08e13200393c56d5dc7e1ebb1f35d58fe132d7c857cab052fe1d65f7a
+I (67170) espdl_inference: HEX 8400 03158ed5cf403ad605ce9de4e765d5a4bfee4cb5f33c9ad866fe70849381ef5c
+I (67180) espdl_inference: HEX 8420 79159dbb01d7b1c024f415c7d1bec076190064f00572029dae23af276f27a0ae
+I (67190) espdl_inference: HEX 8440 42925719d792002c4e0571f4b7d101d8121465b8f535c70a695c0ec5b8049381
+I (67200) espdl_inference: HEX 8460 5c7d34bb01d8642a927a0ae674b8d66d4a0473852e335fa8ec0752065801926b
+I (67210) espdl_inference: HEX 8480 ab1d6bb2f6576072c83270a324f4c576e2b5bdb560712a0b36d51926bba1577b
+I (67220) espdl_inference: HEX 84a0 6ac470a0166014649ec2bbdaa6edab03820accc154649e00aefeadbb2b8ce010
+I (67230) espdl_inference: HEX 84c0 1660aa324fa57a0517b2bb11e7eaa598040493d857a150ddb5633cf705982a8c
+I (67230) espdl_inference: HEX 84e0 93d00af41a4ddb56079e805982a8249e8057a0d26edab03cf806660aa0927b0a
+I (67240) espdl_inference: HEX 8500 f40a4ddb56079faa9660a0649e82bbea1bb2bb038100b36d50493d315dfd4b76
+I (67250) espdl_inference: HEX 8520 d581e7e8a588500927a0aef6937657607040162028c93c60577752dd95c0e0c0
+I (67260) espdl_inference: HEX 8540 66215412c7a577552ddb56338650ccc0004935dbd449db511c38058e14649ed5
+I (67270) espdl_inference: HEX 8560 da54b764238b009202f24f6aec6a1e851c70196c0e49ed5d71a86c0e440cb00b
+I (67280) espdl_inference: HEX 8580 c9aeb2a181c9004b60726baaa96ec2396c13c0eb5d354b7619cc282cc154658f
+I (67290) espdl_inference: HEX 85a0 402bd1abdd72b6a33ccd01770aaa4b1380077af4dc9a1bb6ac4799805dc2a02c
+I (67300) espdl_inference: HEX 85c0 c780057a6536ecaec0f33552ee15012c4e001debd379a77b6ac0f330acec1541
+I (67300) espdl_inference: HEX 85e0 2c4e001debd33bd272b2bb19e64aa5d82a8249e0015e9b437657623cd114b36d
+I (67310) espdl_inference: HEX 8600 51966e0015e954376d581e68aa5982a82c4f000af4ca1cadab03cd154b305504
+I (67320) espdl_inference: HEX 8620 93c002bd2bbd294adab03cd941660aa0927a015e9149bb6ac479baa9660a8092
+I (67330) espdl_inference: HEX 8640 7a015e8f9a4dd95d8cf3900b10aa0963d00af45a4dd95d88f3b55662154658f4
+I (67340) espdl_inference: HEX 8660 02bd0a937657633cf554b10abcb1e0015e83cd4b76d588f3e505c8500963d00a
+I (67350) espdl_inference: HEX 8680 efea5bb6ac0e0002cc154649e80577b49bb6ac0e0c02cc000493d00aeee9376d
+I (67360) espdl_inference: HEX 86a0 581c2282cc001963c6057726a6f6d59270c32cc154124fa576e7ad4b696ac671
+I (67370) espdl_inference: HEX 86c0 0b92401d6bb26641f79947e35e7d59e0e5a4e5119c59c05258e00ef56af34ed0
+I (67380) espdl_inference: HEX 86e0 27c95bdb58cfaaccb5f1b5b2ca4bf855a2fe622b310aa493c7ad72734063620b
+I (67380) espdl_inference: HEX 8700 c647aab835e1a5703ab2401bba015c6d0aef603b16200cb1c0ae3e840761c229
+I (67390) espdl_inference: HEX 8720 6278ae3aa7728ec1980193c63ad71d4d2623b2ced04b74ae3e9eaf403b024005
+I (67400) espdl_inference: HEX 8740 89c0ae7b47473771f940b386e82bf526fa81d2819385ea6ba7ae94ecaec0e654
+I (67410) espdl_inference: HEX 8760 127681926bb415ab76d40e3002cc154649aedc568ddb56071001660a0124f4ae
+I (67420) espdl_inference: HEX 8780 e8536edab11c228248550493dabbd156dd95d8ce0d4172028249ed5df1a2f6d5
+I (67430) espdl_inference: HEX 87a0 81c0805982a0258f615dfd36ecaec0e0154b3000658f415e8149cadb88f3e00b
+I (67440) espdl_inference: HEX 87c0 300a32c7a015dfd26ecaec67000163851963d0577d49bb6ac4700a0b300a324f
+I (67450) espdl_inference: HEX 87e0 6aef8d17b6ac670401638032c7a015de526ecaec0e09412d850493d00aeeea5b
+I (67460) espdl_inference: HEX 8800 b6a070801620004b1ed5dd1a96edab038455dc76a8c93d2bb8a96edb88e1d549
+I (67460) espdl_inference: HEX 8820 6c2f24f4aed6a5bb6ac671432c76a8c93e95d91eb59bd101c6805880393e95d7
+I (67470) espdl_inference: HEX 8840 d4bd00e3f04f00649aebaa1e80724a324051c9aeaa95d01ca81b9b03ad74e6a1
+I (67480) espdl_inference: HEX 8860 bb01cbf2c700735d2d4b19cc805d82a8249e0015e875eddedab19e6e8a5d82a8
+I (67490) espdl_inference: HEX 8880 249e0015e9429b76d588f35552cdb5412c780057a550dd95d81e6a819982a825
+I (67500) espdl_inference: HEX 88a0 8f402bd2e9b76576079b282ee154649e001debd239a1bb2bb03cdc02c42a8258
+I (67510) espdl_inference: HEX 88c0 f000af49a1bb6ac0f3750ccc15412c780057a4526ecaec0f37552cc15412c780
+I (67520) espdl_inference: HEX 88e0 077af47a1bb6ac0f38552cc150658f402bd1e86ecaec0f39552e42a8258f000a
+I (67530) espdl_inference: HEX 8900 f45a96ecaec0f3a452cc1541249e00af44a1bb6ac0f3b0a5982a8249e8057a1d
+I (67530) espdl_inference: HEX 8920 4b76d581e7a016215412c780057a050ddb560700016c2a8249e80577d52dd95c
+I (67540) espdl_inference: HEX 8940 4700aa598051927b0aef79a96ecaec0e0d4166014649e82bbba4ddb56070aa0b
+I (67550) espdl_inference: HEX 8960 300a324f415dcd26edab038650598051927b0aee29376d588e1d46e6000c93d0
+I (67560) espdl_inference: HEX 8980 576f52ddb5633885049014649e95dad26edab11c560b3600c935d9543696e071
+I (67570) espdl_inference: HEX 89a0 a39e075aea279ad02fefa6840ff6985789569e5f5b4e65f7a039638085890315
+I (67580) espdl_inference: HEX 89c0 5aeb45d24e7ecfaa40bfef4ea6be4aa60397e19a97cd0167705525b803bd71ee
+I (67590) espdl_inference: HEX 89e0 9b3a91f81cd79bcb703af6214162702b8cc51be80764480b96e00ef5c6d095c6
+I (67600) espdl_inference: HEX 8a00 7664855c9e0571b4257649d913b5727803ad65f87e0597508724000e7eb5fa95
+I (67610) espdl_inference: HEX 8a20 fa81aea09c01d6ba6add3b2d468e694167c01935d90ad9bb6ac671c065805e49
+I (67610) espdl_inference: HEX 8a40 ed5da8ad2f6576071406e2140c93d057714dbb6ac0e1c0dcc028c93d057742b4
+I (67620) espdl_inference: HEX 8a60 6d2d581c28059c050493d00aef295ecaec67060166000c93c6057794dbb6ac47
+I (67630) espdl_inference: HEX 8a80 06a093b54124f4aef6a64d2d40e042966014124f402bbd069b76d588e0954b36
+I (67640) espdl_inference: HEX 8aa0 14649f4aeeea5bb6ac0e0c02c4051927d2bbca1bb6a07080162154649f4aeea9
+I (67650) espdl_inference: HEX 8ac0 376d58ce1002cd81c93dabbaa96edab03850371014649ec2bb7a4ddb50388505
+I (67660) espdl_inference: HEX 8ae0 9801c93d0576d52ddb50389192d851927d2bb2acdbb0ce30296c01c935d8d4bd
+I (67670) espdl_inference: HEX 8b00 3724e3864f0a39aebaa6f6dc672232dc01926baca86ec0726392001cd75150c0
+I (67680) espdl_inference: HEX 8b20 e58649f9464d74f49bb01cc8cb1c574750c673606e70a8324f1815dfd7b4dd95
+I (67690) espdl_inference: HEX 8b40 d81e74a0b38550493c002bd168db503ced54b10abc93c002bd169b76d581e748
+I (67690) espdl_inference: HEX 8b60 0b90aa0963c002bd1b9a6ddb56079caab33ed4c927a62bd18d0ddb56079d282c
+I (67700) espdl_inference: HEX 8b80 c15412c780077af46a1bb6ac0f3a50ccc028249380057a29a4dd95d81e74a0b1
+I (67710) espdl_inference: HEX 8ba0 daa32c780077af44a77b6ac0f3c40ccc154124f402bd129376d581e76a0bb855
+I (67720) espdl_inference: HEX 8bc0 0493c6057a1526edab11e7c01760aa324f4c57a0d0ddb519e7caa5982a8c93d0
+I (67730) espdl_inference: HEX 8be0 0ef5dfd4b76d581c000cc70a324f402bbea4ddb560704a0b10aa0927b0aef293
+I (67740) espdl_E (67740) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (67740) task_wdt:  - IDLE0 (CPU 0)
+E (67740) task_wdt: Tasks currently running:
+E (67740) task_wdt: CPU 0: main
+E (67740) task_wdt: CPU 1: IDLE1
+E (67740) task_wdt: Print CPU 0 (current core) backtrace
+
+
+Backtrace: 0x4209A75A:0x3FC9A270 0x4209AB74:0x3FC9A290 0x4037741D:0x3FC9A2C0 0x4200878A:0x3FCA5000 0x420096D1:0x3FCA5030 0x4200B0C2:0x3FCA5060 0x420BB376:0x3FCA5080 0x4200A9B1:0x3FCA50A0 0x4200B0C2:0x3FCA50C0 0x420B9EF2:0x3FCA50E0 0x420B9449:0x3FCA5100 0x420B949B:0x3FCA5120 0x420B9B4D:0x3FCA5140 0x420C4487:0x3FCA5170 0x420C437E:0x3FCA5190 0x420B9F69:0x3FCA54B0 0x403863B7:0x3FCA54E0 0x4200C045:0x3FCA5540 0x4200C316:0x3FCA55F0 0x4200EB73:0x3FCA5720 0x42119363:0x3FCA5C60 0x403803DD:0x3FCA5C90
+
+inference: HEX 8c00 d35623830a59b6af24f415dd526ec80e1541660a0649e82bbaa4ddb56070a016
+I (67820) espdl_inference: HEX 8c20 6014124fa577349bb2b88e1c02df281927b576d537b6ac0e2402c76a8c93d2bb
+I (67830) espdl_inference: HEX 8c40 5a4dd80e29412c00e4fa576552ddb711c681b8e0724f4aec6937619c781b9805
+I (67840) espdl_inference: HEX 8c60 ebe95d7d26ec071e012d80339e95d75437142391033c77ae8a696cc7fae9e11f
+I (67850) espdl_inference: HEX 8c80 ef38af12ad1cb6b69cd1fbd0ce74e00c9e2a95de8ba59e6df54b60dfed4c0ff5
+I (67850) espdl_inference: HEX 8ca0 af91ab83e5d1493197090172c4003bd71ac31c679ae34afa203b16c00493802b
+I (67860) espdl_inference: HEX 8cc0 8edbef5db84c32a92dc4765f281927815a9a3dbdb430e2de48e43dca9cd7e86c
+I (67870) espdl_inference: HEX 8ce0 0ce0327a735d1d690d16a073880b3607e15d80ae9db519c88049014649aecaae
+I (67880) espdl_inference: HEX 8d00 f6576238c0096c0c927a576d4ef6dc6712b9242a8249e95dcd69b6ac0e1402c4
+I (67890) espdl_inference: HEX 8d20 2a8c93d00aef686edab038300b10a0649e95dd8a6ddb56238450598050493dab
+I (67900) espdl_inference: HEX 8d40 bca1e8aec670414b300bc93dabbca96ecaec47040166c28c93d8577749bb2bb1
+I (67910) espdl_inference: HEX 8d60 9c28058800649aed5492c78a4ddb56238950598051927b57734376d4670ca0b3
+I (67920) espdl_inference: HEX 8d80 600c93d0577352ddb56238600b1da0649e95db1a96edab19c46d270abce6bb5a
+I (67930) espdl_inference: HEX 8da0 96edb81c50049017926bb3a96ec80e33049c2f24d75f517b01c8282780324d75
+I (67930) espdl_inference: HEX 8dc0 b52c4724012df2f39ed5d5d4b28e53a9c01935d3d43d0472ebc9000ae96a4673
+I (67940) espdl_inference: HEX 8de0 4012702ba3a960738a0b10a0649e00aef457b0ddb503cf141660aaa493d00af4
+I (67950) espdl_inference: HEX 8e00 21d69b76d581e7c14bb0550493d00af44a6ddb56079e22962150649e8077af44
+I (67960) espdl_inference: HEX 8e20 a1bb6ac479d282cc15412c78c0af45a1bb2b8cf3b50598050493c002bd129b95
+I (67970) espdl_inference: HEX 8e40 95d81e7801660aa0963d00af43a1bb2bb03cf42966014658f415e8349b495d88
+I (67980) espdl_inference: HEX 8e60 f3e405df6a8c93c0c57a0d26edab19e7ca0b3614124f1815e8349bb6ac0f3f00
+I (67990) espdl_inference: HEX 8e80 b10aa324f000aefe8bdb56238050ccdb54649e95df50ddb560702a0b300a0927
+I (68000) espdl_inference: HEX 8ea0 8c0aef6a5bb6e0706a0b300a32c7b577749bb6ac0e142962028c93d8577268bd
+I (68000) espdl_inference: HEX 8ec0 b56238500b380bc935dc9a96edab03875059b0a324d76d49bb6ac0e254124003
+I (68010) espdl_inference: HEX 8ee0 26bb5a96eda81c50196c2f24f615da526edb88e2d465b0bc935d9526ec071a01
+I (68020) espdl_inference: HEX 8f00 270a093e95d852db5038f0371c01926bb1a4dd8671e06e381c935d6d26ec2392
+I (68030) espdl_inference: HEX 8f20 0373600e4d75753b0ce4d464e057546b3934b711cad6c5cb696cbfbe9ad47d5d
+I (68040) espdl_inference: HEX 8f40 6bc3fab65b27a38fde80c73c292480055c86df44571e5cd69bbfeba2d7ad1f67
+I (68050) espdl_inference: HEX 8f60 d00a617f135d3568339aebc01cd7495a474dc11ce264b00a335d80e95d37b6e0
+I (68060) espdl_inference: HEX 8f80 7200163803935d955dedab038d00b1014658f6aed055376d58ce2c0dcc028c93
+I (68070) espdl_inference: HEX 8fa0 5db8abbd95d81c463710aa324f4aeee9b692bb038451b8800649ed5dcd0ddb56
+I (68080) espdl_inference: HEX 8fc0 238555dcc154649e98aef286edab19c22825b0a0927a0aeeaa5bb2bb03851966
+I (68080) espdl_inference: HEX 8fe0 c01927a0aee6949d95c470aa0b1c28e4d7650f7349bb6ac0e354163b54124f4a
+I (68090) espdl_inference: HEX 9000 ee0d0dd96a338500b3800124d77352ddb703870093851927a576b49b4b7038a0
+I (68100) espdl_inference: HEX 9020 0b1000c935da54b6ba81c5804900724f4aec4d4b76dc471a016380324d75e6a1
+I (68110) espdl_inference: HEX 9040 e833905c9380324d7586a5e9a88e4f19600726baaa96ca394032c00e49aea6a4
+I (68120) espdl_inference: HEX 9060 472fd5b0075ae96a181cc8c938c735d25481ce2fccc028249aeeabd76edab28f
+I (68130) espdl_inference: HEX 9080 3d51bd82a8c93c015e894ef65762679e2a9670aa0927a015e854af6dc0f3e037
+I (68140) espdl_inference: HEX 90a0 3008092780057a153bdb703cf54162154649e8057a150ddb56079f01b9805049
+I (68150) espdl_inference: HEX 90c0 3d00af41a6ddb56079f282cd850589e302bd0a949d95d81e7ca199c285249e95
+I (68160) espdl_inference: HEX 90e0 e834376576079faa966014658f615dfd0dd95d81c0282cc154124f000aefe86e
+I (68160) espdl_inference: HEX 9100 da81c0282c4281963d00aefe9376d588e0946e60aa0963e95de526eda88e0d41
+I (68170) espdl_inference: HEX 9120 62154649e95dd54b76d4670ca371000249ed5dc50da5a81c38059b0a324f415d
+I (68180) espdl_inference: HEX 9140 c52bd96a2386037300a32c7b577149bb6ac67100162028c9f415dad26edb88e2
+I (68190) espdl_inference: HEX 9160 802c76a8249aecea5e9b81c6004b600249aeca96da81c6819600024d7634376d
+I (68200) espdl_inference: HEX 9180 c471ca0b10075aec28d16e071e01270064d76152ddb519c7e0b1c01cd75b52fb
+I (68210) espdl_inference: HEX 91a0 88e480cf0064d7575370394032703926baba4f40395039c0e6ba8a4c0e5c025b
+I (68220) espdl_inference: HEX 91c0 15d352760399c64e3a9ae96a58ce680c9c77ae92ae3a6a0736a097017935d857
+I (68230) espdl_inference: HEX 91e0 4dedb8ce4946e3803e95d8d697496a071aa32400324f6aed053bd8471606ee00
+I (68230) espdl_inference: HEX 9200 c93d0576f577b6ac6710a3710a0124f415dd536d2576070a0163851c9aee4629
+I (68240) espdl_inference: HEX 9220 b76570386c162028249ec2bbbed49bb6ac11c18059b6a8249e00aeee9376d581
+I (68250) espdl_inference: HEX 9240 c200588551926bb9ac6b3b224e140c9c0e4d76b17095a376d58ce2b1b9805192
+I (68260) espdl_inference: HEX 9260 7b577349b4b5038550598281926bb7a9db563388504b00a324fa576d49b40712
+I (68270) espdl_inference: HEX 9280 a32d851926bb41d6936ba81c58049da0124d76550dd80e340cb000649aebea5e
+I (68280) espdl_inference: HEX 92a0 8b50390192d851926baba87a20393e5b81d4d757da93b01ca2825b03935d4543
+I (68290) espdl_inference: HEX 92c0 0398c6481deba5fad437619cc7538ae92811cda8dcc028c93d857775eaedab19
+I (68300) espdl_inference: HEX 92e0 e7ea8588551963d857a1628f36079f2a16215792780057a0d37a6e079fa29670
+I (68310) espdl_inference: HEX 9300 abc93d00af41a1e8173cf821760abcb1e8057a0e29bd3503cfd54b3055e49e00
+I (68310) espdl_inference: HEX 9320 15e8143d35623cfc29660aa324f6af41a1e9b8cf3e552c42af24f1815e8143d3
+I (68320) espdl_inference: HEX 9340 503805566385e49e80577f8a1e8aec4700aa5982af249e95dfd27a6a070210b3
+I (68330) espdl_inference: HEX 9360 00bc93d0577b49bb6ac0e095599b6af24f1c577943d15d81c22a966c28c935dd
+I (68340) espdl_inference: HEX 9380 6293d3503850a59805e49e80577343d0470e149202f24f6aee3149e9b81c3a29
+I (68350) espdl_inference: HEX 93a0 62028c935dbd4bd3503880bb881d49e82bb5a5b6ac67141496017927b0aed0d2
+I (68360) espdl_inference: HEX 93c0 7a6e238b55cb617927b57698e287a6a238b0a49017926bb2a4f4038d5059b039
+I (68370) espdl_inference: HEX 93e0 27a576549e9a8ce37059b03935d854bd04720a0b703a9aeb2a7603930a49c2f2
+I (68380) espdl_inference: HEX 9400 4d7594b603930096c0eb5d5526072a012703ad7518a96072e064e07535d3e293
+I (68390) espdl_inference: HEX 9420 19cc609e077ae971480e69413d3bd7494d680737b496c2f24d75f8aead867260
+I (68390) espdl_inference: HEX 9440 16385e49aec71c56bb2d4471bb4b10a0649e82bb5c527a6ac11c5052c401c93d
+I (68400) espdl_inference: HEX 9460 abb6ad1e8ae238a5059b0a324f4aee69bb2d4a3840a59b0a324f615dde29bd15
+I (68410) espdl_inference: HEX 9480 d81c2852cc14724d77743d356070614b380bc93dabbba97a2b81c2052cc028c9
+I (68420) espdl_inference: HEX 94a0 3dabb9ac6adba88e18292703926bb8c715abd35038600b10aa324d7738a4f4d4
+I (68430) espdl_inference: HEX 94c0 670caa59b0bc93d0576e454edab03870a58851c93e95db6293d35623890a59b6
+I (68440) espdl_inference: HEX 94e0 af5aed6a5e9a8ce282ee385e49aecf152f411c62a92703926bb1a97a01c685cb
+I (68450) espdl_inference: HEX 9500 617926baeacde83391da49c0e49aeb293d02e727b72401c9aeaaa5e8072a1496
+I (68460) espdl_inference: HEX 9520 c0e4d74ddea581cc85cf03935d2548c93fffd9
+I (68460) espdl_inference: HEXDUMP_END 100
+I (68470) camera_driver: Captured 800x600 JPEG 18731 bytes in 1.91 ms (fb_get failures=0)
+I (68580) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (68590) camera_driver: Captured 800x600 JPEG 19123 bytes in 1.98 ms (fb_get failures=0)
+I (68700) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (68700) camera_driver: Captured 800x600 JPEG 18716 bytes in 2.13 ms (fb_get failures=0)
+I (68810) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (68810) camera_driver: Captured 800x600 JPEG 18577 bytes in 2.10 ms (fb_get failures=0)
+I (68920) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (68920) camera_driver: Captured 800x600 JPEG 18668 bytes in 2.07 ms (fb_get failures=0)
+I (69030) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (69040) camera_driver: Captured 800x600 JPEG 18952 bytes in 1.94 ms (fb_get failures=0)
+I (69150) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (69150) camera_driver: Captured 800x600 JPEG 18614 bytes in 2.07 ms (fb_get failures=0)
+I (69260) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (69260) espdl_inference: Phase 6.3A: block '100' progress 50/100 (captured=50 fail=0 decode_fail=1)
+I (69260) camera_driver: Captured 800x600 JPEG 18691 bytes in 2.25 ms (fb_get failures=0)
+I (69380) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (69380) camera_driver: Captured 800x600 JPEG 18803 bytes in 2.05 ms (fb_get failures=0)
+I (69490) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (69490) camera_driver: Captured 800x600 JPEG 19001 bytes in 2.00 ms (fb_get failures=0)
+I (69600) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (69610) camera_driver: Captured 800x600 JPEG 19054 bytes in 1.98 ms (fb_get failures=0)
+I (69720) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (69720) camera_driver: Captured 800x600 JPEG 18947 bytes in 2.01 ms (fb_get failures=0)
+I (69830) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (69830) camera_driver: Captured 800x600 JPEG 19250 bytes in 1.92 ms (fb_get failures=0)
+I (69940) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (69940) camera_driver: Captured 800x600 JPEG 18927 bytes in 2.02 ms (fb_get failures=0)
+I (70050) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (70060) camera_driver: Captured 800x600 JPEG 19080 bytes in 2.14 ms (fb_get failures=0)
+I (70160) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (70170) camera_driver: Captured 800x600 JPEG 18673 bytes in 2.08 ms (fb_get failures=0)
+I (70280) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (70280) camera_driver: Captured 800x600 JPEG 18891 bytes in 2.01 ms (fb_get failures=0)
+I (70390) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (70390) espdl_inference: Phase 6.3A: block '100' progress 60/100 (captured=60 fail=0 decode_fail=1)
+I (70400) camera_driver: Captured 800x600 JPEG 19067 bytes in 1.97 ms (fb_get failures=0)
+I (70510) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (70510) camera_driver: Captured 800x600 JPEG 18898 bytes in 2.03 ms (fb_get failures=0)
+I (70620) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (70630) camera_driver: Captured 800x600 JPEG 18772 bytes in 2.07 ms (fb_get failures=0)
+I (70740) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (70740) camera_driver: Captured 800x600 JPEG 18836 bytes in 2.05 ms (fb_get failures=0)
+I (70850) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (70850) camera_driver: Captured 800x600 JPEG 18779 bytes in 2.05 ms (fb_get failures=0)
+I (70960) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (70960) camera_driver: Captured 800x600 JPEG 18851 bytes in 2.04 ms (fb_get failures=0)
+I (71070) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (71070) camera_driver: Captured 800x600 JPEG 18903 bytes in 2.03 ms (fb_get failures=0)
+I (71180) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (71190) camera_driver: Captured 800x600 JPEG 18918 bytes in 1.99 ms (fb_get failures=0)
+I (71300) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (71300) camera_driver: Captured 800x600 JPEG 18990 bytes in 2.00 ms (fb_get failures=0)
+I (71410) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (71410) camera_driver: Captured 800x600 JPEG 18994 bytes in 1.98 ms (fb_get failures=0)
+I (71520) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (71520) espdl_inference: Phase 6.3A: block '100' progress 70/100 (captured=70 fail=0 decode_fail=1)
+I (71530) camera_driver: Captured 800x600 JPEG 18741 bytes in 1.99 ms (fb_get failures=0)
+I (71640) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (71650) camera_driver: Captured 800x600 JPEG 18955 bytes in 2.02 ms (fb_get failures=0)
+I (71760) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (71760) camera_driver: Captured 800x600 JPEG 18998 bytes in 2.05 ms (fb_get failures=0)
+I (71870) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (71870) camera_driver: Captured 800x600 JPEG 18998 bytes in 2.01 ms (fb_get failures=0)
+I (71980) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (71980) camera_driver: Captured 800x600 JPEG 18826 bytes in 1.97 ms (fb_get failures=0)
+I (72090) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (72100) camera_driver: Captured 800x600 JPEG 18930 bytes in 2.02 ms (fb_get failures=0)
+I (72210) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (72210) camera_driver: Captured 800x600 JPEG 18939 bytes in 2.02 ms (fb_get failures=0)
+I (72320) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (72320) camera_driver: Captured 800x600 JPEG 18986 bytes in 2.02 ms (fb_get failures=0)
+I (72430) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (72430) camera_driver: Captured 800x600 JPEG 19052 bytes in 2.16 ms (fb_get failures=0)
+I (72540) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (72540) camera_driver: Captured 800x600 JPEG 18684 bytes in 2.07 ms (fb_get failures=0)
+I (72650) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (72650) espdl_inference: Phase 6.3A: block '100' progress 80/100 (captured=80 fail=0 decode_fail=1)
+I (72660) camera_driver: Captured 800x600 JPEG 18707 bytes in 2.12 ms (fb_get failures=0)
+E (72740) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (72740) task_wdt:  - IDLE0 (CPU 0)
+E (72740) task_wdt: Tasks currently running:
+E (72740) task_wdt: CPU 0: main
+E (72740) task_wdt: CPU 1: IDLE1
+E (72740) task_wdt: Print CPU 0 (current core) backtrace
+
+
+Backtrace: 0x4209A75A:0x3FC9A270 0x4209AB74:0x3FC9A290 0x4037741D:0x3FC9A2C0 0x420A400A:0x3FCA5470 0x420A5E88:0x3FCA54C0 0x420A3873:0x3FCA54F0 0x4205FFAD:0x3FCA5530 0x420223BB:0x3FCA5590 0x4200C27B:0x3FCA55F0 0x4200EB73:0x3FCA5720 0x42119363:0x3FCA5C60 0x403803DD:0x3FCA5C90
+
+I (72820) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (72830) camera_driver: Captured 800x600 JPEG 18821 bytes in 13.28 ms (fb_get failures=0)
+I (72940) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (72940) camera_driver: Captured 800x600 JPEG 19136 bytes in 1.96 ms (fb_get failures=0)
+I (73050) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (73060) camera_driver: Captured 800x600 JPEG 19220 bytes in 2.01 ms (fb_get failures=0)
+I (73170) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (73170) camera_driver: Captured 800x600 JPEG 18824 bytes in 2.05 ms (fb_get failures=0)
+I (73280) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (73280) camera_driver: Captured 800x600 JPEG 18700 bytes in 2.09 ms (fb_get failures=0)
+I (73390) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (73390) camera_driver: Captured 800x600 JPEG 18832 bytes in 2.05 ms (fb_get failures=0)
+I (73500) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (73500) camera_driver: Captured 800x600 JPEG 19155 bytes in 1.97 ms (fb_get failures=0)
+I (73610) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (73620) camera_driver: Captured 800x600 JPEG 19186 bytes in 1.87 ms (fb_get failures=0)
+I (73730) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (73730) camera_driver: Captured 800x600 JPEG 19262 bytes in 2.05 ms (fb_get failures=0)
+I (73840) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (73840) espdl_inference: Phase 6.3A: block '100' progress 90/100 (captured=90 fail=0 decode_fail=1)
+I (73840) camera_driver: Captured 800x600 JPEG 18802 bytes in 2.02 ms (fb_get failures=0)
+I (73960) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (73960) camera_driver: Captured 800x600 JPEG 18891 bytes in 2.03 ms (fb_get failures=0)
+I (74070) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (74070) camera_driver: Captured 800x600 JPEG 19266 bytes in 1.93 ms (fb_get failures=0)
+I (74180) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (74190) camera_driver: Captured 800x600 JPEG 18820 bytes in 2.06 ms (fb_get failures=0)
+I (74300) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (74300) camera_driver: Captured 800x600 JPEG 19138 bytes in 1.97 ms (fb_get failures=0)
+I (74410) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (74410) camera_driver: Captured 800x600 JPEG 18938 bytes in 2.03 ms (fb_get failures=0)
+I (74520) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (74520) camera_driver: Captured 800x600 JPEG 19102 bytes in 1.97 ms (fb_get failures=0)
+I (74630) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (74640) camera_driver: Captured 800x600 JPEG 18897 bytes in 2.11 ms (fb_get failures=0)
+I (74750) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (74750) camera_driver: Captured 800x600 JPEG 18813 bytes in 2.16 ms (fb_get failures=0)
+I (74860) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (74860) camera_driver: Captured 800x600 JPEG 18763 bytes in 2.05 ms (fb_get failures=0)
+I (74970) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (74970) espdl_inference: Phase 6.3A: block '100' progress 100/100 (captured=100 fail=0 decode_fail=1)
+I (74980) espdl_inference: Phase 6.3A SUMMARY block=100 requested=100 captured=100 capture_fail=0 fb_get_retries=0 decode_fail=1 dim_mismatch=0 jpeg_min=18577 jpeg_max=40554 jpeg_avg=19552 internal_free_before=267847 internal_free_min=267847 psram_free_before=5626328 psram_free_min=5626328 elapsed_ms=22324.21 result=FAIL
+I (75010) camera_driver: JPEG quality set to 5 (sensor reports 5)
+I (75010) espdl_inference: Phase 6.3A: block 'q5_stress' starting (20 consecutive captures)
+I (75020) camera_driver: Captured 800x600 JPEG 18652 bytes in 2.07 ms (fb_get failures=0)
+I (75140) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (75140) camera_driver: Captured 800x600 JPEG 32175 bytes in 2.78 ms (fb_get failures=0)
+I (75260) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (75270) camera_driver: Captured 800x600 JPEG 32542 bytes in 2.62 ms (fb_get failures=0)
+I (75390) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (75390) camera_driver: Captured 800x600 JPEG 32253 bytes in 2.74 ms (fb_get failures=0)
+I (75520) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (75520) camera_driver: Captured 800x600 JPEG 98226 bytes in 5.73 ms (fb_get failures=0)
+I (75640) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (75650) camera_driver: Captured 800x600 JPEG 32258 bytes in 2.74 ms (fb_get failures=0)
+I (75770) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (75770) camera_driver: Captured 800x600 JPEG 31433 bytes in 2.59 ms (fb_get failures=0)
+I (75890) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (75900) camera_driver: Captured 800x600 JPEG 31955 bytes in 2.83 ms (fb_get failures=0)
+I (76020) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (76020) camera_driver: Captured 800x600 JPEG 31511 bytes in 2.54 ms (fb_get failures=0)
+I (76140) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (76150) camera_driver: Captured 800x600 JPEG 98429 bytes in 5.78 ms (fb_get failures=0)
+I (76270) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (76270) espdl_inference: Phase 6.3A: block 'q5_stress' progress 10/20 (captured=10 fail=0 decode_fail=0)
+I (76280) camera_driver: Captured 800x600 JPEG 31960 bytes in 2.74 ms (fb_get failures=0)
+I (76410) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (76410) camera_driver: Captured 800x600 JPEG 32379 bytes in 2.66 ms (fb_get failures=0)
+I (76530) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (76540) camera_driver: Captured 800x600 JPEG 66108 bytes in 3.99 ms (fb_get failures=0)
+I (76660) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (76660) camera_driver: Captured 800x600 JPEG 32479 bytes in 2.62 ms (fb_get failures=0)
+I (76780) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (76790) camera_driver: Captured 800x600 JPEG 32742 bytes in 2.56 ms (fb_get failures=0)
+I (76910) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (76910) camera_driver: Captured 800x600 JPEG 32458 bytes in 2.62 ms (fb_get failures=0)
+I (77040) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (77040) camera_driver: Captured 800x600 JPEG 32213 bytes in 2.69 ms (fb_get failures=0)
+I (77160) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (77160) camera_driver: Captured 800x600 JPEG 31560 bytes in 2.62 ms (fb_get failures=0)
+I (77290) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (77290) camera_driver: Captured 800x600 JPEG 32104 bytes in 2.78 ms (fb_get failures=0)
+I (77410) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (77410) camera_driver: Captured 800x600 JPEG 32379 bytes in 2.72 ms (fb_get failures=0)
+I (77540) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (77540) espdl_inference: Phase 6.3A: block 'q5_stress' progress 20/20 (captured=20 fail=0 decode_fail=0)
+I (77540) espdl_inference: Phase 6.3A SUMMARY block=q5_stress requested=20 captured=20 capture_fail=0 fb_get_retries=0 decode_fail=0 dim_mismatch=0 jpeg_min=18652 jpeg_max=98429 jpeg_avg=39790 internal_free_before=267847 internal_free_min=267847 psram_free_before=5626328 psram_free_min=5626328 elapsed_ms=2522.37 result=PASS
+I (77570) camera_driver: JPEG quality set to 10 (sensor reports 10)
+I (77580) espdl_inference: after stability blocks: free internal=267847 B, free PSRAM=5626328 B
+I (77580) espdl_inference: Phase 6.3A RESULT: FAIL (10=PASS 50=FAIL 100=FAIL q5_stress=PASS)
+I (77590) espdl_inference: Phase 6.3A COMPLETE
+I (77600) espdl_inference: ========================================
+I (77600) espdl_inference: Phase 6.3 COMPLETE
+I (77610) espdl_inference: ========================================
+I (77610) espdl_inference: All 5 inference runs completed
+I (77620) espdl_inference: See serial output above for predictions and timings

@@ -13,6 +13,7 @@
 #include <cmath>
 #include <cstdio>
 #include <cstring>
+#include <inttypes.h>
 #include <map>
 #include <string>
 #include <sys/stat.h>
@@ -32,6 +33,26 @@ static constexpr const char *kResizedDump = "plant_ai/test/phase62_resized_rgb.b
 static constexpr const char *kStatsDump = "plant_ai/test/phase62_stats.txt";
 static constexpr int kPrepRuns = 10;
 static constexpr int kInferenceRuns = 5;
+
+// Phase 6.3A camera stability blocks (consecutive captures, no delay).
+static constexpr int kStabilityCaptures10 = 10;
+static constexpr int kStabilityCaptures50 = 50;
+static constexpr int kStabilityCaptures100 = 100;
+// Stress block at a higher JPEG bitrate to push frame sizes past the camera
+// component's old 96,000-byte auto buffer.
+static constexpr int kStressQuality = 5;
+static constexpr int kStressCaptures = 20;
+static constexpr int kMaxConsecutiveCaptureFailures = 5;
+// A rare frame can arrive truncated/corrupt even though it carries SOI/EOI.
+// Recapture rather than propagating a decode failure into the pipeline.
+static constexpr int kMaxCaptureDecodeAttempts = 3;
+static constexpr int kMaxDecodeDumpsPerBlock = 2;
+
+// Phase 6.4 result storage configuration
+static constexpr int kInspectionRuns = 10;
+static constexpr const char *kImagesDir = "plant_ai/images";
+static constexpr const char *kResultsDir = "plant_ai/results";
+static constexpr const char *kModelVersion = "cotton_disease_espdl_w8a8_optimized";
 
 // Class mapping (must match training)
 static const char *kClassNames[5] = {
@@ -332,11 +353,350 @@ static esp_err_t write_stats_file(const char *jpeg_path,
     return storage_manager_save_file(kStatsDump, (const uint8_t *)text, (size_t)n);
 }
 
+struct stability_block_result_t {
+    int requested;
+    int captured;                    // frames delivered (captured + decoded)
+    int raw_captures;                // JPEGs returned by the sensor
+    int capture_failures;            // fb_get attempts that returned nothing
+    int fb_get_retries;              // internal retries inside capture_copy
+    int first_attempt_decode_failures;
+    int decode_failures;             // across all attempts
+    int retries;                     // extra capture attempts after a failure
+    int recovered_frames;            // frames delivered on attempt > 1
+    int unrecovered_failures;        // frames with no successful attempt
+    int dimension_mismatches;
+    size_t jpeg_min;
+    size_t jpeg_max;
+    size_t jpeg_sum;
+    size_t internal_free_before;
+    size_t internal_free_min;
+    size_t psram_free_before;
+    size_t psram_free_min;
+    int64_t elapsed_us;
+};
+
+// Hex dump used only for a failing JPEG. The serial capture reconstructs the
+// file so the exact bytes can be checked with a PC decoder.
+static void dump_hex_to_log(const char *name, const uint8_t *data, size_t len)
+{
+    ESP_LOGI(TAG, "HEXDUMP_BEGIN %s %u", name, (unsigned)len);
+    char line[3 * 32 + 1];
+    for (size_t offset = 0; offset < len; offset += 32) {
+        int n = 0;
+        const size_t chunk = (len - offset < 32) ? (len - offset) : 32;
+        for (size_t k = 0; k < chunk; ++k) {
+            n += snprintf(line + n, sizeof(line) - (size_t)n, "%02x", data[offset + k]);
+        }
+        line[n] = '\0';
+        ESP_LOGI(TAG, "HEX %04x %s", (unsigned)offset, line);
+    }
+    ESP_LOGI(TAG, "HEXDUMP_END %s", name);
+}
+
+// Back-to-back capture/decode loops used to validate camera stability.
+// Each frame is copied and the camera buffer is returned before decoding.
+static bool run_camera_capture_block(int captures, const char *label,
+                                     stability_block_result_t *result)
+{
+    memset(result, 0, sizeof(*result));
+    result->requested = captures;
+    result->jpeg_min = (size_t)-1;
+    result->internal_free_before =
+        heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
+    result->internal_free_min = result->internal_free_before;
+    result->psram_free_before = heap_caps_get_free_size(MALLOC_CAP_SPIRAM);
+    result->psram_free_min = result->psram_free_before;
+
+    ESP_LOGI(TAG, "Phase 6.3A: block '%s' starting (%d consecutive captures)",
+             label, captures);
+    const int64_t start_us = esp_timer_get_time();
+    int decode_dumps = 0;
+
+    for (int i = 0; i < captures; ++i) {
+        bool delivered = false;
+
+        // A rare frame reaches the HAL truncated or corrupted while still
+        // carrying SOI/EOI. Recapture instead of failing the whole block, but
+        // count every attempt so the bad-frame rate stays visible.
+        for (int attempt = 1; attempt <= kMaxCaptureDecodeAttempts; ++attempt) {
+            if (attempt > 1) {
+                ++result->retries;
+            }
+
+            uint8_t *jpeg = NULL;
+            size_t jpeg_len = 0;
+            uint32_t width = 0;
+            uint32_t height = 0;
+            uint32_t capture_ms = 0;
+            int fb_failures = 0;
+
+            const esp_err_t err =
+                camera_driver_capture_copy(&jpeg, &jpeg_len, &width, &height,
+                                           &capture_ms, &fb_failures);
+            result->fb_get_retries += fb_failures;
+
+            if (err != ESP_OK) {
+                ++result->capture_failures;
+                ESP_LOGE(TAG,
+                         "Phase 6.3A: block '%s' frame %d/%d attempt %d capture FAILED (%s)",
+                         label, i + 1, captures, attempt, esp_err_to_name(err));
+                continue;
+            }
+
+            ++result->raw_captures;
+            if (width != 800 || height != 600) {
+                ++result->dimension_mismatches;
+                ESP_LOGW(TAG, "Phase 6.3A: block '%s' unexpected dimensions %ux%u",
+                         label, (unsigned)width, (unsigned)height);
+            }
+
+            uint8_t *decoded_rgb = NULL;
+            int decoded_w = 0;
+            int decoded_h = 0;
+            const esp_err_t decode_err = preprocessing_decode_jpeg(
+                jpeg, jpeg_len, &decoded_rgb, &decoded_w, &decoded_h);
+            if (decode_err != ESP_OK) {
+                ++result->decode_failures;
+                if (attempt == 1) {
+                    ++result->first_attempt_decode_failures;
+                }
+                const uint32_t hash =
+                    preprocessing_tensor_hash((const int8_t *)jpeg, jpeg_len);
+                ESP_LOGE(TAG,
+                         "Phase 6.3A: block '%s' frame %d/%d attempt %d decode FAILED (%s), "
+                         "jpeg=%u bytes hash=0x%08x",
+                         label, i + 1, captures, attempt,
+                         esp_err_to_name(decode_err), (unsigned)jpeg_len,
+                         (unsigned)hash);
+
+                if (decode_dumps < kMaxDecodeDumpsPerBlock) {
+                    char dump_name[96];
+                    snprintf(dump_name, sizeof(dump_name),
+                             "plant_ai/test/phase63a_decode_fail_%s_%03d_a%d.jpg",
+                             label, i + 1, attempt);
+                    const esp_err_t save_err =
+                        storage_manager_save_file(dump_name, jpeg, jpeg_len);
+                    ESP_LOGE(TAG, "Phase 6.3A: saved failing JPEG to %s (%s)",
+                             dump_name, save_err == ESP_OK ? "ok" : "failed");
+                    if (jpeg_len <= 65536) {
+                        dump_hex_to_log(label, jpeg, jpeg_len);
+                    }
+                    ++decode_dumps;
+                }
+                preprocessing_free_rgb(decoded_rgb);
+                heap_caps_free(jpeg);
+                continue;
+            }
+            preprocessing_free_rgb(decoded_rgb);
+            heap_caps_free(jpeg);
+
+            ++result->captured;
+            result->jpeg_sum += jpeg_len;
+            if (jpeg_len < result->jpeg_min) {
+                result->jpeg_min = jpeg_len;
+            }
+            if (jpeg_len > result->jpeg_max) {
+                result->jpeg_max = jpeg_len;
+            }
+            if (attempt > 1) {
+                ++result->recovered_frames;
+            }
+            delivered = true;
+            break;
+        }
+
+        if (!delivered) {
+            ++result->unrecovered_failures;
+            ESP_LOGE(TAG, "Phase 6.3A: block '%s' frame %d/%d unrecovered after %d attempts",
+                     label, i + 1, captures, kMaxCaptureDecodeAttempts);
+            if (result->unrecovered_failures >= kMaxConsecutiveCaptureFailures) {
+                ESP_LOGE(TAG, "Phase 6.3A: aborting block after %d unrecovered frames",
+                         result->unrecovered_failures);
+                break;
+            }
+        } else if (result->capture_failures >= kMaxConsecutiveCaptureFailures) {
+            ESP_LOGE(TAG, "Phase 6.3A: aborting block after %d capture failures",
+                     result->capture_failures);
+            break;
+        }
+
+        const size_t internal_now =
+            heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
+        const size_t psram_now = heap_caps_get_free_size(MALLOC_CAP_SPIRAM);
+        if (internal_now < result->internal_free_min) {
+            result->internal_free_min = internal_now;
+        }
+        if (psram_now < result->psram_free_min) {
+            result->psram_free_min = psram_now;
+        }
+
+        if ((i + 1) % 10 == 0 || i + 1 == captures) {
+            ESP_LOGI(TAG,
+                     "Phase 6.3A: block '%s' progress %d/%d (delivered=%d capture_fail=%d "
+                     "decode_fail=%d retries=%d)",
+                     label, i + 1, captures, result->captured,
+                     result->capture_failures, result->decode_failures,
+                     result->retries);
+        }
+    }
+
+    result->elapsed_us = esp_timer_get_time() - start_us;
+    if (result->captured == 0) {
+        result->jpeg_min = 0;
+        result->jpeg_max = 0;
+    }
+    const size_t avg = (result->captured > 0)
+                           ? result->jpeg_sum / (size_t)result->captured
+                           : 0;
+    const bool pass = (result->captured == captures &&
+                       result->capture_failures == 0 &&
+                       result->unrecovered_failures == 0 &&
+                       result->dimension_mismatches == 0);
+
+    ESP_LOGI(TAG,
+             "Phase 6.3A SUMMARY block=%s requested=%d delivered=%d raw_captures=%d "
+             "capture_fail=%d fb_get_retries=%d first_decode_fail=%d decode_fail=%d "
+             "retries=%d recovered=%d unrecovered=%d dim_mismatch=%d jpeg_min=%u "
+             "jpeg_max=%u jpeg_avg=%u internal_free_before=%u internal_free_min=%u "
+             "psram_free_before=%u psram_free_min=%u elapsed_ms=%.2f result=%s",
+             label, captures, result->captured, result->raw_captures,
+             result->capture_failures, result->fb_get_retries,
+             result->first_attempt_decode_failures, result->decode_failures,
+             result->retries, result->recovered_frames,
+             result->unrecovered_failures, result->dimension_mismatches,
+             (unsigned)result->jpeg_min, (unsigned)result->jpeg_max, (unsigned)avg,
+             (unsigned)result->internal_free_before,
+             (unsigned)result->internal_free_min,
+             (unsigned)result->psram_free_before,
+             (unsigned)result->psram_free_min,
+             result->elapsed_us / 1000.0,
+             pass ? "PASS" : "FAIL");
+    return pass;
+}
+
+// Phase 6.4: Ensure result storage directories exist
+static bool ensure_result_directories()
+{
+    struct stat st = {};
+    const char *mount_point = "/sdcard";
+
+    // Create plant_ai directory if needed
+    char plant_ai_path[64];
+    snprintf(plant_ai_path, sizeof(plant_ai_path), "%s/plant_ai", mount_point);
+    if (stat(plant_ai_path, &st) != 0) {
+        if (mkdir(plant_ai_path, 0777) != 0) {
+            ESP_LOGE(TAG, "Failed to create plant_ai directory");
+            return false;
+        }
+        ESP_LOGI(TAG, "Created plant_ai directory");
+    }
+
+    // Create images directory
+    char images_path[64];
+    snprintf(images_path, sizeof(images_path), "%s/%s", mount_point, kImagesDir);
+    if (stat(images_path, &st) != 0) {
+        if (mkdir(images_path, 0777) != 0) {
+            ESP_LOGE(TAG, "Failed to create %s directory", kImagesDir);
+            return false;
+        }
+        ESP_LOGI(TAG, "Created %s directory", kImagesDir);
+    }
+
+    // Create results directory
+    char results_path[64];
+    snprintf(results_path, sizeof(results_path), "%s/%s", mount_point, kResultsDir);
+    if (stat(results_path, &st) != 0) {
+        if (mkdir(results_path, 0777) != 0) {
+            ESP_LOGE(TAG, "Failed to create %s directory", kResultsDir);
+            return false;
+        }
+        ESP_LOGI(TAG, "Created %s directory", kResultsDir);
+    }
+
+    return true;
+}
+
+// Phase 6.4: Save inspection result as JSON
+static bool save_inspection_result(int inspection_id,
+                                   const char *image_filename,
+                                   const char *predicted_class,
+                                   const int8_t *raw_outputs,
+                                   const float *dequantized_outputs,
+                                   int output_exponent,
+                                   uint32_t capture_ms,
+                                   uint32_t prep_ms,
+                                   uint32_t inference_ms,
+                                   const char *status,
+                                   const char *error_msg = NULL)
+{
+    static char json_buffer[2048];
+
+    // Build JSON manually (no JSON library needed for simple format)
+    int n = snprintf(json_buffer, sizeof(json_buffer),
+        "{\n"
+        "  \"inspection_id\": %03d,\n"
+        "  \"image_filename\": \"%s\",\n"
+        "  \"timestamp_ms\": %lld,\n"
+        "  \"predicted_class\": \"%s\",\n"
+        "  \"status\": \"%s\"",
+        inspection_id,
+        image_filename,
+        (long long)esp_timer_get_time(),
+        predicted_class,
+        status);
+
+    if (error_msg) {
+        n += snprintf(json_buffer + n, sizeof(json_buffer) - (size_t)n,
+            ",\n  \"error\": \"%s\"",
+            error_msg);
+    }
+
+    n += snprintf(json_buffer + n, sizeof(json_buffer) - (size_t)n,
+        ",\n  \"raw_outputs_int8\": [%d,%d,%d,%d,%d],\n"
+        "  \"dequantized_outputs\": [%.6f,%.6f,%.6f,%.6f,%.6f],\n"
+        "  \"output_exponent\": %d,\n"
+        "  \"capture_time_ms\": %" PRIu32 ",\n"
+        "  \"preprocessing_time_ms\": %" PRIu32 ",\n"
+        "  \"inference_time_ms\": %" PRIu32 ",\n"
+        "  \"model_version\": \"%s\"\n"
+        "}",
+        (int)raw_outputs[0], (int)raw_outputs[1], (int)raw_outputs[2],
+        (int)raw_outputs[3], (int)raw_outputs[4],
+        dequantized_outputs[0], dequantized_outputs[1], dequantized_outputs[2],
+        dequantized_outputs[3], dequantized_outputs[4],
+        output_exponent,
+        capture_ms,
+        prep_ms,
+        inference_ms,
+        kModelVersion);
+
+    if (n < 0 || n >= (int)sizeof(json_buffer)) {
+        ESP_LOGE(TAG, "JSON buffer truncated");
+        return false;
+    }
+
+    // Save JSON file
+    char json_filename[64];
+    snprintf(json_filename, sizeof(json_filename),
+             "%s/inspection_%03d.json", kResultsDir, inspection_id);
+
+    const esp_err_t err = storage_manager_save_file(json_filename,
+                                                     (const uint8_t *)json_buffer,
+                                                     (size_t)n);
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to save JSON result: %s", esp_err_to_name(err));
+        return false;
+    }
+
+    ESP_LOGI(TAG, "Saved inspection result: %s", json_filename);
+    return true;
+}
+
 extern "C" void app_main(void)
 {
     ESP_LOGI(TAG, "========================================");
     ESP_LOGI(TAG, "Phase 6.3: Camera-to-Model Local Inference");
-    ESP_LOGI(TAG, "Phase 4 test + Phase 5 benchmark + Phase 6.1 camera + Phase 6.2 preprocessing");
+    ESP_LOGI(TAG, "Phase 4 test + Phase 5 benchmark + Phase 6.1 camera + Phase 6.2 preprocessing + Phase 6.4 result storage");
     ESP_LOGI(TAG, "========================================");
     log_memory("boot");
 
@@ -762,16 +1122,13 @@ extern "C" void app_main(void)
     ESP_LOGI(TAG, "Phase 6.3: Camera-to-Model Local Inference");
     ESP_LOGI(TAG, "========================================");
 
-    dl::TensorBase *input = model->get_input();
+    // Reuse input, input_exponent, input_zero_point, tensor_bytes, tensor_data from Phase 6.2
     dl::TensorBase *output = model->get_output();
     if (!input || !output) {
         ESP_LOGE(TAG, "Phase 6.3: Model input/output tensors missing");
         idle_forever();
     }
 
-    const int input_exponent = input->get_exponent();
-    const int32_t input_zero_point = 0;
-    const int tensor_bytes = input->get_bytes();
     const int output_bytes = output->get_bytes();
 
     ESP_LOGI(TAG, "Phase 6.3: Input shape=%s exponent=%d bytes=%d",
@@ -789,7 +1146,6 @@ extern "C" void app_main(void)
         idle_forever();
     }
 
-    int8_t *tensor_data = static_cast<int8_t *>(input->get_element_ptr());
     const int8_t *output_data = NULL;
 
     ESP_LOGI(TAG, "Phase 6.3: Will perform %d inference runs on captured images",
@@ -803,48 +1159,94 @@ extern "C" void app_main(void)
 
         log_memory("before capture");
 
-        // Capture fresh image from camera
+        // Capture fresh image from camera. The driver copies the JPEG and
+        // returns the frame buffer immediately so the camera can keep draining.
         ESP_LOGI(TAG, "Phase 6.3: Capturing image from camera...");
-        camera_fb_t *fb = NULL;
-        int64_t capture_start_us = esp_timer_get_time();
-        esp_err_t capture_err = camera_driver_capture(&fb);
-        int64_t capture_us = esp_timer_get_time() - capture_start_us;
-
-        if (capture_err != ESP_OK) {
-            ESP_LOGE(TAG, "Phase 6.3: Image capture failed: %s", esp_err_to_name(capture_err));
-            idle_forever();
-        }
-
-        ESP_LOGI(TAG, "Phase 6.3: Captured %dx%d JPEG (%u bytes) in %.2f ms",
-                 fb->width,
-                 fb->height,
-                 fb->len,
-                 capture_us / 1000.0);
-
-        log_memory("after capture");
-
-        // Preprocess into model input tensor
-        ESP_LOGI(TAG, "Phase 6.3: Preprocessing captured image...");
-        preprocessing_timings_t prep_timings = {};
+        uint8_t *jpeg_copy = NULL;
+        size_t jpeg_copy_len = 0;
+        uint32_t jpeg_width = 0;
+        uint32_t jpeg_height = 0;
+        uint32_t capture_ms = 0;
+        int fb_get_failures = 0;
+        int64_t capture_us = 0;
+        int64_t prep_us = 0;
         int decoded_width = 0;
         int decoded_height = 0;
+        preprocessing_timings_t prep_timings = {};
+        esp_err_t capture_err = ESP_FAIL;
+        esp_err_t prep_err = ESP_FAIL;
 
-        int64_t prep_start_us = esp_timer_get_time();
-        esp_err_t prep_err = preprocessing_run(fb->buf,
-                                               fb->len,
-                                               input_exponent,
-                                               input_zero_point,
-                                               tensor_data,
-                                               NULL,
-                                               &decoded_width,
-                                               &decoded_height,
-                                               &prep_timings);
-        int64_t prep_us = esp_timer_get_time() - prep_start_us;
+        // A corrupt frame is rare but would otherwise abort the whole run.
+        // Recapture up to the same bound used by the stability blocks.
+        for (int attempt = 1; attempt <= kMaxCaptureDecodeAttempts; ++attempt) {
+            jpeg_copy = NULL;
+            jpeg_copy_len = 0;
+            jpeg_width = 0;
+            jpeg_height = 0;
+            capture_ms = 0;
+            fb_get_failures = 0;
 
-        camera_driver_release_fb(fb);
+            const int64_t capture_start_us = esp_timer_get_time();
+            capture_err = camera_driver_capture_copy(&jpeg_copy,
+                                                     &jpeg_copy_len,
+                                                     &jpeg_width,
+                                                     &jpeg_height,
+                                                     &capture_ms,
+                                                     &fb_get_failures);
+            capture_us = esp_timer_get_time() - capture_start_us;
 
-        if (prep_err != ESP_OK) {
-            ESP_LOGE(TAG, "Phase 6.3: Preprocessing failed: %s", esp_err_to_name(prep_err));
+            if (capture_err != ESP_OK) {
+                ESP_LOGE(TAG, "Phase 6.3: run %d capture attempt %d failed: %s",
+                         run + 1, attempt, esp_err_to_name(capture_err));
+                continue;
+            }
+
+            ESP_LOGI(TAG, "Phase 6.3: Captured %ux%u JPEG (%u bytes) in %.2f ms (retries=%d)",
+                     (unsigned)jpeg_width,
+                     (unsigned)jpeg_height,
+                     (unsigned)jpeg_copy_len,
+                     capture_us / 1000.0,
+                     fb_get_failures);
+
+            log_memory("after capture");
+
+            // Preprocess into model input tensor
+            ESP_LOGI(TAG, "Phase 6.3: Preprocessing captured image...");
+            prep_timings = {};
+            decoded_width = 0;
+            decoded_height = 0;
+
+            const int64_t prep_start_us = esp_timer_get_time();
+            prep_err = preprocessing_run(jpeg_copy,
+                                         jpeg_copy_len,
+                                         input_exponent,
+                                         input_zero_point,
+                                         tensor_data,
+                                         NULL,
+                                         &decoded_width,
+                                         &decoded_height,
+                                         &prep_timings);
+            prep_us = esp_timer_get_time() - prep_start_us;
+
+            heap_caps_free(jpeg_copy);
+            jpeg_copy = NULL;
+
+            if (prep_err == ESP_OK) {
+                if (attempt > 1) {
+                    ESP_LOGW(TAG, "Phase 6.3: run %d recovered on capture attempt %d",
+                             run + 1, attempt);
+                }
+                break;
+            }
+
+            ESP_LOGE(TAG, "Phase 6.3: run %d preprocessing attempt %d failed: %s (jpeg=%u bytes)",
+                     run + 1, attempt, esp_err_to_name(prep_err),
+                     (unsigned)jpeg_copy_len);
+        }
+
+        if (capture_err != ESP_OK || prep_err != ESP_OK) {
+            ESP_LOGE(TAG, "Phase 6.3: run %d could not obtain a decodable frame after %d attempts",
+                     run + 1, kMaxCaptureDecodeAttempts);
             idle_forever();
         }
 
@@ -854,6 +1256,15 @@ extern "C" void app_main(void)
                  PREPROCESS_INPUT_WIDTH,
                  PREPROCESS_INPUT_HEIGHT,
                  prep_us / 1000.0);
+
+        // Debug: Verify input tensor was populated
+        const uint32_t input_hash = preprocessing_tensor_hash(tensor_data, (size_t)tensor_bytes);
+        ESP_LOGI(TAG, "Phase 6.3: Input tensor hash=0x%08x (should change between runs)", (unsigned)input_hash);
+
+        // Sample input tensor values
+        ESP_LOGI(TAG, "Phase 6.3: Input tensor first8: %d %d %d %d %d %d %d %d",
+                 (int)tensor_data[0], (int)tensor_data[1], (int)tensor_data[2], (int)tensor_data[3],
+                 (int)tensor_data[4], (int)tensor_data[5], (int)tensor_data[6], (int)tensor_data[7]);
 
         log_memory("after preprocessing");
 
@@ -910,11 +1321,301 @@ extern "C" void app_main(void)
         }
     }
 
+    // ================================================================
+    // Phase 6.3A: Camera stability validation (Workstream A)
+    // ================================================================
+    ESP_LOGI(TAG, "========================================");
+    ESP_LOGI(TAG, "Phase 6.3A: Camera Stability Validation");
+    ESP_LOGI(TAG, "========================================");
+    log_memory("before stability blocks");
+
+    stability_block_result_t block10 = {};
+    stability_block_result_t block50 = {};
+    stability_block_result_t block100 = {};
+    stability_block_result_t stress = {};
+
+    const bool pass10 =
+        run_camera_capture_block(kStabilityCaptures10, "10", &block10);
+    const bool pass50 =
+        run_camera_capture_block(kStabilityCaptures50, "50", &block50);
+    const bool pass100 =
+        run_camera_capture_block(kStabilityCaptures100, "100", &block100);
+
+    // Push JPEG sizes well past the old 96,000-byte auto buffer. Production
+    // quality stays at 10; this block is a headroom test only.
+    bool pass_stress = true;
+    bool stress_ran = false;
+    if (camera_driver_set_quality(kStressQuality) == ESP_OK) {
+        stress_ran = true;
+        pass_stress =
+            run_camera_capture_block(kStressCaptures, "q5_stress", &stress);
+        camera_driver_set_quality(10);
+    } else {
+        ESP_LOGW(TAG, "Phase 6.3A: could not set JPEG quality %d; skipping stress block",
+                 kStressQuality);
+    }
+
+    log_memory("after stability blocks");
+
+    const bool stability_pass = pass10 && pass50 && pass100 && pass_stress;
+    ESP_LOGI(TAG,
+             "Phase 6.3A RESULT: %s (10=%s 50=%s 100=%s q5_stress=%s)",
+             stability_pass ? "PASS" : "FAIL",
+             pass10 ? "PASS" : "FAIL",
+             pass50 ? "PASS" : "FAIL",
+             pass100 ? "PASS" : "FAIL",
+             stress_ran ? (pass_stress ? "PASS" : "FAIL") : "SKIP");
+    ESP_LOGI(TAG, "Phase 6.3A COMPLETE");
+
     ESP_LOGI(TAG, "========================================");
     ESP_LOGI(TAG, "Phase 6.3 COMPLETE");
     ESP_LOGI(TAG, "========================================");
     ESP_LOGI(TAG, "All %d inference runs completed", kInferenceRuns);
     ESP_LOGI(TAG, "See serial output above for predictions and timings");
+
+    // ================================================================
+    // Phase 6.4: SD Card Disease Prediction Result Storage
+    // ================================================================
+    ESP_LOGI(TAG, "========================================");
+    ESP_LOGI(TAG, "Phase 6.4: SD Card Result Storage");
+    ESP_LOGI(TAG, "========================================");
+
+    if (!ensure_result_directories()) {
+        ESP_LOGE(TAG, "Failed to create result directories");
+        idle_forever();
+    }
+
+    ESP_LOGI(TAG, "Phase 6.4: Will perform %d consecutive inspection storage tests",
+             kInspectionRuns);
+    ESP_LOGI(TAG, "Phase 6.4: Reposition camera for each inspection");
+
+    int successful_saves = 0;
+    int failed_saves = 0;
+
+    for (int run = 0; run < kInspectionRuns; run++) {
+        ESP_LOGI(TAG, "========================================");
+        ESP_LOGI(TAG, "Phase 6.4: Inspection %d/%d", run + 1, kInspectionRuns);
+        ESP_LOGI(TAG, "========================================");
+
+        const int inspection_id = run + 1;
+
+        log_memory("before capture");
+
+        // Capture image
+        uint8_t *jpeg_copy = NULL;
+        size_t jpeg_copy_len = 0;
+        uint32_t jpeg_width = 0;
+        uint32_t jpeg_height = 0;
+        uint32_t capture_ms = 0;
+        int fb_get_failures = 0;
+        int64_t capture_us = 0;
+        esp_err_t capture_err = ESP_FAIL;
+
+        for (int attempt = 1; attempt <= kMaxCaptureDecodeAttempts; ++attempt) {
+            jpeg_copy = NULL;
+            jpeg_copy_len = 0;
+            jpeg_width = 0;
+            jpeg_height = 0;
+            capture_ms = 0;
+            fb_get_failures = 0;
+
+            const int64_t capture_start_us = esp_timer_get_time();
+            capture_err = camera_driver_capture_copy(&jpeg_copy,
+                                                     &jpeg_copy_len,
+                                                     &jpeg_width,
+                                                     &jpeg_height,
+                                                     &capture_ms,
+                                                     &fb_get_failures);
+            capture_us = esp_timer_get_time() - capture_start_us;
+
+            if (capture_err == ESP_OK) {
+                break;
+            }
+            ESP_LOGW(TAG, "Phase 6.4: capture attempt %d failed: %s",
+                     attempt, esp_err_to_name(capture_err));
+        }
+
+        if (capture_err != ESP_OK) {
+            ESP_LOGE(TAG, "Phase 6.4: Inspection %d capture failed after %d attempts",
+                     inspection_id, kMaxCaptureDecodeAttempts);
+            ++failed_saves;
+
+            // Save error result without image
+            save_inspection_result(inspection_id,
+                                  "none",
+                                  "unknown",
+                                  (const int8_t[]){0,0,0,0,0},
+                                  (const float[]){0,0,0,0,0},
+                                  0,
+                                  0,
+                                  0,
+                                  0,
+                                  "capture_failed",
+                                  "maximum capture attempts exceeded");
+            continue;
+        }
+
+        ESP_LOGI(TAG, "Phase 6.4: Captured %ux%u JPEG (%u bytes) in %.2f ms",
+                 (unsigned)jpeg_width,
+                 (unsigned)jpeg_height,
+                 (unsigned)jpeg_copy_len,
+                 capture_us / 1000.0);
+
+        // Save JPEG image
+        char image_filename[64];
+        snprintf(image_filename, sizeof(image_filename),
+                 "%s/inspection_%03d.jpg", kImagesDir, inspection_id);
+
+        esp_err_t save_err = storage_manager_save_file(image_filename,
+                                                       jpeg_copy,
+                                                       jpeg_copy_len);
+        if (save_err != ESP_OK) {
+            ESP_LOGE(TAG, "Phase 6.4: Failed to save image: %s",
+                     esp_err_to_name(save_err));
+            heap_caps_free(jpeg_copy);
+            ++failed_saves;
+
+            save_inspection_result(inspection_id,
+                                  image_filename,
+                                  "unknown",
+                                  (const int8_t[]){0,0,0,0,0},
+                                  (const float[]){0,0,0,0,0},
+                                  0,
+                                  (uint32_t)(capture_us / 1000),
+                                  0,
+                                  0,
+                                  "image_save_failed",
+                                  esp_err_to_name(save_err));
+            continue;
+        }
+
+        ESP_LOGI(TAG, "Phase 6.4: Saved image: %s", image_filename);
+
+        // Preprocess
+        int decoded_width = 0;
+        int decoded_height = 0;
+        preprocessing_timings_t prep_timings = {};
+        esp_err_t prep_err = ESP_FAIL;
+        int64_t prep_us = 0;
+
+        const int64_t prep_start_us = esp_timer_get_time();
+        prep_err = preprocessing_run(jpeg_copy,
+                                     jpeg_copy_len,
+                                     input_exponent,
+                                     input_zero_point,
+                                     tensor_data,
+                                     NULL,
+                                     &decoded_width,
+                                     &decoded_height,
+                                     &prep_timings);
+        prep_us = esp_timer_get_time() - prep_start_us;
+
+        heap_caps_free(jpeg_copy);
+        jpeg_copy = NULL;
+
+        if (prep_err != ESP_OK) {
+            ESP_LOGE(TAG, "Phase 6.4: Preprocessing failed: %s",
+                     esp_err_to_name(prep_err));
+            ++failed_saves;
+
+            save_inspection_result(inspection_id,
+                                  image_filename,
+                                  "unknown",
+                                  (const int8_t[]){0,0,0,0,0},
+                                  (const float[]){0,0,0,0,0},
+                                  0,
+                                  (uint32_t)(capture_us / 1000),
+                                  (uint32_t)(prep_us / 1000),
+                                  0,
+                                  "preprocessing_failed",
+                                  esp_err_to_name(prep_err));
+            continue;
+        }
+
+        ESP_LOGI(TAG, "Phase 6.4: Preprocessed %dx%d -> %dx%dx3 in %.2f ms",
+                 decoded_width,
+                 decoded_height,
+                 PREPROCESS_INPUT_WIDTH,
+                 PREPROCESS_INPUT_HEIGHT,
+                 prep_us / 1000.0);
+
+        // Phase 2 diagnostic: Log input tensor hash to check if inputs are identical
+        const uint32_t input_hash = preprocessing_tensor_hash(tensor_data, (size_t)tensor_bytes);
+        ESP_LOGI(TAG, "Phase 6.4: Input tensor hash=0x%08x (should differ if camera moved)", (unsigned)input_hash);
+
+        // Run inference
+        const int64_t inference_start_us = esp_timer_get_time();
+        model->run(dl::RUNTIME_MODE_SINGLE_CORE);
+        const int64_t inference_us = esp_timer_get_time() - inference_start_us;
+
+        ESP_LOGI(TAG, "Phase 6.4: Inference completed in %.2f ms",
+                 inference_us / 1000.0);
+
+        // Read outputs
+        output_data = static_cast<const int8_t *>(output->get_element_ptr());
+        const int output_exponent = output->get_exponent();
+
+        float dequantized[5];
+        for (int i = 0; i < 5; i++) {
+            dequantized[i] = output_data[i] * powf(2.0f, output_exponent);
+        }
+
+        // Find predicted class
+        int max_idx = 0;
+        int8_t max_val = output_data[0];
+        for (int i = 1; i < 5; i++) {
+            if (output_data[i] > max_val) {
+                max_val = output_data[i];
+                max_idx = i;
+            }
+        }
+
+        const char *predicted_class = kClassNames[max_idx];
+        ESP_LOGI(TAG, "Phase 6.4: Predicted class: %s (index %d, raw value %d)",
+                 predicted_class, max_idx, (int)max_val);
+
+        // Save JSON result
+        const bool saved = save_inspection_result(inspection_id,
+                                                  image_filename,
+                                                  predicted_class,
+                                                  output_data,
+                                                  dequantized,
+                                                  output_exponent,
+                                                  (uint32_t)(capture_us / 1000),
+                                                  (uint32_t)(prep_us / 1000),
+                                                  (uint32_t)(inference_us / 1000),
+                                                  "success");
+
+        if (saved) {
+            ++successful_saves;
+        } else {
+            ++failed_saves;
+        }
+
+        log_memory("after inspection");
+
+        // Delay before next inspection
+        if (run < kInspectionRuns - 1) {
+            ESP_LOGI(TAG, "Phase 6.4: Waiting 3 seconds before next inspection...");
+            vTaskDelay(pdMS_TO_TICKS(3000));
+        }
+    }
+
+    log_memory("after phase 6.4");
+
+    ESP_LOGI(TAG, "========================================");
+    ESP_LOGI(TAG, "Phase 6.4 SUMMARY");
+    ESP_LOGI(TAG, "========================================");
+    ESP_LOGI(TAG, "Requested inspections: %d", kInspectionRuns);
+    ESP_LOGI(TAG, "Successful saves: %d", successful_saves);
+    ESP_LOGI(TAG, "Failed saves: %d", failed_saves);
+    ESP_LOGI(TAG, "Success rate: %.1f%%",
+             100.0 * successful_saves / kInspectionRuns);
+    ESP_LOGI(TAG, "Images directory: %s", kImagesDir);
+    ESP_LOGI(TAG, "Results directory: %s", kResultsDir);
+    ESP_LOGI(TAG, "Phase 6.4 RESULT: %s",
+             (successful_saves == kInspectionRuns) ? "PASS" : "FAIL");
+    ESP_LOGI(TAG, "Phase 6.4 COMPLETE");
 
     idle_forever();
 }

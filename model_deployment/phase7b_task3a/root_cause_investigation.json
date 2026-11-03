@@ -1,0 +1,94 @@
+{
+  "investigation_type": "root_cause_analysis",
+  "timestamp": null,
+  "pytorch_checkpoint": {
+    "epoch": 23,
+    "val_acc": 95.65217391304348,
+    "keys": [
+      "epoch",
+      "model_state_dict",
+      "optimizer_state_dict",
+      "val_acc",
+      "val_loss",
+      "idx_to_class"
+    ]
+  },
+  "onnx_model": {
+    "opset_version": 18,
+    "input_shape": [
+      0,
+      3,
+      224,
+      224
+    ],
+    "output_shape": [
+      0,
+      5
+    ],
+    "initializers": 110,
+    "nodes": 122,
+    "op_types": {
+      "Conv": 52,
+      "HardSwish": 19,
+      "Relu": 14,
+      "ReduceMean": 10,
+      "HardSigmoid": 9,
+      "Mul": 9,
+      "Add": 6,
+      "Reshape": 1,
+      "Gemm": 2
+    }
+  },
+  "pytorch_model": {
+    "depthwise_convs": 11,
+    "hardswish_activations": 19,
+    "total_parameters": 1522981
+  },
+  "single_image_test": {
+    "image": "val_00065.jpg",
+    "true_class": "Alternaria_Leaf",
+    "true_label": 0
+  },
+  "pytorch_output": {
+    "logits": [
+      11.116036415100098,
+      -2.9331271648406982,
+      -5.363516330718994,
+      -2.56868314743042,
+      -0.1381625533103943
+    ],
+    "prediction": 0
+  },
+  "onnx_output": {
+    "logits": [
+      11.116034507751465,
+      -2.933122396469116,
+      -5.363518714904785,
+      -2.5686826705932617,
+      -0.13816328346729279
+    ],
+    "prediction": 0,
+    "max_logit_diff": 4.76837158203125e-06
+  },
+  "espdl_output": {
+    "logits": [
+      -0.890625,
+      0.65625,
+      -1.609375,
+      -1.625,
+      1.984375
+    ],
+    "prediction": 4,
+    "logit_range": [
+      -1.625,
+      1.984375
+    ],
+    "max_logit_diff": 12.006661415100098,
+    "prediction_match": 0
+  },
+  "conclusions": [
+    "ESP-DL prediction differs from PyTorch on single test image",
+    "ESP-DL logits significantly differ from PyTorch",
+    "PyTorch and ONNX models are consistent"
+  ]
+}

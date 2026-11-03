@@ -1,0 +1,7 @@
+{
+  "espdl_setting_default_algorithm": "kl",
+  "default": 0.015625,
+  "minmax": 0.03125,
+  "kl": 0.015625,
+  "percentile": 0.03125
+}
