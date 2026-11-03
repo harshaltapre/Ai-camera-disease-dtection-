@@ -1,0 +1,826 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0xb (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x13ec
+load:0x403c8700,len:0xccc
+load:0x403cb700,len:0x2edc
+entry 0x403c8918
+I (24) boot: ESP-IDF v5.5.6 2nd stage bootloader
+I (25) boot: compile time Nov  3 2026 12:59:28
+I (25) boot: chip revision: v0.2
+I (25) boot.esp32s3: Boot SPI Speed : 80MHz
+I (29) boot.esp32s3: SPI Mode       : DIO
+I (32) boot.esp32s3: SPI Flash Size : 16MB
+I (36) boot: Partition Table:
+I (39) boot: ## Label            Usage          Type ST Offset   Length
+I (45) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (52) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (58) boot:  2 factory          factory app      00 00 00010000 00400000
+I (65) esp_image: segment 0: paddr=00010020 vaddr=3c120020 size=20d78h (134520) map
+I (96) esp_image: segment 1: paddr=00030da0 vaddr=3fc98e00 size=05f98h ( 24472) load
+I (102) esp_image: segment 2: paddr=00036d40 vaddr=40374000 size=092d8h ( 37592) load
+I (110) esp_image: segment 3: paddr=00040020 vaddr=42000020 size=11a0b0h (1155248) map
+I (318) esp_image: segment 4: paddr=0015a0d8 vaddr=4037d2d8 size=0badch ( 47836) load
+I (329) esp_image: segment 5: paddr=00165bbc vaddr=50000000 size=00020h (    32) load
+I (338) boot: Loaded app from partition at offset 0x10000
+I (343) octal_psram: vendor id    : 0x0d (AP)
+I (343) octal_psram: dev id       : 0x02 (generation 3)
+I (344) octal_psram: density      : 0x03 (64 Mbit)
+I (346) octal_psram: good-die     : 0x01 (Pass)
+I (350) octal_psram: Latency      : 0x01 (Fixed)
+I (354) octal_psram: VCC          : 0x01 (3V)
+I (358) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (363) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+I (368) octal_psram: BurstLen     : 0x01 (32 Byte)
+I (373) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (378) octal_psram: DriveStrength: 0x00 (1/1)
+I (382) MSPI Timing: Enter psram timing tuning
+I (387) esp_psram: Found 8MB PSRAM device
+I (390) esp_psram: Speed: 80MHz
+I (393) cpu_start: Multicore app
+I (828) esp_psram: SPI SRAM memory test OK
+I (837) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+I (837) cpu_start: Pro cpu start user code
+I (838) cpu_start: cpu freq: 160000000 Hz
+I (839) app_init: Application information:
+I (843) app_init: Project name:     espdl_inference
+I (847) app_init: App version:      c68ee90f
+I (851) app_init: Compile time:     Nov  3 2026 15:07:52
+I (856) app_init: ELF file SHA256:  78d3bdc61...
+I (861) app_init: ESP-IDF:          v5.5.6
+I (865) efuse_init: Min chip rev:     v0.0
+I (868) efuse_init: Max chip rev:     v0.99 
+I (872) efuse_init: Chip rev:         v0.2
+I (876) heap_init: Initializing. RAM available for dynamic allocation:
+I (883) heap_init: At 3FCA2028 len 000476E8 (285 KiB): RAM
+I (888) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (893) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (898) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (904) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator
+I (911) spi_flash: detected chip: boya
+I (913) spi_flash: flash io: dio
+I (917) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (923) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (930) main_task: Started on CPU0
+I (950) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (950) main_task: Calling app_main()
+I (950) espdl_inference: ========================================
+I (960) espdl_inference: Phase 6.3: Camera-to-Model Local Inference
+I (970) espdl_inference: Phase 4 test + Phase 5 benchmark + Phase 6.1 camera + Phase 6.2 preprocessing
+I (970) espdl_inference: ========================================
+I (980) espdl_inference: boot: free internal=332835 B, free PSRAM=8386156 B
+I (990) espdl_inference: Phase 6.1: Initializing SD card...
+I (990) storage_manager: Initializing SD card...
+I (1000) storage_manager: Pins: CLK=39 CMD=38 D0=40 (1-bit SDMMC)
+I (1030) storage_manager: SD card mounted at /sdcard
+Name: 00000
+Type: SDHC
+Speed: 20.00 MHz (limit: 20.00 MHz)
+Size: 3790MB
+CSD: ver=2, sector_size=512, capacity=7761920 read_bl_len=9
+SSR: bus_width=1
+I (1040) storage_manager: Free space available on SD card
+I (1070) espdl_inference: Model file: /sdcard/plant_ai/model/cotton_disease_espdl_w8a8_optimized.espdl (1788944 bytes)
+I (1090) espdl_inference: Model magic: 'EDL2'
+I (1090) espdl_inference: before model load: free internal=331499 B, free PSRAM=8358960 B
+I (1090) espdl_inference: Loading model from SD card ...
+I (4650) espdl_inference: Model load time: 3550.99 ms
+I (4650) espdl_inference: Model loaded: 1 input(s), 1 output(s)
+I (4650) espdl_inference: input 'input': shape=[1, 224, 224, 3] dtype=int8 exponent=-6 bytes=150528
+I (4660) espdl_inference: output 'output': shape=[1, 5] dtype=int8 exponent=-6 bytes=5
+I (4660) espdl_inference: memory fbs_model      internal=0 B psram=1788928 B flash=0 B
+I (4670) espdl_inference: memory others         internal=35680 B psram=27096 B flash=0 B
+I (4680) espdl_inference: memory parameter      internal=0 B psram=1551504 B flash=0 B
+I (4690) espdl_inference: memory parameter_copy internal=0 B psram=0 B flash=0 B
+I (4690) espdl_inference: memory total          internal=35680 B psram=2167256 B flash=0 B
+I (4700) espdl_inference: memory variable       internal=0 B psram=351232 B flash=0 B
+I (4710) espdl_inference: after model load: free internal=291115 B, free PSRAM=6191704 B
+I (4720) espdl_inference: Running model->test() on the embedded reference input ...
+
+I (4720) dl::Model: Test max_error = 0.0005 (default)
+I (5050) dl::Model: Testing output output.
+I (5050) dl::Model: Test Pass!
+I (5050) espdl_inference: Model test result: ESP_OK
+I (5050) espdl_inference: Phase 4 model execution test PASSED
+I (5060) espdl_inference: Phase 5: benchmark (3 warm-up + 20 measured, single core)
+I (5060) espdl_inference: CPU frequency: 160 MHz
+I (6000) espdl_inference: warm-up output: output=[-24,127,-128,-128,-6] exponent=-6
+I (6000) espdl_inference: before benchmark: free internal=291051 B, free PSRAM=6151152 B
+I (6300) espdl_inference: iteration  1/20: 293563 us | free internal=291051 B free PSRAM=6151152 B
+I (6610) espdl_inference: iteration  2/20: 293562 us | free internal=291051 B free PSRAM=6151152 B
+I (6920) espdl_inference: iteration  3/20: 293635 us | free internal=291051 B free PSRAM=6151152 B
+I (7230) espdl_inference: iteration  4/20: 293597 us | free internal=291051 B free PSRAM=6151152 B
+I (7540) espdl_inference: iteration  5/20: 293613 us | free internal=291051 B free PSRAM=6151152 B
+I (7850) espdl_inference: iteration  6/20: 293598 us | free internal=291051 B free PSRAM=6151152 B
+I (8160) espdl_inference: iteration  7/20: 293632 us | free internal=291051 B free PSRAM=6151152 B
+I (8470) espdl_inference: iteration  8/20: 293577 us | free internal=291051 B free PSRAM=6151152 B
+I (8780) espdl_inference: iteration  9/20: 293635 us | free internal=291051 B free PSRAM=6151152 B
+I (9090) espdl_inference: iteration 10/20: 293595 us | free internal=291051 B free PSRAM=6151152 B
+I (9400) espdl_inference: iteration 11/20: 293611 us | free internal=291051 B free PSRAM=6151152 B
+I (9710) espdl_inference: iteration 12/20: 293600 us | free internal=291051 B free PSRAM=6151152 B
+I (10020) espdl_inference: iteration 13/20: 293632 us | free internal=291051 B free PSRAM=6151152 B
+I (10330) espdl_inference: iteration 14/20: 293577 us | free internal=291051 B free PSRAM=6151152 B
+I (10640) espdl_inference: iteration 15/20: 293639 us | free internal=291051 B free PSRAM=6151152 B
+I (10950) espdl_inference: iteration 16/20: 293596 us | free internal=291051 B free PSRAM=6151152 B
+I (11260) espdl_inference: iteration 17/20: 293613 us | free internal=291051 B free PSRAM=6151152 B
+I (11570) espdl_inference: iteration 18/20: 293598 us | free internal=291051 B free PSRAM=6151152 B
+I (11880) espdl_inference: iteration 19/20: 293632 us | free internal=291051 B free PSRAM=6151152 B
+I (12190) espdl_inference: iteration 20/20: 293577 us | free internal=291051 B free PSRAM=6151152 B
+I (12200) espdl_inference: final output: output=[-24,127,-128,-128,-6] exponent=-6
+I (12200) espdl_inference: after benchmark: free internal=291051 B, free PSRAM=6151152 B
+I (12200) espdl_inference: Phase 5 summary: min=293.56 ms max=293.64 ms avg=293.60 ms throughput=3.4 FPS output_variations=0
+I (12210) espdl_inference: before camera init: free internal=291067 B, free PSRAM=6151152 B
+I (12220) espdl_inference: Phase 6.1: Initializing camera...
+I (12230) camera_driver: Initializing OV3660 camera
+I (12230) camera_driver: Pins: SIOD=4 SIOC=5 VSYNC=6 HREF=7 XCLK=15 PCLK=13 PWDN=-1 RESET=-1
+I (12240) camera_driver: Data pins: D0/Y2=11 D1/Y3=9 D2/Y4=8 D3/Y5=10 D4/Y6=12 D5/Y7=18 D6/Y8=17 D7/Y9=16
+I (12250) camera_driver: Config: SVGA 800x600, JPEG quality 10, 262144-byte JPEG buffers, 2 PSRAM frame buffers, GRAB_LATEST, XCLK 20 MHz
+I (12260) s3 ll_cam: DMA Channel=0
+I (12260) cam_hal: cam init ok
+I (12270) sccb-ng: pin_sda 4 pin_scl 5
+I (12270) sccb-ng: sccb_i2c_port=1
+I (12280) ov3640: Mismatch PID=0x3660
+I (12280) camera: Camera PID=0x3660 VER=0x00 MIDL=0x00 MIDH=0x00
+I (12280) camera: Detected OV3660 camera
+I (12290) camera: Detected camera at address=0x3c
+I (12590) cam_hal: PSRAM DMA mode disabled
+I (12590) cam_hal: buffer_size: 16384, half_buffer_size: 1024, node_buffer_size: 1024, node_cnt: 16, total_cnt: 256
+I (12590) cam_hal: Allocating 262144 Byte frame buffer in PSRAM
+I (12590) cam_hal: Allocating 262144 Byte frame buffer in PSRAM
+I (12600) cam_hal: cam config ok
+I (12620) ov3660: Calculated VCO: 200000000 Hz, PLLCLK: 200000000 Hz, SYSCLK: 50000000 Hz, PCLK: 10000000 Hz
+I (12630) camera_driver: Sensor PID: 0x3660, framesize: 11, JPEG quality: 10
+I (12630) camera_driver: OV3660 camera initialized successfully
+I (12640) espdl_inference: after camera init: free internal=268175 B, free PSRAM=5626328 B
+I (12640) espdl_inference: Phase 6.1: Capturing image...
+cam_hal: NO-SOI - JPEG start marker missing
+cam_hal: NO-SOI - JPEG start marker missing
+I (12780) camera_driver: Frame captured in 130.02 ms
+I (12780) camera_driver: Image width: 800
+I (12780) camera_driver: Image height: 600
+I (12780) camera_driver: Pixel format: 4 (JPEG=4)
+I (12780) camera_driver: Frame buffer length: 11675 bytes
+I (12790) camera_driver: JPEG signature: 0xff 0xd8 (valid SOI)
+I (12800) espdl_inference: Phase 6.1: Saving image to SD card as phase61_test_capture.jpg...
+I (12800) storage_manager: Saving file to /sdcard/phase61_test_capture.jpg (11675 bytes)
+W (12820) storage_manager: File already exists, will overwrite: /sdcard/phase61_test_capture.jpg
+I (12950) storage_manager: File saved successfully: /sdcard/phase61_test_capture.jpg (11675 bytes)
+I (12950) espdl_inference: Phase 6.1: Verifying saved image...
+I (12960) espdl_inference: Phase 6.1: Saved image verified: 11675 bytes
+I (12980) espdl_inference: Model file still accessible after camera test: 1788944 bytes
+I (12980) espdl_inference: final: free internal=267999 B, free PSRAM=5626328 B
+I (12990) espdl_inference: ========================================
+I (12990) espdl_inference: Phase 6.1 COMPLETE
+I (13000) espdl_inference: ========================================
+I (13000) espdl_inference: Camera: Initialized and captured successfully
+I (13010) espdl_inference: SD Card: Image saved and verified
+I (13020) espdl_inference: ESP-DL Model: Loaded and tested successfully
+I (13020) espdl_inference: Benchmark: Completed successfully
+I (13030) espdl_inference: ========================================
+I (13030) espdl_inference: Phase 6.2: Preprocessing Validation
+I (13040) espdl_inference: ========================================
+W (13080) espdl_inference: Fixed test image missing: /sdcard/plant_ai/test/ov3660_800x600.jpg
+W (13080) espdl_inference: Falling back to phase61_test_capture.jpg captured this boot
+I (13090) espdl_inference: Phase 6.2: Test JPEG: /sdcard/phase61_test_capture.jpg (11675 bytes)
+I (13100) storage_manager: Reading file /sdcard/phase61_test_capture.jpg (11675 bytes)
+I (13130) storage_manager: File read successfully: /sdcard/phase61_test_capture.jpg (11675 bytes)
+I (13130) espdl_inference: Phase 6.2: JPEG bytes=11675 FNV-1a=0x956552f1
+I (13140) espdl_inference: Phase 6.2: Model input shape=[1, 224, 224, 3] exponent=-6 zero_point=0 bytes=150528
+I (13150) storage_manager: Saving file to /sdcard/plant_ai/test/phase62_source.jpg (11675 bytes)
+W (13170) storage_manager: File already exists, will overwrite: /sdcard/plant_ai/test/phase62_source.jpg
+I (13280) storage_manager: File saved successfully: /sdcard/plant_ai/test/phase62_source.jpg (11675 bytes)
+I (13280) espdl_inference: before preprocessing: free internal=256219 B, free PSRAM=5626328 B
+I (13390) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (14060) espdl_inference: Phase 6.2: decoded=800x600 resized=224x224x3
+I (14060) storage_manager: Saving file to /sdcard/plant_ai/test/phase62_tensor_int8.bin (150528 bytes)
+W (14080) storage_manager: File already exists, will overwrite: /sdcard/plant_ai/test/phase62_tensor_int8.bin
+I (14320) storage_manager: File saved successfully: /sdcard/plant_ai/test/phase62_tensor_int8.bin (150528 bytes)
+I (14320) storage_manager: Saving file to /sdcard/plant_ai/test/phase62_resized_rgb.bin (150528 bytes)
+W (14350) storage_manager: File already exists, will overwrite: /sdcard/plant_ai/test/phase62_resized_rgb.bin
+I (14590) storage_manager: File saved successfully: /sdcard/plant_ai/test/phase62_resized_rgb.bin (150528 bytes)
+I (14590) espdl_inference: Phase 6.2: Dumps written to /sdcard/plant_ai/test
+I (14590) espdl_inference: run  1/10: decode=103.13 ms resize=377.74 ms quantize=20.34 ms total=501.27 ms hash=0xa01fa3dc free_internal=256219 B free_psram=5626328 B
+I (14710) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (15120) espdl_inference: run  2/10: decode=103.19 ms resize=377.96 ms quantize=20.12 ms total=501.35 ms hash=0xa01fa3dc free_internal=256219 B free_psram=5626328 B
+I (15230) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (15640) espdl_inference: run  3/10: decode=103.08 ms resize=377.70 ms quantize=20.36 ms total=501.22 ms hash=0xa01fa3dc free_internal=256219 B free_psram=5626328 B
+I (15750) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (16160) espdl_inference: run  4/10: decode=103.08 ms resize=377.80 ms quantize=20.23 ms total=501.24 ms hash=0xa01fa3dc free_internal=256067 B free_psram=5626328 B
+I (16260) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (16680) espdl_inference: run  5/10: decode=103.10 ms resize=378.00 ms quantize=20.04 ms total=501.22 ms hash=0xa01fa3dc free_internal=256067 B free_psram=5626328 B
+I (16780) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (17190) espdl_inference: run  6/10: decode=103.06 ms resize=377.73 ms quantize=20.34 ms total=501.21 ms hash=0xa01fa3dc free_internal=256067 B free_psram=5626328 B
+I (17300) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (17710) espdl_inference: run  7/10: decode=103.06 ms resize=377.97 ms quantize=20.10 ms total=501.22 ms hash=0xa01fa3dc free_internal=256067 B free_psram=5626328 B
+I (17820) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (18230) espdl_inference: run  8/10: decode=103.11 ms resize=377.71 ms quantize=20.37 ms total=501.27 ms hash=0xa01fa3dc free_internal=256067 B free_psram=5626328 B
+I (18340) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (18750) espdl_inference: run  9/10: decode=103.13 ms resize=377.76 ms quantize=20.23 ms total=501.19 ms hash=0xa01fa3dc free_internal=256067 B free_psram=5626328 B
+I (18860) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (19270) espdl_inference: run 10/10: decode=103.13 ms resize=378.00 ms quantize=20.05 ms total=501.26 ms hash=0xa01fa3dc free_internal=256067 B free_psram=5626328 B
+I (19270) espdl_inference: Phase 6.2 tensor first16: -95 -42 -68 -95 -42 -68 -94 -41 -66 -94 -41 -66 -93 -40 -69 -93
+I (19280) espdl_inference: Phase 6.2 tensor strided: -95 -112 -112 -109 -111 -109 -107 -109
+I (19290) espdl_inference: Phase 6.2 tensor last16: -100 -116 -72 -103 -117 -71 -107 -118 -72 -108 -119 -73 -109 -119 -73 -109
+I (19300) espdl_inference: Phase 6.2 tensor: min=-128 max=-7 mean=-60.883 stddev=27.320 neg128=688 (0.46%) pos127=0 (0.00%) zero=0
+I (19310) espdl_inference: Phase 6.2 timing: decode avg=103.11 min=103.06 max=103.19 ms | resize avg=377.84 min=377.70 max=378.00 ms | quantize avg=20.22 min=20.04 max=20.37 ms | total avg=501.25 min=501.19 max=501.35 ms
+I (19330) espdl_inference: Phase 6.2 memory: internal free before=256219 B peak used=0 B | PSRAM free before=5626328 B peak used=1591560 B
+I (19350) espdl_inference: Phase 6.2 stability: runs=10 hashes=identical psram_after_first=5626328 B psram_after_last=5626328 B delta=0 B
+I (19360) espdl_inference: Phase 6.2 format: JPEG -> RGB888 -> antialiased bilinear 224x224 -> ImageNet normalize -> int8 (floor(x*2^6 + 0.5), clamp [-128,127]) NHWC
+I (19370) espdl_inference: Phase 6.2 checks: dimensions=PASS determinism=PASS memory=PASS saturation=PASS
+I (19380) espdl_inference: Phase 6.2 RESULT: PASS
+I (19390) espdl_inference: Phase 6.2 stats:
+phase62_stats
+jpeg_path=/sdcard/phase61_test_capture.jpg
+jpeg_bytes=11675
+jpeg_hash=0x956552f1
+decoded=800x600
+resized=224x224x3
+input_exponent=-6
+input_zero_point=0
+tensor_bytes=150528
+tensor_hash=0xa01fa3dc
+tensor_min=-128
+tensor_max=-7
+tensor_mean=-60.883231
+tensor_stddev=27.320165
+tensor_neg128=688
+tensor_pos127=0
+tensor_zero=0
+runs=10
+deterministic=1
+decode_ms=103.133
+resize_ms=377.737
+quantize_ms=20.337
+total_ms=501.272
+internal_free_before=256219
+psram_free_before=5626328
+internal_peak_used=0
+psram_peak_used=1591560
+
+I (19440) storage_manager: Saving file to /sdcard/plant_ai/test/phase62_stats.txt (529 bytes)
+W (19460) storage_manager: File already exists, will overwrite: /sdcard/plant_ai/test/phase62_stats.txt
+I (19570) storage_manager: File saved successfully: /sdcard/plant_ai/test/phase62_stats.txt (529 bytes)
+I (19570) espdl_inference: after preprocessing: free internal=267847 B, free PSRAM=5626328 B
+I (19570) espdl_inference: ========================================
+I (19580) espdl_inference: Phase 6.2 COMPLETE
+I (19580) espdl_inference: ========================================
+I (19590) espdl_inference: Artifacts: plant_ai/test/phase62_source.jpg, plant_ai/test/phase62_tensor_int8.bin, plant_ai/test/phase62_resized_rgb.bin, plant_ai/test/phase62_stats.txt
+I (19610) espdl_inference: No inference was run on the preprocessed camera image.
+I (19610) espdl_inference: ========================================
+I (19620) espdl_inference: Phase 6.3: Camera-to-Model Local Inference
+I (19620) espdl_inference: ========================================
+I (19630) espdl_inference: Phase 6.3: Input shape=[1, 224, 224, 3] exponent=-6 bytes=150528
+I (19640) espdl_inference: Phase 6.3: Output shape=[1, 5] dtype=int8 exponent=-6 bytes=5
+I (19650) espdl_inference: Phase 6.3: Will perform 5 inference runs on captured images
+I (19650) espdl_inference: Phase 6.3: Reposition camera for each test image
+I (19660) espdl_inference: ========================================
+I (19670) espdl_inference: Phase 6.3: Inference run 1/5
+I (19670) espdl_inference: ========================================
+I (19680) espdl_inference: before capture: free internal=267847 B, free PSRAM=5626328 B
+I (19690) espdl_inference: Phase 6.3: Capturing image from camera...
+I (19690) camera_driver: Captured 800x600 JPEG 12639 bytes in 1.68 ms (fb_get failures=0)
+I (19700) espdl_inference: Phase 6.3: Captured 800x600 JPEG (12639 bytes) in 7.91 ms (retries=0)
+I (19710) espdl_inference: after capture: free internal=267847 B, free PSRAM=5613524 B
+I (19720) espdl_inference: Phase 6.3: Preprocessing captured image...
+I (19820) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (20220) espdl_inference: Phase 6.3: Preprocessed 800x600 -> 224x224x3 in 501.08 ms
+I (20240) espdl_inference: Phase 6.3: Input tensor hash=0x77b37cbe (should change between runs)
+I (20240) espdl_inference: Phase 6.3: Input tensor first8: -17 18 18 -17 18 18 -16 19
+I (20240) espdl_inference: after preprocessing: free internal=267847 B, free PSRAM=5626328 B
+I (20250) espdl_inference: Phase 6.3: Running ESP-DL inference...
+I (20560) espdl_inference: Phase 6.3: Inference completed in 304.76 ms
+I (20560) espdl_inference: after inference: free internal=267847 B, free PSRAM=5626328 B
+I (20560) espdl_inference: Phase 6.3: Raw output values (int8, exponent=-6):
+I (20570) espdl_inference:   [0] Alternaria_Leaf: -48 (dequantized: -0.750000)
+I (20580) espdl_inference:   [1] Bacterial_Blight: 127 (dequantized: 1.984375)
+I (20580) espdl_inference:   [2] Fusarium_Wilt: -128 (dequantized: -2.000000)
+I (20590) espdl_inference:   [3] Healthy_Leaf: -128 (dequantized: -2.000000)
+I (20600) espdl_inference:   [4] Verticillium_Wilt: 127 (dequantized: 1.984375)
+I (20610) espdl_inference: Phase 6.3: Predicted class: Bacterial_Blight (index 1, raw value 127)
+I (20610) espdl_inference: Phase 6.3: Timing summary - capture=7.91 ms, preprocessing=501.08 ms, inference=304.76 ms, total=813.74 ms
+I (20630) espdl_inference: Phase 6.3: Waiting 5 seconds before next capture (reposition camera now)...
+I (25630) espdl_inference: ========================================
+I (25630) espdl_inference: Phase 6.3: Inference run 2/5
+I (25630) espdl_inference: ========================================
+I (25630) espdl_inference: before capture: free internal=267847 B, free PSRAM=5626328 B
+I (25640) espdl_inference: Phase 6.3: Capturing image from camera...
+I (25650) camera_driver: Captured 800x600 JPEG 12695 bytes in 1.56 ms (fb_get failures=0)
+I (25650) espdl_inference: Phase 6.3: Captured 800x600 JPEG (12695 bytes) in 7.91 ms (retries=0)
+I (25660) espdl_inference: after capture: free internal=267847 B, free PSRAM=5613524 B
+I (25670) espdl_inference: Phase 6.3: Preprocessing captured image...
+I (25780) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (26180) espdl_inference: Phase 6.3: Preprocessed 800x600 -> 224x224x3 in 501.36 ms
+I (26190) espdl_inference: Phase 6.3: Input tensor hash=0xf09d2745 (should change between runs)
+I (26190) espdl_inference: Phase 6.3: Input tensor first8: -18 22 18 -18 22 18 -17 23
+I (26200) espdl_inference: after preprocessing: free internal=267847 B, free PSRAM=5626328 B
+I (26200) espdl_inference: Phase 6.3: Running ESP-DL inference...
+I (26510) espdl_inference: Phase 6.3: Inference completed in 304.35 ms
+I (26510) espdl_inference: after inference: free internal=267847 B, free PSRAM=5626328 B
+I (26520) espdl_inference: Phase 6.3: Raw output values (int8, exponent=-6):
+I (26520) espdl_inference:   [0] Alternaria_Leaf: -37 (dequantized: -0.578125)
+I (26530) espdl_inference:   [1] Bacterial_Blight: 127 (dequantized: 1.984375)
+I (26540) espdl_inference:   [2] Fusarium_Wilt: -128 (dequantized: -2.000000)
+I (26540) espdl_inference:   [3] Healthy_Leaf: -128 (dequantized: -2.000000)
+I (26550) espdl_inference:   [4] Verticillium_Wilt: 127 (dequantized: 1.984375)
+I (26560) espdl_inference: Phase 6.3: Predicted class: Bacterial_Blight (index 1, raw value 127)
+I (26570) espdl_inference: Phase 6.3: Timing summary - capture=7.91 ms, preprocessing=501.36 ms, inference=304.35 ms, total=813.62 ms
+I (26580) espdl_inference: Phase 6.3: Waiting 5 seconds before next capture (reposition camera now)...
+I (31590) espdl_inference: ========================================
+I (31590) espdl_inference: Phase 6.3: Inference run 3/5
+I (31590) espdl_inference: ========================================
+I (31590) espdl_inference: before capture: free internal=267847 B, free PSRAM=5626328 B
+I (31600) espdl_inference: Phase 6.3: Capturing image from camera...
+I (31610) camera_driver: Captured 800x600 JPEG 12672 bytes in 1.52 ms (fb_get failures=0)
+I (31610) espdl_inference: Phase 6.3: Captured 800x600 JPEG (12672 bytes) in 7.91 ms (retries=0)
+I (31620) espdl_inference: after capture: free internal=267847 B, free PSRAM=5613524 B
+I (31630) espdl_inference: Phase 6.3: Preprocessing captured image...
+I (31740) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (32140) espdl_inference: Phase 6.3: Preprocessed 800x600 -> 224x224x3 in 502.39 ms
+I (32150) espdl_inference: Phase 6.3: Input tensor hash=0x6b7f8eb0 (should change between runs)
+I (32150) espdl_inference: Phase 6.3: Input tensor first8: -18 22 18 -17 23 19 -15 25
+I (32160) espdl_inference: after preprocessing: free internal=267847 B, free PSRAM=5626328 B
+I (32160) espdl_inference: Phase 6.3: Running ESP-DL inference...
+I (32470) espdl_inference: Phase 6.3: Inference completed in 304.10 ms
+I (32480) espdl_inference: after inference: free internal=267847 B, free PSRAM=5626328 B
+I (32480) espdl_inference: Phase 6.3: Raw output values (int8, exponent=-6):
+I (32480) espdl_inference:   [0] Alternaria_Leaf: -58 (dequantized: -0.906250)
+I (32490) espdl_inference:   [1] Bacterial_Blight: 127 (dequantized: 1.984375)
+I (32500) espdl_inference:   [2] Fusarium_Wilt: -128 (dequantized: -2.000000)
+I (32510) espdl_inference:   [3] Healthy_Leaf: -128 (dequantized: -2.000000)
+I (32510) espdl_inference:   [4] Verticillium_Wilt: 127 (dequantized: 1.984375)
+I (32520) espdl_inference: Phase 6.3: Predicted class: Bacterial_Blight (index 1, raw value 127)
+I (32530) espdl_inference: Phase 6.3: Timing summary - capture=7.91 ms, preprocessing=502.39 ms, inference=304.10 ms, total=814.40 ms
+I (32540) espdl_inference: Phase 6.3: Waiting 5 seconds before next capture (reposition camera now)...
+I (37550) espdl_inference: ========================================
+I (37550) espdl_inference: Phase 6.3: Inference run 4/5
+I (37550) espdl_inference: ========================================
+I (37550) espdl_inference: before capture: free internal=267847 B, free PSRAM=5626328 B
+I (37560) espdl_inference: Phase 6.3: Capturing image from camera...
+I (37570) camera_driver: Captured 800x600 JPEG 12510 bytes in 1.48 ms (fb_get failures=0)
+I (37570) espdl_inference: Phase 6.3: Captured 800x600 JPEG (12510 bytes) in 7.91 ms (retries=0)
+I (37580) espdl_inference: after capture: free internal=267847 B, free PSRAM=5613780 B
+I (37590) espdl_inference: Phase 6.3: Preprocessing captured image...
+I (37700) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (38100) espdl_inference: Phase 6.3: Preprocessed 800x600 -> 224x224x3 in 501.75 ms
+I (38110) espdl_inference: Phase 6.3: Input tensor hash=0xea04131d (should change between runs)
+I (38110) espdl_inference: Phase 6.3: Input tensor first8: -30 2 8 -30 2 8 -30 2
+I (38120) espdl_inference: after preprocessing: free internal=267847 B, free PSRAM=5626328 B
+I (38120) espdl_inference: Phase 6.3: Running ESP-DL inference...
+I (38440) espdl_inference: Phase 6.3: Inference completed in 305.94 ms
+I (38440) espdl_inference: after inference: free internal=267847 B, free PSRAM=5626328 B
+I (38440) espdl_inference: Phase 6.3: Raw output values (int8, exponent=-6):
+I (38450) espdl_inference:   [0] Alternaria_Leaf: -28 (dequantized: -0.437500)
+I (38450) espdl_inference:   [1] Bacterial_Blight: 127 (dequantized: 1.984375)
+I (38460) espdl_inference:   [2] Fusarium_Wilt: -128 (dequantized: -2.000000)
+I (38470) espdl_inference:   [3] Healthy_Leaf: -128 (dequantized: -2.000000)
+I (38470) espdl_inference:   [4] Verticillium_Wilt: 127 (dequantized: 1.984375)
+I (38480) espdl_inference: Phase 6.3: Predicted class: Bacterial_Blight (index 1, raw value 127)
+I (38490) espdl_inference: Phase 6.3: Timing summary - capture=7.91 ms, preprocessing=501.75 ms, inference=305.94 ms, total=815.60 ms
+I (38500) espdl_inference: Phase 6.3: Waiting 5 seconds before next capture (reposition camera now)...
+I (43510) espdl_inference: ========================================
+I (43510) espdl_inference: Phase 6.3: Inference run 5/5
+I (43510) espdl_inference: ========================================
+I (43510) espdl_inference: before capture: free internal=267847 B, free PSRAM=5626328 B
+I (43520) espdl_inference: Phase 6.3: Capturing image from camera...
+I (43530) camera_driver: Captured 800x600 JPEG 36856 bytes in 2.68 ms (fb_get failures=0)
+I (43530) espdl_inference: Phase 6.3: Captured 800x600 JPEG (36856 bytes) in 7.91 ms (retries=0)
+I (43540) espdl_inference: after capture: free internal=267847 B, free PSRAM=5589460 B
+I (43550) espdl_inference: Phase 6.3: Preprocessing captured image...
+I (43660) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (44060) espdl_inference: Phase 6.3: Preprocessed 800x600 -> 224x224x3 in 509.74 ms
+I (44080) espdl_inference: Phase 6.3: Input tensor hash=0x4ee7a48c (should change between runs)
+I (44080) espdl_inference: Phase 6.3: Input tensor first8: -72 -42 -51 -72 -42 -51 -72 -42
+I (44080) espdl_inference: after preprocessing: free internal=267847 B, free PSRAM=5626328 B
+I (44090) espdl_inference: Phase 6.3: Running ESP-DL inference...
+I (44410) espdl_inference: Phase 6.3: Inference completed in 306.70 ms
+I (44410) espdl_inference: after inference: free internal=267847 B, free PSRAM=5626328 B
+I (44410) espdl_inference: Phase 6.3: Raw output values (int8, exponent=-6):
+I (44420) espdl_inference:   [0] Alternaria_Leaf: -128 (dequantized: -2.000000)
+I (44420) espdl_inference:   [1] Bacterial_Blight: 127 (dequantized: 1.984375)
+I (44430) espdl_inference:   [2] Fusarium_Wilt: -128 (dequantized: -2.000000)
+I (44440) espdl_inference:   [3] Healthy_Leaf: -128 (dequantized: -2.000000)
+I (44440) espdl_inference:   [4] Verticillium_Wilt: 127 (dequantized: 1.984375)
+I (44450) espdl_inference: Phase 6.3: Predicted class: Bacterial_Blight (index 1, raw value 127)
+I (44460) espdl_inference: Phase 6.3: Timing summary - capture=7.91 ms, preprocessing=509.74 ms, inference=306.70 ms, total=824.36 ms
+I (44470) espdl_inference: ========================================
+I (44480) espdl_inference: Phase 6.3A: Camera Stability Validation
+I (44480) espdl_inference: ========================================
+I (44490) espdl_inference: before stability blocks: free internal=267847 B, free PSRAM=5626328 B
+I (44500) espdl_inference: Phase 6.3A: block '10' starting (10 consecutive captures)
+I (44510) camera_driver: Captured 800x600 JPEG 17362 bytes in 1.51 ms (fb_get failures=0)
+I (44620) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (44620) camera_driver: Captured 800x600 JPEG 17546 bytes in 2.06 ms (fb_get failures=0)
+I (44730) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (44730) camera_driver: Captured 800x600 JPEG 36587 bytes in 2.74 ms (fb_get failures=0)
+I (44840) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (44850) camera_driver: Captured 800x600 JPEG 36317 bytes in 2.87 ms (fb_get failures=0)
+I (44950) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (44960) camera_driver: Captured 800x600 JPEG 17603 bytes in 2.04 ms (fb_get failures=0)
+I (45070) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (45070) camera_driver: Captured 800x600 JPEG 17575 bytes in 2.06 ms (fb_get failures=0)
+I (45180) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (45180) camera_driver: Captured 800x600 JPEG 17506 bytes in 2.07 ms (fb_get failures=0)
+I (45290) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (45290) camera_driver: Captured 800x600 JPEG 36749 bytes in 2.70 ms (fb_get failures=0)
+I (45400) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (45400) camera_driver: Captured 800x600 JPEG 17542 bytes in 2.06 ms (fb_get failures=0)
+I (45510) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (45520) camera_driver: Captured 800x600 JPEG 36533 bytes in 2.51 ms (fb_get failures=0)
+I (45620) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (45620) espdl_inference: Phase 6.3A: block '10' progress 10/10 (captured=10 fail=0 decode_fail=0)
+I (45630) espdl_inference: Phase 6.3A SUMMARY block=10 requested=10 captured=10 capture_fail=0 fb_get_retries=0 decode_fail=0 dim_mismatch=0 jpeg_min=17362 jpeg_max=36749 jpeg_avg=25132 internal_free_before=267847 internal_free_min=267847 psram_free_before=5626328 psram_free_min=5626328 elapsed_ms=1123.62 result=PASS
+I (45660) espdl_inference: Phase 6.3A: block '50' starting (50 consecutive captures)
+I (45660) camera_driver: Captured 800x600 JPEG 17757 bytes in 1.52 ms (fb_get failures=0)
+I (45780) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (45780) camera_driver: Captured 800x600 JPEG 36884 bytes in 2.74 ms (fb_get failures=0)
+I (45890) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (45890) camera_driver: Captured 800x600 JPEG 17598 bytes in 2.04 ms (fb_get failures=0)
+I (46000) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (46000) camera_driver: Captured 800x600 JPEG 17714 bytes in 1.94 ms (fb_get failures=0)
+I (46110) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (46120) camera_driver: Captured 800x600 JPEG 17558 bytes in 2.06 ms (fb_get failures=0)
+I (46230) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (46230) camera_driver: Captured 800x600 JPEG 17545 bytes in 2.07 ms (fb_get failures=0)
+I (46340) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (46340) camera_driver: Captured 800x600 JPEG 17226 bytes in 1.83 ms (fb_get failures=0)
+I (46450) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (46450) camera_driver: Captured 800x600 JPEG 17652 bytes in 2.04 ms (fb_get failures=0)
+I (46560) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (46560) camera_driver: Captured 800x600 JPEG 17379 bytes in 1.71 ms (fb_get failures=0)
+I (46670) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (46670) camera_driver: Captured 800x600 JPEG 17552 bytes in 2.04 ms (fb_get failures=0)
+I (46780) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (46780) espdl_inference: Phase 6.3A: block '50' progress 10/50 (captured=10 fail=0 decode_fail=0)
+I (46790) camera_driver: Captured 800x600 JPEG 17594 bytes in 2.03 ms (fb_get failures=0)
+I (46900) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (46900) camera_driver: Captured 800x600 JPEG 17656 bytes in 2.02 ms (fb_get failures=0)
+I (47010) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (47020) camera_driver: Captured 800x600 JPEG 17371 bytes in 1.80 ms (fb_get failures=0)
+I (47120) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (47130) camera_driver: Captured 800x600 JPEG 36823 bytes in 2.75 ms (fb_get failures=0)
+I (47240) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (47240) camera_driver: Captured 800x600 JPEG 17578 bytes in 2.05 ms (fb_get failures=0)
+I (47350) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (47350) camera_driver: Captured 800x600 JPEG 74265 bytes in 4.32 ms (fb_get failures=0)
+I (47460) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (47460) camera_driver: Captured 800x600 JPEG 17545 bytes in 2.24 ms (fb_get failures=0)
+I (47570) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (47570) camera_driver: Captured 800x600 JPEG 17589 bytes in 2.10 ms (fb_get failures=0)
+I (47680) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (47680) camera_driver: Captured 800x600 JPEG 36926 bytes in 2.66 ms (fb_get failures=0)
+I (47790) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (47790) camera_driver: Captured 800x600 JPEG 36796 bytes in 2.69 ms (fb_get failures=0)
+I (47900) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (47900) espdl_inference: Phase 6.3A: block '50' progress 20/50 (captured=20 fail=0 decode_fail=0)
+I (47910) camera_driver: Captured 800x600 JPEG 17325 bytes in 1.78 ms (fb_get failures=0)
+I (48020) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (48030) camera_driver: Captured 800x600 JPEG 17355 bytes in 1.80 ms (fb_get failures=0)
+I (48130) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (48140) camera_driver: Captured 800x600 JPEG 55504 bytes in 3.54 ms (fb_get failures=0)
+I (48250) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (48250) camera_driver: Captured 800x600 JPEG 17365 bytes in 1.76 ms (fb_get failures=0)
+I (48360) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (48360) camera_driver: Captured 800x600 JPEG 17388 bytes in 1.79 ms (fb_get failures=0)
+I (48470) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (48470) camera_driver: Captured 800x600 JPEG 94287 bytes in 5.44 ms (fb_get failures=0)
+E (48510) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (48510) task_wdt:  - IDLE0 (CPU 0)
+E (48510) task_wdt: Tasks currently running:
+E (48510) task_wdt: CPU 0: main
+E (48510) task_wdt: CPU 1: IDLE1
+E (48510) task_wdt: Print CPU 0 (current core) backtrace
+
+
+Backtrace: 0x4209A66A:0x3FC9A270 0x4209AA84:0x3FC9A290 0x4037741D:0x3FC9A2C0 0x4037B6C3:0x3FCA54C0 0x420AF159:0x3FCA54E0 0x420A5DE5:0x3FCA5520 0x420A3783:0x3FCA5550 0x4205FE7D:0x3FCA5590 0x42022267:0x3FCA55F0 0x4200C1B3:0x3FCA5650 0x4200EA0F:0x3FCA5720 0x42119217:0x3FCA5C60 0x403803DD:0x3FCA5C90
+
+I (48620) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (48620) camera_driver: Captured 800x600 JPEG 17345 bytes in 1.73 ms (fb_get failures=0)
+I (48730) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (48740) camera_driver: Captured 800x600 JPEG 17515 bytes in 2.07 ms (fb_get failures=0)
+I (48840) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (48850) camera_driver: Captured 800x600 JPEG 17722 bytes in 2.03 ms (fb_get failures=0)
+I (48960) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (48960) camera_driver: Captured 800x600 JPEG 17572 bytes in 2.03 ms (fb_get failures=0)
+I (49070) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (49070) espdl_inference: Phase 6.3A: block '50' progress 30/50 (captured=30 fail=0 decode_fail=0)
+I (49070) camera_driver: Captured 800x600 JPEG 17329 bytes in 1.79 ms (fb_get failures=0)
+I (49190) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (49200) camera_driver: Captured 800x600 JPEG 74924 bytes in 8.59 ms (fb_get failures=0)
+I (49300) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (49310) camera_driver: Captured 800x600 JPEG 17535 bytes in 2.06 ms (fb_get failures=0)
+I (49420) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (49450) camera_driver: Captured 800x600 JPEG 74962 bytes in 31.84 ms (fb_get failures=0)
+I (49560) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (49560) camera_driver: Captured 800x600 JPEG 17752 bytes in 2.00 ms (fb_get failures=0)
+I (49670) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (49670) camera_driver: Captured 800x600 JPEG 17385 bytes in 1.71 ms (fb_get failures=0)
+I (49780) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (49780) camera_driver: Captured 800x600 JPEG 17729 bytes in 2.01 ms (fb_get failures=0)
+I (49890) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (49890) camera_driver: Captured 800x600 JPEG 17376 bytes in 1.79 ms (fb_get failures=0)
+I (50000) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (50000) camera_driver: Captured 800x600 JPEG 17591 bytes in 2.04 ms (fb_get failures=0)
+I (50110) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (50120) camera_driver: Captured 800x600 JPEG 17667 bytes in 2.03 ms (fb_get failures=0)
+I (50220) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (50230) espdl_inference: Phase 6.3A: block '50' progress 40/50 (captured=40 fail=0 decode_fail=0)
+I (50240) camera_driver: Captured 800x600 JPEG 94412 bytes in 12.15 ms (fb_get failures=0)
+I (50350) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (50350) camera_driver: Captured 800x600 JPEG 17510 bytes in 2.05 ms (fb_get failures=0)
+I (50460) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (50460) camera_driver: Captured 800x600 JPEG 17759 bytes in 2.00 ms (fb_get failures=0)
+I (50570) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (50580) camera_driver: Captured 800x600 JPEG 17517 bytes in 2.08 ms (fb_get failures=0)
+I (50680) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (50690) camera_driver: Captured 800x600 JPEG 17745 bytes in 2.01 ms (fb_get failures=0)
+I (50800) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (50800) camera_driver: Captured 800x600 JPEG 17361 bytes in 1.79 ms (fb_get failures=0)
+I (50910) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (50910) camera_driver: Captured 800x600 JPEG 17576 bytes in 2.05 ms (fb_get failures=0)
+I (51020) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (51020) camera_driver: Captured 800x600 JPEG 17518 bytes in 2.08 ms (fb_get failures=0)
+I (51130) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (51130) camera_driver: Captured 800x600 JPEG 17562 bytes in 2.04 ms (fb_get failures=0)
+I (51240) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (51240) camera_driver: Captured 800x600 JPEG 56175 bytes in 3.80 ms (fb_get failures=0)
+I (51350) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (51350) espdl_inference: Phase 6.3A: block '50' progress 50/50 (captured=50 fail=0 decode_fail=0)
+I (51350) espdl_inference: Phase 6.3A SUMMARY block=50 requested=50 captured=50 capture_fail=0 fb_get_retries=0 decode_fail=0 dim_mismatch=0 jpeg_min=17226 jpeg_max=94412 jpeg_avg=27115 internal_free_before=267847 internal_free_min=267847 psram_free_before=5626328 psram_free_min=5626328 elapsed_ms=5691.83 result=PASS
+I (51380) espdl_inference: Phase 6.3A: block '100' starting (100 consecutive captures)
+I (51390) camera_driver: Captured 800x600 JPEG 17377 bytes in 1.31 ms (fb_get failures=0)
+I (51510) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (51510) camera_driver: Captured 800x600 JPEG 17586 bytes in 2.04 ms (fb_get failures=0)
+I (51620) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (51620) camera_driver: Captured 800x600 JPEG 17593 bytes in 2.05 ms (fb_get failures=0)
+I (51730) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (51730) camera_driver: Captured 800x600 JPEG 17634 bytes in 2.03 ms (fb_get failures=0)
+I (51840) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (51840) camera_driver: Captured 800x600 JPEG 36362 bytes in 2.81 ms (fb_get failures=0)
+I (51950) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (51950) camera_driver: Captured 800x600 JPEG 17507 bytes in 2.06 ms (fb_get failures=0)
+I (52060) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (52070) camera_driver: Captured 800x600 JPEG 36604 bytes in 2.81 ms (fb_get failures=0)
+I (52170) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (52190) camera_driver: Captured 800x600 JPEG 75040 bytes in 10.09 ms (fb_get failures=0)
+I (52290) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (52300) camera_driver: Captured 800x600 JPEG 55655 bytes in 3.49 ms (fb_get failures=0)
+I (52410) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (52410) camera_driver: Captured 800x600 JPEG 17340 bytes in 1.77 ms (fb_get failures=0)
+I (52520) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (52520) espdl_inference: Phase 6.3A: block '100' progress 10/100 (captured=10 fail=0 decode_fail=0)
+I (52520) camera_driver: Captured 800x600 JPEG 17337 bytes in 1.79 ms (fb_get failures=0)
+I (52640) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (52640) camera_driver: Captured 800x600 JPEG 17382 bytes in 1.79 ms (fb_get failures=0)
+I (52750) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (52750) camera_driver: Captured 800x600 JPEG 17517 bytes in 2.08 ms (fb_get failures=0)
+I (52860) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (52860) camera_driver: Captured 800x600 JPEG 17582 bytes in 2.05 ms (fb_get failures=0)
+I (52970) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (52970) camera_driver: Captured 800x600 JPEG 56041 bytes in 3.52 ms (fb_get failures=0)
+I (53080) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (53080) camera_driver: Captured 800x600 JPEG 17539 bytes in 2.00 ms (fb_get failures=0)
+I (53190) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (53190) camera_driver: Captured 800x600 JPEG 36622 bytes in 2.73 ms (fb_get failures=0)
+I (53300) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (53300) camera_driver: Captured 800x600 JPEG 36230 bytes in 2.53 ms (fb_get failures=0)
+I (53410) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (53420) camera_driver: Captured 800x600 JPEG 36956 bytes in 2.65 ms (fb_get failures=0)
+I (53520) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (53530) camera_driver: Captured 800x600 JPEG 55922 bytes in 3.70 ms (fb_get failures=0)
+I (53640) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (53640) espdl_inference: Phase 6.3A: block '100' progress 20/100 (captured=20 fail=0 decode_fail=0)
+I (53640) camera_driver: Captured 800x600 JPEG 17643 bytes in 2.02 ms (fb_get failures=0)
+I (53760) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (53760) camera_driver: Captured 800x600 JPEG 17569 bytes in 2.04 ms (fb_get failures=0)
+I (53870) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (53880) camera_driver: Captured 800x600 JPEG 74948 bytes in 9.53 ms (fb_get failures=0)
+I (53990) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (53990) camera_driver: Captured 800x600 JPEG 17567 bytes in 2.05 ms (fb_get failures=0)
+I (54100) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (54100) camera_driver: Captured 800x600 JPEG 17377 bytes in 1.72 ms (fb_get failures=0)
+I (54210) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (54210) camera_driver: Captured 800x600 JPEG 55694 bytes in 3.80 ms (fb_get failures=0)
+I (54320) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (54320) camera_driver: Captured 800x600 JPEG 17341 bytes in 1.79 ms (fb_get failures=0)
+I (54430) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (54440) camera_driver: Captured 800x600 JPEG 55586 bytes in 3.83 ms (fb_get failures=0)
+I (54550) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (54550) camera_driver: Captured 800x600 JPEG 36767 bytes in 2.38 ms (fb_get failures=0)
+I (54660) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (54660) camera_driver: Captured 800x600 JPEG 36372 bytes in 2.80 ms (fb_get failures=0)
+I (54770) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (54770) espdl_inference: Phase 6.3A: block '100' progress 30/100 (captured=30 fail=0 decode_fail=0)
+I (54780) camera_driver: Captured 800x600 JPEG 36800 bytes in 2.55 ms (fb_get failures=0)
+I (54880) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (54890) camera_driver: Captured 800x600 JPEG 17625 bytes in 1.97 ms (fb_get failures=0)
+I (54990) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (55070) camera_driver: Captured 800x600 JPEG 75447 bytes in 71.15 ms (fb_get failures=0)
+I (55170) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (55180) camera_driver: Captured 800x600 JPEG 17582 bytes in 2.04 ms (fb_get failures=0)
+I (55290) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (55290) camera_driver: Captured 800x600 JPEG 36560 bytes in 2.75 ms (fb_get failures=0)
+I (55400) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (55400) camera_driver: Captured 800x600 JPEG 36139 bytes in 2.55 ms (fb_get failures=0)
+I (55510) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (55510) camera_driver: Captured 800x600 JPEG 17561 bytes in 2.06 ms (fb_get failures=0)
+I (55620) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (55620) camera_driver: Captured 800x600 JPEG 36744 bytes in 2.76 ms (fb_get failures=0)
+I (55730) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (55820) camera_driver: Captured 800x600 JPEG 113532 bytes in 92.32 ms (fb_get failures=0)
+I (55930) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (56000) camera_driver: Captured 800x600 JPEG 93694 bytes in 70.62 ms (fb_get failures=0)
+I (56110) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (56110) espdl_inference: Phase 6.3A: block '100' progress 40/100 (captured=40 fail=0 decode_fail=0)
+I (56120) camera_driver: Captured 800x600 JPEG 17618 bytes in 2.03 ms (fb_get failures=0)
+I (56230) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (56240) camera_driver: Captured 800x600 JPEG 75221 bytes in 4.69 ms (fb_get failures=0)
+I (56350) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (56350) camera_driver: Captured 800x600 JPEG 36486 bytes in 2.77 ms (fb_get failures=0)
+I (56460) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (56460) camera_driver: Captured 800x600 JPEG 17511 bytes in 2.06 ms (fb_get failures=0)
+I (56570) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (56570) camera_driver: Captured 800x600 JPEG 36925 bytes in 2.72 ms (fb_get failures=0)
+I (56680) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (56680) camera_driver: Captured 800x600 JPEG 17616 bytes in 2.21 ms (fb_get failures=0)
+I (56790) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (56790) camera_driver: Captured 800x600 JPEG 17543 bytes in 2.25 ms (fb_get failures=0)
+I (56900) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (56900) camera_driver: Captured 800x600 JPEG 17664 bytes in 2.02 ms (fb_get failures=0)
+I (57010) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (57010) camera_driver: Captured 800x600 JPEG 17526 bytes in 2.07 ms (fb_get failures=0)
+I (57120) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (57120) camera_driver: Captured 800x600 JPEG 17644 bytes in 2.03 ms (fb_get failures=0)
+I (57230) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (57230) espdl_inference: Phase 6.3A: block '100' progress 50/100 (captured=50 fail=0 decode_fail=0)
+I (57240) camera_driver: Captured 800x600 JPEG 17686 bytes in 2.01 ms (fb_get failures=0)
+I (57350) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (57370) camera_driver: Captured 800x600 JPEG 74646 bytes in 17.08 ms (fb_get failures=0)
+I (57480) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (57480) camera_driver: Captured 800x600 JPEG 36617 bytes in 2.73 ms (fb_get failures=0)
+I (57590) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (57590) camera_driver: Captured 800x600 JPEG 37192 bytes in 2.60 ms (fb_get failures=0)
+I (57700) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (57710) camera_driver: Captured 800x600 JPEG 36604 bytes in 2.81 ms (fb_get failures=0)
+I (57810) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (57820) camera_driver: Captured 800x600 JPEG 17565 bytes in 2.06 ms (fb_get failures=0)
+I (57930) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (57930) camera_driver: Captured 800x600 JPEG 97170 bytes in 5.62 ms (fb_get failures=0)
+I (58040) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (58040) camera_driver: Captured 800x600 JPEG 55568 bytes in 3.45 ms (fb_get failures=0)
+I (58150) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (58160) camera_driver: Captured 800x600 JPEG 17601 bytes in 2.05 ms (fb_get failures=0)
+I (58260) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (58270) camera_driver: Captured 800x600 JPEG 17522 bytes in 2.07 ms (fb_get failures=0)
+I (58370) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (58380) espdl_inference: Phase 6.3A: block '100' progress 60/100 (captured=60 fail=0 decode_fail=0)
+I (58390) camera_driver: Captured 800x600 JPEG 112881 bytes in 6.47 ms (fb_get failures=0)
+I (58500) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (58500) camera_driver: Captured 800x600 JPEG 17328 bytes in 1.79 ms (fb_get failures=0)
+I (58610) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (58610) camera_driver: Captured 800x600 JPEG 17698 bytes in 2.02 ms (fb_get failures=0)
+I (58720) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (58720) camera_driver: Captured 800x600 JPEG 17254 bytes in 1.82 ms (fb_get failures=0)
+I (58830) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (58830) camera_driver: Captured 800x600 JPEG 17331 bytes in 1.72 ms (fb_get failures=0)
+I (58940) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (58940) camera_driver: Captured 800x600 JPEG 17298 bytes in 1.80 ms (fb_get failures=0)
+I (59050) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (59050) camera_driver: Captured 800x600 JPEG 36656 bytes in 2.42 ms (fb_get failures=0)
+I (59160) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (59160) camera_driver: Captured 800x600 JPEG 17264 bytes in 1.81 ms (fb_get failures=0)
+I (59270) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (59280) camera_driver: Captured 800x600 JPEG 17363 bytes in 1.99 ms (fb_get failures=0)
+I (59380) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (59390) camera_driver: Captured 800x600 JPEG 16956 bytes in 1.87 ms (fb_get failures=0)
+I (59490) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (59490) espdl_inference: Phase 6.3A: block '100' progress 70/100 (captured=70 fail=0 decode_fail=0)
+I (59500) camera_driver: Captured 800x600 JPEG 18166 bytes in 1.88 ms (fb_get failures=0)
+I (59620) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (59620) camera_driver: Captured 800x600 JPEG 19279 bytes in 1.92 ms (fb_get failures=0)
+I (59730) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (59730) camera_driver: Captured 800x600 JPEG 15022 bytes in 1.77 ms (fb_get failures=0)
+I (59840) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (59840) camera_driver: Captured 800x600 JPEG 15823 bytes in 1.87 ms (fb_get failures=0)
+I (59950) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (59950) camera_driver: Captured 800x600 JPEG 18229 bytes in 1.86 ms (fb_get failures=0)
+I (60060) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (60060) camera_driver: Captured 800x600 JPEG 42049 bytes in 2.89 ms (fb_get failures=0)
+I (60170) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (60180) camera_driver: Captured 800x600 JPEG 22679 bytes in 2.35 ms (fb_get failures=0)
+I (60290) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (60290) camera_driver: Captured 800x600 JPEG 49000 bytes in 3.34 ms (fb_get failures=0)
+I (60410) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (60410) camera_driver: Captured 800x600 JPEG 24536 bytes in 2.12 ms (fb_get failures=0)
+I (60520) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (60530) camera_driver: Captured 800x600 JPEG 24900 bytes in 2.34 ms (fb_get failures=0)
+I (60640) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (60640) espdl_inference: Phase 6.3A: block '100' progress 80/100 (captured=80 fail=0 decode_fail=0)
+I (60650) camera_driver: Captured 800x600 JPEG 19352 bytes in 1.88 ms (fb_get failures=0)
+I (60760) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (60770) camera_driver: Captured 800x600 JPEG 23992 bytes in 2.32 ms (fb_get failures=0)
+I (60880) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (60880) camera_driver: Captured 800x600 JPEG 23864 bytes in 2.29 ms (fb_get failures=0)
+I (61000) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (61000) camera_driver: Captured 800x600 JPEG 22139 bytes in 2.12 ms (fb_get failures=0)
+I (61120) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (61120) camera_driver: Captured 800x600 JPEG 36490 bytes in 2.76 ms (fb_get failures=0)
+I (61230) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (61230) camera_driver: Captured 800x600 JPEG 15728 bytes in 1.90 ms (fb_get failures=0)
+I (61340) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (61340) camera_driver: Captured 800x600 JPEG 15527 bytes in 1.96 ms (fb_get failures=0)
+I (61450) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (61450) camera_driver: Captured 800x600 JPEG 15143 bytes in 1.67 ms (fb_get failures=0)
+I (61550) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (61560) camera_driver: Captured 800x600 JPEG 17193 bytes in 1.83 ms (fb_get failures=0)
+I (61670) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (61670) camera_driver: Captured 800x600 JPEG 17539 bytes in 1.98 ms (fb_get failures=0)
+I (61780) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (61780) espdl_inference: Phase 6.3A: block '100' progress 90/100 (captured=90 fail=0 decode_fail=0)
+I (61780) camera_driver: Captured 800x600 JPEG 17508 bytes in 2.05 ms (fb_get failures=0)
+I (61900) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (61900) camera_driver: Captured 800x600 JPEG 16305 bytes in 1.76 ms (fb_get failures=0)
+I (62010) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (62010) camera_driver: Captured 800x600 JPEG 16339 bytes in 1.72 ms (fb_get failures=0)
+I (62120) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (62120) camera_driver: Captured 800x600 JPEG 16515 bytes in 2.02 ms (fb_get failures=0)
+I (62230) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (62230) camera_driver: Captured 800x600 JPEG 16786 bytes in 2.13 ms (fb_get failures=0)
+I (62340) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (62340) camera_driver: Captured 800x600 JPEG 16200 bytes in 1.73 ms (fb_get failures=0)
+E (62370) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (62370) task_wdt:  - IDLE0 (CPU 0)
+E (62370) task_wdt: Tasks currently running:
+E (62370) task_wdt: CPU 0: main
+E (62370) task_wdt: CPU 1: IDLE1
+E (62370) task_wdt: Print CPU 0 (current core) backtrace
+
+
+Backtrace: 0x4209A66A:0x3FC9A270 0x4209AA84:0x3FC9A290 0x4037741D:0x3FC9A2C0 0x40378313:0x3FCA54D0 0x420AE7BF:0x3FCA54F0 0x420A5E2F:0x3FCA5520 0x420A3783:0x3FCA5550 0x4205FE7D:0x3FCA5590 0x42022267:0x3FCA55F0 0x4200C1B3:0x3FCA5650 0x4200EA1F:0x3FCA5720 0x42119217:0x3FCA5C60 0x403803DD:0x3FCA5C90
+
+I (62490) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (62490) camera_driver: Captured 800x600 JPEG 17985 bytes in 1.93 ms (fb_get failures=0)
+I (62600) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (62600) camera_driver: Captured 800x600 JPEG 18251 bytes in 1.86 ms (fb_get failures=0)
+I (62710) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (62720) camera_driver: Captured 800x600 JPEG 17826 bytes in 1.99 ms (fb_get failures=0)
+I (62820) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (62830) camera_driver: Captured 800x600 JPEG 73883 bytes in 4.40 ms (fb_get failures=0)
+I (62940) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (62940) espdl_inference: Phase 6.3A: block '100' progress 100/100 (captured=100 fail=0 decode_fail=0)
+I (62940) espdl_inference: Phase 6.3A SUMMARY block=100 requested=100 captured=100 capture_fail=0 fb_get_retries=0 decode_fail=0 dim_mismatch=0 jpeg_min=15022 jpeg_max=113532 jpeg_avg=30985 internal_free_before=267847 internal_free_min=267815 psram_free_before=5626328 psram_free_min=5626328 elapsed_ms=11551.97 result=PASS
+I (62970) camera_driver: JPEG quality set to 5 (sensor reports 5)
+I (62980) espdl_inference: Phase 6.3A: block 'q5_stress' starting (20 consecutive captures)
+I (62990) camera_driver: Captured 800x600 JPEG 16822 bytes in 2.06 ms (fb_get failures=0)
+I (63100) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (63100) camera_driver: Captured 800x600 JPEG 34059 bytes in 2.88 ms (fb_get failures=0)
+I (63230) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (63230) camera_driver: Captured 800x600 JPEG 70594 bytes in 4.38 ms (fb_get failures=0)
+I (63360) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (63360) camera_driver: Captured 800x600 JPEG 30399 bytes in 2.53 ms (fb_get failures=0)
+I (63480) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (63490) camera_driver: Captured 800x600 JPEG 60672 bytes in 3.82 ms (fb_get failures=0)
+I (63610) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (63610) camera_driver: Captured 800x600 JPEG 30263 bytes in 2.63 ms (fb_get failures=0)
+I (63730) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (63730) camera_driver: Captured 800x600 JPEG 30326 bytes in 2.56 ms (fb_get failures=0)
+I (63850) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (63860) camera_driver: Captured 800x600 JPEG 30478 bytes in 2.50 ms (fb_get failures=0)
+I (63980) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (63980) camera_driver: Captured 800x600 JPEG 94301 bytes in 5.56 ms (fb_get failures=0)
+I (64100) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (64110) camera_driver: Captured 800x600 JPEG 128165 bytes in 7.22 ms (fb_get failures=0)
+I (64230) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (64230) espdl_inference: Phase 6.3A: block 'q5_stress' progress 10/20 (captured=10 fail=0 decode_fail=0)
+I (64240) camera_driver: Captured 800x600 JPEG 30552 bytes in 2.42 ms (fb_get failures=0)
+I (64370) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (64370) camera_driver: Captured 800x600 JPEG 127658 bytes in 7.03 ms (fb_get failures=0)
+I (64490) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (64500) camera_driver: Captured 800x600 JPEG 31023 bytes in 2.81 ms (fb_get failures=0)
+I (64620) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (64620) camera_driver: Captured 800x600 JPEG 30932 bytes in 2.77 ms (fb_get failures=0)
+I (64740) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (64750) camera_driver: Captured 800x600 JPEG 63372 bytes in 4.01 ms (fb_get failures=0)
+I (64870) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (64880) camera_driver: Captured 800x600 JPEG 202436 bytes in 10.99 ms (fb_get failures=0)
+I (65000) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (65010) camera_driver: Captured 800x600 JPEG 96012 bytes in 5.74 ms (fb_get failures=0)
+I (65130) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (65130) camera_driver: Captured 800x600 JPEG 31523 bytes in 2.53 ms (fb_get failures=0)
+I (65260) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (65260) camera_driver: Captured 800x600 JPEG 31290 bytes in 2.67 ms (fb_get failures=0)
+I (65380) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (65380) camera_driver: Captured 800x600 JPEG 31335 bytes in 2.61 ms (fb_get failures=0)
+I (65510) preprocessing: Decoded 800x600 RGB888 (1440000 bytes, PSRAM)
+I (65510) espdl_inference: Phase 6.3A: block 'q5_stress' progress 20/20 (captured=20 fail=0 decode_fail=0)
+I (65510) espdl_inference: Phase 6.3A SUMMARY block=q5_stress requested=20 captured=20 capture_fail=0 fb_get_retries=0 decode_fail=0 dim_mismatch=0 jpeg_min=16822 jpeg_max=202436 jpeg_avg=60110 internal_free_before=267815 internal_free_min=267815 psram_free_before=5626328 psram_free_min=5626328 elapsed_ms=2525.63 result=PASS
+I (65540) camera_driver: JPEG quality set to 10 (sensor reports 10)
+I (65540) espdl_inference: after stability blocks: free internal=267815 B, free PSRAM=5626328 B
+I (65550) espdl_inference: Phase 6.3A RESULT: PASS (10=PASS 50=PASS 100=PASS q5_stress=PASS)
+I (65560) espdl_inference: Phase 6.3A COMPLETE
+I (65570) espdl_inference: ========================================
+I (65570) espdl_inference: Phase 6.3 COMPLETE
+I (65580) espdl_inference: ========================================
+I (65580) espdl_inference: All 5 inference runs completed
+I (65590) espdl_inference: See serial output above for predictions and timings

@@ -1,0 +1,44 @@
+{
+  "name": "E04_percentile_eq_tqt_300",
+  "onnx": "mobilenet_v3_small.onnx",
+  "protected_sha256": {
+    "onnx": "418a30abb08d4d0b6cacb133510cc63f4b5fcbf7021a02093d1e9c747d1154f5",
+    "checkpoint": "af830de18e2e543e296652aab8448602b4c3abdb4bac7cc8d4343e874c899a4a"
+  },
+  "class_mapping": "class_mapping.json",
+  "calibration": {
+    "split": "train",
+    "samples": 300,
+    "algorithm": "percentile",
+    "selection": "deterministic class-balanced prefix; full manifest for 959"
+  },
+  "validation": {
+    "split": "val",
+    "samples": 207,
+    "selection_use": true
+  },
+  "test": {
+    "used": false
+  },
+  "target": "esp32s3",
+  "quant_type": "w8a8",
+  "weight_policy": "per_tensor",
+  "equalization": {
+    "enabled": true,
+    "iterations": 4,
+    "value_threshold": 0.1,
+    "opt_level": 2
+  },
+  "tqt": {
+    "enabled": true,
+    "lr": 5e-05,
+    "steps": 800,
+    "block_size": 4,
+    "is_scale_trainable": true,
+    "gamma": 0.0,
+    "int_lambda": 0.0,
+    "device": "cpu"
+  },
+  "output_recalibration": false,
+  "seed": 0
+}

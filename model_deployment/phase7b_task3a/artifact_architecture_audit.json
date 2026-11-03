@@ -1,0 +1,2733 @@
+{
+  "class_mapping": {
+    "0": "Alternaria_Leaf",
+    "1": "Bacterial_Blight",
+    "2": "Fusarium_Wilt",
+    "3": "Healthy_Leaf",
+    "4": "Verticillium_Wilt"
+  },
+  "artifacts": [
+    {
+      "name": "pytorch_checkpoint_root",
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\mobilenet_v3_small_best.pt",
+      "exists": true,
+      "size_bytes": 18531011,
+      "sha256": "af830de18e2e543e296652aab8448602b4c3abdb4bac7cc8d4343e874c899a4a"
+    },
+    {
+      "name": "pytorch_checkpoint_training_outputs",
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_training\\outputs\\mobilenet_v3_small_best.pt",
+      "exists": true,
+      "size_bytes": 18531011,
+      "sha256": "af830de18e2e543e296652aab8448602b4c3abdb4bac7cc8d4343e874c899a4a"
+    },
+    {
+      "name": "onnx_source",
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\mobilenet_v3_small.onnx",
+      "exists": true,
+      "size_bytes": 6095206,
+      "sha256": "418a30abb08d4d0b6cacb133510cc63f4b5fcbf7021a02093d1e9c747d1154f5"
+    },
+    {
+      "name": "current_default_espdl",
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\espdl_output\\cotton_disease_espdl.espdl",
+      "exists": true,
+      "size_bytes": 1793088,
+      "sha256": "5a1d254c9edb6bf0b88be7f4c5622b77197e6d0be7a7812b3c6ecd178029f75b"
+    },
+    {
+      "name": "earlier_optimized_espdl",
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\baseline_w8a8_optimized\\cotton_disease_espdl_w8a8_optimized.espdl",
+      "exists": true,
+      "size_bytes": 1788944,
+      "sha256": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840"
+    },
+    {
+      "name": "earlier_optimized_output_copy",
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\espdl_w8a8_optimized_output\\cotton_disease_espdl_w8a8_optimized.espdl",
+      "exists": true,
+      "size_bytes": 1788944,
+      "sha256": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840"
+    },
+    {
+      "name": "earlier_mixed_precision_attempt",
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\espdl_w8a8_fixed_output\\cotton_disease_espdl_w8a8_fixed.espdl",
+      "exists": true,
+      "size_bytes": 1791696,
+      "sha256": "2b719bee6a401e5eb0d9e36d17f74806fa9ff4bc6140a241b0c47ba47da004ec"
+    },
+    {
+      "name": "task3_temp_baseline_surrogate",
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7b_task3\\temp_baseline.espdl",
+      "exists": true,
+      "size_bytes": 1637232,
+      "sha256": "787a932ac05703f00e0c0998ae899e1b0b8b5cdd26eefdfa9f3e2f79117ddc49"
+    },
+    {
+      "name": "task3a_temp_investigation",
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7b_task3a\\temp_investigation.espdl",
+      "exists": true,
+      "size_bytes": 1636880,
+      "sha256": "2c4c1a25d49dc92d0cd3307711db67c2333657befed88e3728b98816985179e7"
+    },
+    {
+      "name": "investigation_minmax_candidate",
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\investigation_tmp\\alg_minmax.espdl",
+      "exists": true,
+      "size_bytes": 1788544,
+      "sha256": "e74579194289c77aea164b374f1c088483e6721dc0a7de94732cf57d3b9394c5"
+    },
+    {
+      "name": "investigation_percentile_candidate",
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\investigation_tmp\\alg_percentile.espdl",
+      "exists": true,
+      "size_bytes": 1785520,
+      "sha256": "990393ae509288e4f42693a9c171471ac03cdd7763926183e6e34e2dc1d59104"
+    },
+    {
+      "name": "investigation_kl_candidate",
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\investigation_tmp\\alg_kl.espdl",
+      "exists": true,
+      "size_bytes": 1786960,
+      "sha256": "7d9b2231c36fec6e71cca2cd87956e88bafa82aaaef0ca5800189876d8cb0bd6"
+    },
+    {
+      "name": "investigation_default_candidate",
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\investigation_tmp\\alg_default.espdl",
+      "exists": true,
+      "size_bytes": 1786960,
+      "sha256": "563942c09a528ce7954694c4cd030e794fb1cb9c3e8c10b41c180ad03468f47e"
+    },
+    {
+      "name": "E01_kl_eq_tqt_100",
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7b_task3\\experiments\\E01_kl_eq_tqt_100\\candidate.espdl",
+      "exists": true,
+      "size_bytes": 1787920,
+      "sha256": "67d11c623764317510b07081400027acd852d732ab13d4328790fc288af170b5"
+    },
+    {
+      "name": "E02_kl_eq_tqt_300",
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7b_task3\\experiments\\E02_kl_eq_tqt_300\\candidate.espdl",
+      "exists": true,
+      "size_bytes": 1788672,
+      "sha256": "b75c85daedeef2a20b1f88b6c77d67a58fc3efa6c7e94c0b320c1547ac644ced"
+    },
+    {
+      "name": "E03_minmax_eq_tqt_300",
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7b_task3\\experiments\\E03_minmax_eq_tqt_300\\candidate.espdl",
+      "exists": true,
+      "size_bytes": 1787824,
+      "sha256": "23254cb9c0b55a17f3111005fac239f1b212121af19160553ca57cd956ecc741"
+    },
+    {
+      "name": "E07_kl_eq_tqt_100_per_channel",
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7b_task3\\experiments\\E07_kl_eq_tqt_100_per_channel\\candidate.espdl",
+      "exists": true,
+      "size_bytes": 1946160,
+      "sha256": "6dd87cb0c130e5afac97279e5d552df7b2926745265937a845e53f61b4da3141"
+    },
+    {
+      "name": "E08_kl100_output_recal",
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7b_task3\\experiments\\E08_kl100_post_tqt_output_recal\\candidate.espdl",
+      "exists": true,
+      "size_bytes": 1787920,
+      "sha256": "3c943999354bccde8562f09bb39d0ced6c93d5242f1edd79b798a937caf5ed16"
+    },
+    {
+      "name": "firmware_kernel_patch",
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\espdl_inference\\patches\\esp-dl-3.3.14-s3-negative-mac-shift.patch",
+      "exists": true,
+      "size_bytes": 1000,
+      "sha256": "81d6231e6bd19dd53250fbe272d1a39e4d3ada855f84c2fabbfac436bb57677f"
+    }
+  ],
+  "info_metadata": {
+    "current_default_espdl": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\espdl_output\\cotton_disease_espdl.info",
+      "input": {
+        "dtype": "INT8",
+        "shape": [
+          "1x224x224x3"
+        ],
+        "exponent": -6
+      },
+      "output": {
+        "dtype": "INT8",
+        "shape": [
+          "1x5"
+        ],
+        "exponent": -2
+      },
+      "declared_tensors": 241,
+      "operations": 109,
+      "op_types": {
+        "Add": 6,
+        "Conv": 52,
+        "Gemm": 2,
+        "HardSigmoid": 9,
+        "HardSwish": 19,
+        "Mul": 9,
+        "ReduceMean": 10,
+        "Reshape": 1,
+        "Transpose": 1
+      },
+      "body_sha256": "97dc4c5a1d618e7735b3160359ba40363ad48fd0492a5d9ca8f4eb9294e6b165",
+      "first_body_ops": [
+        [
+          "Conv",
+          [
+            "input",
+            "features.0.0.weight",
+            "features.0.0.weight_bias"
+          ],
+          "getitem"
+        ],
+        [
+          "HardSwish",
+          [
+            "getitem"
+          ],
+          "hardswish"
+        ],
+        [
+          "Conv",
+          [
+            "hardswish",
+            "features.1.block.0.0.weight",
+            "features.1.block.0.0.weight_bias"
+          ],
+          "relu"
+        ],
+        [
+          "ReduceMean",
+          [
+            "relu",
+            "PPQ_Variable_0"
+          ],
+          "mean"
+        ],
+        [
+          "Conv",
+          [
+            "mean",
+            "features.1.block.1.fc1.weight",
+            "features.1.block.1.fc1.bias"
+          ],
+          "relu_1"
+        ],
+        [
+          "Conv",
+          [
+            "relu_1",
+            "features.1.block.1.fc2.weight",
+            "features.1.block.1.fc2.bias"
+          ],
+          "conv2d_3"
+        ]
+      ],
+      "last_body_ops": [
+        [
+          "ReduceMean",
+          [
+            "hardswish_17",
+            "PPQ_Variable_9"
+          ],
+          "mean_9"
+        ],
+        [
+          "Transpose",
+          [
+            "mean_9"
+          ],
+          "PPQ_Variable_10"
+        ],
+        [
+          "Reshape",
+          [
+            "PPQ_Variable_10",
+            "val_403"
+          ],
+          "view"
+        ],
+        [
+          "Gemm",
+          [
+            "view",
+            "classifier.0.weight",
+            "classifier.0.bias"
+          ],
+          "linear"
+        ],
+        [
+          "HardSwish",
+          [
+            "linear"
+          ],
+          "hardswish_18"
+        ],
+        [
+          "Gemm",
+          [
+            "hardswish_18",
+            "classifier.3.weight",
+            "classifier.3.bias"
+          ],
+          "output"
+        ]
+      ],
+      "classifier_weight_shape": {
+        "dtype": "INT8",
+        "shape": [
+          "1x1x1024x5"
+        ],
+        "exponent": null
+      },
+      "classifier_bias_shape": {
+        "dtype": "INT32",
+        "shape": [
+          "5"
+        ],
+        "exponent": null
+      }
+    },
+    "earlier_optimized_espdl": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\baseline_w8a8_optimized\\cotton_disease_espdl_w8a8_optimized.info",
+      "input": {
+        "dtype": "INT8",
+        "shape": [
+          "1x224x224x3"
+        ],
+        "exponent": -6
+      },
+      "output": {
+        "dtype": "INT8",
+        "shape": [
+          "1x5"
+        ],
+        "exponent": -6
+      },
+      "declared_tensors": 255,
+      "operations": 112,
+      "op_types": {
+        "Add": 6,
+        "Conv": 52,
+        "Gemm": 2,
+        "HardSigmoid": 9,
+        "HardSwish": 19,
+        "Mul": 9,
+        "ReduceMean": 10,
+        "RequantizeLinear": 3,
+        "Reshape": 1,
+        "Transpose": 1
+      },
+      "body_sha256": "f74c3ee8443959bf0a5a4a5764a5d10e4e25c985842f818952f90c6a9c188cc1",
+      "first_body_ops": [
+        [
+          "Conv",
+          [
+            "input",
+            "features.0.0.weight",
+            "features.0.0.weight_bias"
+          ],
+          "getitem"
+        ],
+        [
+          "HardSwish",
+          [
+            "getitem"
+          ],
+          "hardswish"
+        ],
+        [
+          "Conv",
+          [
+            "hardswish",
+            "features.1.block.0.0.weight",
+            "features.1.block.0.0.weight_bias"
+          ],
+          "relu"
+        ],
+        [
+          "ReduceMean",
+          [
+            "relu",
+            "PPQ_Variable_0"
+          ],
+          "mean"
+        ],
+        [
+          "Conv",
+          [
+            "mean",
+            "features.1.block.1.fc1.weight",
+            "features.1.block.1.fc1.bias"
+          ],
+          "relu_1"
+        ],
+        [
+          "Conv",
+          [
+            "relu_1",
+            "features.1.block.1.fc2.weight",
+            "features.1.block.1.fc2.bias"
+          ],
+          "conv2d_3"
+        ]
+      ],
+      "last_body_ops": [
+        [
+          "ReduceMean",
+          [
+            "hardswish_17",
+            "PPQ_Variable_9"
+          ],
+          "mean_9"
+        ],
+        [
+          "Transpose",
+          [
+            "mean_9"
+          ],
+          "PPQ_Variable_10"
+        ],
+        [
+          "Reshape",
+          [
+            "PPQ_Variable_10",
+            "val_403"
+          ],
+          "view"
+        ],
+        [
+          "Gemm",
+          [
+            "view",
+            "classifier.0.weight",
+            "classifier.0.bias"
+          ],
+          "linear"
+        ],
+        [
+          "HardSwish",
+          [
+            "linear"
+          ],
+          "hardswish_18"
+        ],
+        [
+          "Gemm",
+          [
+            "hardswish_18",
+            "classifier.3.weight",
+            "classifier.3.bias"
+          ],
+          "output"
+        ]
+      ],
+      "classifier_weight_shape": {
+        "dtype": "INT8",
+        "shape": [
+          "1x1x1024x5"
+        ],
+        "exponent": null
+      },
+      "classifier_bias_shape": {
+        "dtype": "INT32",
+        "shape": [
+          "5"
+        ],
+        "exponent": null
+      }
+    },
+    "task3_temp_baseline_surrogate": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7b_task3\\temp_baseline.info",
+      "input": {
+        "dtype": "INT8",
+        "shape": [
+          "1x224x224x3"
+        ],
+        "exponent": -6
+      },
+      "output": {
+        "dtype": "INT8",
+        "shape": [
+          "1x5"
+        ],
+        "exponent": -6
+      },
+      "declared_tensors": 251,
+      "operations": 111,
+      "op_types": {
+        "Add": 6,
+        "Conv": 52,
+        "Gemm": 2,
+        "HardSigmoid": 9,
+        "HardSwish": 19,
+        "Mul": 9,
+        "ReduceMean": 10,
+        "RequantizeLinear": 2,
+        "Reshape": 1,
+        "Transpose": 1
+      },
+      "body_sha256": "83bb68e8483b8134d91fc1db90128ce590b08994332b1a76a762d335c214700d",
+      "first_body_ops": [
+        [
+          "Conv",
+          [
+            "input",
+            "features.0.0.weight",
+            "features.0.0.weight_bias"
+          ],
+          "getitem"
+        ],
+        [
+          "HardSwish",
+          [
+            "getitem"
+          ],
+          "hardswish"
+        ],
+        [
+          "Conv",
+          [
+            "hardswish",
+            "features.1.block.0.0.weight",
+            "features.1.block.0.0.weight_bias"
+          ],
+          "relu"
+        ],
+        [
+          "ReduceMean",
+          [
+            "relu",
+            "PPQ_Variable_0"
+          ],
+          "mean"
+        ],
+        [
+          "Conv",
+          [
+            "mean",
+            "features.1.block.1.fc1.weight",
+            "features.1.block.1.fc1.bias"
+          ],
+          "relu_1"
+        ],
+        [
+          "Conv",
+          [
+            "relu_1",
+            "features.1.block.1.fc2.weight",
+            "features.1.block.1.fc2.bias"
+          ],
+          "conv2d_3"
+        ]
+      ],
+      "last_body_ops": [
+        [
+          "ReduceMean",
+          [
+            "hardswish_17",
+            "PPQ_Variable_9"
+          ],
+          "mean_9"
+        ],
+        [
+          "Transpose",
+          [
+            "mean_9"
+          ],
+          "PPQ_Variable_10"
+        ],
+        [
+          "Reshape",
+          [
+            "PPQ_Variable_10",
+            "val_403"
+          ],
+          "view"
+        ],
+        [
+          "Gemm",
+          [
+            "view",
+            "classifier.0.weight",
+            "classifier.0.bias"
+          ],
+          "linear"
+        ],
+        [
+          "HardSwish",
+          [
+            "linear"
+          ],
+          "hardswish_18"
+        ],
+        [
+          "Gemm",
+          [
+            "hardswish_18",
+            "classifier.3.weight",
+            "classifier.3.bias"
+          ],
+          "output"
+        ]
+      ],
+      "classifier_weight_shape": {
+        "dtype": "INT8",
+        "shape": [
+          "1x1x1024x5"
+        ],
+        "exponent": null
+      },
+      "classifier_bias_shape": {
+        "dtype": "INT32",
+        "shape": [
+          "5"
+        ],
+        "exponent": null
+      }
+    },
+    "investigation_minmax_candidate": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\investigation_tmp\\alg_minmax.info",
+      "input": {
+        "dtype": "INT8",
+        "shape": [
+          "1x224x224x3"
+        ],
+        "exponent": -5
+      },
+      "output": {
+        "dtype": "INT8",
+        "shape": [
+          "1x5"
+        ],
+        "exponent": -5
+      },
+      "declared_tensors": 255,
+      "operations": 113,
+      "op_types": {
+        "Add": 6,
+        "Conv": 52,
+        "Gemm": 2,
+        "HardSigmoid": 9,
+        "HardSwish": 19,
+        "Mul": 9,
+        "ReduceMean": 10,
+        "RequantizeLinear": 4,
+        "Reshape": 1,
+        "Transpose": 1
+      },
+      "body_sha256": "9210a4b2bea923fa1517f2cd10f5645d496cbf9edadab4d9a84642ef46e0e6b1",
+      "first_body_ops": [
+        [
+          "Conv",
+          [
+            "input",
+            "features.0.0.weight",
+            "features.0.0.weight_bias"
+          ],
+          "getitem"
+        ],
+        [
+          "HardSwish",
+          [
+            "getitem"
+          ],
+          "hardswish"
+        ],
+        [
+          "Conv",
+          [
+            "hardswish",
+            "features.1.block.0.0.weight",
+            "features.1.block.0.0.weight_bias"
+          ],
+          "relu"
+        ],
+        [
+          "ReduceMean",
+          [
+            "relu",
+            "PPQ_Variable_0"
+          ],
+          "mean"
+        ],
+        [
+          "Conv",
+          [
+            "mean",
+            "features.1.block.1.fc1.weight",
+            "features.1.block.1.fc1.bias"
+          ],
+          "relu_1"
+        ],
+        [
+          "Conv",
+          [
+            "relu_1",
+            "features.1.block.1.fc2.weight",
+            "features.1.block.1.fc2.bias"
+          ],
+          "conv2d_3"
+        ]
+      ],
+      "last_body_ops": [
+        [
+          "ReduceMean",
+          [
+            "hardswish_17",
+            "PPQ_Variable_9"
+          ],
+          "mean_9"
+        ],
+        [
+          "Transpose",
+          [
+            "mean_9"
+          ],
+          "PPQ_Variable_10"
+        ],
+        [
+          "Reshape",
+          [
+            "PPQ_Variable_10",
+            "val_403"
+          ],
+          "view"
+        ],
+        [
+          "Gemm",
+          [
+            "view",
+            "classifier.0.weight",
+            "classifier.0.bias"
+          ],
+          "linear"
+        ],
+        [
+          "HardSwish",
+          [
+            "linear"
+          ],
+          "hardswish_18"
+        ],
+        [
+          "Gemm",
+          [
+            "hardswish_18",
+            "classifier.3.weight",
+            "classifier.3.bias"
+          ],
+          "output"
+        ]
+      ],
+      "classifier_weight_shape": {
+        "dtype": "INT8",
+        "shape": [
+          "1x1x1024x5"
+        ],
+        "exponent": null
+      },
+      "classifier_bias_shape": {
+        "dtype": "INT32",
+        "shape": [
+          "5"
+        ],
+        "exponent": null
+      }
+    },
+    "investigation_percentile_candidate": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\investigation_tmp\\alg_percentile.info",
+      "input": {
+        "dtype": "INT8",
+        "shape": [
+          "1x224x224x3"
+        ],
+        "exponent": -5
+      },
+      "output": {
+        "dtype": "INT8",
+        "shape": [
+          "1x5"
+        ],
+        "exponent": -5
+      },
+      "declared_tensors": 243,
+      "operations": 110,
+      "op_types": {
+        "Add": 6,
+        "Conv": 52,
+        "Gemm": 2,
+        "HardSigmoid": 9,
+        "HardSwish": 19,
+        "Mul": 9,
+        "ReduceMean": 10,
+        "RequantizeLinear": 1,
+        "Reshape": 1,
+        "Transpose": 1
+      },
+      "body_sha256": "f7477843e4877f5514d471101f71c5bce8b5baed1217eb3943f8ee3f292d9a87",
+      "first_body_ops": [
+        [
+          "Conv",
+          [
+            "input",
+            "features.0.0.weight",
+            "features.0.0.weight_bias"
+          ],
+          "getitem"
+        ],
+        [
+          "HardSwish",
+          [
+            "getitem"
+          ],
+          "hardswish"
+        ],
+        [
+          "Conv",
+          [
+            "hardswish",
+            "features.1.block.0.0.weight",
+            "features.1.block.0.0.weight_bias"
+          ],
+          "relu"
+        ],
+        [
+          "ReduceMean",
+          [
+            "relu",
+            "PPQ_Variable_0"
+          ],
+          "mean"
+        ],
+        [
+          "Conv",
+          [
+            "mean",
+            "features.1.block.1.fc1.weight",
+            "features.1.block.1.fc1.bias"
+          ],
+          "relu_1"
+        ],
+        [
+          "Conv",
+          [
+            "relu_1",
+            "features.1.block.1.fc2.weight",
+            "features.1.block.1.fc2.bias"
+          ],
+          "conv2d_3"
+        ]
+      ],
+      "last_body_ops": [
+        [
+          "ReduceMean",
+          [
+            "hardswish_17",
+            "PPQ_Variable_9"
+          ],
+          "mean_9"
+        ],
+        [
+          "Transpose",
+          [
+            "mean_9"
+          ],
+          "PPQ_Variable_10"
+        ],
+        [
+          "Reshape",
+          [
+            "PPQ_Variable_10",
+            "val_403"
+          ],
+          "view"
+        ],
+        [
+          "Gemm",
+          [
+            "view",
+            "classifier.0.weight",
+            "classifier.0.bias"
+          ],
+          "linear"
+        ],
+        [
+          "HardSwish",
+          [
+            "linear"
+          ],
+          "hardswish_18"
+        ],
+        [
+          "Gemm",
+          [
+            "hardswish_18",
+            "classifier.3.weight",
+            "classifier.3.bias"
+          ],
+          "output"
+        ]
+      ],
+      "classifier_weight_shape": {
+        "dtype": "INT8",
+        "shape": [
+          "1x1x1024x5"
+        ],
+        "exponent": null
+      },
+      "classifier_bias_shape": {
+        "dtype": "INT32",
+        "shape": [
+          "5"
+        ],
+        "exponent": null
+      }
+    },
+    "E01_kl_eq_tqt_100": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7b_task3\\experiments\\E01_kl_eq_tqt_100\\candidate.info",
+      "input": {
+        "dtype": "INT8",
+        "shape": [
+          "1x224x224x3"
+        ],
+        "exponent": -6
+      },
+      "output": {
+        "dtype": "INT8",
+        "shape": [
+          "1x5"
+        ],
+        "exponent": -5
+      },
+      "declared_tensors": 252,
+      "operations": 112,
+      "op_types": {
+        "Add": 6,
+        "Conv": 52,
+        "Gemm": 2,
+        "HardSigmoid": 9,
+        "HardSwish": 19,
+        "Mul": 9,
+        "ReduceMean": 10,
+        "RequantizeLinear": 3,
+        "Reshape": 1,
+        "Transpose": 1
+      },
+      "body_sha256": "7804822c951e463b4a97745908304288420d71c12ebe8cea60fbcc13a014b1af",
+      "first_body_ops": [
+        [
+          "Conv",
+          [
+            "input",
+            "features.0.0.weight",
+            "features.0.0.weight_bias"
+          ],
+          "getitem"
+        ],
+        [
+          "HardSwish",
+          [
+            "getitem"
+          ],
+          "hardswish"
+        ],
+        [
+          "Conv",
+          [
+            "hardswish",
+            "features.1.block.0.0.weight",
+            "features.1.block.0.0.weight_bias"
+          ],
+          "relu"
+        ],
+        [
+          "ReduceMean",
+          [
+            "relu",
+            "PPQ_Variable_0"
+          ],
+          "mean"
+        ],
+        [
+          "Conv",
+          [
+            "mean",
+            "features.1.block.1.fc1.weight",
+            "features.1.block.1.fc1.bias"
+          ],
+          "relu_1"
+        ],
+        [
+          "Conv",
+          [
+            "relu_1",
+            "features.1.block.1.fc2.weight",
+            "features.1.block.1.fc2.bias"
+          ],
+          "conv2d_3"
+        ]
+      ],
+      "last_body_ops": [
+        [
+          "ReduceMean",
+          [
+            "hardswish_17",
+            "PPQ_Variable_9"
+          ],
+          "mean_9"
+        ],
+        [
+          "Transpose",
+          [
+            "mean_9"
+          ],
+          "PPQ_Variable_10"
+        ],
+        [
+          "Reshape",
+          [
+            "PPQ_Variable_10",
+            "val_403"
+          ],
+          "view"
+        ],
+        [
+          "Gemm",
+          [
+            "view",
+            "classifier.0.weight",
+            "classifier.0.bias"
+          ],
+          "linear"
+        ],
+        [
+          "HardSwish",
+          [
+            "linear"
+          ],
+          "hardswish_18"
+        ],
+        [
+          "Gemm",
+          [
+            "hardswish_18",
+            "classifier.3.weight",
+            "classifier.3.bias"
+          ],
+          "output"
+        ]
+      ],
+      "classifier_weight_shape": {
+        "dtype": "INT8",
+        "shape": [
+          "1x1x1024x5"
+        ],
+        "exponent": null
+      },
+      "classifier_bias_shape": {
+        "dtype": "INT32",
+        "shape": [
+          "5"
+        ],
+        "exponent": null
+      }
+    },
+    "E03_minmax_eq_tqt_300": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7b_task3\\experiments\\E03_minmax_eq_tqt_300\\candidate.info",
+      "input": {
+        "dtype": "INT8",
+        "shape": [
+          "1x224x224x3"
+        ],
+        "exponent": -5
+      },
+      "output": {
+        "dtype": "INT8",
+        "shape": [
+          "1x5"
+        ],
+        "exponent": -5
+      },
+      "declared_tensors": 252,
+      "operations": 112,
+      "op_types": {
+        "Add": 6,
+        "Conv": 52,
+        "Gemm": 2,
+        "HardSigmoid": 9,
+        "HardSwish": 19,
+        "Mul": 9,
+        "ReduceMean": 10,
+        "RequantizeLinear": 3,
+        "Reshape": 1,
+        "Transpose": 1
+      },
+      "body_sha256": "21c231d8fdfdd7f7ec94e9a1d1681918f91f37d4f4f9f2f5fcec96f81a32ce13",
+      "first_body_ops": [
+        [
+          "Conv",
+          [
+            "input",
+            "features.0.0.weight",
+            "features.0.0.weight_bias"
+          ],
+          "getitem"
+        ],
+        [
+          "HardSwish",
+          [
+            "getitem"
+          ],
+          "hardswish"
+        ],
+        [
+          "Conv",
+          [
+            "hardswish",
+            "features.1.block.0.0.weight",
+            "features.1.block.0.0.weight_bias"
+          ],
+          "relu"
+        ],
+        [
+          "ReduceMean",
+          [
+            "relu",
+            "PPQ_Variable_0"
+          ],
+          "mean"
+        ],
+        [
+          "Conv",
+          [
+            "mean",
+            "features.1.block.1.fc1.weight",
+            "features.1.block.1.fc1.bias"
+          ],
+          "relu_1"
+        ],
+        [
+          "Conv",
+          [
+            "relu_1",
+            "features.1.block.1.fc2.weight",
+            "features.1.block.1.fc2.bias"
+          ],
+          "conv2d_3"
+        ]
+      ],
+      "last_body_ops": [
+        [
+          "ReduceMean",
+          [
+            "hardswish_17",
+            "PPQ_Variable_9"
+          ],
+          "mean_9"
+        ],
+        [
+          "Transpose",
+          [
+            "mean_9"
+          ],
+          "PPQ_Variable_10"
+        ],
+        [
+          "Reshape",
+          [
+            "PPQ_Variable_10",
+            "val_403"
+          ],
+          "view"
+        ],
+        [
+          "Gemm",
+          [
+            "view",
+            "classifier.0.weight",
+            "classifier.0.bias"
+          ],
+          "linear"
+        ],
+        [
+          "HardSwish",
+          [
+            "linear"
+          ],
+          "hardswish_18"
+        ],
+        [
+          "Gemm",
+          [
+            "hardswish_18",
+            "classifier.3.weight",
+            "classifier.3.bias"
+          ],
+          "output"
+        ]
+      ],
+      "classifier_weight_shape": {
+        "dtype": "INT8",
+        "shape": [
+          "1x1x1024x5"
+        ],
+        "exponent": null
+      },
+      "classifier_bias_shape": {
+        "dtype": "INT32",
+        "shape": [
+          "5"
+        ],
+        "exponent": null
+      }
+    },
+    "E07_kl_eq_tqt_100_per_channel": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7b_task3\\experiments\\E07_kl_eq_tqt_100_per_channel\\candidate.info",
+      "input": {
+        "dtype": "INT8",
+        "shape": [
+          "1x224x224x3"
+        ],
+        "exponent": -6
+      },
+      "output": {
+        "dtype": "INT8",
+        "shape": [
+          "1x5"
+        ],
+        "exponent": -2
+      },
+      "declared_tensors": 251,
+      "operations": 112,
+      "op_types": {
+        "Add": 6,
+        "Conv": 52,
+        "Gemm": 2,
+        "HardSigmoid": 9,
+        "HardSwish": 19,
+        "Mul": 9,
+        "ReduceMean": 10,
+        "RequantizeLinear": 3,
+        "Reshape": 1,
+        "Transpose": 1
+      },
+      "body_sha256": "f1947ce398b78503d0e9f9e2b49d418ae39878340ca8ec9367802bf2020a7236",
+      "first_body_ops": [
+        [
+          "Conv",
+          [
+            "input",
+            "features.0.0.weight",
+            "features.0.0.weight_bias"
+          ],
+          "getitem"
+        ],
+        [
+          "HardSwish",
+          [
+            "getitem"
+          ],
+          "hardswish"
+        ],
+        [
+          "Conv",
+          [
+            "hardswish",
+            "features.1.block.0.0.weight",
+            "features.1.block.0.0.weight_bias"
+          ],
+          "relu"
+        ],
+        [
+          "ReduceMean",
+          [
+            "relu",
+            "PPQ_Variable_0"
+          ],
+          "mean"
+        ],
+        [
+          "Conv",
+          [
+            "mean",
+            "features.1.block.1.fc1.weight",
+            "features.1.block.1.fc1.bias"
+          ],
+          "relu_1"
+        ],
+        [
+          "Conv",
+          [
+            "relu_1",
+            "features.1.block.1.fc2.weight",
+            "features.1.block.1.fc2.bias"
+          ],
+          "conv2d_3"
+        ]
+      ],
+      "last_body_ops": [
+        [
+          "ReduceMean",
+          [
+            "hardswish_17",
+            "PPQ_Variable_9"
+          ],
+          "mean_9"
+        ],
+        [
+          "Transpose",
+          [
+            "mean_9"
+          ],
+          "PPQ_Variable_10"
+        ],
+        [
+          "Reshape",
+          [
+            "PPQ_Variable_10",
+            "val_403"
+          ],
+          "view"
+        ],
+        [
+          "Gemm",
+          [
+            "view",
+            "classifier.0.weight",
+            "classifier.0.bias"
+          ],
+          "linear"
+        ],
+        [
+          "HardSwish",
+          [
+            "linear"
+          ],
+          "hardswish_18"
+        ],
+        [
+          "Gemm",
+          [
+            "hardswish_18",
+            "classifier.3.weight",
+            "classifier.3.bias"
+          ],
+          "output"
+        ]
+      ],
+      "classifier_weight_shape": {
+        "dtype": "INT8",
+        "shape": [
+          "1x1x1024x5"
+        ],
+        "exponent": null
+      },
+      "classifier_bias_shape": {
+        "dtype": "INT32",
+        "shape": [
+          "5"
+        ],
+        "exponent": null
+      }
+    }
+  },
+  "json_metadata": {
+    "current_default_espdl": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\espdl_output\\cotton_disease_espdl.json",
+      "top_level_keys": [
+        "configs",
+        "dispatchings",
+        "values"
+      ],
+      "config_operations": 109,
+      "per_tensor_configs": 244,
+      "per_channel_configs": 108,
+      "activated_configs": 156,
+      "passive_configs": 72,
+      "dispatch_platforms": {
+        "ESPDL_INT8": 109
+      },
+      "output_config": {
+        "bit_width": 8,
+        "policy": {
+          "PER_TENSOR": true,
+          "PER_CHANNEL": false,
+          "LINEAR": true,
+          "FLOATING": false,
+          "SYMMETRICAL": true,
+          "ASYMMETRICAL": false,
+          "POWER_OF_2": true,
+          "DYNAMIC": false
+        },
+        "state": "ACTIVATED",
+        "quant_min": -128,
+        "quant_max": 127,
+        "hash": 3000787392,
+        "dominator": 3000787392
+      },
+      "classifier_weight_config": {
+        "bit_width": 8,
+        "policy": {
+          "PER_TENSOR": false,
+          "PER_CHANNEL": true,
+          "LINEAR": true,
+          "FLOATING": false,
+          "SYMMETRICAL": true,
+          "ASYMMETRICAL": false,
+          "POWER_OF_2": true,
+          "DYNAMIC": false
+        },
+        "state": "ACTIVATED",
+        "quant_min": -128,
+        "quant_max": 127,
+        "hash": 71069334,
+        "dominator": 71069334
+      }
+    },
+    "earlier_optimized_espdl": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\baseline_w8a8_optimized\\cotton_disease_espdl_w8a8_optimized.json",
+      "top_level_keys": [
+        "configs",
+        "dispatchings",
+        "values"
+      ],
+      "config_operations": 109,
+      "per_tensor_configs": 352,
+      "per_channel_configs": 0,
+      "activated_configs": 156,
+      "passive_configs": 72,
+      "dispatch_platforms": {
+        "ESPDL_S3_INT8": 109
+      },
+      "output_config": {
+        "bit_width": 8,
+        "policy": {
+          "PER_TENSOR": true,
+          "PER_CHANNEL": false,
+          "LINEAR": true,
+          "FLOATING": false,
+          "SYMMETRICAL": true,
+          "ASYMMETRICAL": false,
+          "POWER_OF_2": true,
+          "DYNAMIC": false
+        },
+        "state": "ACTIVATED",
+        "quant_min": -128,
+        "quant_max": 127,
+        "hash": 4053316833,
+        "dominator": 4053316833
+      },
+      "classifier_weight_config": {
+        "bit_width": 8,
+        "policy": {
+          "PER_TENSOR": true,
+          "PER_CHANNEL": false,
+          "LINEAR": true,
+          "FLOATING": false,
+          "SYMMETRICAL": true,
+          "ASYMMETRICAL": false,
+          "POWER_OF_2": true,
+          "DYNAMIC": false
+        },
+        "state": "ACTIVATED",
+        "quant_min": -128,
+        "quant_max": 127,
+        "hash": 3545323247,
+        "dominator": 3545323247
+      }
+    },
+    "task3_temp_baseline_surrogate": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7b_task3\\temp_baseline.json",
+      "top_level_keys": [
+        "configs",
+        "dispatchings",
+        "values"
+      ],
+      "config_operations": 109,
+      "per_tensor_configs": 352,
+      "per_channel_configs": 0,
+      "activated_configs": 156,
+      "passive_configs": 72,
+      "dispatch_platforms": {
+        "ESPDL_S3_INT8": 109
+      },
+      "output_config": {
+        "bit_width": 8,
+        "policy": {
+          "PER_TENSOR": true,
+          "PER_CHANNEL": false,
+          "LINEAR": true,
+          "FLOATING": false,
+          "SYMMETRICAL": true,
+          "ASYMMETRICAL": false,
+          "POWER_OF_2": true,
+          "DYNAMIC": false
+        },
+        "state": "ACTIVATED",
+        "quant_min": -128,
+        "quant_max": 127,
+        "hash": 2977756410,
+        "dominator": 2977756410
+      },
+      "classifier_weight_config": {
+        "bit_width": 8,
+        "policy": {
+          "PER_TENSOR": true,
+          "PER_CHANNEL": false,
+          "LINEAR": true,
+          "FLOATING": false,
+          "SYMMETRICAL": true,
+          "ASYMMETRICAL": false,
+          "POWER_OF_2": true,
+          "DYNAMIC": false
+        },
+        "state": "ACTIVATED",
+        "quant_min": -128,
+        "quant_max": 127,
+        "hash": 939184768,
+        "dominator": 939184768
+      }
+    },
+    "investigation_minmax_candidate": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\investigation_tmp\\alg_minmax.json",
+      "top_level_keys": [
+        "configs",
+        "dispatchings",
+        "values"
+      ],
+      "config_operations": 109,
+      "per_tensor_configs": 352,
+      "per_channel_configs": 0,
+      "activated_configs": 156,
+      "passive_configs": 72,
+      "dispatch_platforms": {
+        "ESPDL_S3_INT8": 109
+      },
+      "output_config": {
+        "bit_width": 8,
+        "policy": {
+          "PER_TENSOR": true,
+          "PER_CHANNEL": false,
+          "LINEAR": true,
+          "FLOATING": false,
+          "SYMMETRICAL": true,
+          "ASYMMETRICAL": false,
+          "POWER_OF_2": true,
+          "DYNAMIC": false
+        },
+        "state": "ACTIVATED",
+        "quant_min": -128,
+        "quant_max": 127,
+        "hash": 1569839524,
+        "dominator": 1569839524
+      },
+      "classifier_weight_config": {
+        "bit_width": 8,
+        "policy": {
+          "PER_TENSOR": true,
+          "PER_CHANNEL": false,
+          "LINEAR": true,
+          "FLOATING": false,
+          "SYMMETRICAL": true,
+          "ASYMMETRICAL": false,
+          "POWER_OF_2": true,
+          "DYNAMIC": false
+        },
+        "state": "ACTIVATED",
+        "quant_min": -128,
+        "quant_max": 127,
+        "hash": 2952656986,
+        "dominator": 2952656986
+      }
+    },
+    "investigation_percentile_candidate": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\investigation_tmp\\alg_percentile.json",
+      "top_level_keys": [
+        "configs",
+        "dispatchings",
+        "values"
+      ],
+      "config_operations": 109,
+      "per_tensor_configs": 352,
+      "per_channel_configs": 0,
+      "activated_configs": 156,
+      "passive_configs": 72,
+      "dispatch_platforms": {
+        "ESPDL_S3_INT8": 109
+      },
+      "output_config": {
+        "bit_width": 8,
+        "policy": {
+          "PER_TENSOR": true,
+          "PER_CHANNEL": false,
+          "LINEAR": true,
+          "FLOATING": false,
+          "SYMMETRICAL": true,
+          "ASYMMETRICAL": false,
+          "POWER_OF_2": true,
+          "DYNAMIC": false
+        },
+        "state": "ACTIVATED",
+        "quant_min": -128,
+        "quant_max": 127,
+        "hash": 3678245324,
+        "dominator": 3678245324
+      },
+      "classifier_weight_config": {
+        "bit_width": 8,
+        "policy": {
+          "PER_TENSOR": true,
+          "PER_CHANNEL": false,
+          "LINEAR": true,
+          "FLOATING": false,
+          "SYMMETRICAL": true,
+          "ASYMMETRICAL": false,
+          "POWER_OF_2": true,
+          "DYNAMIC": false
+        },
+        "state": "ACTIVATED",
+        "quant_min": -128,
+        "quant_max": 127,
+        "hash": 1534847298,
+        "dominator": 1534847298
+      }
+    },
+    "E01_kl_eq_tqt_100": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7b_task3\\experiments\\E01_kl_eq_tqt_100\\candidate.json",
+      "top_level_keys": [
+        "configs",
+        "dispatchings",
+        "values"
+      ],
+      "config_operations": 109,
+      "per_tensor_configs": 352,
+      "per_channel_configs": 0,
+      "activated_configs": 156,
+      "passive_configs": 72,
+      "dispatch_platforms": {
+        "ESPDL_S3_INT8": 109
+      },
+      "output_config": {
+        "bit_width": 8,
+        "policy": {
+          "PER_TENSOR": true,
+          "PER_CHANNEL": false,
+          "LINEAR": true,
+          "FLOATING": false,
+          "SYMMETRICAL": true,
+          "ASYMMETRICAL": false,
+          "POWER_OF_2": true,
+          "DYNAMIC": false
+        },
+        "state": "ACTIVATED",
+        "quant_min": -128,
+        "quant_max": 127,
+        "hash": 2597000141,
+        "dominator": 2597000141
+      },
+      "classifier_weight_config": {
+        "bit_width": 8,
+        "policy": {
+          "PER_TENSOR": true,
+          "PER_CHANNEL": false,
+          "LINEAR": true,
+          "FLOATING": false,
+          "SYMMETRICAL": true,
+          "ASYMMETRICAL": false,
+          "POWER_OF_2": true,
+          "DYNAMIC": false
+        },
+        "state": "ACTIVATED",
+        "quant_min": -128,
+        "quant_max": 127,
+        "hash": 3802759547,
+        "dominator": 3802759547
+      }
+    },
+    "E03_minmax_eq_tqt_300": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7b_task3\\experiments\\E03_minmax_eq_tqt_300\\candidate.json",
+      "top_level_keys": [
+        "configs",
+        "dispatchings",
+        "values"
+      ],
+      "config_operations": 109,
+      "per_tensor_configs": 352,
+      "per_channel_configs": 0,
+      "activated_configs": 156,
+      "passive_configs": 72,
+      "dispatch_platforms": {
+        "ESPDL_S3_INT8": 109
+      },
+      "output_config": {
+        "bit_width": 8,
+        "policy": {
+          "PER_TENSOR": true,
+          "PER_CHANNEL": false,
+          "LINEAR": true,
+          "FLOATING": false,
+          "SYMMETRICAL": true,
+          "ASYMMETRICAL": false,
+          "POWER_OF_2": true,
+          "DYNAMIC": false
+        },
+        "state": "ACTIVATED",
+        "quant_min": -128,
+        "quant_max": 127,
+        "hash": 2088048553,
+        "dominator": 2088048553
+      },
+      "classifier_weight_config": {
+        "bit_width": 8,
+        "policy": {
+          "PER_TENSOR": true,
+          "PER_CHANNEL": false,
+          "LINEAR": true,
+          "FLOATING": false,
+          "SYMMETRICAL": true,
+          "ASYMMETRICAL": false,
+          "POWER_OF_2": true,
+          "DYNAMIC": false
+        },
+        "state": "ACTIVATED",
+        "quant_min": -128,
+        "quant_max": 127,
+        "hash": 1319699831,
+        "dominator": 1319699831
+      }
+    },
+    "E07_kl_eq_tqt_100_per_channel": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7b_task3\\experiments\\E07_kl_eq_tqt_100_per_channel\\candidate.json",
+      "top_level_keys": [
+        "configs",
+        "dispatchings",
+        "values"
+      ],
+      "config_operations": 109,
+      "per_tensor_configs": 244,
+      "per_channel_configs": 108,
+      "activated_configs": 156,
+      "passive_configs": 72,
+      "dispatch_platforms": {
+        "ESPDL_S3_INT8": 109
+      },
+      "output_config": {
+        "bit_width": 8,
+        "policy": {
+          "PER_TENSOR": true,
+          "PER_CHANNEL": false,
+          "LINEAR": true,
+          "FLOATING": false,
+          "SYMMETRICAL": true,
+          "ASYMMETRICAL": false,
+          "POWER_OF_2": true,
+          "DYNAMIC": false
+        },
+        "state": "ACTIVATED",
+        "quant_min": -128,
+        "quant_max": 127,
+        "hash": 503152073,
+        "dominator": 503152073
+      },
+      "classifier_weight_config": {
+        "bit_width": 8,
+        "policy": {
+          "PER_TENSOR": false,
+          "PER_CHANNEL": true,
+          "LINEAR": true,
+          "FLOATING": false,
+          "SYMMETRICAL": true,
+          "ASYMMETRICAL": false,
+          "POWER_OF_2": true,
+          "DYNAMIC": false
+        },
+        "state": "ACTIVATED",
+        "quant_min": -128,
+        "quant_max": 127,
+        "hash": 2652930711,
+        "dominator": 2652930711
+      }
+    }
+  },
+  "graph_signatures": {
+    "E01_kl_eq_tqt_100": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7b_task3\\experiments\\E01_kl_eq_tqt_100\\graph.pkl",
+      "operations": 122,
+      "variables": 242,
+      "inputs": [
+        "input"
+      ],
+      "outputs": [
+        "output"
+      ],
+      "signature_sha256": "cab3ff518f208ebf12127571ffce43892afeb18ad9e1e1610a2a8c9dee06d21d",
+      "first_ops": [
+        [
+          "node_Conv_506",
+          "Conv",
+          [
+            "input",
+            "features.0.0.weight",
+            "features.0.0.weight_bias"
+          ],
+          [
+            "getitem"
+          ]
+        ],
+        [
+          "n0",
+          "HardSwish",
+          [
+            "getitem"
+          ],
+          [
+            "hardswish"
+          ]
+        ],
+        [
+          "node_Conv_508",
+          "Conv",
+          [
+            "hardswish",
+            "features.1.block.0.0.weight",
+            "features.1.block.0.0.weight_bias"
+          ],
+          [
+            "getitem_3"
+          ]
+        ],
+        [
+          "node_relu",
+          "Relu",
+          [
+            "getitem_3"
+          ],
+          [
+            "relu"
+          ]
+        ],
+        [
+          "node_mean",
+          "ReduceMean",
+          [
+            "relu",
+            "PPQ_Variable_0"
+          ],
+          [
+            "mean"
+          ]
+        ],
+        [
+          "node_conv2d_2",
+          "Conv",
+          [
+            "mean",
+            "features.1.block.1.fc1.weight",
+            "features.1.block.1.fc1.bias"
+          ],
+          [
+            "conv2d_2"
+          ]
+        ]
+      ],
+      "last_ops": [
+        [
+          "n0_18",
+          "HardSwish",
+          [
+            "getitem_99"
+          ],
+          [
+            "hardswish_17"
+          ]
+        ],
+        [
+          "node_mean_9",
+          "ReduceMean",
+          [
+            "hardswish_17",
+            "PPQ_Variable_9"
+          ],
+          [
+            "mean_9"
+          ]
+        ],
+        [
+          "node_Reshape_575",
+          "Reshape",
+          [
+            "mean_9",
+            "val_403"
+          ],
+          [
+            "view"
+          ]
+        ],
+        [
+          "node_linear",
+          "Gemm",
+          [
+            "view",
+            "classifier.0.weight",
+            "classifier.0.bias"
+          ],
+          [
+            "linear"
+          ]
+        ],
+        [
+          "n0_19",
+          "HardSwish",
+          [
+            "linear"
+          ],
+          [
+            "hardswish_18"
+          ]
+        ],
+        [
+          "node_linear_1",
+          "Gemm",
+          [
+            "hardswish_18",
+            "classifier.3.weight",
+            "classifier.3.bias"
+          ],
+          [
+            "output"
+          ]
+        ]
+      ],
+      "per_channel_weight_operations": 0,
+      "output_scale": 0.03125,
+      "output_policy": {
+        "PER_TENSOR": false,
+        "PER_CHANNEL": false,
+        "SYMMETRICAL": false,
+        "POWER_OF_2": false
+      }
+    },
+    "E03_minmax_eq_tqt_300": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7b_task3\\experiments\\E03_minmax_eq_tqt_300\\graph.pkl",
+      "operations": 122,
+      "variables": 242,
+      "inputs": [
+        "input"
+      ],
+      "outputs": [
+        "output"
+      ],
+      "signature_sha256": "cab3ff518f208ebf12127571ffce43892afeb18ad9e1e1610a2a8c9dee06d21d",
+      "first_ops": [
+        [
+          "node_Conv_506",
+          "Conv",
+          [
+            "input",
+            "features.0.0.weight",
+            "features.0.0.weight_bias"
+          ],
+          [
+            "getitem"
+          ]
+        ],
+        [
+          "n0",
+          "HardSwish",
+          [
+            "getitem"
+          ],
+          [
+            "hardswish"
+          ]
+        ],
+        [
+          "node_Conv_508",
+          "Conv",
+          [
+            "hardswish",
+            "features.1.block.0.0.weight",
+            "features.1.block.0.0.weight_bias"
+          ],
+          [
+            "getitem_3"
+          ]
+        ],
+        [
+          "node_relu",
+          "Relu",
+          [
+            "getitem_3"
+          ],
+          [
+            "relu"
+          ]
+        ],
+        [
+          "node_mean",
+          "ReduceMean",
+          [
+            "relu",
+            "PPQ_Variable_0"
+          ],
+          [
+            "mean"
+          ]
+        ],
+        [
+          "node_conv2d_2",
+          "Conv",
+          [
+            "mean",
+            "features.1.block.1.fc1.weight",
+            "features.1.block.1.fc1.bias"
+          ],
+          [
+            "conv2d_2"
+          ]
+        ]
+      ],
+      "last_ops": [
+        [
+          "n0_18",
+          "HardSwish",
+          [
+            "getitem_99"
+          ],
+          [
+            "hardswish_17"
+          ]
+        ],
+        [
+          "node_mean_9",
+          "ReduceMean",
+          [
+            "hardswish_17",
+            "PPQ_Variable_9"
+          ],
+          [
+            "mean_9"
+          ]
+        ],
+        [
+          "node_Reshape_575",
+          "Reshape",
+          [
+            "mean_9",
+            "val_403"
+          ],
+          [
+            "view"
+          ]
+        ],
+        [
+          "node_linear",
+          "Gemm",
+          [
+            "view",
+            "classifier.0.weight",
+            "classifier.0.bias"
+          ],
+          [
+            "linear"
+          ]
+        ],
+        [
+          "n0_19",
+          "HardSwish",
+          [
+            "linear"
+          ],
+          [
+            "hardswish_18"
+          ]
+        ],
+        [
+          "node_linear_1",
+          "Gemm",
+          [
+            "hardswish_18",
+            "classifier.3.weight",
+            "classifier.3.bias"
+          ],
+          [
+            "output"
+          ]
+        ]
+      ],
+      "per_channel_weight_operations": 0,
+      "output_scale": 0.03125,
+      "output_policy": {
+        "PER_TENSOR": false,
+        "PER_CHANNEL": false,
+        "SYMMETRICAL": false,
+        "POWER_OF_2": false
+      }
+    },
+    "E07_kl_eq_tqt_100_per_channel": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7b_task3\\experiments\\E07_kl_eq_tqt_100_per_channel\\graph.pkl",
+      "operations": 122,
+      "variables": 242,
+      "inputs": [
+        "input"
+      ],
+      "outputs": [
+        "output"
+      ],
+      "signature_sha256": "cab3ff518f208ebf12127571ffce43892afeb18ad9e1e1610a2a8c9dee06d21d",
+      "first_ops": [
+        [
+          "node_Conv_506",
+          "Conv",
+          [
+            "input",
+            "features.0.0.weight",
+            "features.0.0.weight_bias"
+          ],
+          [
+            "getitem"
+          ]
+        ],
+        [
+          "n0",
+          "HardSwish",
+          [
+            "getitem"
+          ],
+          [
+            "hardswish"
+          ]
+        ],
+        [
+          "node_Conv_508",
+          "Conv",
+          [
+            "hardswish",
+            "features.1.block.0.0.weight",
+            "features.1.block.0.0.weight_bias"
+          ],
+          [
+            "getitem_3"
+          ]
+        ],
+        [
+          "node_relu",
+          "Relu",
+          [
+            "getitem_3"
+          ],
+          [
+            "relu"
+          ]
+        ],
+        [
+          "node_mean",
+          "ReduceMean",
+          [
+            "relu",
+            "PPQ_Variable_0"
+          ],
+          [
+            "mean"
+          ]
+        ],
+        [
+          "node_conv2d_2",
+          "Conv",
+          [
+            "mean",
+            "features.1.block.1.fc1.weight",
+            "features.1.block.1.fc1.bias"
+          ],
+          [
+            "conv2d_2"
+          ]
+        ]
+      ],
+      "last_ops": [
+        [
+          "n0_18",
+          "HardSwish",
+          [
+            "getitem_99"
+          ],
+          [
+            "hardswish_17"
+          ]
+        ],
+        [
+          "node_mean_9",
+          "ReduceMean",
+          [
+            "hardswish_17",
+            "PPQ_Variable_9"
+          ],
+          [
+            "mean_9"
+          ]
+        ],
+        [
+          "node_Reshape_575",
+          "Reshape",
+          [
+            "mean_9",
+            "val_403"
+          ],
+          [
+            "view"
+          ]
+        ],
+        [
+          "node_linear",
+          "Gemm",
+          [
+            "view",
+            "classifier.0.weight",
+            "classifier.0.bias"
+          ],
+          [
+            "linear"
+          ]
+        ],
+        [
+          "n0_19",
+          "HardSwish",
+          [
+            "linear"
+          ],
+          [
+            "hardswish_18"
+          ]
+        ],
+        [
+          "node_linear_1",
+          "Gemm",
+          [
+            "hardswish_18",
+            "classifier.3.weight",
+            "classifier.3.bias"
+          ],
+          [
+            "output"
+          ]
+        ]
+      ],
+      "per_channel_weight_operations": 54,
+      "output_scale": 0.25,
+      "output_policy": {
+        "PER_TENSOR": false,
+        "PER_CHANNEL": false,
+        "SYMMETRICAL": false,
+        "POWER_OF_2": false
+      }
+    }
+  },
+  "pytorch_onnx_architecture": {
+    "checkpoint": {
+      "epoch": 23,
+      "val_acc": 95.65217391304348
+    },
+    "onnx_opset": 18,
+    "onnx_input": {
+      "name": "input",
+      "shape": [
+        "batch_size",
+        3,
+        224,
+        224
+      ]
+    },
+    "onnx_output": {
+      "name": "output",
+      "shape": [
+        "batch_size",
+        5
+      ]
+    },
+    "onnx_nodes": 122,
+    "onnx_initializers": 110,
+    "onnx_op_types": {
+      "Add": 6,
+      "Conv": 52,
+      "Gemm": 2,
+      "HardSigmoid": 9,
+      "HardSwish": 19,
+      "Mul": 9,
+      "ReduceMean": 10,
+      "Relu": 14,
+      "Reshape": 1
+    },
+    "pytorch_parameters": 1522981,
+    "pytorch_depthwise_conv2d": 11,
+    "pytorch_hardswish_modules": 19,
+    "pytorch_hardsigmoid_modules": 9,
+    "pytorch_batchnorm_modules": 34,
+    "onnx_depthwise_conv": 11,
+    "onnx_pointwise_conv": 40,
+    "onnx_grouped_or_depthwise_details": [
+      {
+        "node": "node_Conv_508",
+        "group": 16,
+        "weight_shape": [
+          16,
+          1,
+          3,
+          3
+        ],
+        "kind": "depthwise"
+      },
+      {
+        "node": "node_Conv_514",
+        "group": 72,
+        "weight_shape": [
+          72,
+          1,
+          3,
+          3
+        ],
+        "kind": "depthwise"
+      },
+      {
+        "node": "node_Conv_520",
+        "group": 88,
+        "weight_shape": [
+          88,
+          1,
+          3,
+          3
+        ],
+        "kind": "depthwise"
+      },
+      {
+        "node": "node_Conv_526",
+        "group": 96,
+        "weight_shape": [
+          96,
+          1,
+          5,
+          5
+        ],
+        "kind": "depthwise"
+      },
+      {
+        "node": "node_Conv_532",
+        "group": 240,
+        "weight_shape": [
+          240,
+          1,
+          5,
+          5
+        ],
+        "kind": "depthwise"
+      },
+      {
+        "node": "node_Conv_538",
+        "group": 240,
+        "weight_shape": [
+          240,
+          1,
+          5,
+          5
+        ],
+        "kind": "depthwise"
+      },
+      {
+        "node": "node_Conv_544",
+        "group": 120,
+        "weight_shape": [
+          120,
+          1,
+          5,
+          5
+        ],
+        "kind": "depthwise"
+      },
+      {
+        "node": "node_Conv_550",
+        "group": 144,
+        "weight_shape": [
+          144,
+          1,
+          5,
+          5
+        ],
+        "kind": "depthwise"
+      },
+      {
+        "node": "node_Conv_556",
+        "group": 288,
+        "weight_shape": [
+          288,
+          1,
+          5,
+          5
+        ],
+        "kind": "depthwise"
+      },
+      {
+        "node": "node_Conv_562",
+        "group": 576,
+        "weight_shape": [
+          576,
+          1,
+          5,
+          5
+        ],
+        "kind": "depthwise"
+      },
+      {
+        "node": "node_Conv_568",
+        "group": 576,
+        "weight_shape": [
+          576,
+          1,
+          5,
+          5
+        ],
+        "kind": "depthwise"
+      }
+    ],
+    "classifier_shapes": {
+      "classifier.0.weight": [
+        1024,
+        576
+      ],
+      "classifier.0.bias": [
+        1024
+      ],
+      "classifier.3.weight": [
+        5,
+        1024
+      ],
+      "classifier.3.bias": [
+        5
+      ]
+    },
+    "state_parameters_compared": 74,
+    "state_parameters_missing_from_onnx": [
+      "features.0.1.weight",
+      "features.0.1.bias",
+      "features.0.1.running_mean",
+      "features.0.1.running_var",
+      "features.0.1.num_batches_tracked",
+      "features.1.block.0.1.weight",
+      "features.1.block.0.1.bias",
+      "features.1.block.0.1.running_mean",
+      "features.1.block.0.1.running_var",
+      "features.1.block.0.1.num_batches_tracked",
+      "features.1.block.2.1.weight",
+      "features.1.block.2.1.bias",
+      "features.1.block.2.1.running_mean",
+      "features.1.block.2.1.running_var",
+      "features.1.block.2.1.num_batches_tracked",
+      "features.2.block.0.1.weight",
+      "features.2.block.0.1.bias",
+      "features.2.block.0.1.running_mean",
+      "features.2.block.0.1.running_var",
+      "features.2.block.0.1.num_batches_tracked",
+      "features.2.block.1.1.weight",
+      "features.2.block.1.1.bias",
+      "features.2.block.1.1.running_mean",
+      "features.2.block.1.1.running_var",
+      "features.2.block.1.1.num_batches_tracked",
+      "features.2.block.2.1.weight",
+      "features.2.block.2.1.bias",
+      "features.2.block.2.1.running_mean",
+      "features.2.block.2.1.running_var",
+      "features.2.block.2.1.num_batches_tracked",
+      "features.3.block.0.1.weight",
+      "features.3.block.0.1.bias",
+      "features.3.block.0.1.running_mean",
+      "features.3.block.0.1.running_var",
+      "features.3.block.0.1.num_batches_tracked",
+      "features.3.block.1.1.weight",
+      "features.3.block.1.1.bias",
+      "features.3.block.1.1.running_mean",
+      "features.3.block.1.1.running_var",
+      "features.3.block.1.1.num_batches_tracked",
+      "features.3.block.2.1.weight",
+      "features.3.block.2.1.bias",
+      "features.3.block.2.1.running_mean",
+      "features.3.block.2.1.running_var",
+      "features.3.block.2.1.num_batches_tracked",
+      "features.4.block.0.1.weight",
+      "features.4.block.0.1.bias",
+      "features.4.block.0.1.running_mean",
+      "features.4.block.0.1.running_var",
+      "features.4.block.0.1.num_batches_tracked",
+      "features.4.block.1.1.weight",
+      "features.4.block.1.1.bias",
+      "features.4.block.1.1.running_mean",
+      "features.4.block.1.1.running_var",
+      "features.4.block.1.1.num_batches_tracked",
+      "features.4.block.3.1.weight",
+      "features.4.block.3.1.bias",
+      "features.4.block.3.1.running_mean",
+      "features.4.block.3.1.running_var",
+      "features.4.block.3.1.num_batches_tracked",
+      "features.5.block.0.1.weight",
+      "features.5.block.0.1.bias",
+      "features.5.block.0.1.running_mean",
+      "features.5.block.0.1.running_var",
+      "features.5.block.0.1.num_batches_tracked",
+      "features.5.block.1.1.weight",
+      "features.5.block.1.1.bias",
+      "features.5.block.1.1.running_mean",
+      "features.5.block.1.1.running_var",
+      "features.5.block.1.1.num_batches_tracked",
+      "features.5.block.3.1.weight",
+      "features.5.block.3.1.bias",
+      "features.5.block.3.1.running_mean",
+      "features.5.block.3.1.running_var",
+      "features.5.block.3.1.num_batches_tracked",
+      "features.6.block.0.1.weight",
+      "features.6.block.0.1.bias",
+      "features.6.block.0.1.running_mean",
+      "features.6.block.0.1.running_var",
+      "features.6.block.0.1.num_batches_tracked",
+      "features.6.block.1.1.weight",
+      "features.6.block.1.1.bias",
+      "features.6.block.1.1.running_mean",
+      "features.6.block.1.1.running_var",
+      "features.6.block.1.1.num_batches_tracked",
+      "features.6.block.3.1.weight",
+      "features.6.block.3.1.bias",
+      "features.6.block.3.1.running_mean",
+      "features.6.block.3.1.running_var",
+      "features.6.block.3.1.num_batches_tracked",
+      "features.7.block.0.1.weight",
+      "features.7.block.0.1.bias",
+      "features.7.block.0.1.running_mean",
+      "features.7.block.0.1.running_var",
+      "features.7.block.0.1.num_batches_tracked",
+      "features.7.block.1.1.weight",
+      "features.7.block.1.1.bias",
+      "features.7.block.1.1.running_mean",
+      "features.7.block.1.1.running_var",
+      "features.7.block.1.1.num_batches_tracked",
+      "features.7.block.3.1.weight",
+      "features.7.block.3.1.bias",
+      "features.7.block.3.1.running_mean",
+      "features.7.block.3.1.running_var",
+      "features.7.block.3.1.num_batches_tracked",
+      "features.8.block.0.1.weight",
+      "features.8.block.0.1.bias",
+      "features.8.block.0.1.running_mean",
+      "features.8.block.0.1.running_var",
+      "features.8.block.0.1.num_batches_tracked",
+      "features.8.block.1.1.weight",
+      "features.8.block.1.1.bias",
+      "features.8.block.1.1.running_mean",
+      "features.8.block.1.1.running_var",
+      "features.8.block.1.1.num_batches_tracked",
+      "features.8.block.3.1.weight",
+      "features.8.block.3.1.bias",
+      "features.8.block.3.1.running_mean",
+      "features.8.block.3.1.running_var",
+      "features.8.block.3.1.num_batches_tracked",
+      "features.9.block.0.1.weight",
+      "features.9.block.0.1.bias",
+      "features.9.block.0.1.running_mean",
+      "features.9.block.0.1.running_var",
+      "features.9.block.0.1.num_batches_tracked",
+      "features.9.block.1.1.weight",
+      "features.9.block.1.1.bias",
+      "features.9.block.1.1.running_mean",
+      "features.9.block.1.1.running_var",
+      "features.9.block.1.1.num_batches_tracked",
+      "features.9.block.3.1.weight",
+      "features.9.block.3.1.bias",
+      "features.9.block.3.1.running_mean",
+      "features.9.block.3.1.running_var",
+      "features.9.block.3.1.num_batches_tracked",
+      "features.10.block.0.1.weight",
+      "features.10.block.0.1.bias",
+      "features.10.block.0.1.running_mean",
+      "features.10.block.0.1.running_var",
+      "features.10.block.0.1.num_batches_tracked",
+      "features.10.block.1.1.weight",
+      "features.10.block.1.1.bias",
+      "features.10.block.1.1.running_mean",
+      "features.10.block.1.1.running_var",
+      "features.10.block.1.1.num_batches_tracked",
+      "features.10.block.3.1.weight",
+      "features.10.block.3.1.bias",
+      "features.10.block.3.1.running_mean",
+      "features.10.block.3.1.running_var",
+      "features.10.block.3.1.num_batches_tracked",
+      "features.11.block.0.1.weight",
+      "features.11.block.0.1.bias",
+      "features.11.block.0.1.running_mean",
+      "features.11.block.0.1.running_var",
+      "features.11.block.0.1.num_batches_tracked",
+      "features.11.block.1.1.weight",
+      "features.11.block.1.1.bias",
+      "features.11.block.1.1.running_mean",
+      "features.11.block.1.1.running_var",
+      "features.11.block.1.1.num_batches_tracked",
+      "features.11.block.3.1.weight",
+      "features.11.block.3.1.bias",
+      "features.11.block.3.1.running_mean",
+      "features.11.block.3.1.running_var",
+      "features.11.block.3.1.num_batches_tracked",
+      "features.12.1.weight",
+      "features.12.1.bias",
+      "features.12.1.running_mean",
+      "features.12.1.running_var",
+      "features.12.1.num_batches_tracked"
+    ],
+    "state_parameters_not_exact": [
+      "features.0.0.weight",
+      "features.1.block.0.0.weight",
+      "features.1.block.2.0.weight",
+      "features.2.block.0.0.weight",
+      "features.2.block.1.0.weight",
+      "features.2.block.2.0.weight",
+      "features.3.block.0.0.weight",
+      "features.3.block.1.0.weight",
+      "features.3.block.2.0.weight",
+      "features.4.block.0.0.weight",
+      "features.4.block.1.0.weight",
+      "features.4.block.3.0.weight",
+      "features.5.block.0.0.weight",
+      "features.5.block.1.0.weight",
+      "features.5.block.3.0.weight",
+      "features.6.block.0.0.weight",
+      "features.6.block.1.0.weight",
+      "features.6.block.3.0.weight",
+      "features.7.block.0.0.weight",
+      "features.7.block.1.0.weight",
+      "features.7.block.3.0.weight",
+      "features.8.block.0.0.weight",
+      "features.8.block.1.0.weight",
+      "features.8.block.3.0.weight",
+      "features.9.block.0.0.weight",
+      "features.9.block.1.0.weight",
+      "features.9.block.3.0.weight",
+      "features.10.block.0.0.weight",
+      "features.10.block.1.0.weight",
+      "features.10.block.3.0.weight",
+      "features.11.block.0.0.weight",
+      "features.11.block.1.0.weight",
+      "features.11.block.3.0.weight",
+      "features.12.0.weight"
+    ],
+    "max_parameter_abs_difference": 32.413480043411255,
+    "all_parameters_exact": false
+  },
+  "final_reference_comparison": [
+    {
+      "filename": "val_00065.jpg",
+      "true_label": 0,
+      "pytorch_logits": [
+        11.116036415100098,
+        -2.9331271648406982,
+        -5.363516330718994,
+        -2.56868314743042,
+        -0.1381625533103943
+      ],
+      "onnx_logits": [
+        11.116034507751465,
+        -2.933122396469116,
+        -5.363518714904785,
+        -2.5686826705932617,
+        -0.13816328346729279
+      ],
+      "max_abs_difference": 4.76837158203125e-06,
+      "pytorch_prediction": 0,
+      "onnx_prediction": 0,
+      "prediction_match": true
+    },
+    {
+      "filename": "val_01332.jpg",
+      "true_label": 1,
+      "pytorch_logits": [
+        0.9438337683677673,
+        5.709842205047607,
+        -5.385355472564697,
+        -4.163518905639648,
+        0.004462741315364838
+      ],
+      "onnx_logits": [
+        0.9438313245773315,
+        5.709846496582031,
+        -5.385356903076172,
+        -4.163519382476807,
+        0.004461690783500671
+      ],
+      "max_abs_difference": 4.291534423828125e-06,
+      "pytorch_prediction": 1,
+      "onnx_prediction": 1,
+      "prediction_match": true
+    },
+    {
+      "filename": "val_01100.jpg",
+      "true_label": 2,
+      "pytorch_logits": [
+        -4.364549160003662,
+        -3.1942543983459473,
+        13.197826385498047,
+        -3.819871187210083,
+        -5.08807897567749
+      ],
+      "onnx_logits": [
+        -4.364549160003662,
+        -3.194244384765625,
+        13.197805404663086,
+        -3.819861888885498,
+        -5.088065147399902
+      ],
+      "max_abs_difference": 2.09808349609375e-05,
+      "pytorch_prediction": 2,
+      "onnx_prediction": 2,
+      "prediction_match": true
+    },
+    {
+      "filename": "val_00490.jpg",
+      "true_label": 3,
+      "pytorch_logits": [
+        -4.042670726776123,
+        -7.279368877410889,
+        -8.883682250976562,
+        26.209264755249023,
+        -0.4047278165817261
+      ],
+      "onnx_logits": [
+        -4.042673110961914,
+        -7.279350280761719,
+        -8.883674621582031,
+        26.209228515625,
+        -0.40472421050071716
+      ],
+      "max_abs_difference": 3.62396240234375e-05,
+      "pytorch_prediction": 3,
+      "onnx_prediction": 3,
+      "prediction_match": true
+    },
+    {
+      "filename": "val_00233.jpg",
+      "true_label": 4,
+      "pytorch_logits": [
+        -3.8076541423797607,
+        2.1152682304382324,
+        -4.014260768890381,
+        -7.483584403991699,
+        8.838232040405273
+      ],
+      "onnx_logits": [
+        -3.807656764984131,
+        2.1152708530426025,
+        -4.014257431030273,
+        -7.48358154296875,
+        8.83823013305664
+      ],
+      "max_abs_difference": 3.337860107421875e-06,
+      "pytorch_prediction": 4,
+      "onnx_prediction": 4,
+      "prediction_match": true
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "dataset_alignment": {
+    "pytorch_accuracy_reproduced": 1,
+    "pytorch_accuracy": 0.9371980676328503,
+    "expected_pytorch_accuracy": 0.9372,
+    "test_images": 207,
+    "split": "test (held-out)"
+  },
+  "pytorch_metrics": {
+    "accuracy": 0.9371980676328503,
+    "macro_precision": 0.9350706754182914,
+    "macro_recall": 0.9293695090891587,
+    "macro_f1": 0.9312313937161777,
+    "confusion_matrix": [
+      [
+        24,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        28,
+        2,
+        0,
+        3
+      ],
+      [
+        0,
+        0,
+        50,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        49,
+        0
+      ],
+      [
+        3,
+        1,
+        0,
+        0,
+        43
+      ]
+    ]
+  },
+  "espdl_metrics": {
+    "accuracy": 0.15942028985507245,
+    "macro_precision": 0.03188405797101449,
+    "macro_recall": 0.2,
+    "macro_f1": 0.05499999999999999,
+    "confusion_matrix": [
+      [
+        0,
+        26,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        33,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        51,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        50,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        47,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "comparison": {
+    "accuracy_difference": 0.7777777777777779,
+    "prediction_agreement": 0.14009661835748793
+  },
+  "output_saturation": {
+    "pytorch_range": {
+      "min": -15.418150901794434,
+      "max": 43.02598571777344
+    },
+    "espdl_int8_range": {
+      "min": -3,
+      "max": 2
+    },
+    "espdl_dequantized_range": {
+      "min": -3.78125,
+      "max": 2.5625
+    },
+    "clipped_neg128": 0,
+    "clipped_pos127": 0,
+    "total_clipped": 0,
+    "total_values": 1035,
+    "clipping_percentage": 0.0,
+    "distinct_int8_values": 78
+  },
+  "quantization_config": {
+    "scale": null,
+    "zero_point": 0.0
+  },
+  "calibration": {
+    "dataset": "train",
+    "samples": 959,
+    "algorithm": "kl"
+  }
+}
