@@ -1,0 +1,19 @@
+# Target: Keyestudio MB0184 / ESP32-S3-WROOM-1-N16R8
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+
+# 8 MB octal PSRAM
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+CONFIG_SPIRAM_USE_MALLOC=y
+
+# microSD: ESP-DL .espdl file names exceed 8.3, so long filenames are required
+CONFIG_FATFS_LFN_HEAP=y
+CONFIG_FATFS_MAX_LFN=255
+
+# Default 1 MB app partition is too small for the ESP-DL runtime + inference code
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# Model loading and inference run on the main task
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192

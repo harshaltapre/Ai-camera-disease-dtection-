@@ -1,0 +1,4 @@
+This .bat file is for Windows CMD.EXE shell only.
+IDF_PATH=D:\Espressif\frameworks\esp-idf-v5.5.6 
+IDF_TOOLS_PATH=D:\Espressif 
+Python 3.13.14
