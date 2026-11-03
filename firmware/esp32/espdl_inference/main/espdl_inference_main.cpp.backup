@@ -1,0 +1,161 @@
+#include "dl_model_base.hpp"
+#include "driver/sdmmc_host.h"
+#include "esp_heap_caps.h"
+#include "esp_log.h"
+#include "esp_vfs_fat.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include "sdmmc_cmd.h"
+
+#include <cstdio>
+#include <cstring>
+#include <map>
+#include <string>
+#include <sys/stat.h>
+
+static const char *TAG = "espdl_inference";
+
+static constexpr const char *kMountPoint = "/sdcard";
+static constexpr const char *kModelPath =
+    "/sdcard/plant_ai/model/cotton_disease_espdl_w8a8_optimized.espdl";
+
+// Keyestudio MB0184 onboard microSD slot (1-bit SDMMC)
+static constexpr gpio_num_t kSdClk = GPIO_NUM_39;
+static constexpr gpio_num_t kSdCmd = GPIO_NUM_38;
+static constexpr gpio_num_t kSdD0 = GPIO_NUM_40;
+
+static void log_memory(const char *stage)
+{
+    ESP_LOGI(TAG, "%s: free internal=%u B, free PSRAM=%u B",
+             stage,
+             (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
+             (unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
+}
+
+static esp_err_t mount_sd(sdmmc_card_t **out_card)
+{
+    sdmmc_host_t host = SDMMC_HOST_DEFAULT();
+    host.max_freq_khz = SDMMC_FREQ_DEFAULT;
+
+    sdmmc_slot_config_t slot = SDMMC_SLOT_CONFIG_DEFAULT();
+    slot.clk = kSdClk;
+    slot.cmd = kSdCmd;
+    slot.d0 = kSdD0;
+    slot.width = 1;
+    slot.flags = 0;
+
+    esp_vfs_fat_mount_config_t mount_config = {};
+    mount_config.format_if_mount_failed = false;
+    mount_config.max_files = 5;
+    mount_config.allocation_unit_size = 0;
+    mount_config.disk_status_check_enable = false;
+    mount_config.use_one_fat = false;
+
+    esp_err_t err = esp_vfs_fat_sdmmc_mount(kMountPoint, &host, &slot, &mount_config, out_card);
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "SD mount at %s failed: %s (no card inserted or not FAT32)", kMountPoint, esp_err_to_name(err));
+        return err;
+    }
+
+    ESP_LOGI(TAG, "SD card mounted at %s", kMountPoint);
+    sdmmc_card_print_info(stdout, *out_card);
+    return ESP_OK;
+}
+
+static void log_tensors(const char *role, const std::map<std::string, dl::TensorBase *> &tensors)
+{
+    for (const auto &entry : tensors) {
+        dl::TensorBase *tensor = entry.second;
+        if (!tensor) {
+            continue;
+        }
+        ESP_LOGI(TAG, "%s '%s': shape=%s dtype=%s exponent=%d bytes=%d",
+                 role,
+                 entry.first.c_str(),
+                 dl::vector_to_string(tensor->get_shape()).c_str(),
+                 tensor->get_dtype_string(),
+                 tensor->get_exponent(),
+                 tensor->get_bytes());
+    }
+}
+
+static bool check_model_header()
+{
+    FILE *f = fopen(kModelPath, "rb");
+    if (!f) {
+        ESP_LOGE(TAG, "Cannot open %s", kModelPath);
+        return false;
+    }
+
+    char magic[5] = {};
+    size_t read = fread(magic, 1, 4, f);
+    fclose(f);
+
+    if (read != 4) {
+        ESP_LOGE(TAG, "Model file shorter than 4 bytes");
+        return false;
+    }
+
+    ESP_LOGI(TAG, "Model magic: '%s'", magic);
+    if (strcmp(magic, "EDL2") != 0) {
+        ESP_LOGW(TAG, "Expected EDL2 magic, got '%s'", magic);
+    }
+    return true;
+}
+
+static void idle_forever()
+{
+    while (true) {
+        vTaskDelay(pdMS_TO_TICKS(1000));
+    }
+}
+
+extern "C" void app_main(void)
+{
+    ESP_LOGI(TAG, "Phase 3: microSD mount and ESP-DL model load check");
+    log_memory("boot");
+
+    sdmmc_card_t *card = nullptr;
+    if (mount_sd(&card) != ESP_OK) {
+        idle_forever();
+    }
+
+    struct stat st = {};
+    if (stat(kModelPath, &st) != 0) {
+        ESP_LOGE(TAG, "Model file not found: %s", kModelPath);
+        idle_forever();
+    }
+    ESP_LOGI(TAG, "Model file: %s (%ld bytes)", kModelPath, (long)st.st_size);
+
+    if (!check_model_header()) {
+        idle_forever();
+    }
+
+    log_memory("before model load");
+    ESP_LOGI(TAG, "Loading model from SD card ...");
+
+    dl::Model *model = new dl::Model(kModelPath, fbs::MODEL_LOCATION_IN_SDCARD);
+    if (!model || !model->get_input()) {
+        ESP_LOGE(TAG, "Model load/build failed");
+        idle_forever();
+    }
+
+    ESP_LOGI(TAG, "Model loaded: %u input(s), %u output(s)",
+             (unsigned)model->get_inputs().size(),
+             (unsigned)model->get_outputs().size());
+    log_tensors("input", model->get_inputs());
+    log_tensors("output", model->get_outputs());
+
+    for (const auto &entry : model->get_memory_info()) {
+        ESP_LOGI(TAG, "memory %-14s internal=%u B psram=%u B flash=%u B",
+                 entry.first.c_str(),
+                 (unsigned)entry.second.internal,
+                 (unsigned)entry.second.psram,
+                 (unsigned)entry.second.flash);
+    }
+
+    log_memory("after model load");
+    ESP_LOGI(TAG, "Phase 3 load check complete; inference test is Phase 4");
+
+    idle_forever();
+}
