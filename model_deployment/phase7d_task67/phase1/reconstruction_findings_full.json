@@ -1,0 +1,76 @@
+{
+  "task": "Task #67 Phase 1: W8A8 PPQ graph reconstruction",
+  "mode": "full",
+  "started_utc": "2026-11-05T20:38:26Z",
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.4.6",
+    "threads": 8,
+    "esp_ppq_location": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\venv_espdl\\Lib\\site-packages\\esp_ppq",
+    "esp-ppq": "1.3.14",
+    "onnx": "1.19.1",
+    "onnxsim": "0.8.1",
+    "onnxruntime": "1.31.1",
+    "pillow": "13.0.0",
+    "protobuf": "7.36.2",
+    "flatbuffers": "25.12.19"
+  },
+  "read_only_baseline": {
+    "mobilenet_v3_small.onnx": {
+      "size": 6095206,
+      "sha256": "418a30abb08d4d0b6cacb133510cc63f4b5fcbf7021a02093d1e9c747d1154f5"
+    },
+    "cotton_disease_espdl_w8a8_optimized.espdl": {
+      "size": 1788944,
+      "sha256": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840"
+    },
+    "cotton_disease_espdl_w8a8_optimized.info": {
+      "size": 10699459,
+      "sha256": "d78e03ec40900535ea61c1fcd0cd9e1b1843aa59f42843cda19292789c7ec458"
+    },
+    "cotton_disease_espdl_w8a8_optimized.json": {
+      "size": 259293,
+      "sha256": "fef3a74216ee7156aa8534a36f0ff9f32d19d545c6ecbcf8902f4cfac7b88d4e"
+    }
+  },
+  "calibration": {
+    "count": 100,
+    "manifest_file": "calibration_manifest.json",
+    "first_five": [
+      "datasets\\processed\\test\\Alternaria_Leaf\\test_00009.jpg",
+      "datasets\\processed\\test\\Alternaria_Leaf\\test_00012.jpg",
+      "datasets\\processed\\test\\Alternaria_Leaf\\test_00030.jpg",
+      "datasets\\processed\\test\\Alternaria_Leaf\\test_00038.jpg",
+      "datasets\\processed\\test\\Alternaria_Leaf\\test_00041.jpg"
+    ]
+  },
+  "setting": {
+    "mode": "full",
+    "calib_algorithm": "kl",
+    "equalization": true,
+    "tqt": true
+  },
+  "quantization_wall_seconds": 317.5,
+  "comparison": {
+    "production_espdl_sha256": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840",
+    "production_espdl_size": 1788944,
+    "reconstruction_espdl_sha256": "56f3e514edd47b37c0186b341ca9ce98f5eb9d696420dec906ed5cdcbef94c3f",
+    "reconstruction_espdl_size": 1788944,
+    "byte_exact": false,
+    "exponent_tensors_production": 113,
+    "exponent_tensors_reconstruction": 113,
+    "exponent_tensors_shared": 113,
+    "exponent_tensors_identical": 113,
+    "exponent_tensors_differing": 0,
+    "only_in_production": [],
+    "only_in_reconstruction": [],
+    "differing_examples": []
+  },
+  "production_artifacts_unchanged": true,
+  "onnx_source_after": [
+    6095206,
+    "418a30abb08d4d0b6cacb133510cc63f4b5fcbf7021a02093d1e9c747d1154f5"
+  ]
+}

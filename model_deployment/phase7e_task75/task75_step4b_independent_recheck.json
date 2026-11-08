@@ -1,0 +1,1089 @@
+{
+  "checks": {
+    "production_artifact_still_hash_a9e8ea14": {
+      "pass": true,
+      "detail": {
+        "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\espdl_w8a8_optimized_output\\cotton_disease_espdl_w8a8_optimized.espdl",
+        "recomputed": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840",
+        "expected": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840",
+        "size_bytes": 1788944
+      }
+    },
+    "every_copy_and_source_of_the_model_hashes_a9e8ea14": {
+      "pass": true,
+      "detail": {
+        "espdl_w8a8_optimized_output/cotton_disease_espdl_w8a8_optimized.espdl": "a9e8ea141e300f4a",
+        "production_model/cotton_disease_espdl_w8a8_optimized.espdl": "a9e8ea141e300f4a",
+        "baseline_w8a8_optimized/cotton_disease_espdl_w8a8_optimized.espdl": "a9e8ea141e300f4a",
+        "production_model_baseline_copy/cotton_disease_espdl_w8a8_optimized.espdl": "a9e8ea141e300f4a"
+      }
+    },
+    "bias_rule_and_mac_shift_recomputed_match_step3": {
+      "pass": true,
+      "detail": {
+        "operators_recomputed": 54,
+        "field_mismatches": []
+      }
+    },
+    "bias_violations_zero_on_recompute": {
+      "pass": true,
+      "detail": {
+        "recomputed_violations": [],
+        "step3_violations": []
+      }
+    },
+    "taps_recomputed_match_step4_for_the_four_flagged_nodes": {
+      "pass": true,
+      "detail": {
+        "4": 16,
+        "5": 8,
+        "22": 96,
+        "23": 24
+      }
+    },
+    "provably_zero_survives_the_bias_inclusive_bound": {
+      "pass": true,
+      "detail": {
+        "recomputed_zero": [
+          "node_conv2d_14",
+          "node_conv2d_3"
+        ],
+        "step4_zero": [
+          "node_conv2d_14",
+          "node_conv2d_3"
+        ],
+        "enumeration": [
+          {
+            "node": 5,
+            "name": "node_conv2d_3",
+            "activation": "Linear",
+            "mac_shift": 32,
+            "accumulators_enumerated": 1306641,
+            "exhaustive": true,
+            "reachable_int8_outputs": [
+              0
+            ],
+            "n_distinct": 1,
+            "is_constant_zero": true,
+            "is_binary_rail": true
+          },
+          {
+            "node": 23,
+            "name": "node_conv2d_14",
+            "activation": "Linear",
+            "mac_shift": 27,
+            "accumulators_enumerated": 1822769,
+            "exhaustive": true,
+            "reachable_int8_outputs": [
+              0
+            ],
+            "n_distinct": 1,
+            "is_constant_zero": true,
+            "is_binary_rail": true
+          }
+        ]
+      }
+    },
+    "rail_nodes_reach_only_0_and_plus127_after_relu": {
+      "pass": true,
+      "detail": {
+        "recomputed_rail": [
+          "node_conv2d_13",
+          "node_conv2d_2"
+        ],
+        "step4_rail": [
+          "node_conv2d_13",
+          "node_conv2d_2"
+        ],
+        "enumeration": [
+          {
+            "node": 4,
+            "name": "node_conv2d_2",
+            "activation": "Relu",
+            "mac_shift": -10,
+            "accumulators_enumerated": 517489,
+            "exhaustive": true,
+            "reachable_int8_outputs": [
+              0,
+              127
+            ],
+            "n_distinct": 2,
+            "is_constant_zero": false,
+            "is_binary_rail": true
+          },
+          {
+            "node": 22,
+            "name": "node_conv2d_13",
+            "activation": "Relu",
+            "mac_shift": -17,
+            "accumulators_enumerated": 3096771,
+            "exhaustive": true,
+            "reachable_int8_outputs": [
+              0,
+              127
+            ],
+            "n_distinct": 2,
+            "is_constant_zero": false,
+            "is_binary_rail": true
+          }
+        ]
+      }
+    },
+    "no_extra_degenerate_node_appeared_once_bias_was_included": {
+      "pass": true,
+      "detail": {
+        "degenerate_after_recheck": [
+          "node_conv2d_13",
+          "node_conv2d_14",
+          "node_conv2d_2",
+          "node_conv2d_3"
+        ]
+      }
+    },
+    "bias_never_dominates_the_accumulator_bound_except_at_the_two_cap_nodes": {
+      "pass": true,
+      "detail": {
+        "max_bias_share": 0.8024980101634728,
+        "nodes_above_half": [
+          "node_conv2d_3",
+          "node_conv2d_14"
+        ]
+      }
+    },
+    "only_the_two_zero_nodes_have_bias_pinned_at_the_20bit_cap": {
+      "pass": true,
+      "detail": {
+        "nodes": [
+          5,
+          23
+        ],
+        "cap": 524288,
+        "cap_is_2_pow_19": true,
+        "producer_quant_min_histogram": {
+          "-524288": 54
+        }
+      }
+    },
+    "no_capture_contains_the_model_sha256": {
+      "pass": true,
+      "detail": {
+        "captures_checked": 5,
+        "captures_with_any_64_hex_token": 1,
+        "captures_with_production_hash": 0,
+        "elf_prefixes": [
+          "27d6e0f44",
+          "78d3bdc61"
+        ]
+      }
+    },
+    "step4_json_now_reports_model_sha256_printed_false": {
+      "pass": true,
+      "detail": {
+        "values": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    "expected_test_output_is_five_of_five_int8_rails": {
+      "pass": true,
+      "detail": {
+        "values": [
+          -128,
+          127,
+          -128,
+          -128,
+          127
+        ]
+      }
+    }
+  },
+  "measurements": {
+    "closed_form_bias_inclusive_audit": [
+      {
+        "node": 0,
+        "name": "node_Conv_506",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_unaligned_conv2d_33cn",
+        "mac_shift": 4,
+        "taps": 27,
+        "bias_stored_max_abs": 1178,
+        "weight_term_max_abs": 435483,
+        "max_abs_accumulator_bias_inclusive": 436661,
+        "bias_share_of_bound": 0.0026977449325678274,
+        "max_abs_output_reachable": 27291.3125,
+        "classification": "normal"
+      },
+      {
+        "node": 2,
+        "name": "node_Conv_508",
+        "activation": "Relu",
+        "kernel": "dl_tie728_s8_unaligned_depthwise_conv2d_33c1",
+        "mac_shift": 1,
+        "taps": 9,
+        "bias_stored_max_abs": 193,
+        "weight_term_max_abs": 145161,
+        "max_abs_accumulator_bias_inclusive": 145354,
+        "bias_share_of_bound": 0.001327792836798437,
+        "max_abs_output_reachable": 72677.0,
+        "classification": "normal"
+      },
+      {
+        "node": 4,
+        "name": "node_conv2d_2",
+        "activation": "Relu",
+        "kernel": "dl_tie728_s8_unaligned_conv2d_11cn",
+        "mac_shift": -10,
+        "taps": 16,
+        "bias_stored_max_abs": 680,
+        "weight_term_max_abs": 258064,
+        "max_abs_accumulator_bias_inclusive": 258744,
+        "bias_share_of_bound": 0.0026280802646631417,
+        "max_abs_output_reachable": 264953856,
+        "classification": "left_shift_needed_and_rails_on_any_nonzero"
+      },
+      {
+        "node": 5,
+        "name": "node_conv2d_3",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_unaligned_conv2d_11cn",
+        "mac_shift": 32,
+        "taps": 8,
+        "bias_stored_max_abs": 524288,
+        "weight_term_max_abs": 129032,
+        "max_abs_accumulator_bias_inclusive": 653320,
+        "bias_share_of_bound": 0.8024980101634728,
+        "max_abs_output_reachable": 0.0001521129161119461,
+        "classification": "provably_zero_bias_inclusive"
+      },
+      {
+        "node": 8,
+        "name": "node_Conv_510",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_conv2d_11cn",
+        "mac_shift": 6,
+        "taps": 16,
+        "bias_stored_max_abs": 6187,
+        "weight_term_max_abs": 258064,
+        "max_abs_accumulator_bias_inclusive": 264251,
+        "bias_share_of_bound": 0.02341334564486038,
+        "max_abs_output_reachable": 4128.921875,
+        "classification": "normal"
+      },
+      {
+        "node": 9,
+        "name": "node_Conv_512",
+        "activation": "Relu",
+        "kernel": "dl_tie728_s8_unaligned_conv2d_11cn",
+        "mac_shift": 7,
+        "taps": 16,
+        "bias_stored_max_abs": 12371,
+        "weight_term_max_abs": 258064,
+        "max_abs_accumulator_bias_inclusive": 270435,
+        "bias_share_of_bound": 0.045744818533104074,
+        "max_abs_output_reachable": 2112.7734375,
+        "classification": "normal"
+      },
+      {
+        "node": 10,
+        "name": "node_Conv_514",
+        "activation": "Relu",
+        "kernel": "dl_tie728_s8_unaligned_depthwise_conv2d_33c1",
+        "mac_shift": 6,
+        "taps": 9,
+        "bias_stored_max_abs": 6769,
+        "weight_term_max_abs": 145161,
+        "max_abs_accumulator_bias_inclusive": 151930,
+        "bias_share_of_bound": 0.04455341275587442,
+        "max_abs_output_reachable": 2373.90625,
+        "classification": "normal"
+      },
+      {
+        "node": 11,
+        "name": "node_Conv_516",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_unaligned_conv2d_11cn",
+        "mac_shift": 7,
+        "taps": 72,
+        "bias_stored_max_abs": 4727,
+        "weight_term_max_abs": 1161288,
+        "max_abs_accumulator_bias_inclusive": 1166015,
+        "bias_share_of_bound": 0.0040539787224006555,
+        "max_abs_output_reachable": 9109.4921875,
+        "classification": "normal"
+      },
+      {
+        "node": 12,
+        "name": "node_Conv_518",
+        "activation": "Relu",
+        "kernel": "dl_tie728_s8_unaligned_conv2d_11cn",
+        "mac_shift": 6,
+        "taps": 24,
+        "bias_stored_max_abs": 5205,
+        "weight_term_max_abs": 387096,
+        "max_abs_accumulator_bias_inclusive": 392301,
+        "bias_share_of_bound": 0.013267873393134353,
+        "max_abs_output_reachable": 6129.703125,
+        "classification": "normal"
+      },
+      {
+        "node": 14,
+        "name": "node_Conv_520",
+        "activation": "Relu",
+        "kernel": "dl_tie728_s8_unaligned_depthwise_conv2d_33c1",
+        "mac_shift": 2,
+        "taps": 9,
+        "bias_stored_max_abs": 1953,
+        "weight_term_max_abs": 145161,
+        "max_abs_accumulator_bias_inclusive": 147114,
+        "bias_share_of_bound": 0.013275419062767649,
+        "max_abs_output_reachable": 36778.5,
+        "classification": "normal"
+      },
+      {
+        "node": 15,
+        "name": "node_Conv_522",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_unaligned_conv2d_11cn",
+        "mac_shift": 6,
+        "taps": 88,
+        "bias_stored_max_abs": 2320,
+        "weight_term_max_abs": 1419352,
+        "max_abs_accumulator_bias_inclusive": 1421672,
+        "bias_share_of_bound": 0.0016318813340911265,
+        "max_abs_output_reachable": 22213.625,
+        "classification": "normal"
+      },
+      {
+        "node": 17,
+        "name": "node_Conv_524",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_unaligned_conv2d_11cn",
+        "mac_shift": 6,
+        "taps": 24,
+        "bias_stored_max_abs": 2830,
+        "weight_term_max_abs": 387096,
+        "max_abs_accumulator_bias_inclusive": 389926,
+        "bias_share_of_bound": 0.007257787375040392,
+        "max_abs_output_reachable": 6092.59375,
+        "classification": "normal"
+      },
+      {
+        "node": 19,
+        "name": "node_Conv_526",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_unaligned_depthwise_conv2d_hwc1",
+        "mac_shift": 3,
+        "taps": 25,
+        "bias_stored_max_abs": 522,
+        "weight_term_max_abs": 403225,
+        "max_abs_accumulator_bias_inclusive": 403747,
+        "bias_share_of_bound": 0.0012928888635705034,
+        "max_abs_output_reachable": 50468.375,
+        "classification": "normal"
+      },
+      {
+        "node": 22,
+        "name": "node_conv2d_13",
+        "activation": "Relu",
+        "kernel": "dl_tie728_s8_unaligned_conv2d_11cn",
+        "mac_shift": -17,
+        "taps": 96,
+        "bias_stored_max_abs": 1,
+        "weight_term_max_abs": 1548384,
+        "max_abs_accumulator_bias_inclusive": 1548385,
+        "bias_share_of_bound": 6.458342079004899e-07,
+        "max_abs_output_reachable": 202949918720,
+        "classification": "left_shift_needed_and_rails_on_any_nonzero"
+      },
+      {
+        "node": 23,
+        "name": "node_conv2d_14",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_unaligned_conv2d_11cn",
+        "mac_shift": 27,
+        "taps": 24,
+        "bias_stored_max_abs": 524288,
+        "weight_term_max_abs": 387096,
+        "max_abs_accumulator_bias_inclusive": 911384,
+        "bias_share_of_bound": 0.5752657496730248,
+        "max_abs_output_reachable": 0.006790339946746826,
+        "classification": "provably_zero_bias_inclusive"
+      },
+      {
+        "node": 26,
+        "name": "node_Conv_528",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_unaligned_conv2d_11cn",
+        "mac_shift": 7,
+        "taps": 96,
+        "bias_stored_max_abs": 11647,
+        "weight_term_max_abs": 1548384,
+        "max_abs_accumulator_bias_inclusive": 1560031,
+        "bias_share_of_bound": 0.007465877280643782,
+        "max_abs_output_reachable": 12187.7421875,
+        "classification": "normal"
+      },
+      {
+        "node": 27,
+        "name": "node_Conv_530",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_unaligned_conv2d_11cn",
+        "mac_shift": 6,
+        "taps": 40,
+        "bias_stored_max_abs": 2173,
+        "weight_term_max_abs": 645160,
+        "max_abs_accumulator_bias_inclusive": 647333,
+        "bias_share_of_bound": 0.0033568503382339536,
+        "max_abs_output_reachable": 10114.578125,
+        "classification": "normal"
+      },
+      {
+        "node": 29,
+        "name": "node_Conv_532",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_unaligned_depthwise_conv2d_hwc1",
+        "mac_shift": 3,
+        "taps": 25,
+        "bias_stored_max_abs": 185,
+        "weight_term_max_abs": 403225,
+        "max_abs_accumulator_bias_inclusive": 403410,
+        "bias_share_of_bound": 0.00045859051585235864,
+        "max_abs_output_reachable": 50426.25,
+        "classification": "normal"
+      },
+      {
+        "node": 32,
+        "name": "node_conv2d_18",
+        "activation": "Relu",
+        "kernel": "dl_tie728_s8_conv2d_11cn_relu",
+        "mac_shift": 5,
+        "taps": 240,
+        "bias_stored_max_abs": 660,
+        "weight_term_max_abs": 3870960,
+        "max_abs_accumulator_bias_inclusive": 3871620,
+        "bias_share_of_bound": 0.0001704712755900631,
+        "max_abs_output_reachable": 120988.125,
+        "classification": "normal"
+      },
+      {
+        "node": 33,
+        "name": "node_conv2d_19",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_conv2d_11cn",
+        "mac_shift": 6,
+        "taps": 64,
+        "bias_stored_max_abs": 517,
+        "weight_term_max_abs": 1032256,
+        "max_abs_accumulator_bias_inclusive": 1032773,
+        "bias_share_of_bound": 0.0005005940317959513,
+        "max_abs_output_reachable": 16137.078125,
+        "classification": "normal"
+      },
+      {
+        "node": 36,
+        "name": "node_Conv_534",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_unaligned_conv2d_11cn",
+        "mac_shift": 7,
+        "taps": 240,
+        "bias_stored_max_abs": 5836,
+        "weight_term_max_abs": 3870960,
+        "max_abs_accumulator_bias_inclusive": 3876796,
+        "bias_share_of_bound": 0.0015053668028959996,
+        "max_abs_output_reachable": 30287.46875,
+        "classification": "normal"
+      },
+      {
+        "node": 38,
+        "name": "node_Conv_536",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_unaligned_conv2d_11cn",
+        "mac_shift": 7,
+        "taps": 40,
+        "bias_stored_max_abs": 3759,
+        "weight_term_max_abs": 645160,
+        "max_abs_accumulator_bias_inclusive": 648919,
+        "bias_share_of_bound": 0.005792710646475138,
+        "max_abs_output_reachable": 5069.6796875,
+        "classification": "normal"
+      },
+      {
+        "node": 41,
+        "name": "node_Conv_538",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_unaligned_depthwise_conv2d_hwc1",
+        "mac_shift": 3,
+        "taps": 25,
+        "bias_stored_max_abs": 580,
+        "weight_term_max_abs": 403225,
+        "max_abs_accumulator_bias_inclusive": 403805,
+        "bias_share_of_bound": 0.001436336845754758,
+        "max_abs_output_reachable": 50475.625,
+        "classification": "normal"
+      },
+      {
+        "node": 44,
+        "name": "node_conv2d_23",
+        "activation": "Relu",
+        "kernel": "dl_tie728_s8_conv2d_11cn_relu",
+        "mac_shift": 6,
+        "taps": 240,
+        "bias_stored_max_abs": 1492,
+        "weight_term_max_abs": 3870960,
+        "max_abs_accumulator_bias_inclusive": 3872452,
+        "bias_share_of_bound": 0.00038528560199067673,
+        "max_abs_output_reachable": 60507.0625,
+        "classification": "normal"
+      },
+      {
+        "node": 45,
+        "name": "node_conv2d_24",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_conv2d_11cn",
+        "mac_shift": 7,
+        "taps": 64,
+        "bias_stored_max_abs": 999,
+        "weight_term_max_abs": 1032256,
+        "max_abs_accumulator_bias_inclusive": 1033255,
+        "bias_share_of_bound": 0.0009668474868256142,
+        "max_abs_output_reachable": 8072.3046875,
+        "classification": "normal"
+      },
+      {
+        "node": 48,
+        "name": "node_Conv_540",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_unaligned_conv2d_11cn",
+        "mac_shift": 6,
+        "taps": 240,
+        "bias_stored_max_abs": 1858,
+        "weight_term_max_abs": 3870960,
+        "max_abs_accumulator_bias_inclusive": 3872818,
+        "bias_share_of_bound": 0.0004797540189081955,
+        "max_abs_output_reachable": 60512.78125,
+        "classification": "normal"
+      },
+      {
+        "node": 50,
+        "name": "node_Conv_542",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_unaligned_conv2d_11cn",
+        "mac_shift": 7,
+        "taps": 40,
+        "bias_stored_max_abs": 2013,
+        "weight_term_max_abs": 645160,
+        "max_abs_accumulator_bias_inclusive": 647173,
+        "bias_share_of_bound": 0.0031104511467567406,
+        "max_abs_output_reachable": 5056.0390625,
+        "classification": "normal"
+      },
+      {
+        "node": 52,
+        "name": "node_Conv_544",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_unaligned_depthwise_conv2d_hwc1",
+        "mac_shift": 3,
+        "taps": 25,
+        "bias_stored_max_abs": 331,
+        "weight_term_max_abs": 403225,
+        "max_abs_accumulator_bias_inclusive": 403556,
+        "bias_share_of_bound": 0.0008202083477881632,
+        "max_abs_output_reachable": 50444.5,
+        "classification": "normal"
+      },
+      {
+        "node": 55,
+        "name": "node_conv2d_28",
+        "activation": "Relu",
+        "kernel": "dl_tie728_s8_unaligned_conv2d_11cn",
+        "mac_shift": 6,
+        "taps": 120,
+        "bias_stored_max_abs": 295,
+        "weight_term_max_abs": 1935480,
+        "max_abs_accumulator_bias_inclusive": 1935775,
+        "bias_share_of_bound": 0.00015239374410765713,
+        "max_abs_output_reachable": 30246.484375,
+        "classification": "normal"
+      },
+      {
+        "node": 56,
+        "name": "node_conv2d_29",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_unaligned_conv2d_11cn",
+        "mac_shift": 7,
+        "taps": 32,
+        "bias_stored_max_abs": 980,
+        "weight_term_max_abs": 516128,
+        "max_abs_accumulator_bias_inclusive": 517108,
+        "bias_share_of_bound": 0.001895155364063213,
+        "max_abs_output_reachable": 4039.90625,
+        "classification": "normal"
+      },
+      {
+        "node": 59,
+        "name": "node_Conv_546",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_unaligned_conv2d_11cn",
+        "mac_shift": 6,
+        "taps": 120,
+        "bias_stored_max_abs": 3692,
+        "weight_term_max_abs": 1935480,
+        "max_abs_accumulator_bias_inclusive": 1939172,
+        "bias_share_of_bound": 0.0019039053781717144,
+        "max_abs_output_reachable": 30299.5625,
+        "classification": "normal"
+      },
+      {
+        "node": 60,
+        "name": "node_Conv_548",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_conv2d_11cn",
+        "mac_shift": 7,
+        "taps": 48,
+        "bias_stored_max_abs": 2826,
+        "weight_term_max_abs": 774192,
+        "max_abs_accumulator_bias_inclusive": 777018,
+        "bias_share_of_bound": 0.0036369813826706717,
+        "max_abs_output_reachable": 6070.453125,
+        "classification": "normal"
+      },
+      {
+        "node": 62,
+        "name": "node_Conv_550",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_unaligned_depthwise_conv2d_hwc1",
+        "mac_shift": 4,
+        "taps": 25,
+        "bias_stored_max_abs": 1432,
+        "weight_term_max_abs": 403225,
+        "max_abs_accumulator_bias_inclusive": 404657,
+        "bias_share_of_bound": 0.0035387995265125775,
+        "max_abs_output_reachable": 25291.0625,
+        "classification": "normal"
+      },
+      {
+        "node": 65,
+        "name": "node_conv2d_33",
+        "activation": "Relu",
+        "kernel": "dl_tie728_s8_unaligned_conv2d_11cn",
+        "mac_shift": 6,
+        "taps": 144,
+        "bias_stored_max_abs": 2422,
+        "weight_term_max_abs": 2322576,
+        "max_abs_accumulator_bias_inclusive": 2324998,
+        "bias_share_of_bound": 0.0010417213262118934,
+        "max_abs_output_reachable": 36328.09375,
+        "classification": "normal"
+      },
+      {
+        "node": 66,
+        "name": "node_conv2d_34",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_unaligned_conv2d_11cn",
+        "mac_shift": 7,
+        "taps": 40,
+        "bias_stored_max_abs": 2289,
+        "weight_term_max_abs": 645160,
+        "max_abs_accumulator_bias_inclusive": 647449,
+        "bias_share_of_bound": 0.0035354136001445676,
+        "max_abs_output_reachable": 5058.1953125,
+        "classification": "normal"
+      },
+      {
+        "node": 69,
+        "name": "node_Conv_552",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_conv2d_11cn",
+        "mac_shift": 8,
+        "taps": 144,
+        "bias_stored_max_abs": 7588,
+        "weight_term_max_abs": 2322576,
+        "max_abs_accumulator_bias_inclusive": 2330164,
+        "bias_share_of_bound": 0.003256423153048455,
+        "max_abs_output_reachable": 9102.203125,
+        "classification": "normal"
+      },
+      {
+        "node": 71,
+        "name": "node_Conv_554",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_conv2d_11cn",
+        "mac_shift": 7,
+        "taps": 48,
+        "bias_stored_max_abs": 4282,
+        "weight_term_max_abs": 774192,
+        "max_abs_accumulator_bias_inclusive": 778474,
+        "bias_share_of_bound": 0.0055005048338159016,
+        "max_abs_output_reachable": 6081.828125,
+        "classification": "normal"
+      },
+      {
+        "node": 73,
+        "name": "node_Conv_556",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_unaligned_depthwise_conv2d_hwc1",
+        "mac_shift": 7,
+        "taps": 25,
+        "bias_stored_max_abs": 4925,
+        "weight_term_max_abs": 403225,
+        "max_abs_accumulator_bias_inclusive": 408150,
+        "bias_share_of_bound": 0.012066642165870391,
+        "max_abs_output_reachable": 3188.671875,
+        "classification": "normal"
+      },
+      {
+        "node": 76,
+        "name": "node_conv2d_38",
+        "activation": "Relu",
+        "kernel": "dl_tie728_s8_unaligned_conv2d_11cn",
+        "mac_shift": 7,
+        "taps": 288,
+        "bias_stored_max_abs": 3367,
+        "weight_term_max_abs": 4645152,
+        "max_abs_accumulator_bias_inclusive": 4648519,
+        "bias_share_of_bound": 0.0007243167124841266,
+        "max_abs_output_reachable": 36316.5546875,
+        "classification": "normal"
+      },
+      {
+        "node": 77,
+        "name": "node_conv2d_39",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_unaligned_conv2d_11cn",
+        "mac_shift": 8,
+        "taps": 72,
+        "bias_stored_max_abs": 4622,
+        "weight_term_max_abs": 1161288,
+        "max_abs_accumulator_bias_inclusive": 1165910,
+        "bias_share_of_bound": 0.003964285407964594,
+        "max_abs_output_reachable": 4554.3359375,
+        "classification": "normal"
+      },
+      {
+        "node": 80,
+        "name": "node_Conv_558",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_conv2d_11cn",
+        "mac_shift": 7,
+        "taps": 288,
+        "bias_stored_max_abs": 5889,
+        "weight_term_max_abs": 4645152,
+        "max_abs_accumulator_bias_inclusive": 4651041,
+        "bias_share_of_bound": 0.0012661681546131285,
+        "max_abs_output_reachable": 36336.2578125,
+        "classification": "normal"
+      },
+      {
+        "node": 81,
+        "name": "node_Conv_560",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_conv2d_11cn",
+        "mac_shift": 8,
+        "taps": 96,
+        "bias_stored_max_abs": 14325,
+        "weight_term_max_abs": 1548384,
+        "max_abs_accumulator_bias_inclusive": 1562709,
+        "bias_share_of_bound": 0.009166773852329512,
+        "max_abs_output_reachable": 6104.33203125,
+        "classification": "normal"
+      },
+      {
+        "node": 84,
+        "name": "node_Conv_562",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_unaligned_depthwise_conv2d_hwc1",
+        "mac_shift": 5,
+        "taps": 25,
+        "bias_stored_max_abs": 1769,
+        "weight_term_max_abs": 403225,
+        "max_abs_accumulator_bias_inclusive": 404994,
+        "bias_share_of_bound": 0.0043679659451744965,
+        "max_abs_output_reachable": 12656.0625,
+        "classification": "normal"
+      },
+      {
+        "node": 87,
+        "name": "node_conv2d_43",
+        "activation": "Relu",
+        "kernel": "dl_tie728_s8_conv2d_11cn_relu",
+        "mac_shift": 7,
+        "taps": 576,
+        "bias_stored_max_abs": 4063,
+        "weight_term_max_abs": 9290304,
+        "max_abs_accumulator_bias_inclusive": 9294367,
+        "bias_share_of_bound": 0.00043714649959486214,
+        "max_abs_output_reachable": 72612.2421875,
+        "classification": "normal"
+      },
+      {
+        "node": 88,
+        "name": "node_conv2d_44",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_conv2d_11cn",
+        "mac_shift": 7,
+        "taps": 144,
+        "bias_stored_max_abs": 3823,
+        "weight_term_max_abs": 2322576,
+        "max_abs_accumulator_bias_inclusive": 2326399,
+        "bias_share_of_bound": 0.0016433122607085028,
+        "max_abs_output_reachable": 18174.9921875,
+        "classification": "normal"
+      },
+      {
+        "node": 91,
+        "name": "node_Conv_564",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_conv2d_11cn",
+        "mac_shift": 9,
+        "taps": 576,
+        "bias_stored_max_abs": 13953,
+        "weight_term_max_abs": 9290304,
+        "max_abs_accumulator_bias_inclusive": 9304257,
+        "bias_share_of_bound": 0.001499636134298526,
+        "max_abs_output_reachable": 18172.376953125,
+        "classification": "normal"
+      },
+      {
+        "node": 93,
+        "name": "node_Conv_566",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_conv2d_11cn",
+        "mac_shift": 7,
+        "taps": 96,
+        "bias_stored_max_abs": 6711,
+        "weight_term_max_abs": 1548384,
+        "max_abs_accumulator_bias_inclusive": 1555095,
+        "bias_share_of_bound": 0.004315491979589671,
+        "max_abs_output_reachable": 12149.1796875,
+        "classification": "normal"
+      },
+      {
+        "node": 95,
+        "name": "node_Conv_568",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_unaligned_depthwise_conv2d_hwc1",
+        "mac_shift": 5,
+        "taps": 25,
+        "bias_stored_max_abs": 3211,
+        "weight_term_max_abs": 403225,
+        "max_abs_accumulator_bias_inclusive": 406436,
+        "bias_share_of_bound": 0.007900382840102747,
+        "max_abs_output_reachable": 12701.125,
+        "classification": "normal"
+      },
+      {
+        "node": 98,
+        "name": "node_conv2d_48",
+        "activation": "Relu",
+        "kernel": "dl_tie728_s8_conv2d_11cn_relu",
+        "mac_shift": 7,
+        "taps": 576,
+        "bias_stored_max_abs": 3738,
+        "weight_term_max_abs": 9290304,
+        "max_abs_accumulator_bias_inclusive": 9294042,
+        "bias_share_of_bound": 0.0004021931469644747,
+        "max_abs_output_reachable": 72609.703125,
+        "classification": "normal"
+      },
+      {
+        "node": 99,
+        "name": "node_conv2d_49",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_conv2d_11cn",
+        "mac_shift": 7,
+        "taps": 144,
+        "bias_stored_max_abs": 1897,
+        "weight_term_max_abs": 2322576,
+        "max_abs_accumulator_bias_inclusive": 2324473,
+        "bias_share_of_bound": 0.0008160989609257668,
+        "max_abs_output_reachable": 18159.9453125,
+        "classification": "normal"
+      },
+      {
+        "node": 102,
+        "name": "node_Conv_570",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_conv2d_11cn",
+        "mac_shift": 9,
+        "taps": 576,
+        "bias_stored_max_abs": 5898,
+        "weight_term_max_abs": 9290304,
+        "max_abs_accumulator_bias_inclusive": 9296202,
+        "bias_share_of_bound": 0.0006344526506631418,
+        "max_abs_output_reachable": 18156.64453125,
+        "classification": "normal"
+      },
+      {
+        "node": 104,
+        "name": "node_Conv_572",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_conv2d_11cn",
+        "mac_shift": 8,
+        "taps": 96,
+        "bias_stored_max_abs": 10592,
+        "weight_term_max_abs": 1548384,
+        "max_abs_accumulator_bias_inclusive": 1558976,
+        "bias_share_of_bound": 0.006794203374522764,
+        "max_abs_output_reachable": 6089.75,
+        "classification": "normal"
+      },
+      {
+        "node": 109,
+        "name": "node_linear",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_conv2d_11cn",
+        "mac_shift": 10,
+        "taps": 576,
+        "bias_stored_max_abs": 4848,
+        "weight_term_max_abs": 9290304,
+        "max_abs_accumulator_bias_inclusive": 9295152,
+        "bias_share_of_bound": 0.0005215622079122536,
+        "max_abs_output_reachable": 9077.296875,
+        "classification": "normal"
+      },
+      {
+        "node": 111,
+        "name": "node_linear_1",
+        "activation": "Linear",
+        "kernel": "dl_tie728_s8_unaligned_conv2d_11cn",
+        "mac_shift": 11,
+        "taps": 1024,
+        "bias_stored_max_abs": 3692,
+        "weight_term_max_abs": 16516096,
+        "max_abs_accumulator_bias_inclusive": 16519788,
+        "bias_share_of_bound": 0.00022348955083442958,
+        "max_abs_output_reachable": 8066.302734375,
+        "classification": "normal"
+      }
+    ],
+    "degenerate_node_enumeration": [
+      {
+        "node": 4,
+        "name": "node_conv2d_2",
+        "activation": "Relu",
+        "mac_shift": -10,
+        "accumulators_enumerated": 517489,
+        "exhaustive": true,
+        "reachable_int8_outputs": [
+          0,
+          127
+        ],
+        "n_distinct": 2,
+        "is_constant_zero": false,
+        "is_binary_rail": true
+      },
+      {
+        "node": 5,
+        "name": "node_conv2d_3",
+        "activation": "Linear",
+        "mac_shift": 32,
+        "accumulators_enumerated": 1306641,
+        "exhaustive": true,
+        "reachable_int8_outputs": [
+          0
+        ],
+        "n_distinct": 1,
+        "is_constant_zero": true,
+        "is_binary_rail": true
+      },
+      {
+        "node": 22,
+        "name": "node_conv2d_13",
+        "activation": "Relu",
+        "mac_shift": -17,
+        "accumulators_enumerated": 3096771,
+        "exhaustive": true,
+        "reachable_int8_outputs": [
+          0,
+          127
+        ],
+        "n_distinct": 2,
+        "is_constant_zero": false,
+        "is_binary_rail": true
+      },
+      {
+        "node": 23,
+        "name": "node_conv2d_14",
+        "activation": "Linear",
+        "mac_shift": 27,
+        "accumulators_enumerated": 1822769,
+        "exhaustive": true,
+        "reachable_int8_outputs": [
+          0
+        ],
+        "n_distinct": 1,
+        "is_constant_zero": true,
+        "is_binary_rail": true
+      }
+    ],
+    "bias_20bit_cap": {
+      "nodes_pinned_at_cap": [
+        5,
+        23
+      ],
+      "interpretation": "PPQ quantizes every bias of this graph to a 20-bit signed range (quant_min -524288 / quant_max 524287). No other bias in the artifact comes near that limit; only node 5 and node 23 - the same two SE fc2 layers proven to output zero above - sit on the rail, so their stored int bias is the clamp value rather than the value the exporter computed. Two independent faults, identical two nodes."
+    },
+    "se_branch_consequence": [
+      {
+        "se_conv": "node_conv2d_3",
+        "conv_output_tensor": "conv2d_3",
+        "conv_output_exponent": -7,
+        "reachable_int8_outputs_of_conv": [
+          0
+        ],
+        "hardsigmoid_node": "node_hardsigmoid",
+        "alpha": 0.1666666716337204,
+        "beta": 0.5,
+        "hardsigmoid_output_tensor": "hardsigmoid",
+        "hardsigmoid_output_exponent": -7,
+        "gate_exact_value": 0.5,
+        "gate_int8_before_clamp": 64.0,
+        "gate_int8_stored": 64,
+        "effective_gate_multiplier": 0.5,
+        "mul_node": "node_mul_119",
+        "residual_tensor": "relu",
+        "residual_exponent": -5,
+        "mul_output_exponent": -5,
+        "net_effect": "learned per-channel gate replaced by a constant x0.5 on 'relu'"
+      },
+      {
+        "se_conv": "node_conv2d_14",
+        "conv_output_tensor": "conv2d_14",
+        "conv_output_exponent": -6,
+        "reachable_int8_outputs_of_conv": [
+          0
+        ],
+        "hardsigmoid_node": "node_hardsigmoid_1",
+        "alpha": 0.1666666716337204,
+        "beta": 0.5,
+        "hardsigmoid_output_tensor": "hardsigmoid_1",
+        "hardsigmoid_output_exponent": -8,
+        "gate_exact_value": 0.5,
+        "gate_int8_before_clamp": 128.0,
+        "gate_int8_stored": 127,
+        "effective_gate_multiplier": 0.49609375,
+        "mul_node": "node_mul_381",
+        "residual_tensor": "hardswish_2",
+        "residual_exponent": -3,
+        "mul_output_exponent": -5,
+        "net_effect": "learned per-channel gate replaced by a constant x0.496094 on 'hardswish_2'"
+      }
+    ]
+  },
+  "corrected_measurement_errors": [
+    "model_sha256_printed was a bare SHA-256 grep that matched the bootloader ELF banner; re-measured as 'contains the 64-hex artifact hash' = False for all 5 captures.",
+    "device_output_bytes_seen reported the Phase 5 benchmark tensor, not model->test()'s embedded reference input; relabelled device_benchmark_output_bytes.",
+    "why_not_fail over-read Test Pass: the artifact's own expected output is 5/5 int8 rails and a saturated byte is easy to reproduce, so the pass does not demonstrate arithmetic parity.",
+    "the 5 Test Pass captures span only 2 firmware builds (ELF prefixes 27d6e0f44, 78d3bdc61).",
+    "the Step 4 accumulator bound ignored the preloaded bias; corrected here and re-proved by enumeration."
+  ],
+  "disagreements": [],
+  "summary": {
+    "checks_total": 13,
+    "checks_failed": []
+  }
+}

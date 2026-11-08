@@ -1,0 +1,15 @@
+Manual Instructions to Assign Drive Letter to SD Card:
+
+1. Open Command Prompt as Administrator
+2. Run: diskpart
+3. Run: list volume
+4. Find the volume labeled "ESP" (268 MB, FAT32)
+5. Run: select volume X (replace X with the volume number for ESP)
+6. Run: assign letter=E
+7. Run: exit
+
+Then verify with:
+E:
+dir
+
+Expected: SD card contents including plant_ai folder

@@ -1,0 +1,36 @@
+
+    ___________ ____        ____  ____  ____
+   / ____/ ___// __ \      / __ \/ __ \/ __ \
+  / __/  \__ \/ /_/ /_____/ /_/ / /_/ / / / /
+ / /___ ___/ / ____/_____/ ____/ ____/ /_/ /
+/_____//____/_/         /_/   /_/    \___\_\
+
+
+======================================================================
+TASK 3E-2: FULL VERIFICATION OF E01_shift_fixed (per-tensor int8)
+======================================================================
+
+Operations: 122  Variables: 242
+
+[1] Running full validation on E01_shift_fixed...
+  Processed 50/207
+  Processed 100/207
+  Processed 150/207
+  Processed 200/207
+  Accuracy:            88.8889%
+  Macro F1:            0.8804
+  PyTorch agreement:   0.9227
+  Logit correlation:   0.8321
+  Output scale:        0.03125 (exponent -5)
+  Representable:       [-4.0000, 3.9688]
+  Observed logits:     [-4.0000, 3.9688]
+  Saturated high:      163
+  Saturated low:       263
+  Positive-rail imgs:  163 / 207
+
+[2] Re-reading the archived corrected-E07 report for comparison...
+  accuracy E01=88.8889%  E07=94.6860%  diff=-5.7971 pp
+  macro_f1 E01=0.8804  E07=0.9412  diff=-0.0608
+  saturation E01 high/low=163/263   E07 high/low=0/0
+
+Saved: D:\Student Projects\Plant_Disease_Identifier -loacal\model_deployment\phase7b_task3b\full_verification_e01.json

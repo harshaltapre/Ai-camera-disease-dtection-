@@ -1,0 +1,1256 @@
+{
+  "task": "Task #76 Step 1: verify the original production model",
+  "mode": "read-only; no artifact written",
+  "generated_utc": "2026-11-07T04:12:04+00:00",
+  "python": "3.11.9",
+  "artifact_identity": {
+    "expected_sha256": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840",
+    "copies_found": 4,
+    "copies_matching_expected": 4,
+    "all_copies_identical": true,
+    "detail": [
+      {
+        "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261107_task75_preaudit\\production_model\\cotton_disease_espdl_w8a8_optimized.espdl",
+        "sha256": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840",
+        "size_bytes": 1788944,
+        "matches_expected": true,
+        "mtime_utc": "2026-11-02T10:54:28+00:00"
+      },
+      {
+        "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261107_task75_preaudit\\production_model_baseline_copy\\cotton_disease_espdl_w8a8_optimized.espdl",
+        "sha256": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840",
+        "size_bytes": 1788944,
+        "matches_expected": true,
+        "mtime_utc": "2026-11-02T10:54:28+00:00"
+      },
+      {
+        "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\baseline_w8a8_optimized\\cotton_disease_espdl_w8a8_optimized.espdl",
+        "sha256": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840",
+        "size_bytes": 1788944,
+        "matches_expected": true,
+        "mtime_utc": "2026-11-02T10:54:28+00:00"
+      },
+      {
+        "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\espdl_w8a8_optimized_output\\cotton_disease_espdl_w8a8_optimized.espdl",
+        "sha256": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840",
+        "size_bytes": 1788944,
+        "matches_expected": true,
+        "mtime_utc": "2026-11-02T10:54:28+00:00"
+      }
+    ]
+  },
+  "container": {
+    "magic": "EDL2",
+    "encryption_mode": 0,
+    "fbs_size_bytes": 1788928,
+    "payload_offset": 16,
+    "file_size": 1788944,
+    "accounted_for": true,
+    "analyzed_path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261107_task75_preaudit\\production_model\\cotton_disease_espdl_w8a8_optimized.espdl"
+  },
+  "target_tensors": {
+    "claimed_by_option_a": {
+      "relu_1": {
+        "from": -27,
+        "to": -17
+      },
+      "relu_6": {
+        "from": -27,
+        "to": -10
+      }
+    },
+    "detail": {
+      "relu_1": {
+        "present_in_raw_artifact": true,
+        "kind": "value_info",
+        "exponents": [
+          -27
+        ],
+        "dims": [
+          1,
+          1,
+          1,
+          8
+        ],
+        "claimed_current_exponent": -27,
+        "claimed_new_exponent": -17,
+        "current_exponent_matches_claim": true,
+        "producer_node": {
+          "index": 4,
+          "op": "Conv",
+          "name": "node_conv2d_2",
+          "inputs": [
+            [
+              "mean",
+              [
+                -5
+              ],
+              [
+                1,
+                1,
+                1,
+                16
+              ],
+              "INT8"
+            ],
+            [
+              "features.1.block.1.fc1.weight",
+              [
+                -12
+              ],
+              [
+                1,
+                1,
+                16,
+                8
+              ],
+              "INT8"
+            ],
+            [
+              "features.1.block.1.fc1.bias",
+              [
+                -17
+              ],
+              [
+                8
+              ],
+              "INT32"
+            ]
+          ],
+          "outputs": [
+            [
+              "relu_1",
+              [
+                -27
+              ],
+              [
+                1,
+                1,
+                1,
+                8
+              ],
+              "value_info"
+            ]
+          ],
+          "fused_activation": "Relu",
+          "quant_type": "S8",
+          "kernel_shape": [
+            1,
+            1
+          ],
+          "group": 1,
+          "strides": [
+            1,
+            1
+          ],
+          "pads": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "consumer_nodes": [
+          {
+            "index": 5,
+            "op": "Conv",
+            "name": "node_conv2d_3",
+            "inputs": [
+              [
+                "relu_1",
+                [
+                  -27
+                ],
+                [
+                  1,
+                  1,
+                  1,
+                  8
+                ],
+                "INT8"
+              ],
+              [
+                "features.1.block.1.fc2.weight",
+                [
+                  -12
+                ],
+                [
+                  1,
+                  1,
+                  8,
+                  16
+                ],
+                "INT8"
+              ],
+              [
+                "features.1.block.1.fc2.bias",
+                [
+                  -39
+                ],
+                [
+                  16
+                ],
+                "INT32"
+              ]
+            ],
+            "outputs": [
+              [
+                "conv2d_3",
+                [
+                  -7
+                ],
+                [
+                  1,
+                  1,
+                  1,
+                  16
+                ],
+                "value_info"
+              ]
+            ],
+            "fused_activation": "Linear",
+            "quant_type": "S8",
+            "kernel_shape": [
+              1,
+              1
+            ],
+            "group": 1,
+            "strides": [
+              1,
+              1
+            ],
+            "pads": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "producer_mac_shift_now": -10,
+        "producer_mac_shift_after_option_a": 0,
+        "producer_bias_exp": -17,
+        "producer_data_exp": -5,
+        "producer_filter_exp": -12,
+        "bias_rule_holds_after_option_a": true,
+        "consumer_mac_shift_impact": [
+          {
+            "node": 5,
+            "name": "node_conv2d_3",
+            "data_exp": -27,
+            "filter_exp": -12,
+            "out_exp": -7,
+            "mac_shift_now": 32,
+            "mac_shift_after_option_a": 22
+          }
+        ]
+      },
+      "relu_6": {
+        "present_in_raw_artifact": true,
+        "kind": "value_info",
+        "exponents": [
+          -27
+        ],
+        "dims": [
+          1,
+          1,
+          1,
+          24
+        ],
+        "claimed_current_exponent": -27,
+        "claimed_new_exponent": -10,
+        "current_exponent_matches_claim": true,
+        "producer_node": {
+          "index": 22,
+          "op": "Conv",
+          "name": "node_conv2d_13",
+          "inputs": [
+            [
+              "mean_1",
+              [
+                -4
+              ],
+              [
+                1,
+                1,
+                1,
+                96
+              ],
+              "INT8"
+            ],
+            [
+              "features.4.block.2.fc1.weight",
+              [
+                -6
+              ],
+              [
+                1,
+                1,
+                96,
+                24
+              ],
+              "INT8"
+            ],
+            [
+              "features.4.block.2.fc1.bias",
+              [
+                -10
+              ],
+              [
+                24
+              ],
+              "INT32"
+            ]
+          ],
+          "outputs": [
+            [
+              "relu_6",
+              [
+                -27
+              ],
+              [
+                1,
+                1,
+                1,
+                24
+              ],
+              "value_info"
+            ]
+          ],
+          "fused_activation": "Relu",
+          "quant_type": "S8",
+          "kernel_shape": [
+            1,
+            1
+          ],
+          "group": 1,
+          "strides": [
+            1,
+            1
+          ],
+          "pads": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "consumer_nodes": [
+          {
+            "index": 23,
+            "op": "Conv",
+            "name": "node_conv2d_14",
+            "inputs": [
+              [
+                "relu_6",
+                [
+                  -27
+                ],
+                [
+                  1,
+                  1,
+                  1,
+                  24
+                ],
+                "INT8"
+              ],
+              [
+                "features.4.block.2.fc2.weight",
+                [
+                  -6
+                ],
+                [
+                  1,
+                  1,
+                  24,
+                  96
+                ],
+                "INT8"
+              ],
+              [
+                "features.4.block.2.fc2.bias",
+                [
+                  -33
+                ],
+                [
+                  96
+                ],
+                "INT32"
+              ]
+            ],
+            "outputs": [
+              [
+                "conv2d_14",
+                [
+                  -6
+                ],
+                [
+                  1,
+                  1,
+                  1,
+                  96
+                ],
+                "value_info"
+              ]
+            ],
+            "fused_activation": "Linear",
+            "quant_type": "S8",
+            "kernel_shape": [
+              1,
+              1
+            ],
+            "group": 1,
+            "strides": [
+              1,
+              1
+            ],
+            "pads": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "producer_mac_shift_now": -17,
+        "producer_mac_shift_after_option_a": 0,
+        "producer_bias_exp": -10,
+        "producer_data_exp": -4,
+        "producer_filter_exp": -6,
+        "bias_rule_holds_after_option_a": true,
+        "consumer_mac_shift_impact": [
+          {
+            "node": 23,
+            "name": "node_conv2d_14",
+            "data_exp": -27,
+            "filter_exp": -6,
+            "out_exp": -6,
+            "mac_shift_now": 27,
+            "mac_shift_after_option_a": 10
+          }
+        ]
+      }
+    },
+    "exponent_minus_27_holders": [
+      "relu_1",
+      "relu_6"
+    ],
+    "minus_27_is_unique_to_the_two_targets": true,
+    "finer_exponents_that_also_exist": {
+      "-33": [
+        {
+          "tensor": "features.4.block.2.fc2.bias",
+          "kind": "initializer",
+          "dtype": "INT32"
+        }
+      ],
+      "-39": [
+        {
+          "tensor": "features.1.block.1.fc2.bias",
+          "kind": "initializer",
+          "dtype": "INT32"
+        }
+      ]
+    },
+    "finest_int8_activation_exponent": -27,
+    "holders_of_the_finest_int8_activation_exponent": [
+      "relu_1",
+      "relu_6"
+    ],
+    "histogram_of_exponents_below_minus_20": {
+      "-39": 1,
+      "-33": 1,
+      "-27": 2
+    },
+    "named_tensors_with_exponents": 255,
+    "graph_node_count": 112,
+    "op_histogram": {
+      "Add": 6,
+      "Conv": 52,
+      "Gemm": 2,
+      "HardSigmoid": 9,
+      "HardSwish": 19,
+      "Mul": 9,
+      "ReduceMean": 10,
+      "RequantizeLinear": 3,
+      "Reshape": 1,
+      "Transpose": 1
+    },
+    "note": "Exponents below -27 do exist in this artifact, but they belong to INT32 bias initializers, which ESP-DL treats as PASSIVE and never requantizes. Among the tensors that ARE requantized, the two Option A targets hold the finest exponent - that is the precise form of the claim, and 'the two smallest exponents in the file' would be wrong."
+  },
+  "export_configuration": {
+    "source_of_truth_script": "model_deployment/candidate_a_optimized_w8a8.py",
+    "script_sha256": "a9c7b6dbe8b9994a1f46d6a82ef95c6aaa673e62dfe335a1ba00bc4e8675935a",
+    "script_mtime_utc": "2026-11-02T10:44:25+00:00",
+    "module_literals": {
+      "ONNX_PATH": "\"mobilenet_v3_small.onnx\"",
+      "TEST_DATASET_PATH": "\"datasets/processed/test\"",
+      "OUTPUT_DIR": "\"model_deployment/espdl_w8a8_optimized_output\"",
+      "TARGET": "\"esp32s3\"",
+      "INPUT_SIZE": "224",
+      "MEAN": "[0.485, 0.456, 0.406]",
+      "STD": "[0.229, 0.224, 0.225]",
+      "CLASS_ORDER": "['Alternaria_Leaf', 'Bacterial_Blight', 'Fusarium_Wilt', 'Healthy_Leaf', 'Verticillium_Wilt']"
+    },
+    "settings_as_written": {
+      "calib_algorithm": "kl",
+      "equalization": "True",
+      "eq_iterations": "4",
+      "eq_threshold": "0.1",
+      "eq_opt_level": "2",
+      "tqt": "True",
+      "tqt_lr": "5e-5",
+      "tqt_steps": "800",
+      "tqt_block_size": "4",
+      "tqt_scale_trainable": "True",
+      "tqt_gamma": "0.0",
+      "tqt_int_lambda": "0.0",
+      "tqt_device": "cpu",
+      "calib_samples_per_class": "20",
+      "calib_steps": "100",
+      "quant_type": "w8a8",
+      "target": null,
+      "input_shape": "1, 3, 224, 224"
+    },
+    "how_it_was_invoked": "espdl_quantize_onnx(...) - one call quantized AND exported",
+    "caveats": [
+      "The script's own mtime does not prove the artifact's build time; the artifact carries no producer stamp (see artifact_metadata below).",
+      "espdl_quantize_onnx mutates the ONNX it is handed, so a byte-identical ONNX is corroboration of the architecture, not proof of being the original input."
+    ]
+  },
+  "calibration_provenance": {
+    "manifest": "model_deployment/phase7d_task67/phase1/calibration_manifest.json",
+    "manifest_sha256": "9697d8189d3ca18a247d814e32c80ec25b6bce1934c204aa27012cb8d59ba0b3",
+    "entries": 100,
+    "per_class": {
+      "Alternaria_Leaf": 20,
+      "Bacterial_Blight": 20,
+      "Fusarium_Wilt": 20,
+      "Healthy_Leaf": 20,
+      "Verticillium_Wilt": 20
+    },
+    "all_paths_under_test_split": true,
+    "declared_in_export_script": "TEST_DATASET_PATH = 'datasets/processed/test' with samples_per_class=20 -> 100 images",
+    "consequence_for_task76": "Production calibration images come from the split Task #76 forbids using for calibration. Task #76 therefore must not re-calibrate; the candidate is built by editing exponents on the preserved production graph and re-exporting."
+  },
+  "ppq_policy_dump": {
+    "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261107_task75_preaudit\\production_model\\cotton_disease_espdl_w8a8_optimized.json",
+    "sha256": "fef3a74216ee7156aa8534a36f0ff9f32d19d545c6ecbcf8902f4cfac7b88d4e",
+    "size_bytes": 259293,
+    "top_level_keys": [
+      "configs",
+      "dispatchings",
+      "values"
+    ],
+    "dispatch_formats": {
+      "ESPDL_S3_INT8": 109
+    },
+    "stored_quant_parameters": 228,
+    "all_zero_points_zero": true,
+    "scales_all_power_of_two": true,
+    "bit_widths": {
+      "None": 228
+    },
+    "quant_min_max": {
+      "None,None": 228
+    }
+  },
+  "artifact_metadata": {
+    "producer_name": null,
+    "producer_version": null,
+    "metadata_props": {},
+    "espdl_runtime_pinned": "3.3.14 (firmware component; see Task #75 Step 3)",
+    "conclusion": "The artifact carries no exporter stamp, so producer and PPQ version can only be attributed to the script above, not proven from the file."
+  },
+  "info_cross_check": {
+    "info_sha256": "d78e03ec40900535ea61c1fcd0cd9e1b1843aa59f42843cda19292789c7ec458",
+    "info_size_bytes": 10699459,
+    "info_tensors_parsed": 113,
+    "tensors_compared_whole_graph": 113,
+    "whole_graph_mismatch_count": 0,
+    "whole_graph_mismatch_examples": [],
+    "relu_1": {
+      "info_record": {
+        "dtype": "INT8",
+        "dims": [
+          1,
+          1,
+          1,
+          8
+        ],
+        "exponents": [
+          -27
+        ]
+      },
+      "flatbuffer_exponents": [
+        -27
+      ],
+      "agree": true
+    },
+    "relu_6": {
+      "info_record": {
+        "dtype": "INT8",
+        "dims": [
+          1,
+          1,
+          1,
+          24
+        ],
+        "exponents": [
+          -27
+        ]
+      },
+      "flatbuffer_exponents": [
+        -27
+      ],
+      "agree": true
+    }
+  },
+  "preservation_snapshot": {
+    "production_espdl__capture": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261107_task75_preaudit\\production_model\\cotton_disease_espdl_w8a8_optimized.espdl",
+      "exists": true,
+      "sha256": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840",
+      "size_bytes": 1788944,
+      "mtime_utc": "2026-11-02T10:54:28+00:00",
+      "is_expected_production_sha": true
+    },
+    "production_espdl__output_dir": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\espdl_w8a8_optimized_output\\cotton_disease_espdl_w8a8_optimized.espdl",
+      "exists": true,
+      "sha256": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840",
+      "size_bytes": 1788944,
+      "mtime_utc": "2026-11-02T10:54:28+00:00",
+      "is_expected_production_sha": true
+    },
+    "production_espdl__baseline_dir": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\baseline_w8a8_optimized\\cotton_disease_espdl_w8a8_optimized.espdl",
+      "exists": true,
+      "sha256": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840",
+      "size_bytes": 1788944,
+      "mtime_utc": "2026-11-02T10:54:28+00:00",
+      "is_expected_production_sha": true
+    },
+    "production_espdl__baseline_copy": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261107_task75_preaudit\\production_model_baseline_copy\\cotton_disease_espdl_w8a8_optimized.espdl",
+      "exists": true,
+      "sha256": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840",
+      "size_bytes": 1788944,
+      "mtime_utc": "2026-11-02T10:54:28+00:00",
+      "is_expected_production_sha": true
+    },
+    "production_ppq_graph_pickle__task67": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7d_task67\\phase1\\graph_full.pkl",
+      "exists": true,
+      "sha256": "5638ccfbc1ce5e4756a8f3ce02df562c470ab98bf580ae69a2f10553af46e225",
+      "size_bytes": 12348929,
+      "mtime_utc": "2026-11-05T20:43:45+00:00",
+      "is_expected_production_sha": null
+    },
+    "training_checkpoint": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\mobilenet_v3_small_best.pt",
+      "exists": true,
+      "sha256": "af830de18e2e543e296652aab8448602b4c3abdb4bac7cc8d4343e874c899a4a",
+      "size_bytes": 18531011,
+      "mtime_utc": "2026-10-31T14:06:35+00:00",
+      "is_expected_production_sha": null
+    },
+    "export_onnx__root": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\mobilenet_v3_small.onnx",
+      "exists": true,
+      "sha256": "418a30abb08d4d0b6cacb133510cc63f4b5fcbf7021a02093d1e9c747d1154f5",
+      "size_bytes": 6095206,
+      "mtime_utc": "2026-11-03T17:39:30+00:00",
+      "is_expected_production_sha": null
+    },
+    "export_onnx__task67_copy": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7d_task67\\phase1\\onnx\\mobilenet_v3_small.onnx",
+      "exists": true,
+      "sha256": "418a30abb08d4d0b6cacb133510cc63f4b5fcbf7021a02093d1e9c747d1154f5",
+      "size_bytes": 6095206,
+      "mtime_utc": "2026-11-05T20:38:28+00:00",
+      "is_expected_production_sha": null
+    },
+    "export_script": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\candidate_a_optimized_w8a8.py",
+      "exists": true,
+      "sha256": "a9c7b6dbe8b9994a1f46d6a82ef95c6aaa673e62dfe335a1ba00bc4e8675935a",
+      "size_bytes": 14251,
+      "mtime_utc": "2026-11-02T10:44:25+00:00",
+      "is_expected_production_sha": null
+    },
+    "ppq_policy_dump": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261107_task75_preaudit\\production_model\\cotton_disease_espdl_w8a8_optimized.json",
+      "exists": true,
+      "sha256": "fef3a74216ee7156aa8534a36f0ff9f32d19d545c6ecbcf8902f4cfac7b88d4e",
+      "size_bytes": 259293,
+      "mtime_utc": "2026-11-02T10:53:54+00:00",
+      "is_expected_production_sha": null
+    },
+    "espdl_info_dump": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261107_task75_preaudit\\production_model\\cotton_disease_espdl_w8a8_optimized.info",
+      "exists": true,
+      "sha256": "d78e03ec40900535ea61c1fcd0cd9e1b1843aa59f42843cda19292789c7ec458",
+      "size_bytes": 10699459,
+      "mtime_utc": "2026-11-02T10:54:28+00:00",
+      "is_expected_production_sha": false
+    },
+    "calibration_manifest": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7d_task67\\phase1\\calibration_manifest.json",
+      "exists": true,
+      "sha256": "9697d8189d3ca18a247d814e32c80ec25b6bce1934c204aa27012cb8d59ba0b3",
+      "size_bytes": 16763,
+      "mtime_utc": "2026-11-05T20:38:27+00:00",
+      "is_expected_production_sha": null
+    },
+    "leak_free_185_val_csv": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7d_task67\\phase1_eval\\held_out_val_predictions.csv",
+      "exists": true,
+      "sha256": "b7c49000c68bfacb623ea7cc6a1dfef990edf9ed31ad4ce0aef822be15e09a03",
+      "size_bytes": 27533,
+      "mtime_utc": "2026-11-05T20:51:12+00:00",
+      "is_expected_production_sha": null
+    },
+    "task75_final_report": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7e_task75\\TASK75_FINAL_REPORT.md",
+      "exists": true,
+      "sha256": "10ecc96d5be9a06dea1ddf08173b6daf20c6fa8ed5960d1d2026b8ca7edf00e0",
+      "size_bytes": 33671,
+      "mtime_utc": "2026-11-07T03:34:47+00:00",
+      "is_expected_production_sha": null
+    }
+  },
+  "preservation_snapshot_note": "Recorded before any Task #76 write. Step 6 re-hashes this exact list; any entry whose sha256 or mtime moved is a violation of 'never modify the original'.",
+  "preserved_ppq_graph_agrees_with_artifact": {
+    "performed": true,
+    "graph_pkl_sha256": "5638ccfbc1ce5e4756a8f3ce02df562c470ab98bf580ae69a2f10553af46e225",
+    "graph_pkl_size_bytes": 12348929,
+    "flatbuffer_tensors_with_exponents": 255,
+    "ppq_variables_with_records": 242,
+    "ppq_variables_with_no_resolvable_scale": 11,
+    "no_scale_examples": [
+      "PPQ_Variable_0",
+      "PPQ_Variable_1",
+      "PPQ_Variable_2",
+      "PPQ_Variable_3",
+      "PPQ_Variable_4",
+      "PPQ_Variable_5",
+      "PPQ_Variable_6",
+      "PPQ_Variable_7",
+      "PPQ_Variable_8",
+      "PPQ_Variable_9",
+      "val_403"
+    ],
+    "configs_read_through_a_dominator": 157,
+    "ppq_variables_internally_inconsistent": 3,
+    "internally_inconsistent_detail": [
+      {
+        "tensor": "add_126",
+        "configs": [
+          {
+            "op": "node_add_126",
+            "role": "output",
+            "exponents": [
+              -5
+            ]
+          },
+          {
+            "op": "node_Conv_536",
+            "role": "input",
+            "exponents": [
+              -5
+            ]
+          },
+          {
+            "op": "node_add_169",
+            "role": "input",
+            "exponents": [
+              -4
+            ]
+          }
+        ]
+      },
+      {
+        "tensor": "getitem_15",
+        "configs": [
+          {
+            "op": "node_Conv_516",
+            "role": "output",
+            "exponents": [
+              -3
+            ]
+          },
+          {
+            "op": "node_Conv_518",
+            "role": "input",
+            "exponents": [
+              -3
+            ]
+          },
+          {
+            "op": "node_add_51",
+            "role": "input",
+            "exponents": [
+              -4
+            ]
+          }
+        ]
+      },
+      {
+        "tensor": "getitem_78",
+        "configs": [
+          {
+            "op": "node_Conv_558",
+            "role": "output",
+            "exponents": [
+              -6
+            ]
+          },
+          {
+            "op": "node_Conv_560",
+            "role": "input",
+            "exponents": [
+              -6
+            ]
+          },
+          {
+            "op": "node_add_319",
+            "role": "input",
+            "exponents": [
+              -5
+            ]
+          }
+        ]
+      }
+    ],
+    "tensors_compared": 217,
+    "mismatch_count": 0,
+    "mismatch_examples": [],
+    "flatbuffer_matches_producer_but_a_consumer_config_differs": 3,
+    "producer_only_disagreement_examples": [
+      {
+        "tensor": "add_126",
+        "flatbuffer": [
+          -5
+        ],
+        "producer_config": [
+          -5
+        ],
+        "other_configs": [
+          {
+            "op": "node_Conv_536",
+            "role": "input",
+            "exponents": [
+              -5
+            ]
+          },
+          {
+            "op": "node_add_169",
+            "role": "input",
+            "exponents": [
+              -4
+            ]
+          }
+        ]
+      },
+      {
+        "tensor": "getitem_15",
+        "flatbuffer": [
+          -3
+        ],
+        "producer_config": [
+          -3
+        ],
+        "other_configs": [
+          {
+            "op": "node_Conv_518",
+            "role": "input",
+            "exponents": [
+              -3
+            ]
+          },
+          {
+            "op": "node_add_51",
+            "role": "input",
+            "exponents": [
+              -4
+            ]
+          }
+        ]
+      },
+      {
+        "tensor": "getitem_78",
+        "flatbuffer": [
+          -6
+        ],
+        "producer_config": [
+          -6
+        ],
+        "other_configs": [
+          {
+            "op": "node_Conv_560",
+            "role": "input",
+            "exponents": [
+              -6
+            ]
+          },
+          {
+            "op": "node_add_319",
+            "role": "input",
+            "exponents": [
+              -5
+            ]
+          }
+        ]
+      }
+    ],
+    "targets_in_pickle": {
+      "relu_1": {
+        "union_exponents": [
+          -27
+        ],
+        "configs": [
+          {
+            "op": "node_relu_1",
+            "role": "output",
+            "exponents": [
+              -27
+            ]
+          },
+          {
+            "op": "node_conv2d_3",
+            "role": "input",
+            "exponents": [
+              -27
+            ]
+          }
+        ]
+      },
+      "relu_6": {
+        "union_exponents": [
+          -27
+        ],
+        "configs": [
+          {
+            "op": "node_relu_6",
+            "role": "output",
+            "exponents": [
+              -27
+            ]
+          },
+          {
+            "op": "node_conv2d_14",
+            "role": "input",
+            "exponents": [
+              -27
+            ]
+          }
+        ]
+      }
+    },
+    "flatbuffer_tensors_with_no_ppq_counterpart": 27,
+    "no_ppq_counterpart_examples": [
+      "HardSigmoid_lut_1",
+      "HardSigmoid_lut_10",
+      "HardSigmoid_lut_14",
+      "HardSigmoid_lut_3",
+      "HardSigmoid_lut_6",
+      "HardSigmoid_lut_8",
+      "HardSwish_lut_0",
+      "HardSwish_lut_11",
+      "HardSwish_lut_12",
+      "HardSwish_lut_13",
+      "HardSwish_lut_15",
+      "HardSwish_lut_16",
+      "HardSwish_lut_2",
+      "HardSwish_lut_4",
+      "HardSwish_lut_5",
+      "HardSwish_lut_7",
+      "HardSwish_lut_9",
+      "PPQ_Variable_10",
+      "PPQ_Variable_11",
+      "PPQ_Variable_12"
+    ]
+  },
+  "step3_gate": {
+    "requirement": "Step 3 may edit exponent overrides on the preserved PPQ graph only if that graph is a faithful representation of the production artifact, including carrying -27 on both target tensors.",
+    "evidence": {
+      "performed": true,
+      "graph_pkl_sha256": "5638ccfbc1ce5e4756a8f3ce02df562c470ab98bf580ae69a2f10553af46e225",
+      "graph_pkl_size_bytes": 12348929,
+      "flatbuffer_tensors_with_exponents": 255,
+      "ppq_variables_with_records": 242,
+      "ppq_variables_with_no_resolvable_scale": 11,
+      "no_scale_examples": [
+        "PPQ_Variable_0",
+        "PPQ_Variable_1",
+        "PPQ_Variable_2",
+        "PPQ_Variable_3",
+        "PPQ_Variable_4",
+        "PPQ_Variable_5",
+        "PPQ_Variable_6",
+        "PPQ_Variable_7",
+        "PPQ_Variable_8",
+        "PPQ_Variable_9",
+        "val_403"
+      ],
+      "configs_read_through_a_dominator": 157,
+      "ppq_variables_internally_inconsistent": 3,
+      "internally_inconsistent_detail": [
+        {
+          "tensor": "add_126",
+          "configs": [
+            {
+              "op": "node_add_126",
+              "role": "output",
+              "exponents": [
+                -5
+              ]
+            },
+            {
+              "op": "node_Conv_536",
+              "role": "input",
+              "exponents": [
+                -5
+              ]
+            },
+            {
+              "op": "node_add_169",
+              "role": "input",
+              "exponents": [
+                -4
+              ]
+            }
+          ]
+        },
+        {
+          "tensor": "getitem_15",
+          "configs": [
+            {
+              "op": "node_Conv_516",
+              "role": "output",
+              "exponents": [
+                -3
+              ]
+            },
+            {
+              "op": "node_Conv_518",
+              "role": "input",
+              "exponents": [
+                -3
+              ]
+            },
+            {
+              "op": "node_add_51",
+              "role": "input",
+              "exponents": [
+                -4
+              ]
+            }
+          ]
+        },
+        {
+          "tensor": "getitem_78",
+          "configs": [
+            {
+              "op": "node_Conv_558",
+              "role": "output",
+              "exponents": [
+                -6
+              ]
+            },
+            {
+              "op": "node_Conv_560",
+              "role": "input",
+              "exponents": [
+                -6
+              ]
+            },
+            {
+              "op": "node_add_319",
+              "role": "input",
+              "exponents": [
+                -5
+              ]
+            }
+          ]
+        }
+      ],
+      "tensors_compared": 217,
+      "mismatch_count": 0,
+      "mismatch_examples": [],
+      "flatbuffer_matches_producer_but_a_consumer_config_differs": 3,
+      "producer_only_disagreement_examples": [
+        {
+          "tensor": "add_126",
+          "flatbuffer": [
+            -5
+          ],
+          "producer_config": [
+            -5
+          ],
+          "other_configs": [
+            {
+              "op": "node_Conv_536",
+              "role": "input",
+              "exponents": [
+                -5
+              ]
+            },
+            {
+              "op": "node_add_169",
+              "role": "input",
+              "exponents": [
+                -4
+              ]
+            }
+          ]
+        },
+        {
+          "tensor": "getitem_15",
+          "flatbuffer": [
+            -3
+          ],
+          "producer_config": [
+            -3
+          ],
+          "other_configs": [
+            {
+              "op": "node_Conv_518",
+              "role": "input",
+              "exponents": [
+                -3
+              ]
+            },
+            {
+              "op": "node_add_51",
+              "role": "input",
+              "exponents": [
+                -4
+              ]
+            }
+          ]
+        },
+        {
+          "tensor": "getitem_78",
+          "flatbuffer": [
+            -6
+          ],
+          "producer_config": [
+            -6
+          ],
+          "other_configs": [
+            {
+              "op": "node_Conv_560",
+              "role": "input",
+              "exponents": [
+                -6
+              ]
+            },
+            {
+              "op": "node_add_319",
+              "role": "input",
+              "exponents": [
+                -5
+              ]
+            }
+          ]
+        }
+      ],
+      "targets_in_pickle": {
+        "relu_1": {
+          "union_exponents": [
+            -27
+          ],
+          "configs": [
+            {
+              "op": "node_relu_1",
+              "role": "output",
+              "exponents": [
+                -27
+              ]
+            },
+            {
+              "op": "node_conv2d_3",
+              "role": "input",
+              "exponents": [
+                -27
+              ]
+            }
+          ]
+        },
+        "relu_6": {
+          "union_exponents": [
+            -27
+          ],
+          "configs": [
+            {
+              "op": "node_relu_6",
+              "role": "output",
+              "exponents": [
+                -27
+              ]
+            },
+            {
+              "op": "node_conv2d_14",
+              "role": "input",
+              "exponents": [
+                -27
+              ]
+            }
+          ]
+        }
+      },
+      "flatbuffer_tensors_with_no_ppq_counterpart": 27,
+      "no_ppq_counterpart_examples": [
+        "HardSigmoid_lut_1",
+        "HardSigmoid_lut_10",
+        "HardSigmoid_lut_14",
+        "HardSigmoid_lut_3",
+        "HardSigmoid_lut_6",
+        "HardSigmoid_lut_8",
+        "HardSwish_lut_0",
+        "HardSwish_lut_11",
+        "HardSwish_lut_12",
+        "HardSwish_lut_13",
+        "HardSwish_lut_15",
+        "HardSwish_lut_16",
+        "HardSwish_lut_2",
+        "HardSwish_lut_4",
+        "HardSwish_lut_5",
+        "HardSwish_lut_7",
+        "HardSwish_lut_9",
+        "PPQ_Variable_10",
+        "PPQ_Variable_11",
+        "PPQ_Variable_12"
+      ]
+    },
+    "interpretation": "A PPQ variable can be configured twice - once as an output by the operation that produces it and once as an input by each operation that consumes it. The exporter writes the producing configuration, so a consuming-side difference is not a loss of fidelity; it is listed separately rather than counted as a mismatch.",
+    "non_blocking_observations": {
+      "tensors_where_only_a_consumer_config_differs": 3,
+      "tensors_internally_inconsistent_in_the_pickle": 3,
+      "variables_with_no_resolvable_scale": 11,
+      "flatbuffer_tensors_with_no_ppq_counterpart": 27
+    },
+    "gate_satisfied": true,
+    "unresolved": [],
+    "step5_caveat": "For the tensors listed under producer_only_disagreement_examples the pickle holds two different exponents: the producer's output config equals the artifact, while a consumer's input config is one step coarser. PPQ's fake-quant executor quantizes that operand with ITS config, so at those points the simulation feeds the following operator an int8 value the exported artifact cannot contain. Step 5 therefore cannot treat PPQ agreement between baseline and candidate as evidence about the device at these three residual additions."
+  },
+  "checks": {
+    "artifact_matches_expected_sha": true,
+    "container_bytes_fully_accounted": true,
+    "both_target_tensors_present": true,
+    "targets_currently_at_minus_27": true,
+    "minus_27_held_by_exactly_the_two_targets": true,
+    "each_target_is_produced_by_a_relu_fused_matmul": true,
+    "each_target_has_exactly_one_consumer": true,
+    "targets_current_mac_shift_is_negative": true,
+    "option_a_clears_the_negative_shift_at_the_producer": true,
+    "option_a_keeps_the_bias_rule_at_the_producer": true,
+    "info_dump_agrees_with_flatbuffer_for_targets": true,
+    "info_dump_agrees_with_flatbuffer_whole_graph": true,
+    "ppq_graph_matches_flatbuffer_exponents": true,
+    "step3_may_edit_the_preserved_ppq_graph": true,
+    "artifact_carries_no_producer_stamp": true
+  }
+}

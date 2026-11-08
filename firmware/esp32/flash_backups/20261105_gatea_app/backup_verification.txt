@@ -1,0 +1,30 @@
+backup file           : espdl_test_3b_factory_app_0x10000_0x400000_20261105.bin
+backup size           : 4194304 bytes (4.0 MiB)
+backup sha256         : fabf78679b39106f2f3677c6c36808397a5c809754b319152972e3b75bd64d1b
+  segment 0: load=0x3C100020 len=107912
+  segment 1: load=0x3FC96F00 len=14316
+  segment 2: load=0x40374000 len=8820
+  segment 3: load=0x42000020 len=1009332
+  segment 4: load=0x40376274 len=68584
+  segment 5: load=0x50000000 len=32
+
+header+segments end   : 1209068 bytes
+app image size        : 1209104 bytes (0x127310)
+in-image sha256       : dbb8584b75f2d419cdc67f74df5f601818c1b93ecfa9efb14df33d01cb50d519
+sha256 of image body  : dbb8584b75f2d419cdc67f74df5f601818c1b93ecfa9efb14df33d01cb50d519
+trailer digest valid  : True
+entry addr            : 0x403754DC
+
+app descriptor embedded in the backup (offset 32)
+  magic               : 0xABCD5432
+  project_name        : espdl_test_3b
+  app version         : 786b6e94-dirty
+  build time          : 01:30:18
+  build date          : Nov  4 2026
+  IDF version         : v5.5.6
+  ELF sha256 in log   : 5f3272262...
+  ELF sha256 stored   : 5f32722620b92fe63b961571af135367e62a38488dc16fa7...
+
+bytes after app image : 2985200
+filler is all 0xFF    : False
+non-0xFF bytes in filler: 290837 (stale remnants of earlier builds)

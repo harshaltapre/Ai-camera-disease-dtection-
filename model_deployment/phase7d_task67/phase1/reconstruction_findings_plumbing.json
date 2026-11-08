@@ -1,0 +1,386 @@
+{
+  "task": "Task #67 Phase 1: W8A8 PPQ graph reconstruction",
+  "mode": "plumbing",
+  "started_utc": "2026-11-05T20:37:23Z",
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.4.6",
+    "threads": 8,
+    "esp_ppq_location": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\venv_espdl\\Lib\\site-packages\\esp_ppq",
+    "esp-ppq": "1.3.14",
+    "onnx": "1.19.1",
+    "onnxsim": "0.8.1",
+    "onnxruntime": "1.31.1",
+    "pillow": "13.0.0",
+    "protobuf": "7.36.2",
+    "flatbuffers": "25.12.19"
+  },
+  "read_only_baseline": {
+    "mobilenet_v3_small.onnx": {
+      "size": 6095206,
+      "sha256": "418a30abb08d4d0b6cacb133510cc63f4b5fcbf7021a02093d1e9c747d1154f5"
+    },
+    "cotton_disease_espdl_w8a8_optimized.espdl": {
+      "size": 1788944,
+      "sha256": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840"
+    },
+    "cotton_disease_espdl_w8a8_optimized.info": {
+      "size": 10699459,
+      "sha256": "d78e03ec40900535ea61c1fcd0cd9e1b1843aa59f42843cda19292789c7ec458"
+    },
+    "cotton_disease_espdl_w8a8_optimized.json": {
+      "size": 259293,
+      "sha256": "fef3a74216ee7156aa8534a36f0ff9f32d19d545c6ecbcf8902f4cfac7b88d4e"
+    }
+  },
+  "calibration": {
+    "count": 100,
+    "manifest_file": "calibration_manifest.json",
+    "first_five": [
+      "datasets\\processed\\test\\Alternaria_Leaf\\test_00009.jpg",
+      "datasets\\processed\\test\\Alternaria_Leaf\\test_00012.jpg",
+      "datasets\\processed\\test\\Alternaria_Leaf\\test_00030.jpg",
+      "datasets\\processed\\test\\Alternaria_Leaf\\test_00038.jpg",
+      "datasets\\processed\\test\\Alternaria_Leaf\\test_00041.jpg"
+    ]
+  },
+  "setting": {
+    "mode": "plumbing",
+    "calib_algorithm": "kl",
+    "equalization": false,
+    "tqt": false
+  },
+  "quantization_wall_seconds": 47.1,
+  "comparison": {
+    "production_espdl_sha256": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840",
+    "production_espdl_size": 1788944,
+    "reconstruction_espdl_sha256": "3d74b49574fd36710d945b610f1d049edb0afde06ad7aa9ce0a7a67771c5d570",
+    "reconstruction_espdl_size": 1786960,
+    "byte_exact": false,
+    "exponent_tensors_production": 113,
+    "exponent_tensors_reconstruction": 111,
+    "exponent_tensors_shared": 111,
+    "exponent_tensors_identical": 77,
+    "exponent_tensors_differing": 34,
+    "only_in_production": [
+      "PPQ_Variable_14",
+      "PPQ_Variable_17"
+    ],
+    "only_in_reconstruction": [],
+    "differing_examples": [
+      {
+        "tensor": "PPQ_Variable_11",
+        "production": [
+          -4
+        ],
+        "reconstruction": [
+          -3
+        ]
+      },
+      {
+        "tensor": "add_126",
+        "production": [
+          -5
+        ],
+        "reconstruction": [
+          -4
+        ]
+      },
+      {
+        "tensor": "add_169",
+        "production": [
+          -4
+        ],
+        "reconstruction": [
+          -3
+        ]
+      },
+      {
+        "tensor": "add_244",
+        "production": [
+          -5
+        ],
+        "reconstruction": [
+          -4
+        ]
+      },
+      {
+        "tensor": "conv2d_29",
+        "production": [
+          -3
+        ],
+        "reconstruction": [
+          -5
+        ]
+      },
+      {
+        "tensor": "conv2d_39",
+        "production": [
+          -5
+        ],
+        "reconstruction": [
+          -6
+        ]
+      },
+      {
+        "tensor": "conv2d_44",
+        "production": [
+          -6
+        ],
+        "reconstruction": [
+          -5
+        ]
+      },
+      {
+        "tensor": "getitem_15",
+        "production": [
+          -3
+        ],
+        "reconstruction": [
+          -4
+        ]
+      },
+      {
+        "tensor": "getitem_33",
+        "production": [
+          -5
+        ],
+        "reconstruction": [
+          -4
+        ]
+      },
+      {
+        "tensor": "getitem_42",
+        "production": [
+          -5
+        ],
+        "reconstruction": [
+          -4
+        ]
+      },
+      {
+        "tensor": "getitem_51",
+        "production": [
+          -4
+        ],
+        "reconstruction": [
+          -3
+        ]
+      },
+      {
+        "tensor": "getitem_60",
+        "production": [
+          -5
+        ],
+        "reconstruction": [
+          -4
+        ]
+      },
+      {
+        "tensor": "getitem_69",
+        "production": [
+          -5
+        ],
+        "reconstruction": [
+          -4
+        ]
+      },
+      {
+        "tensor": "getitem_75",
+        "production": [
+          -3
+        ],
+        "reconstruction": [
+          -4
+        ]
+      },
+      {
+        "tensor": "getitem_78",
+        "production": [
+          -6
+        ],
+        "reconstruction": [
+          -5
+        ]
+      },
+      {
+        "tensor": "getitem_93",
+        "production": [
+          -5
+        ],
+        "reconstruction": [
+          -4
+        ]
+      },
+      {
+        "tensor": "hardswish_1",
+        "production": [
+          -4
+        ],
+        "reconstruction": [
+          -5
+        ]
+      },
+      {
+        "tensor": "hardswish_13",
+        "production": [
+          -7
+        ],
+        "reconstruction": [
+          -6
+        ]
+      },
+      {
+        "tensor": "hardswish_14",
+        "production": [
+          -6
+        ],
+        "reconstruction": [
+          -5
+        ]
+      },
+      {
+        "tensor": "hardswish_4",
+        "production": [
+          -4
+        ],
+        "reconstruction": [
+          -5
+        ]
+      },
+      {
+        "tensor": "hardswish_5",
+        "production": [
+          -5
+        ],
+        "reconstruction": [
+          -6
+        ]
+      },
+      {
+        "tensor": "hardswish_8",
+        "production": [
+          -2
+        ],
+        "reconstruction": [
+          -3
+        ]
+      },
+      {
+        "tensor": "hardswish_9",
+        "production": [
+          -6
+        ],
+        "reconstruction": [
+          -5
+        ]
+      },
+      {
+        "tensor": "mean_1",
+        "production": [
+          -4
+        ],
+        "reconstruction": [
+          -3
+        ]
+      },
+      {
+        "tensor": "mean_5",
+        "production": [
+          -6
+        ],
+        "reconstruction": [
+          -5
+        ]
+      },
+      {
+        "tensor": "mean_8",
+        "production": [
+          -5
+        ],
+        "reconstruction": [
+          -6
+        ]
+      },
+      {
+        "tensor": "mul_1317",
+        "production": [
+          -7
+        ],
+        "reconstruction": [
+          -6
+        ]
+      },
+      {
+        "tensor": "mul_2021",
+        "production": [
+          -7
+        ],
+        "reconstruction": [
+          -6
+        ]
+      },
+      {
+        "tensor": "relu_12",
+        "production": [
+          -6
+        ],
+        "reconstruction": [
+          -5
+        ]
+      },
+      {
+        "tensor": "relu_2",
+        "production": [
+          -4
+        ],
+        "reconstruction": [
+          -5
+        ]
+      },
+      {
+        "tensor": "relu_3",
+        "production": [
+          -4
+        ],
+        "reconstruction": [
+          -5
+        ]
+      },
+      {
+        "tensor": "relu_4",
+        "production": [
+          -2
+        ],
+        "reconstruction": [
+          -6
+        ]
+      },
+      {
+        "tensor": "relu_5",
+        "production": [
+          -5
+        ],
+        "reconstruction": [
+          -6
+        ]
+      },
+      {
+        "tensor": "relu_9",
+        "production": [
+          -4
+        ],
+        "reconstruction": [
+          -5
+        ]
+      }
+    ]
+  },
+  "production_artifacts_unchanged": true,
+  "onnx_source_after": [
+    6095206,
+    "418a30abb08d4d0b6cacb133510cc63f4b5fcbf7021a02093d1e9c747d1154f5"
+  ]
+}

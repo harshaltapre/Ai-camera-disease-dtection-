@@ -1,0 +1,206 @@
+{
+  "task": "Phase7B Task 3E-2: full-validation verification of E01_shift_fixed",
+  "model": {
+    "name": "E01_shift_fixed (per-tensor int8, SE-shift-fixed)",
+    "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7b_task3b\\E01_shift_fixed\\candidate.espdl",
+    "sha256": "45cff79b75040ce0291f110c14dcbd1ad82501b1096fbe675c0501c65c71fe21",
+    "size_bytes": 1787920
+  },
+  "metrics": {
+    "num_images": 207,
+    "accuracy": 0.8888888888888888,
+    "macro_precision": 0.8807238279927356,
+    "macro_recall": 0.880674852890122,
+    "macro_f1": 0.8804242192301894,
+    "per_class": [
+      {
+        "class": "Alternaria_Leaf",
+        "precision": 0.9230769230769231,
+        "recall": 0.9230769230769231,
+        "f1": 0.9230769230769231,
+        "support": 26
+      },
+      {
+        "class": "Bacterial_Blight",
+        "precision": 0.7058823529411765,
+        "recall": 0.7272727272727273,
+        "f1": 0.7164179104477613,
+        "support": 33
+      },
+      {
+        "class": "Fusarium_Wilt",
+        "precision": 0.9583333333333334,
+        "recall": 0.9019607843137255,
+        "f1": 0.9292929292929293,
+        "support": 51
+      },
+      {
+        "class": "Healthy_Leaf",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 50
+      },
+      {
+        "class": "Verticillium_Wilt",
+        "precision": 0.8163265306122449,
+        "recall": 0.851063829787234,
+        "f1": 0.8333333333333334,
+        "support": 47
+      }
+    ],
+    "confusion_matrix": [
+      [
+        24,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        24,
+        1,
+        0,
+        7
+      ],
+      [
+        0,
+        4,
+        46,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        50,
+        0
+      ],
+      [
+        1,
+        6,
+        0,
+        0,
+        40
+      ]
+    ],
+    "pytorch_agreement": 0.9227053140096618,
+    "logit_correlation": 0.8321075245889482,
+    "output_quantization": {
+      "scale": 0.03125,
+      "exponent": -5,
+      "max_representable": 3.96875,
+      "min_representable": -4.0,
+      "saturated_high_values": 163,
+      "saturated_low_values": 263,
+      "positive_rail_images": 163,
+      "observed_logit_min": -4.0,
+      "observed_logit_max": 3.96875
+    },
+    "se_block_analysis": {
+      "conv2d_2": {
+        "description": "SE1 fc1 pre-ReLU (node_conv2d_2)",
+        "global_min": -0.01723194122314453,
+        "global_max": 0.0,
+        "global_mean": -0.004731053891389266,
+        "images_all_zero": 0,
+        "images_with_nonzero": 207,
+        "max_nonzero_elements": 7,
+        "pct_images_all_zero": 0.0
+      },
+      "relu_1": {
+        "description": "SE1 fc1 post-ReLU (node_relu_1)",
+        "global_min": 0.0,
+        "global_max": 0.0,
+        "global_mean": 0.0,
+        "images_all_zero": 207,
+        "images_with_nonzero": 0,
+        "max_nonzero_elements": 0,
+        "pct_images_all_zero": 100.0
+      },
+      "conv2d_3": {
+        "description": "SE1 fc2 output (node_conv2d_3)",
+        "global_min": 0.0,
+        "global_max": 0.0,
+        "global_mean": 0.0,
+        "images_all_zero": 207,
+        "images_with_nonzero": 0,
+        "max_nonzero_elements": 0,
+        "pct_images_all_zero": 100.0
+      },
+      "conv2d_13": {
+        "description": "SE2 fc1 pre-ReLU (node_conv2d_13)",
+        "global_min": -3.0458984375,
+        "global_max": 0.0,
+        "global_mean": -0.08552096686933351,
+        "images_all_zero": 0,
+        "images_with_nonzero": 207,
+        "max_nonzero_elements": 3,
+        "pct_images_all_zero": 0.0
+      },
+      "relu_6": {
+        "description": "SE2 fc1 post-ReLU (node_relu_6)",
+        "global_min": 0.0,
+        "global_max": 0.0,
+        "global_mean": 0.0,
+        "images_all_zero": 207,
+        "images_with_nonzero": 0,
+        "max_nonzero_elements": 0,
+        "pct_images_all_zero": 100.0
+      },
+      "conv2d_14": {
+        "description": "SE2 fc2 output (node_conv2d_14)",
+        "global_min": 0.0,
+        "global_max": 0.0,
+        "global_mean": 0.0,
+        "images_all_zero": 207,
+        "images_with_nonzero": 0,
+        "max_nonzero_elements": 0,
+        "pct_images_all_zero": 100.0
+      },
+      "mean": {
+        "description": "SE1 global avg pool input",
+        "global_min": 0.0078125,
+        "global_max": 0.248046875,
+        "global_mean": 0.21000752472071257,
+        "images_all_zero": 0,
+        "images_with_nonzero": 207,
+        "max_nonzero_elements": 16,
+        "pct_images_all_zero": 0.0
+      },
+      "mean_1": {
+        "description": "SE2 global avg pool input",
+        "global_min": -0.3125,
+        "global_max": 3.625,
+        "global_mean": 1.104059734782159,
+        "images_all_zero": 0,
+        "images_with_nonzero": 207,
+        "max_nonzero_elements": 96,
+        "pct_images_all_zero": 0.0
+      }
+    },
+    "logits_shape": [
+      207,
+      5
+    ]
+  },
+  "comparison_to_e07": {
+    "e01_accuracy": 0.8888888888888888,
+    "e07_accuracy": 0.9468599033816425,
+    "accuracy_diff": -0.05797101449275366,
+    "e01_macro_f1": 0.8804242192301894,
+    "e07_macro_f1": 0.9412077801407748,
+    "macro_f1_diff": -0.060783560910585344,
+    "e01_pytorch_agreement": 0.9227053140096618,
+    "e07_pytorch_agreement": 0.966183574879227,
+    "e01_output_exponent": -5,
+    "e07_output_exponent": -2,
+    "e01_saturated_high": 163,
+    "e01_saturated_low": 263,
+    "e07_saturated_high": 0,
+    "e07_saturated_low": 0
+  },
+  "note": "Device parity for E01 remains NOT MEASURED; this is PC-side simulation only."
+}

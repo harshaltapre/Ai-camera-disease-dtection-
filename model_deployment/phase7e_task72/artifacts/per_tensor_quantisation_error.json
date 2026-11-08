@@ -1,0 +1,2025 @@
+{
+  "summary": {
+    "weight": {
+      "tensors": 74,
+      "per_channel_count": 0,
+      "max_half_lsb": 0.25,
+      "median_max_error_over_tensor_max": 0.005297611649105003,
+      "worst_max_error_over_tensor_max": 0.9999993000506737,
+      "tensors_with_clipped_values": 8,
+      "total_clipped_values": 127,
+      "worst_tensor": "features.1.block.1.fc2.bias"
+    },
+    "bias": {
+      "tensors": 34,
+      "per_channel_count": 0,
+      "max_half_lsb": 0.0078125,
+      "median_max_error_over_tensor_max": 0.0001330058709045904,
+      "worst_max_error_over_tensor_max": 0.00269377569661805,
+      "tensors_with_clipped_values": 0,
+      "total_clipped_values": 0,
+      "worst_tensor": "features.5.block.1.0.weight_bias"
+    }
+  },
+  "per_tensor": {
+    "weight": [
+      {
+        "tensor": "features.0.0.weight",
+        "op": "node_Conv_506",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          16,
+          3,
+          3,
+          3
+        ],
+        "scale": 0.25,
+        "scale_exponent": -2,
+        "per_channel": false,
+        "max_abs_error": 0.12499287724494934,
+        "mean_abs_error": 0.055135383095518964,
+        "half_lsb": 0.125,
+        "max_error_over_tensor_max": 0.004655437806303795,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.1.block.0.0.weight",
+        "op": "node_Conv_508",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          16,
+          1,
+          3,
+          3
+        ],
+        "scale": 0.25,
+        "scale_exponent": -2,
+        "per_channel": false,
+        "max_abs_error": 0.12499964237213135,
+        "mean_abs_error": 0.06459606954983126,
+        "half_lsb": 0.125,
+        "max_error_over_tensor_max": 0.005200906582130314,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.1.block.1.fc1.weight",
+        "op": "node_conv2d_2",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          8,
+          16,
+          1,
+          1
+        ],
+        "scale": 0.000244140625,
+        "scale_exponent": -12,
+        "per_channel": false,
+        "max_abs_error": 0.00012130104005336761,
+        "mean_abs_error": 5.022297930073361e-05,
+        "half_lsb": 0.0001220703125,
+        "max_error_over_tensor_max": 0.005630574547809011,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.1.block.1.fc1.bias",
+        "op": "node_conv2d_2",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          8
+        ],
+        "scale": 7.62939453125e-06,
+        "scale_exponent": -17,
+        "per_channel": false,
+        "max_abs_error": 3.6726705729961395e-06,
+        "mean_abs_error": 2.501399666628184e-06,
+        "half_lsb": 3.814697265625e-06,
+        "max_error_over_tensor_max": 0.0007074172613292675,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.1.block.1.fc2.weight",
+        "op": "node_conv2d_3",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          16,
+          8,
+          1,
+          1
+        ],
+        "scale": 0.000244140625,
+        "scale_exponent": -12,
+        "per_channel": false,
+        "max_abs_error": 0.00011870299931615591,
+        "mean_abs_error": 3.68964464560421e-05,
+        "half_lsb": 0.0001220703125,
+        "max_error_over_tensor_max": 0.004587087244701492,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.1.block.1.fc2.bias",
+        "op": "node_conv2d_3",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          16
+        ],
+        "scale": 1.8189894035458565e-12,
+        "scale_exponent": -39,
+        "per_channel": false,
+        "max_abs_error": 1.3624883890170167,
+        "mean_abs_error": 0.5291057652801783,
+        "half_lsb": 9.094947017729282e-13,
+        "max_error_over_tensor_max": 0.9999993000506737,
+        "values_clipped": 16
+      },
+      {
+        "tensor": "features.1.block.2.0.weight",
+        "op": "node_Conv_510",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          16,
+          16,
+          1,
+          1
+        ],
+        "scale": 0.015625,
+        "scale_exponent": -6,
+        "per_channel": false,
+        "max_abs_error": 0.007780939340591431,
+        "mean_abs_error": 0.003906385246835953,
+        "half_lsb": 0.0078125,
+        "max_error_over_tensor_max": 0.004682415695710698,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.2.block.0.0.weight",
+        "op": "node_Conv_512",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          72,
+          16,
+          1,
+          1
+        ],
+        "scale": 0.015625,
+        "scale_exponent": -6,
+        "per_channel": false,
+        "max_abs_error": 0.007796436548233032,
+        "mean_abs_error": 0.0037280378614797075,
+        "half_lsb": 0.0078125,
+        "max_error_over_tensor_max": 0.005252278835098617,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.2.block.1.0.weight",
+        "op": "node_Conv_514",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          72,
+          1,
+          3,
+          3
+        ],
+        "scale": 0.015625,
+        "scale_exponent": -6,
+        "per_channel": false,
+        "max_abs_error": 0.0078120157122612,
+        "mean_abs_error": 0.003909610365452763,
+        "half_lsb": 0.0078125,
+        "max_error_over_tensor_max": 0.0054700404151627165,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.2.block.2.0.weight",
+        "op": "node_Conv_516",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          24,
+          72,
+          1,
+          1
+        ],
+        "scale": 0.015625,
+        "scale_exponent": -6,
+        "per_channel": false,
+        "max_abs_error": 0.00781003013253212,
+        "mean_abs_error": 0.0037461523542232397,
+        "half_lsb": 0.0078125,
+        "max_error_over_tensor_max": 0.005674795488658937,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.3.block.0.0.weight",
+        "op": "node_Conv_518",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          88,
+          24,
+          1,
+          1
+        ],
+        "scale": 0.03125,
+        "scale_exponent": -5,
+        "per_channel": false,
+        "max_abs_error": 0.015624910593032837,
+        "mean_abs_error": 0.0066359342011596155,
+        "half_lsb": 0.015625,
+        "max_error_over_tensor_max": 0.006440439402118783,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.3.block.1.0.weight",
+        "op": "node_Conv_520",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          88,
+          1,
+          3,
+          3
+        ],
+        "scale": 0.03125,
+        "scale_exponent": -5,
+        "per_channel": false,
+        "max_abs_error": 0.015624873340129852,
+        "mean_abs_error": 0.007009069901510939,
+        "half_lsb": 0.015625,
+        "max_error_over_tensor_max": 0.006429141066615965,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.3.block.2.0.weight",
+        "op": "node_Conv_522",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          24,
+          88,
+          1,
+          1
+        ],
+        "scale": 0.03125,
+        "scale_exponent": -5,
+        "per_channel": false,
+        "max_abs_error": 0.015624091029167175,
+        "mean_abs_error": 0.006770607050523233,
+        "half_lsb": 0.015625,
+        "max_error_over_tensor_max": 0.00642881917040423,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.4.block.0.0.weight",
+        "op": "node_Conv_524",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          96,
+          24,
+          1,
+          1
+        ],
+        "scale": 0.015625,
+        "scale_exponent": -6,
+        "per_channel": false,
+        "max_abs_error": 0.007812080904841423,
+        "mean_abs_error": 0.00417274388374109,
+        "half_lsb": 0.0078125,
+        "max_error_over_tensor_max": 0.005662453847950991,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.4.block.1.0.weight",
+        "op": "node_Conv_526",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          96,
+          1,
+          5,
+          5
+        ],
+        "scale": 0.25,
+        "scale_exponent": -2,
+        "per_channel": false,
+        "max_abs_error": 0.12499868869781494,
+        "mean_abs_error": 0.055964801570135024,
+        "half_lsb": 0.125,
+        "max_error_over_tensor_max": 0.004680184122785675,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.4.block.2.fc1.weight",
+        "op": "node_conv2d_13",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          24,
+          96,
+          1,
+          1
+        ],
+        "scale": 0.015625,
+        "scale_exponent": -6,
+        "per_channel": false,
+        "max_abs_error": 0.007712509483098984,
+        "mean_abs_error": 0.0007185028175273845,
+        "half_lsb": 0.0078125,
+        "max_error_over_tensor_max": 0.006422096888886011,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.4.block.2.fc1.bias",
+        "op": "node_conv2d_13",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          24
+        ],
+        "scale": 0.0009765625,
+        "scale_exponent": -10,
+        "per_channel": false,
+        "max_abs_error": 0.00046880386071279645,
+        "mean_abs_error": 0.00026014992912114227,
+        "half_lsb": 0.00048828125,
+        "max_error_over_tensor_max": 0.32789171018953434,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.4.block.2.fc2.weight",
+        "op": "node_conv2d_14",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          96,
+          24,
+          1,
+          1
+        ],
+        "scale": 0.015625,
+        "scale_exponent": -6,
+        "per_channel": false,
+        "max_abs_error": 0.007807253859937191,
+        "mean_abs_error": 0.0021166185026903882,
+        "half_lsb": 0.0078125,
+        "max_error_over_tensor_max": 0.006500989828473535,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.4.block.2.fc2.bias",
+        "op": "node_conv2d_14",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          96
+        ],
+        "scale": 1.1641532182693481e-10,
+        "scale_exponent": -33,
+        "per_channel": false,
+        "max_abs_error": 1.8716801404953003,
+        "mean_abs_error": 0.5376969623600113,
+        "half_lsb": 5.820766091346741e-11,
+        "max_error_over_tensor_max": 0.9999673912408168,
+        "values_clipped": 96
+      },
+      {
+        "tensor": "features.4.block.3.0.weight",
+        "op": "node_Conv_528",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          40,
+          96,
+          1,
+          1
+        ],
+        "scale": 0.0078125,
+        "scale_exponent": -7,
+        "per_channel": false,
+        "max_abs_error": 0.0039056390523910522,
+        "mean_abs_error": 0.001988436999331119,
+        "half_lsb": 0.00390625,
+        "max_error_over_tensor_max": 0.006292775256418118,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.5.block.0.0.weight",
+        "op": "node_Conv_530",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          240,
+          40,
+          1,
+          1
+        ],
+        "scale": 0.03125,
+        "scale_exponent": -5,
+        "per_channel": false,
+        "max_abs_error": 0.015624940395355225,
+        "mean_abs_error": 0.008696701737260544,
+        "half_lsb": 0.015625,
+        "max_error_over_tensor_max": 0.007842688725585398,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.5.block.1.0.weight",
+        "op": "node_Conv_532",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          240,
+          1,
+          5,
+          5
+        ],
+        "scale": 0.5,
+        "scale_exponent": -1,
+        "per_channel": false,
+        "max_abs_error": 0.24999964237213135,
+        "mean_abs_error": 0.11416344516815662,
+        "half_lsb": 0.25,
+        "max_error_over_tensor_max": 0.007350067454595646,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.5.block.2.fc1.weight",
+        "op": "node_conv2d_18",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          64,
+          240,
+          1,
+          1
+        ],
+        "scale": 0.03125,
+        "scale_exponent": -5,
+        "per_channel": false,
+        "max_abs_error": 0.015623115003108978,
+        "mean_abs_error": 0.007792227109764127,
+        "half_lsb": 0.015625,
+        "max_error_over_tensor_max": 0.00675628712302385,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.5.block.2.fc1.bias",
+        "op": "node_conv2d_18",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          64
+        ],
+        "scale": 0.0009765625,
+        "scale_exponent": -10,
+        "per_channel": false,
+        "max_abs_error": 0.0004848092794418335,
+        "mean_abs_error": 0.00023155103826866252,
+        "half_lsb": 0.00048828125,
+        "max_error_over_tensor_max": 0.0007522157244171402,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.5.block.2.fc2.weight",
+        "op": "node_conv2d_19",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          240,
+          64,
+          1,
+          1
+        ],
+        "scale": 0.03125,
+        "scale_exponent": -5,
+        "per_channel": false,
+        "max_abs_error": 0.015624955296516418,
+        "mean_abs_error": 0.00785813727716669,
+        "half_lsb": 0.015625,
+        "max_error_over_tensor_max": 0.006740130538976645,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.5.block.2.fc2.bias",
+        "op": "node_conv2d_19",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          240
+        ],
+        "scale": 0.0009765625,
+        "scale_exponent": -10,
+        "per_channel": false,
+        "max_abs_error": 0.00048770755529403687,
+        "mean_abs_error": 0.00025075963058043273,
+        "half_lsb": 0.00048828125,
+        "max_error_over_tensor_max": 0.0009667340348490089,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.5.block.3.0.weight",
+        "op": "node_Conv_534",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          40,
+          240,
+          1,
+          1
+        ],
+        "scale": 0.015625,
+        "scale_exponent": -6,
+        "per_channel": false,
+        "max_abs_error": 0.007812473922967911,
+        "mean_abs_error": 0.003962345901368209,
+        "half_lsb": 0.0078125,
+        "max_error_over_tensor_max": 0.00631209990614525,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.6.block.0.0.weight",
+        "op": "node_Conv_536",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          240,
+          40,
+          1,
+          1
+        ],
+        "scale": 0.015625,
+        "scale_exponent": -6,
+        "per_channel": false,
+        "max_abs_error": 0.007812253199517727,
+        "mean_abs_error": 0.0044284763725384365,
+        "half_lsb": 0.0078125,
+        "max_error_over_tensor_max": 0.007253940856137193,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.6.block.1.0.weight",
+        "op": "node_Conv_538",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          240,
+          1,
+          5,
+          5
+        ],
+        "scale": 0.25,
+        "scale_exponent": -2,
+        "per_channel": false,
+        "max_abs_error": 0.12499925494194031,
+        "mean_abs_error": 0.06289202480303113,
+        "half_lsb": 0.125,
+        "max_error_over_tensor_max": 0.005122276107381271,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.6.block.2.fc1.weight",
+        "op": "node_conv2d_23",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          64,
+          240,
+          1,
+          1
+        ],
+        "scale": 0.015625,
+        "scale_exponent": -6,
+        "per_channel": false,
+        "max_abs_error": 0.007812187075614929,
+        "mean_abs_error": 0.003927848656305363,
+        "half_lsb": 0.0078125,
+        "max_error_over_tensor_max": 0.004988365520192679,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.6.block.2.fc1.bias",
+        "op": "node_conv2d_23",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          64
+        ],
+        "scale": 0.00048828125,
+        "scale_exponent": -11,
+        "per_channel": false,
+        "max_abs_error": 0.00024200230836868286,
+        "mean_abs_error": 0.00013304595631780103,
+        "half_lsb": 0.000244140625,
+        "max_error_over_tensor_max": 0.00033223211868818717,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.6.block.2.fc2.weight",
+        "op": "node_conv2d_24",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          240,
+          64,
+          1,
+          1
+        ],
+        "scale": 0.015625,
+        "scale_exponent": -6,
+        "per_channel": false,
+        "max_abs_error": 0.0078122918494045734,
+        "mean_abs_error": 0.003985957854855919,
+        "half_lsb": 0.0078125,
+        "max_error_over_tensor_max": 0.004997069961621828,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.6.block.2.fc2.bias",
+        "op": "node_conv2d_24",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          240
+        ],
+        "scale": 0.00048828125,
+        "scale_exponent": -11,
+        "per_channel": false,
+        "max_abs_error": 0.00024315714836120605,
+        "mean_abs_error": 0.0001215797751986732,
+        "half_lsb": 0.000244140625,
+        "max_error_over_tensor_max": 0.0004985181930107537,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.6.block.3.0.weight",
+        "op": "node_Conv_540",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          40,
+          240,
+          1,
+          1
+        ],
+        "scale": 0.03125,
+        "scale_exponent": -5,
+        "per_channel": false,
+        "max_abs_error": 0.015622824430465698,
+        "mean_abs_error": 0.008137344674980037,
+        "half_lsb": 0.015625,
+        "max_error_over_tensor_max": 0.007806176835190352,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.7.block.0.0.weight",
+        "op": "node_Conv_542",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          120,
+          40,
+          1,
+          1
+        ],
+        "scale": 0.015625,
+        "scale_exponent": -6,
+        "per_channel": false,
+        "max_abs_error": 0.007812482304871082,
+        "mean_abs_error": 0.00474599870669105,
+        "half_lsb": 0.0078125,
+        "max_error_over_tensor_max": 0.006709995830042238,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.7.block.1.0.weight",
+        "op": "node_Conv_544",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          120,
+          1,
+          5,
+          5
+        ],
+        "scale": 0.25,
+        "scale_exponent": -2,
+        "per_channel": false,
+        "max_abs_error": 0.12499940395355225,
+        "mean_abs_error": 0.06086422742324673,
+        "half_lsb": 0.125,
+        "max_error_over_tensor_max": 0.004363371123741052,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.7.block.2.fc1.weight",
+        "op": "node_conv2d_28",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          32,
+          120,
+          1,
+          1
+        ],
+        "scale": 0.015625,
+        "scale_exponent": -6,
+        "per_channel": false,
+        "max_abs_error": 0.007809605449438095,
+        "mean_abs_error": 0.0012456089757968251,
+        "half_lsb": 0.0078125,
+        "max_error_over_tensor_max": 0.003970695734191029,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.7.block.2.fc1.bias",
+        "op": "node_conv2d_28",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          32
+        ],
+        "scale": 0.0009765625,
+        "scale_exponent": -10,
+        "per_channel": false,
+        "max_abs_error": 0.00048601627349853516,
+        "mean_abs_error": 0.00019113400321657537,
+        "half_lsb": 0.00048828125,
+        "max_error_over_tensor_max": 0.0016842117438700484,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.7.block.2.fc2.weight",
+        "op": "node_conv2d_29",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          120,
+          32,
+          1,
+          1
+        ],
+        "scale": 0.015625,
+        "scale_exponent": -6,
+        "per_channel": false,
+        "max_abs_error": 0.007812321186065674,
+        "mean_abs_error": 0.0018248250189214052,
+        "half_lsb": 0.0078125,
+        "max_error_over_tensor_max": 0.003969112456437951,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.7.block.2.fc2.bias",
+        "op": "node_conv2d_29",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          120
+        ],
+        "scale": 0.0009765625,
+        "scale_exponent": -10,
+        "per_channel": false,
+        "max_abs_error": 0.0004857778549194336,
+        "mean_abs_error": 0.0002622213651193306,
+        "half_lsb": 0.00048828125,
+        "max_error_over_tensor_max": 0.0005075032013172096,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.7.block.3.0.weight",
+        "op": "node_Conv_546",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          48,
+          120,
+          1,
+          1
+        ],
+        "scale": 0.0078125,
+        "scale_exponent": -7,
+        "per_channel": false,
+        "max_abs_error": 0.0039060991257429123,
+        "mean_abs_error": 0.0020528092639614847,
+        "half_lsb": 0.00390625,
+        "max_error_over_tensor_max": 0.0051692946072915205,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.8.block.0.0.weight",
+        "op": "node_Conv_548",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          144,
+          48,
+          1,
+          1
+        ],
+        "scale": 0.015625,
+        "scale_exponent": -6,
+        "per_channel": false,
+        "max_abs_error": 0.007812485098838806,
+        "mean_abs_error": 0.00458833863785623,
+        "half_lsb": 0.0078125,
+        "max_error_over_tensor_max": 0.007189386660856107,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.8.block.1.0.weight",
+        "op": "node_Conv_550",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          144,
+          1,
+          5,
+          5
+        ],
+        "scale": 0.25,
+        "scale_exponent": -2,
+        "per_channel": false,
+        "max_abs_error": 0.12499964237213135,
+        "mean_abs_error": 0.06666138715009513,
+        "half_lsb": 0.125,
+        "max_error_over_tensor_max": 0.006661400005935725,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.8.block.2.fc1.weight",
+        "op": "node_conv2d_33",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          40,
+          144,
+          1,
+          1
+        ],
+        "scale": 0.015625,
+        "scale_exponent": -6,
+        "per_channel": false,
+        "max_abs_error": 0.007811751216650009,
+        "mean_abs_error": 0.003956784323603794,
+        "half_lsb": 0.0078125,
+        "max_error_over_tensor_max": 0.006749189022694426,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.8.block.2.fc1.bias",
+        "op": "node_conv2d_33",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          40
+        ],
+        "scale": 0.000244140625,
+        "scale_exponent": -12,
+        "per_channel": false,
+        "max_abs_error": 0.00012043118476867676,
+        "mean_abs_error": 6.106714718043805e-05,
+        "half_lsb": 0.0001220703125,
+        "max_error_over_tensor_max": 0.00020363634751039913,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.8.block.2.fc2.weight",
+        "op": "node_conv2d_34",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          144,
+          40,
+          1,
+          1
+        ],
+        "scale": 0.015625,
+        "scale_exponent": -6,
+        "per_channel": false,
+        "max_abs_error": 0.007812472525984049,
+        "mean_abs_error": 0.003986819201283412,
+        "half_lsb": 0.0078125,
+        "max_error_over_tensor_max": 0.006722233764941484,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.8.block.2.fc2.bias",
+        "op": "node_conv2d_34",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          144
+        ],
+        "scale": 0.000244140625,
+        "scale_exponent": -12,
+        "per_channel": false,
+        "max_abs_error": 0.00012182444334030151,
+        "mean_abs_error": 6.180677659510063e-05,
+        "half_lsb": 0.0001220703125,
+        "max_error_over_tensor_max": 0.00021800440387256058,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.8.block.3.0.weight",
+        "op": "node_Conv_552",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          48,
+          144,
+          1,
+          1
+        ],
+        "scale": 0.015625,
+        "scale_exponent": -6,
+        "per_channel": false,
+        "max_abs_error": 0.007811948657035828,
+        "mean_abs_error": 0.004050282118427617,
+        "half_lsb": 0.0078125,
+        "max_error_over_tensor_max": 0.006243639062918099,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.9.block.0.0.weight",
+        "op": "node_Conv_554",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          288,
+          48,
+          1,
+          1
+        ],
+        "scale": 0.015625,
+        "scale_exponent": -6,
+        "per_channel": false,
+        "max_abs_error": 0.007812239229679108,
+        "mean_abs_error": 0.004206968453109836,
+        "half_lsb": 0.0078125,
+        "max_error_over_tensor_max": 0.0061783731525894125,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.9.block.1.0.weight",
+        "op": "node_Conv_556",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          288,
+          1,
+          5,
+          5
+        ],
+        "scale": 0.125,
+        "scale_exponent": -3,
+        "per_channel": false,
+        "max_abs_error": 0.06249992549419403,
+        "mean_abs_error": 0.03254094925782334,
+        "half_lsb": 0.0625,
+        "max_error_over_tensor_max": 0.0067111381693666285,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.9.block.2.fc1.weight",
+        "op": "node_conv2d_38",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          72,
+          288,
+          1,
+          1
+        ],
+        "scale": 0.0078125,
+        "scale_exponent": -7,
+        "per_channel": false,
+        "max_abs_error": 0.0039058364927768707,
+        "mean_abs_error": 0.0019184392321342214,
+        "half_lsb": 0.00390625,
+        "max_error_over_tensor_max": 0.004638308510035657,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.9.block.2.fc1.bias",
+        "op": "node_conv2d_38",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          72
+        ],
+        "scale": 0.0001220703125,
+        "scale_exponent": -13,
+        "per_channel": false,
+        "max_abs_error": 6.029382348060608e-05,
+        "mean_abs_error": 2.7602953600257435e-05,
+        "half_lsb": 6.103515625e-05,
+        "max_error_over_tensor_max": 0.0001467002956734772,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.9.block.2.fc2.weight",
+        "op": "node_conv2d_39",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          288,
+          72,
+          1,
+          1
+        ],
+        "scale": 0.0078125,
+        "scale_exponent": -7,
+        "per_channel": false,
+        "max_abs_error": 0.003905974328517914,
+        "mean_abs_error": 0.0018238617747788404,
+        "half_lsb": 0.00390625,
+        "max_error_over_tensor_max": 0.004620312478292107,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.9.block.2.fc2.bias",
+        "op": "node_conv2d_39",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          288
+        ],
+        "scale": 0.0001220703125,
+        "scale_exponent": -13,
+        "per_channel": false,
+        "max_abs_error": 6.071850657463074e-05,
+        "mean_abs_error": 3.155930345302396e-05,
+        "half_lsb": 6.103515625e-05,
+        "max_error_over_tensor_max": 0.00010762105219100795,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.9.block.3.0.weight",
+        "op": "node_Conv_558",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          96,
+          288,
+          1,
+          1
+        ],
+        "scale": 0.0078125,
+        "scale_exponent": -7,
+        "per_channel": false,
+        "max_abs_error": 0.0039061903953552246,
+        "mean_abs_error": 0.001962938519863564,
+        "half_lsb": 0.00390625,
+        "max_error_over_tensor_max": 0.003980254391303387,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.10.block.0.0.weight",
+        "op": "node_Conv_560",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          576,
+          96,
+          1,
+          1
+        ],
+        "scale": 0.0078125,
+        "scale_exponent": -7,
+        "per_channel": false,
+        "max_abs_error": 0.0039062276482582092,
+        "mean_abs_error": 0.0020827181151158243,
+        "half_lsb": 0.00390625,
+        "max_error_over_tensor_max": 0.0040011471249883235,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.10.block.1.0.weight",
+        "op": "node_Conv_562",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          576,
+          1,
+          5,
+          5
+        ],
+        "scale": 0.25,
+        "scale_exponent": -2,
+        "per_channel": false,
+        "max_abs_error": 0.12499839067459106,
+        "mean_abs_error": 0.06333474179429471,
+        "half_lsb": 0.125,
+        "max_error_over_tensor_max": 0.00692430890469141,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.10.block.2.fc1.weight",
+        "op": "node_conv2d_43",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          144,
+          576,
+          1,
+          1
+        ],
+        "scale": 0.0078125,
+        "scale_exponent": -7,
+        "per_channel": false,
+        "max_abs_error": 0.41335809230804443,
+        "mean_abs_error": 0.0019376154187394226,
+        "half_lsb": 0.00390625,
+        "max_error_over_tensor_max": 0.29409084598171986,
+        "values_clipped": 2
+      },
+      {
+        "tensor": "features.10.block.2.fc1.bias",
+        "op": "node_conv2d_43",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          144
+        ],
+        "scale": 0.0001220703125,
+        "scale_exponent": -13,
+        "per_channel": false,
+        "max_abs_error": 5.8650970458984375e-05,
+        "mean_abs_error": 2.8740028533825858e-05,
+        "half_lsb": 6.103515625e-05,
+        "max_error_over_tensor_max": 0.00011825431395378865,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.10.block.2.fc2.weight",
+        "op": "node_conv2d_44",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          576,
+          144,
+          1,
+          1
+        ],
+        "scale": 0.0078125,
+        "scale_exponent": -7,
+        "per_channel": false,
+        "max_abs_error": 0.41335809230804443,
+        "mean_abs_error": 0.0018715839807766784,
+        "half_lsb": 0.00390625,
+        "max_error_over_tensor_max": 0.29409084598171986,
+        "values_clipped": 2
+      },
+      {
+        "tensor": "features.10.block.2.fc2.bias",
+        "op": "node_conv2d_44",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          576
+        ],
+        "scale": 0.0001220703125,
+        "scale_exponent": -13,
+        "per_channel": false,
+        "max_abs_error": 6.097555160522461e-05,
+        "mean_abs_error": 3.0042109756323043e-05,
+        "half_lsb": 6.103515625e-05,
+        "max_error_over_tensor_max": 0.00013064295682145663,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.10.block.3.0.weight",
+        "op": "node_Conv_564",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          96,
+          576,
+          1,
+          1
+        ],
+        "scale": 0.00390625,
+        "scale_exponent": -8,
+        "per_channel": false,
+        "max_abs_error": 0.08449018001556396,
+        "mean_abs_error": 0.0009907833660326231,
+        "half_lsb": 0.001953125,
+        "max_error_over_tensor_max": 0.1445536347816307,
+        "values_clipped": 8
+      },
+      {
+        "tensor": "features.11.block.0.0.weight",
+        "op": "node_Conv_566",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          576,
+          96,
+          1,
+          1
+        ],
+        "scale": 0.0078125,
+        "scale_exponent": -7,
+        "per_channel": false,
+        "max_abs_error": 0.003906235098838806,
+        "mean_abs_error": 0.0020520068335440826,
+        "half_lsb": 0.00390625,
+        "max_error_over_tensor_max": 0.005342944463111388,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.11.block.1.0.weight",
+        "op": "node_Conv_568",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          576,
+          1,
+          5,
+          5
+        ],
+        "scale": 0.125,
+        "scale_exponent": -3,
+        "per_channel": false,
+        "max_abs_error": 3.5753002166748047,
+        "mean_abs_error": 0.03233483354769539,
+        "half_lsb": 0.0625,
+        "max_error_over_tensor_max": 0.18264344235339383,
+        "values_clipped": 1
+      },
+      {
+        "tensor": "features.11.block.2.fc1.weight",
+        "op": "node_conv2d_48",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          144,
+          576,
+          1,
+          1
+        ],
+        "scale": 0.0078125,
+        "scale_exponent": -7,
+        "per_channel": false,
+        "max_abs_error": 0.009253978729248047,
+        "mean_abs_error": 0.001957343093013383,
+        "half_lsb": 0.00390625,
+        "max_error_over_tensor_max": 0.009240658516542963,
+        "values_clipped": 1
+      },
+      {
+        "tensor": "features.11.block.2.fc1.bias",
+        "op": "node_conv2d_48",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          144
+        ],
+        "scale": 0.000244140625,
+        "scale_exponent": -12,
+        "per_channel": false,
+        "max_abs_error": 0.0001214146614074707,
+        "mean_abs_error": 6.192787421039409e-05,
+        "half_lsb": 0.0001220703125,
+        "max_error_over_tensor_max": 0.00013305892406984774,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.11.block.2.fc2.weight",
+        "op": "node_conv2d_49",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          576,
+          144,
+          1,
+          1
+        ],
+        "scale": 0.0078125,
+        "scale_exponent": -7,
+        "per_channel": false,
+        "max_abs_error": 0.009253859519958496,
+        "mean_abs_error": 0.0019350699972598736,
+        "half_lsb": 0.00390625,
+        "max_error_over_tensor_max": 0.009240540578816415,
+        "values_clipped": 1
+      },
+      {
+        "tensor": "features.11.block.2.fc2.bias",
+        "op": "node_conv2d_49",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          576
+        ],
+        "scale": 0.000244140625,
+        "scale_exponent": -12,
+        "per_channel": false,
+        "max_abs_error": 0.0001220405101776123,
+        "mean_abs_error": 5.878719023005235e-05,
+        "half_lsb": 0.0001220703125,
+        "max_error_over_tensor_max": 0.0002634702630212479,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.11.block.3.0.weight",
+        "op": "node_Conv_570",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          96,
+          576,
+          1,
+          1
+        ],
+        "scale": 0.0078125,
+        "scale_exponent": -7,
+        "per_channel": false,
+        "max_abs_error": 0.003906242549419403,
+        "mean_abs_error": 0.0019667866430042404,
+        "half_lsb": 0.00390625,
+        "max_error_over_tensor_max": 0.004034564679449686,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.12.0.weight",
+        "op": "node_Conv_572",
+        "op_type": "Conv",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          576,
+          96,
+          1,
+          1
+        ],
+        "scale": 0.0078125,
+        "scale_exponent": -7,
+        "per_channel": false,
+        "max_abs_error": 0.0039062052965164185,
+        "mean_abs_error": 0.0019527321642280552,
+        "half_lsb": 0.00390625,
+        "max_error_over_tensor_max": 0.003990984009630031,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "classifier.0.weight",
+        "op": "node_linear",
+        "op_type": "Gemm",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          1024,
+          576
+        ],
+        "scale": 0.0009765625,
+        "scale_exponent": -10,
+        "per_channel": false,
+        "max_abs_error": 0.00048828125,
+        "mean_abs_error": 0.00024443749669751533,
+        "half_lsb": 0.00048828125,
+        "max_error_over_tensor_max": 0.004466313192538917,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "classifier.0.bias",
+        "op": "node_linear",
+        "op_type": "Gemm",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          1024
+        ],
+        "scale": 1.52587890625e-05,
+        "scale_exponent": -16,
+        "per_channel": false,
+        "max_abs_error": 7.627531886100769e-06,
+        "mean_abs_error": 3.8008836327207973e-06,
+        "half_lsb": 7.62939453125e-06,
+        "max_error_over_tensor_max": 0.00010311736251483276,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "classifier.3.weight",
+        "op": "node_linear_1",
+        "op_type": "Gemm",
+        "state": "QuantizationStates.ACTIVATED",
+        "shape": [
+          5,
+          1024
+        ],
+        "scale": 0.0009765625,
+        "scale_exponent": -10,
+        "per_channel": false,
+        "max_abs_error": 0.00048824772238731384,
+        "mean_abs_error": 0.0002436364214357667,
+        "half_lsb": 0.00048828125,
+        "max_error_over_tensor_max": 0.005552024960009036,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "classifier.3.bias",
+        "op": "node_linear_1",
+        "op_type": "Gemm",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          5
+        ],
+        "scale": 7.62939453125e-06,
+        "scale_exponent": -17,
+        "per_channel": false,
+        "max_abs_error": 2.0692532416433096e-06,
+        "mean_abs_error": 1.011387212201953e-06,
+        "half_lsb": 3.814697265625e-06,
+        "max_error_over_tensor_max": 7.34592394854028e-05,
+        "values_clipped": 0
+      }
+    ],
+    "bias": [
+      {
+        "tensor": "features.0.0.weight_bias",
+        "op": "node_Conv_506",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          16
+        ],
+        "scale": 0.00390625,
+        "scale_exponent": -8,
+        "per_channel": false,
+        "max_abs_error": 0.0019486546516418457,
+        "mean_abs_error": 0.0008036158978939056,
+        "half_lsb": 0.001953125,
+        "max_error_over_tensor_max": 0.0004236105294756234,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.1.block.0.0.weight_bias",
+        "op": "node_Conv_508",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          16
+        ],
+        "scale": 0.015625,
+        "scale_exponent": -6,
+        "per_channel": false,
+        "max_abs_error": 0.007791280746459961,
+        "mean_abs_error": 0.0040114333387464285,
+        "half_lsb": 0.0078125,
+        "max_error_over_tensor_max": 0.0025783664333748966,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.1.block.2.0.weight_bias",
+        "op": "node_Conv_510",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          16
+        ],
+        "scale": 0.00048828125,
+        "scale_exponent": -11,
+        "per_channel": false,
+        "max_abs_error": 0.000206775963306427,
+        "mean_abs_error": 9.06265340745449e-05,
+        "half_lsb": 0.000244140625,
+        "max_error_over_tensor_max": 6.844709650339393e-05,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.2.block.0.0.weight_bias",
+        "op": "node_Conv_512",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          72
+        ],
+        "scale": 0.00048828125,
+        "scale_exponent": -11,
+        "per_channel": false,
+        "max_abs_error": 0.0002429485321044922,
+        "mean_abs_error": 9.996402594778273e-05,
+        "half_lsb": 0.000244140625,
+        "max_error_over_tensor_max": 4.0218498141022525e-05,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.2.block.1.0.weight_bias",
+        "op": "node_Conv_514",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          72
+        ],
+        "scale": 0.0009765625,
+        "scale_exponent": -10,
+        "per_channel": false,
+        "max_abs_error": 0.0004817396402359009,
+        "mean_abs_error": 0.00021702113897643157,
+        "half_lsb": 0.00048828125,
+        "max_error_over_tensor_max": 7.28779520157874e-05,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.2.block.2.0.weight_bias",
+        "op": "node_Conv_516",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          24
+        ],
+        "scale": 0.0009765625,
+        "scale_exponent": -10,
+        "per_channel": false,
+        "max_abs_error": 0.000484466552734375,
+        "mean_abs_error": 0.000258777445803086,
+        "half_lsb": 0.00048828125,
+        "max_error_over_tensor_max": 0.00010495997884269018,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.3.block.0.0.weight_bias",
+        "op": "node_Conv_518",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          88
+        ],
+        "scale": 0.00390625,
+        "scale_exponent": -8,
+        "per_channel": false,
+        "max_abs_error": 0.0019435882568359375,
+        "mean_abs_error": 0.0008012602444399487,
+        "half_lsb": 0.001953125,
+        "max_error_over_tensor_max": 9.558634058997971e-05,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.3.block.1.0.weight_bias",
+        "op": "node_Conv_520",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          88
+        ],
+        "scale": 0.0078125,
+        "scale_exponent": -7,
+        "per_channel": false,
+        "max_abs_error": 0.003863424062728882,
+        "mean_abs_error": 0.0016252240986266936,
+        "half_lsb": 0.00390625,
+        "max_error_over_tensor_max": 0.00025315374081454593,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.3.block.2.0.weight_bias",
+        "op": "node_Conv_522",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          24
+        ],
+        "scale": 0.0009765625,
+        "scale_exponent": -10,
+        "per_channel": false,
+        "max_abs_error": 0.00048035383224487305,
+        "mean_abs_error": 0.0002667823185523351,
+        "half_lsb": 0.00048828125,
+        "max_error_over_tensor_max": 0.0002119880825817724,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.4.block.0.0.weight_bias",
+        "op": "node_Conv_524",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          96
+        ],
+        "scale": 0.0009765625,
+        "scale_exponent": -10,
+        "per_channel": false,
+        "max_abs_error": 0.00048044323921203613,
+        "mean_abs_error": 0.0002375863138392257,
+        "half_lsb": 0.00048828125,
+        "max_error_over_tensor_max": 0.00017386733321736605,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.4.block.1.0.weight_bias",
+        "op": "node_Conv_526",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          96
+        ],
+        "scale": 0.015625,
+        "scale_exponent": -6,
+        "per_channel": false,
+        "max_abs_error": 0.007688760757446289,
+        "mean_abs_error": 0.003561193802549193,
+        "half_lsb": 0.0078125,
+        "max_error_over_tensor_max": 0.000943306818520745,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.4.block.3.0.weight_bias",
+        "op": "node_Conv_528",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          40
+        ],
+        "scale": 0.000244140625,
+        "scale_exponent": -12,
+        "per_channel": false,
+        "max_abs_error": 0.00011995434761047363,
+        "mean_abs_error": 6.137110758572817e-05,
+        "half_lsb": 0.0001220703125,
+        "max_error_over_tensor_max": 4.218614493384525e-05,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.5.block.0.0.weight_bias",
+        "op": "node_Conv_530",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          240
+        ],
+        "scale": 0.0009765625,
+        "scale_exponent": -10,
+        "per_channel": false,
+        "max_abs_error": 0.00048530101776123047,
+        "mean_abs_error": 0.00024161110438096026,
+        "half_lsb": 0.00048828125,
+        "max_error_over_tensor_max": 0.0002286501374314868,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.5.block.1.0.weight_bias",
+        "op": "node_Conv_532",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          240
+        ],
+        "scale": 0.015625,
+        "scale_exponent": -6,
+        "per_channel": false,
+        "max_abs_error": 0.007785916328430176,
+        "mean_abs_error": 0.004236115588719258,
+        "half_lsb": 0.0078125,
+        "max_error_over_tensor_max": 0.00269377569661805,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.5.block.3.0.weight_bias",
+        "op": "node_Conv_534",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          40
+        ],
+        "scale": 0.000244140625,
+        "scale_exponent": -12,
+        "per_channel": false,
+        "max_abs_error": 0.00011493265628814697,
+        "mean_abs_error": 5.311090899340343e-05,
+        "half_lsb": 0.0001220703125,
+        "max_error_over_tensor_max": 8.066413449814783e-05,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.6.block.0.0.weight_bias",
+        "op": "node_Conv_536",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          240
+        ],
+        "scale": 0.00048828125,
+        "scale_exponent": -11,
+        "per_channel": false,
+        "max_abs_error": 0.00024156272411346436,
+        "mean_abs_error": 0.00012893641348152112,
+        "half_lsb": 0.000244140625,
+        "max_error_over_tensor_max": 0.00013159287529816545,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.6.block.1.0.weight_bias",
+        "op": "node_Conv_538",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          240
+        ],
+        "scale": 0.0078125,
+        "scale_exponent": -7,
+        "per_channel": false,
+        "max_abs_error": 0.003887265920639038,
+        "mean_abs_error": 0.0020658587372357337,
+        "half_lsb": 0.00390625,
+        "max_error_over_tensor_max": 0.0008576264933160116,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.6.block.3.0.weight_bias",
+        "op": "node_Conv_540",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          40
+        ],
+        "scale": 0.0009765625,
+        "scale_exponent": -10,
+        "per_channel": false,
+        "max_abs_error": 0.00048166513442993164,
+        "mean_abs_error": 0.00027637691237032415,
+        "half_lsb": 0.00048828125,
+        "max_error_over_tensor_max": 0.000265505089838549,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.7.block.0.0.weight_bias",
+        "op": "node_Conv_542",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          120
+        ],
+        "scale": 0.0009765625,
+        "scale_exponent": -10,
+        "per_channel": false,
+        "max_abs_error": 0.0004830360412597656,
+        "mean_abs_error": 0.00025416337884962557,
+        "half_lsb": 0.00048828125,
+        "max_error_over_tensor_max": 0.0002457776825613782,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.7.block.1.0.weight_bias",
+        "op": "node_Conv_544",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          120
+        ],
+        "scale": 0.015625,
+        "scale_exponent": -6,
+        "per_channel": false,
+        "max_abs_error": 0.007758021354675293,
+        "mean_abs_error": 0.004196163557935506,
+        "half_lsb": 0.0078125,
+        "max_error_over_tensor_max": 0.0015018063491105283,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.7.block.3.0.weight_bias",
+        "op": "node_Conv_546",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          48
+        ],
+        "scale": 0.00048828125,
+        "scale_exponent": -11,
+        "per_channel": false,
+        "max_abs_error": 0.00024235248565673828,
+        "mean_abs_error": 0.00012785142462234944,
+        "half_lsb": 0.000244140625,
+        "max_error_over_tensor_max": 0.00013441886651101534,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.8.block.0.0.weight_bias",
+        "op": "node_Conv_548",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          144
+        ],
+        "scale": 0.00048828125,
+        "scale_exponent": -11,
+        "per_channel": false,
+        "max_abs_error": 0.00024332106113433838,
+        "mean_abs_error": 0.00011615768501845498,
+        "half_lsb": 0.000244140625,
+        "max_error_over_tensor_max": 0.0001763094820186157,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.8.block.1.0.weight_bias",
+        "op": "node_Conv_550",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          144
+        ],
+        "scale": 0.00390625,
+        "scale_exponent": -8,
+        "per_channel": false,
+        "max_abs_error": 0.001931309700012207,
+        "mean_abs_error": 0.0009386139249222146,
+        "half_lsb": 0.001953125,
+        "max_error_over_tensor_max": 0.00034537777476851953,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.8.block.3.0.weight_bias",
+        "op": "node_Conv_552",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          48
+        ],
+        "scale": 0.0001220703125,
+        "scale_exponent": -13,
+        "per_channel": false,
+        "max_abs_error": 5.891174077987671e-05,
+        "mean_abs_error": 2.718041408418988e-05,
+        "half_lsb": 6.103515625e-05,
+        "max_error_over_tensor_max": 6.360280932805594e-05,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.9.block.0.0.weight_bias",
+        "op": "node_Conv_554",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          288
+        ],
+        "scale": 0.00048828125,
+        "scale_exponent": -11,
+        "per_channel": false,
+        "max_abs_error": 0.00024312734603881836,
+        "mean_abs_error": 0.00011964551433468134,
+        "half_lsb": 0.000244140625,
+        "max_error_over_tensor_max": 0.00011627531760345166,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.9.block.1.0.weight_bias",
+        "op": "node_Conv_556",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          288
+        ],
+        "scale": 0.0009765625,
+        "scale_exponent": -10,
+        "per_channel": false,
+        "max_abs_error": 0.0004881322383880615,
+        "mean_abs_error": 0.00024008130640140735,
+        "half_lsb": 0.00048828125,
+        "max_error_over_tensor_max": 0.00010148350934793666,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.9.block.3.0.weight_bias",
+        "op": "node_Conv_558",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          96
+        ],
+        "scale": 0.0001220703125,
+        "scale_exponent": -13,
+        "per_channel": false,
+        "max_abs_error": 6.082653999328613e-05,
+        "mean_abs_error": 2.9850966408654738e-05,
+        "half_lsb": 6.103515625e-05,
+        "max_error_over_tensor_max": 8.461607600957886e-05,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.10.block.0.0.weight_bias",
+        "op": "node_Conv_560",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          576
+        ],
+        "scale": 0.0001220703125,
+        "scale_exponent": -13,
+        "per_channel": false,
+        "max_abs_error": 6.093829870223999e-05,
+        "mean_abs_error": 3.007676236342781e-05,
+        "half_lsb": 6.103515625e-05,
+        "max_error_over_tensor_max": 3.4848536390424653e-05,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.10.block.1.0.weight_bias",
+        "op": "node_Conv_562",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          576
+        ],
+        "scale": 0.001953125,
+        "scale_exponent": -9,
+        "per_channel": false,
+        "max_abs_error": 0.0009709596633911133,
+        "mean_abs_error": 0.0004939235464512927,
+        "half_lsb": 0.0009765625,
+        "max_error_over_tensor_max": 0.0002809483879356603,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.10.block.3.0.weight_bias",
+        "op": "node_Conv_564",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          96
+        ],
+        "scale": 6.103515625e-05,
+        "scale_exponent": -14,
+        "per_channel": false,
+        "max_abs_error": 2.9943883419036865e-05,
+        "mean_abs_error": 1.6507590165322956e-05,
+        "half_lsb": 3.0517578125e-05,
+        "max_error_over_tensor_max": 3.516167019241614e-05,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.11.block.0.0.weight_bias",
+        "op": "node_Conv_566",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          576
+        ],
+        "scale": 0.000244140625,
+        "scale_exponent": -12,
+        "per_channel": false,
+        "max_abs_error": 0.00012198090553283691,
+        "mean_abs_error": 6.183452512686927e-05,
+        "half_lsb": 0.0001220703125,
+        "max_error_over_tensor_max": 7.444510116671828e-05,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.11.block.1.0.weight_bias",
+        "op": "node_Conv_568",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          576
+        ],
+        "scale": 0.0009765625,
+        "scale_exponent": -10,
+        "per_channel": false,
+        "max_abs_error": 0.00048744678497314453,
+        "mean_abs_error": 0.0002441853456629259,
+        "half_lsb": 0.00048828125,
+        "max_error_over_tensor_max": 0.00015542936554480656,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.11.block.3.0.weight_bias",
+        "op": "node_Conv_570",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          96
+        ],
+        "scale": 6.103515625e-05,
+        "scale_exponent": -14,
+        "per_channel": false,
+        "max_abs_error": 3.0234456062316895e-05,
+        "mean_abs_error": 1.4733429755627489e-05,
+        "half_lsb": 3.0517578125e-05,
+        "max_error_over_tensor_max": 8.399145961237605e-05,
+        "values_clipped": 0
+      },
+      {
+        "tensor": "features.12.0.weight_bias",
+        "op": "node_Conv_572",
+        "op_type": "Conv",
+        "state": "QuantizationStates.PASSIVE",
+        "shape": [
+          576
+        ],
+        "scale": 0.000244140625,
+        "scale_exponent": -12,
+        "per_channel": false,
+        "max_abs_error": 0.00012177228927612305,
+        "mean_abs_error": 6.002385311553048e-05,
+        "half_lsb": 0.0001220703125,
+        "max_error_over_tensor_max": 4.709088074374387e-05,
+        "values_clipped": 0
+      }
+    ],
+    "activation": []
+  }
+}

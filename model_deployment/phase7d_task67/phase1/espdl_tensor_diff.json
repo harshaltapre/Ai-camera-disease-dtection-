@@ -1,0 +1,105 @@
+{
+  "production": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\espdl_w8a8_optimized_output\\cotton_disease_espdl_w8a8_optimized.espdl",
+  "reconstruction": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7d_task67\\phase1\\espdl\\cotton_disease_espdl_w8a8_full.espdl",
+  "production_sha256": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840",
+  "reconstruction_sha256": "56f3e514edd47b37c0186b341ca9ce98f5eb9d696420dec906ed5cdcbef94c3f",
+  "initializers": {
+    "production_tensors": 142,
+    "reconstruction_tensors": 142,
+    "shared": 142,
+    "identical": 142,
+    "differing": 0,
+    "only_in_production": [],
+    "only_in_reconstruction": [],
+    "shared_payload_bytes": 1551504,
+    "differing_bytes": 0,
+    "differing_detail": {}
+  },
+  "test_input": {
+    "production_tensors": 1,
+    "reconstruction_tensors": 1,
+    "shared": 1,
+    "identical": 0,
+    "differing": 1,
+    "only_in_production": [],
+    "only_in_reconstruction": [],
+    "shared_payload_bytes": 150528,
+    "differing_bytes": 150528,
+    "differing_detail": {
+      "input": {
+        "dims": [
+          1,
+          224,
+          224,
+          3
+        ],
+        "recon_dims": [
+          1,
+          224,
+          224,
+          3
+        ],
+        "dtype": "int8",
+        "elements": 150528,
+        "elements_compared": 150528,
+        "elements_differing": 149690,
+        "max_abs_step_difference": 255,
+        "step_histogram": {
+          "1": 1348,
+          "2": 1355,
+          "3": 1333,
+          "4": 1336,
+          "5": 1340,
+          "6": 1395,
+          "7": 1332,
+          "8": 1385
+        }
+      }
+    }
+  },
+  "test_output": {
+    "production_tensors": 1,
+    "reconstruction_tensors": 1,
+    "shared": 1,
+    "identical": 1,
+    "differing": 0,
+    "only_in_production": [],
+    "only_in_reconstruction": [],
+    "shared_payload_bytes": 16,
+    "differing_bytes": 0,
+    "differing_detail": {}
+  },
+  "test_input_head": {
+    "production": [
+      -96,
+      -98,
+      -37,
+      -4,
+      -10
+    ],
+    "reconstruction": [
+      43,
+      95,
+      -39,
+      88,
+      -81
+    ]
+  },
+  "test_output_head": {
+    "production": [
+      -128,
+      127,
+      -128,
+      -128,
+      127
+    ],
+    "reconstruction": [
+      -128,
+      127,
+      -128,
+      -128,
+      127
+    ]
+  },
+  "all_shared_tensors_identical": true
+}

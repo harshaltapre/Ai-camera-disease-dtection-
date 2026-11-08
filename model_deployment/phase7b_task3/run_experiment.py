@@ -37,30 +37,38 @@ def parse_args():
     parser.add_argument("--name", required=True)
     parser.add_argument("--algorithm", choices=["kl", "minmax", "percentile"], required=True)
     parser.add_argument("--calib-size", type=int, required=True)
+    parser.add_argument("--quant-type", choices=["w8a8", "w16a16"], default="w8a8")
     parser.add_argument("--per-channel", action="store_true")
     parser.add_argument("--output-recal", action="store_true")
     return parser.parse_args()
 
 
-def make_setting(algorithm):
+def make_setting(algorithm, quant_type="w8a8"):
     from esp_ppq import QuantizationSettingFactory
 
     setting = QuantizationSettingFactory.espdl_setting()
     setting.quantize_activation_setting.calib_algorithm = algorithm
-    setting.equalization = True
-    setting.equalization_setting.iterations = 4
-    setting.equalization_setting.value_threshold = 0.1
-    setting.equalization_setting.opt_level = 2
-    setting.equalization_setting.interested_layers = None
-    setting.tqt_optimization = True
-    tqt = setting.tqt_optimization_setting
-    tqt.lr = 5e-5
-    tqt.steps = 800
-    tqt.block_size = 4
-    tqt.is_scale_trainable = True
-    tqt.gamma = 0.0
-    tqt.int_lambda = 0.0
-    tqt.collecting_device = "cpu"
+    # Equalization and TQT are int8-oriented passes; int16 (w16a16) quantization
+    # is fine-grained enough that they add risk without measurable benefit, so
+    # they are only applied to the w8a8 path.
+    if quant_type == "w8a8":
+        setting.equalization = True
+        setting.equalization_setting.iterations = 4
+        setting.equalization_setting.value_threshold = 0.1
+        setting.equalization_setting.opt_level = 2
+        setting.equalization_setting.interested_layers = None
+        setting.tqt_optimization = True
+        tqt = setting.tqt_optimization_setting
+        tqt.lr = 5e-5
+        tqt.steps = 800
+        tqt.block_size = 4
+        tqt.is_scale_trainable = True
+        tqt.gamma = 0.0
+        tqt.int_lambda = 0.0
+        tqt.collecting_device = "cpu"
+    else:
+        setting.equalization = False
+        setting.tqt_optimization = False
     return setting
 
 
@@ -147,7 +155,7 @@ def main():
         "validation": {"split": "val", "samples": len(reference[0]), "selection_use": True},
         "test": {"used": False},
         "target": "esp32s3",
-        "quant_type": "w8a8",
+        "quant_type": args.quant_type,
         "weight_policy": "per_channel" if args.per_channel else "per_tensor",
         "equalization": {"enabled": True, "iterations": 4, "value_threshold": 0.1, "opt_level": 2},
         "tqt": {"enabled": True, "lr": 5e-5, "steps": 800, "block_size": 4,
@@ -166,13 +174,19 @@ def main():
     local_onnx = experiment_dir / "model.onnx"
     shutil.copyfile(ONNX, local_onnx)
     espdl_path = experiment_dir / "candidate.espdl"
-    setting = make_setting(args.algorithm)
+    setting = make_setting(args.algorithm, args.quant_type)
+    if args.per_channel and args.quant_type != "w8a8":
+        raise ValueError("--per-channel is only valid for w8a8")
     original_quantizer = install_per_channel_patch() if args.per_channel else None
 
     try:
         from esp_ppq.api import espdl_quantize_onnx
 
-        print(f"Starting {args.name}: {args.algorithm}, calib={len(samples)}, per_channel={args.per_channel}", flush=True)
+        print(
+            f"Starting {args.name}: {args.algorithm}, calib={len(samples)}, "
+            f"quant_type={args.quant_type}, per_channel={args.per_channel}",
+            flush=True,
+        )
         graph = espdl_quantize_onnx(
             onnx_import_file=str(local_onnx),
             espdl_export_file=str(espdl_path),
@@ -181,7 +195,7 @@ def main():
             input_shape=[1, 3, 224, 224],
             inputs={"input": load_image(samples[0])},
             target="esp32s3",
-            quant_type="w8a8",
+            quant_type=args.quant_type,
             setting=setting,
             device="cpu",
             error_report=False,
@@ -194,9 +208,13 @@ def main():
             from esp_ppq.api.espdl_interface import generate_test_value
             from esp_ppq.core import TargetPlatform
 
+            export_platform = (
+                TargetPlatform.ESPDL_S3_INT16 if args.quant_type == "w16a16"
+                else TargetPlatform.ESPDL_S3_INT8
+            )
             config["output_recalibration"] = recalibrate_output(graph, samples)
             values = generate_test_value(graph, "cpu", load_image(samples[0]), output_names=None)
-            PFL.Exporter(platform=TargetPlatform.ESPDL_S3_INT8).export(
+            PFL.Exporter(platform=export_platform).export(
                 file_path=str(espdl_path), graph=graph, values_for_test=values, export_config=True,
             )
         with open(experiment_dir / "graph.pkl", "wb") as f:

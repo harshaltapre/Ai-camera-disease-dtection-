@@ -1,0 +1,47 @@
+full flash : 16777216 bytes  sha256 4739daa6977a1ee8fed1a425e9054e144b709eb5be1f0d88150467a70002abe1
+
+partition table:
+  nvs        data  nvs        0x009000 +0x6000
+  phy_init   data  phy_init   0x00f000 +0x1000
+  factory    app   factory    0x010000 +0x400000
+  identical to our build's partition-table.bin: True
+
+app @ 0x10000 (factory):
+  partition        : 4194304 B  sha256 67888574b0be576c47ef2d8d2716ceb672c43dd310e5884b1062971f4597339a
+  sha256_digest_valid: True (digest @+0x12b840, simple checksum byte +0x12b83f = 0xd5)
+  image_bytes      : 1226848  segments=6  entry 0x000000ee  chip_id 0x4f02
+  image sha256     : ef3f49d571f8da3039ebccdf724b5f51bc5328e24355137d1a0cc8e7f613b160
+  descriptor @+0x20:
+       +0x10  '786b6e94-dirty'
+       +0x30  'espdl_diag_61'
+       +0x50  '00:45:09'
+       +0x60  'Nov  5 2026'
+       +0x70  'v5.5.6'
+      +0x100  'app_init'
+      +0x10c  'I (%lu) %s: Application information:'
+      +0x134  'I (%lu) %s: Project name:     %s'
+      +0x158  'I (%lu) '
+    ELF 64ced96ad21f5cc98056bc4b6708ab36d762daf7feb9c994c6d30a2e13882da8 (espdl_diag_61.elf (Task #61 Gate A)) @+0xb0 (desc ELF slot: True)
+  matches PC       : ['espdl_diag_61.bin (Task #61 Gate A diagnostic) BYTE-IDENTICAL (1226848 B, sha256 ef3f49d571f8da3039ebccdf724b5f51bc5328e24355137d1a0cc8e7f613b160)']
+  extracted image: 1226848 B  sha256 ef3f49d571f8da3039ebccdf724b5f51bc5328e24355137d1a0cc8e7f613b160
+  extracted region: 4194304 B  sha256 67888574b0be576c47ef2d8d2716ceb672c43dd310e5884b1062971f4597339a
+
+data nvs      @ 0x9000 size 24576: sha256 7a39207fb7966753... all_erased=False
+data phy_init @ 0xf000 size 4096: sha256 58b59eb397fcc8b6... all_erased=False
+
+prior backups re-parsed with the same rules:
+  20261105_gatea_app/espdl_test_3b_factory_app_0x10000_0x400000_20261105.bin
+    bytes=4194304 region sha256=fabf78679b39106f2f3677c6c36808397a5c809754b319152972e3b75bd64d1b
+    chip_id=0x4f02 digest_valid=True image_bytes=1209104 matches=NONE
+    strings={"+0x10": "786b6e94-dirty", "+0x30": "espdl_test_3b", "+0x50": "01:30:18", "+0x60": "Nov  4 2026", "+0x70": "v5.5.6", "+0x90": "_2r& ", "+0x100": "app_init", "+0x10c": "I (%lu) %s: Application information:", "+0x134": "I (%lu) %s: Project name:     %s", "+0x158": "I (%lu) "}
+  20261106_task63_preflash_app/app_0x10000_0x400000.bin
+    bytes=4194304 region sha256=6efc8eaa0be5115c9e2e03cbebe063dc92824c1bc50543c52c5d9d8b944345f5
+    chip_id=0x2f02 digest_valid=True image_bytes=1056800 matches=NONE
+    strings={"+0x10": "8cabf2c", "+0x30": "arduino-lib-builder", "+0x50": "19:50:46", "+0x60": "Feb 11 2026", "+0x70": "v5.5.2-729-g87912cd291", "+0x104": "[API] Parsed server: %s:%d", "+0x120": "http://10.148.78.218:8000", "+0x13a": "test_token_12345", "+0x14b": "[API] Error: %s", "+0x15c": "//''"}
+
+provenance assessment:
+  20261105_gatea_app: Readback logs and backup_verification.txt are present and consistent. Contains a valid espdl_test_3b image (build 01:30:18 Nov 4 2026). It is a genuine device readback of an OLDER firmware state, and since no current PC artifact matches it byte-for-byte, this file is the only surviving copy of that exact build.
+  20261106_task63_preflash_app: NOT USABLE AS A ROLLBACK POINT. Both saved logs show failed attempts (read_flash.log: 'bash: fork: retry: Resource temporarily unavailable' -- the command never started; read_flash_no_reset.log: 'Failed to connect to ESP32-S3: No serial data received'), and no log exists for the run that produced the .bin (file mtime is ~17 min after the logs). Its contents are an Arduino-ESP32 image (project name 'arduino-lib-builder', arduino-esp32 package 3.3.7, board ESP32-S3_DEV, IDF v5.5.2-729-g87912cd291, built Feb 11 2026, embedded strings 'PLANT DISEASE IDENTIFICATION SYSTEM / Phase 2D: Camera + SD + Wi-Fi + Multi-Image Upload', server http://10.148.78.218:8000, token 'test_token_12345'). No ESP-IDF project in this repository produces that image, so it is either a readback of a different board or a mislabelled file; either way it does not represent this device.
+
+CONCLUSION:
+The factory app slot at 0x10000 holds project 'espdl_diag_61', 1226848 bytes, sha256 ef3f49d571f8da3039ebccdf724b5f51bc5328e24355137d1a0cc8e7f613b160, whose own SHA-256 trailer validates. Byte comparison against PC builds: ['espdl_diag_61.bin (Task #61 Gate A diagnostic) BYTE-IDENTICAL (1226848 B, sha256 ef3f49d571f8da3039ebccdf724b5f51bc5328e24355137d1a0cc8e7f613b160)']. Descriptor strings: {'+0x10': '786b6e94-dirty', '+0x30': 'espdl_diag_61', '+0x50': '00:45:09', '+0x60': 'Nov  5 2026', '+0x70': 'v5.5.6', '+0x100': 'app_init', '+0x10c': 'I (%lu) %s: Application information:', '+0x134': 'I (%lu) %s: Project name:     %s', '+0x158': 'I (%lu) '}.

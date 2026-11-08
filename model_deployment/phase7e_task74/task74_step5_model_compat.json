@@ -1,0 +1,104 @@
+{
+  "model_files": {
+    "model_deployment/baseline_w8a8_optimized/cotton_disease_espdl_w8a8_optimized.espdl": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840",
+    "model_deployment/espdl_w8a8_optimized_output/cotton_disease_espdl_w8a8_optimized.espdl": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840",
+    "_sizes": {
+      "model_deployment/baseline_w8a8_optimized/cotton_disease_espdl_w8a8_optimized.espdl": 1788944,
+      "model_deployment/espdl_w8a8_optimized_output/cotton_disease_espdl_w8a8_optimized.espdl": 1788944
+    }
+  },
+  "production_reference": {
+    "sha256": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840",
+    "size": 1788944
+  },
+  "graph_declared": {
+    "input": [
+      "INT8",
+      "1x224x224x3",
+      "-6"
+    ],
+    "output": [
+      "INT8",
+      "1x5",
+      "-6"
+    ],
+    "final_op": "%output = Gemm[activation = 'Linear', alpha = 1, beta = 1, quant_type = 'S8', transA = 0, transB = 0](%hardswish_18, %classifier.3.weight, %classifier.3.bias)",
+    "classifier_weight": [
+      "INT8",
+      "1x1x1024x5"
+    ],
+    "classifier_bias": [
+      "INT32",
+      "5"
+    ]
+  },
+  "firmware_declared": {
+    "model_path": "/sdcard/plant_ai/model/cotton_disease_espdl_w8a8_optimized.espdl",
+    "input_elements": 150528,
+    "preprocess_whc": [
+      224,
+      224,
+      3
+    ],
+    "kClassNames": [
+      "Alternaria_Leaf",
+      "Bacterial_Blight",
+      "Fusarium_Wilt",
+      "Healthy_Leaf",
+      "Verticillium_Wilt"
+    ],
+    "kNumClasses": 5,
+    "kModelVersion": "cotton_disease_espdl_w8a8_optimized"
+  },
+  "labels_txt": [
+    "Alternaria_Leaf",
+    "Bacterial_Blight",
+    "Fusarium_Wilt",
+    "Healthy_Leaf",
+    "Verticillium_Wilt"
+  ],
+  "checks": {
+    "model.model_file_hash_matches_production": true,
+    "model.model_file_size_matches_production": true,
+    "model.every_copy_identical": true,
+    "path.firmware_path_basename_is_the_production_file": true,
+    "path.firmware_path_is_sdcard_model_dir": true,
+    "tensor.input_dtype_is_int8": true,
+    "tensor.input_shape_is_nhwc_224x224x3": true,
+    "tensor.input_exponent_is_minus_6": true,
+    "tensor.firmware_asserts_minus_6": true,
+    "tensor.input_elements_match_preprocess_constants": true,
+    "tensor.output_dtype_is_int8": true,
+    "tensor.output_shape_is_1x5": true,
+    "tensor.output_count_matches_kNumClasses": true,
+    "tensor.firmware_checks_output_bytes_against_class_count": true,
+    "tensor.output_exponent_is_minus_6": true,
+    "tensor.test_vector_shapes_agree_with_graph": true,
+    "classifier.final_op_is_gemm_linear": true,
+    "classifier.weight_produces_five_logits": true,
+    "classifier.bias_has_five_entries": true,
+    "classes.firmware_names_match_labels_txt_order": true,
+    "classes.five_classes_declared": true,
+    "classes.model_version_string_is_the_model_stem": true,
+    "classes.output_index_order_is_untouched_by_firmware": true
+  },
+  "gaps_and_notes": {
+    "firmware_never_checks_output_exponent": true,
+    "firmware_input_zero_point_hardcoded": 0,
+    "zero_point_agrees_with_symmetric_int8": true,
+    "input_exponent_mismatch_is_warning_only": true,
+    "model_hash_checked_against_known_value": false,
+    "production_hash_of_embedded_test_vector_first5": [
+      -128,
+      127,
+      -128,
+      -128,
+      127
+    ],
+    "test_vector_hits_both_int8_rails": true,
+    "test_vector_has_tied_maxima": true,
+    "note": "The .info test vector is the graph's own recorded output for its recorded test input; it is PC-side metadata, not device evidence."
+  },
+  "all_checks_pass": true,
+  "failing_checks": []
+}

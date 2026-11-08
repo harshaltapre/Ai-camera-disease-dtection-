@@ -1,0 +1,121 @@
+{
+  "task": "Task #73 Step 1: repository and artifact audit before editing",
+  "generated": "2026-11-06T17:04:54.027464+00:00",
+  "writes": "only D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261106_task73_prebuild_verified and D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7e_task73\\task73_step1_artifact_audit.json; no file was deleted, reset, stashed or overwritten in place",
+  "git": {
+    "branch": "main",
+    "head": "786b6e94839290a42e8a37c375c63a81a7097beb 2026-11-04 01:06:42 +0530 Add validation script for output tensor scale adjustments",
+    "stash_list": "",
+    "status_porcelain_lines": 90,
+    "espdl_inference_main_diffstat": ".../espdl_inference/main/espdl_inference_main.cpp  | 172 +++++++++++++++++----\n 1 file changed, 146 insertions(+), 26 deletions(-)"
+  },
+  "task67_report_claims": {
+    "espdl_inference.bin": {
+      "file": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\espdl_inference\\build\\espdl_inference.bin",
+      "bytes": 1408592,
+      "sha256": "28bd61c6f62151d321921f41ccbed86e5f0290ef555780d6972dd69a721d0f47",
+      "claimed_sha256": "28bd61c6f62151d321921f41ccbed86e5f0290ef555780d6972dd69a721d0f47",
+      "sha256_matches_claim": true,
+      "claimed_bytes": 1408592,
+      "bytes_match_claim": true
+    },
+    "espdl_inference.elf": {
+      "file": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\espdl_inference\\build\\espdl_inference.elf",
+      "bytes": 22974756,
+      "sha256": "966e603d0d3fdc6a8ac0b15745d5db739c2b505b088794adc13a419fc56a0d70",
+      "claimed_sha256": "966e603d0d3fdc6a8ac0b15745d5db739c2b505b088794adc13a419fc56a0d70",
+      "sha256_matches_claim": true
+    },
+    "partition-table.bin": {
+      "file": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\espdl_inference\\build\\partition_table\\partition-table.bin",
+      "bytes": 3072,
+      "sha256": "fd8026bff850ca0dee41c41305160317fffe604dda30a9bd5a701ac82d96fa17",
+      "claimed_sha256": "fd8026bff850ca0dee41c41305160317fffe604dda30a9bd5a701ac82d96fa17",
+      "sha256_matches_claim": true
+    },
+    "bootloader.bin": {
+      "file": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\espdl_inference\\build\\bootloader\\bootloader.bin",
+      "bytes": 20464,
+      "sha256": "264bf4c71808906676e70815746cc60021a2fe44f66d7b24e494cc2d37cd8b92",
+      "claimed_sha256": "264bf4c71808906676e70815746cc60021a2fe44f66d7b24e494cc2d37cd8b92",
+      "sha256_matches_claim": true
+    }
+  },
+  "previous_build_archive": {
+    "espdl_inference.bin": {
+      "file": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261106_task67_production_build\\espdl_inference.bin",
+      "bytes": 1408144,
+      "sha256": "7d447b4e7c1968c7d90ac20f260837fa624324d868519fd030e54736694dafef",
+      "sha256_recorded_at_archive_time": "7d447b4e7c1968c7d90ac20f260837fa624324d868519fd030e54736694dafef",
+      "archive_still_matches_its_own_manifest": true
+    },
+    "espdl_inference.elf": {
+      "file": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261106_task67_production_build\\espdl_inference.elf",
+      "bytes": 22972576,
+      "sha256": "0a4128d90fcc3ae99dcf5c0ebb6f2c2b0b7072544b90d099bd5eaf77fbc261f4",
+      "sha256_recorded_at_archive_time": "0a4128d90fcc3ae99dcf5c0ebb6f2c2b0b7072544b90d099bd5eaf77fbc261f4",
+      "archive_still_matches_its_own_manifest": true
+    },
+    "espdl_inference_main.cpp": {
+      "file": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261106_task67_production_build\\espdl_inference_main.cpp",
+      "bytes": 67939,
+      "sha256": "148393323a9585e723865b0900b23b28f472a2722f7fbc58301032e126993daf",
+      "sha256_recorded_at_archive_time": "148393323a9585e723865b0900b23b28f472a2722f7fbc58301032e126993daf",
+      "archive_still_matches_its_own_manifest": true
+    }
+  },
+  "production_model": {
+    "file": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\espdl_w8a8_optimized_output\\cotton_disease_espdl_w8a8_optimized.espdl",
+    "bytes": 1788944,
+    "sha256": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840"
+  },
+  "source_file": {
+    "working_copy": {
+      "file": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\espdl_inference\\main\\espdl_inference_main.cpp",
+      "bytes": 69275,
+      "sha256": "90a172a6e11ae005a07147221bfb0d57b8864ab7b608b9ce24c736af8c2813b8"
+    },
+    "head_copy_bytes": 64083,
+    "uncommitted": true,
+    "last_written": "2026-11-06T15:28:29.860348",
+    "verified_build_last_linked": "2026-11-06T02:02:01.108755"
+  },
+  "preserved_copy": {
+    "espdl_inference.bin": {
+      "file": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261106_task73_prebuild_verified\\espdl_inference.bin",
+      "bytes": 1408592,
+      "sha256": "28bd61c6f62151d321921f41ccbed86e5f0290ef555780d6972dd69a721d0f47",
+      "source": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\espdl_inference\\build\\espdl_inference.bin",
+      "byte_identical_to_source": true,
+      "matches_task67_claim": true
+    },
+    "espdl_inference.elf": {
+      "file": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261106_task73_prebuild_verified\\espdl_inference.elf",
+      "bytes": 22974756,
+      "sha256": "966e603d0d3fdc6a8ac0b15745d5db739c2b505b088794adc13a419fc56a0d70",
+      "source": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\espdl_inference\\build\\espdl_inference.elf",
+      "byte_identical_to_source": true,
+      "matches_task67_claim": true
+    },
+    "partition-table.bin": {
+      "file": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261106_task73_prebuild_verified\\partition-table.bin",
+      "bytes": 3072,
+      "sha256": "fd8026bff850ca0dee41c41305160317fffe604dda30a9bd5a701ac82d96fa17",
+      "source": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\espdl_inference\\build\\partition_table\\partition-table.bin",
+      "byte_identical_to_source": true,
+      "matches_task67_claim": true
+    },
+    "bootloader.bin": {
+      "file": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261106_task73_prebuild_verified\\bootloader.bin",
+      "bytes": 20464,
+      "sha256": "264bf4c71808906676e70815746cc60021a2fe44f66d7b24e494cc2d37cd8b92",
+      "source": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\espdl_inference\\build\\bootloader\\bootloader.bin",
+      "byte_identical_to_source": true,
+      "matches_task67_claim": true
+    },
+    "PRESERVE_NOTES.md": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261106_task73_prebuild_verified\\PRESERVE_NOTES.md"
+  },
+  "verified_binary_is_the_one_in_build": true,
+  "archive_is_distinct_from_verified_build": true,
+  "source_newer_than_verified_binary": true
+}

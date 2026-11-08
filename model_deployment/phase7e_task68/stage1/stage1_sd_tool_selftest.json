@@ -1,0 +1,289 @@
+{
+  "task": "Task #68 Stage 1: imaging gates and partition parsers, tested with no disk access",
+  "generated": "2026-11-06T11:43:47.477476+00:00",
+  "no_disk_touched": "only pure functions, in-memory synthetic images and a temporary scratch card tree under %TEMP% (deleted afterwards) were used; no PhysicalDrive handle, volume handle or drive-letter access happened in this script",
+  "results": {
+    "refuse_system_disk": [
+      "disk hosts ['C:', 'D:'] (OS or this project)",
+      "disk hosts a Windows System volume (boot/EFI partition)",
+      "Windows marks the disk IsBoot/IsSystem"
+    ],
+    "accept_card_like_disk": [],
+    "refuse_card_mounted_over_project_disk": [
+      "disk hosts ['D:'] (OS or this project)"
+    ],
+    "refuse_zero_size": [
+      "disk reports no size"
+    ],
+    "accept_destination_in_project": [],
+    "refuse_destination_outside_project": [
+      "destination C:\\Users\\Acer\\Desktop\\sd_card_disk1.bin is outside the project tree"
+    ],
+    "refuse_destination_on_the_card": [
+      "destination E:\\sd_card_disk1.bin is outside the project tree",
+      "destination is on the card being imaged (E:)",
+      "destination volume has 34,359,738,368 B free, needs 35,433,480,192 B"
+    ],
+    "refuse_destination_too_small": [
+      "destination volume has 1,073,741,824 B free, needs 35,433,480,192 B"
+    ],
+    "refuse_existing_image_without_force": [
+      "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7e_task68\\stage1_sd_selftest.py already exists (pass --force only if you mean it)"
+    ],
+    "accept_existing_image_with_force": [],
+    "synthetic_mbr": {
+      "boot_sector_magic": "0xaa55",
+      "records": [
+        {
+          "partition": 1,
+          "bootable": 0,
+          "type_code": "0x0c",
+          "type_name": "FAT32 LBA",
+          "first_sector": 8,
+          "sector_count": 16,
+          "first_byte": 4096,
+          "bytes": 8192
+        },
+        {
+          "partition": 2,
+          "bootable": 0,
+          "type_code": "0x06",
+          "type_name": "FAT16",
+          "first_sector": 24,
+          "sector_count": 8,
+          "first_byte": 12288,
+          "bytes": 4096
+        }
+      ]
+    },
+    "synthetic_fat32_boot_sector": {
+      "oem_name": "MSDOS5.0",
+      "bytes_per_sector": 512,
+      "sectors_per_cluster": 8,
+      "reserved_sectors": 32,
+      "num_fats": 2,
+      "hidden_sectors": 0,
+      "total_sectors": 32,
+      "volume_bytes": 16384,
+      "file_system_type_field": "FAT32",
+      "label_in_boot_sector": "ESP",
+      "filesystem": "FAT32",
+      "root_entries": 0,
+      "total_clusters": -4,
+      "cluster_count_class": "FAT12",
+      "fat_size_sectors": 16,
+      "root_cluster": 538988627,
+      "fsinfo_sector": 8224,
+      "backup_boot_sector": 8224
+    },
+    "synthetic_gpt": {
+      "present": true,
+      "my_lba": 1,
+      "first_usable_lba": 2,
+      "last_usable_lba": 12884901892,
+      "bytes_per_sector_header": 512,
+      "entry_count": 2,
+      "entry_size": 128,
+      "entries": [
+        {
+          "partition": 1,
+          "type_guid": "ebd0a0a8-b0a9-447b-9ca1-27f007d17700",
+          "type_name": "Microsoft Basic Data (GPT-MBR-mapped, holds FAT32/exFAT on SD cards)",
+          "name": "ESP",
+          "first_lba": 2,
+          "last_lba": 5,
+          "first_byte": 1024,
+          "bytes": 2048
+        }
+      ]
+    },
+    "auditor_statuses": {
+      "plant_ai/model/cotton_disease_espdl_w8a8_optimized.espdl": "CONTENT MISMATCH (PC artifact disagrees with the brief's hash)",
+      "plant_ai/test/parity_input_00.bin": "OK -- byte-identical to the expected artifact (PC artifact disagrees with the brief's hash)",
+      "plant_ai/test/ov3660_800x600.jpg": "SIZE MISMATCH",
+      "plant_ai/test/t67_0_0.jpg": "MISSING FROM CARD",
+      "plant_ai/model/E01_pre_fix.espdl": "OK -- byte-identical to the expected artifact",
+      "plant_ai/datasets/index.csv": "SIZE MISMATCH"
+    },
+    "auditor_unaccounted": [
+      "plant_ai/model/unlisted_note.txt"
+    ],
+    "auditor_missing": [
+      "plant_ai/test/t67_0_0.jpg"
+    ],
+    "auditor_classifications": {
+      "plant_ai/datasets/index.csv": "expected",
+      "plant_ai/model/cotton_disease_espdl_w8a8_optimized.espdl": "expected",
+      "plant_ai/model/E01_pre_fix.espdl": "expected",
+      "plant_ai/model/unlisted_note.txt": "unaccounted",
+      "plant_ai/results/inference.json": "device-written",
+      "plant_ai/test/ov3660_800x600.jpg": "expected",
+      "plant_ai/test/parity_input_00.bin": "expected",
+      "System Volume Information/index.bin": "filesystem metadata"
+    },
+    "brief_with_real_expectations": [
+      {
+        "card_path": "plant_ai/model/cotton_disease_espdl_w8a8_optimized.espdl",
+        "expected_bytes": 1788944,
+        "expected_sha256": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840",
+        "why": "brief item 4: the model the production firmware loads",
+        "card_bytes": 516,
+        "card_sha256": "c5d6af5fa62a28abd8d8b3b5c5d214c5e6874f09faaf680478f879546ddcc73c",
+        "result": "FAIL (CONTENT MISMATCH (PC artifact disagrees with the brief's hash))"
+      },
+      {
+        "card_path": "plant_ai/test/parity_input_00.bin",
+        "expected_bytes": 150528,
+        "expected_sha256": "ed64f6c32dbea762103e36977081b96d37f272c0e5c5f3c7e50fb97baecb1d96",
+        "why": "brief item 4: Gate A parity input tensor",
+        "card_bytes": 512,
+        "card_sha256": "981b8ac0e448c2a01df760648f17ba027d1ed0a9ada17aa4cc74b9694b45d4ad",
+        "result": "FAIL (OK -- byte-identical to the expected artifact (PC artifact disagrees with the brief's hash))"
+      }
+    ],
+    "brief_with_matching_expectations": [
+      {
+        "card_path": "plant_ai/model/cotton_disease_espdl_w8a8_optimized.espdl",
+        "expected_bytes": 1788944,
+        "expected_sha256": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840",
+        "why": "brief item 4: the model the production firmware loads",
+        "card_bytes": 516,
+        "card_sha256": "c5d6af5fa62a28abd8d8b3b5c5d214c5e6874f09faaf680478f879546ddcc73c",
+        "result": "FAIL (CONTENT MISMATCH (PC artifact disagrees with the brief's hash))"
+      },
+      {
+        "card_path": "plant_ai/test/parity_input_00.bin",
+        "expected_bytes": 512,
+        "expected_sha256": "981b8ac0e448c2a01df760648f17ba027d1ed0a9ada17aa4cc74b9694b45d4ad",
+        "why": "brief item 4: Gate A parity input tensor",
+        "card_bytes": 512,
+        "card_sha256": "981b8ac0e448c2a01df760648f17ba027d1ed0a9ada17aa4cc74b9694b45d4ad",
+        "result": "PASS"
+      }
+    ],
+    "csv_header": [
+      "card_path",
+      "bytes",
+      "sha256",
+      "fnv1a",
+      "classification",
+      "status",
+      "expected_sha256",
+      "expected_bytes",
+      "role",
+      "required"
+    ],
+    "csv_row_count": 9,
+    "drift_without_change": [],
+    "drift_after_change": [
+      {
+        "card_path": "plant_ai/test/parity_input_00.bin",
+        "before": [
+          512,
+          1793965427442141100
+        ],
+        "after": [
+          600,
+          1793965427468357900
+        ]
+      }
+    ],
+    "scratch_tree_removed": true,
+    "layout_complete": {
+      "status": "COMPLETE",
+      "disk_number": 1,
+      "style": "MBR",
+      "mounted_partitions_read": [
+        {
+          "number": 1,
+          "type": "Basic",
+          "bytes": 31000000000
+        }
+      ],
+      "partitions_not_visible_to_the_walk": [],
+      "unallocated_bytes": 0
+    },
+    "layout_partial": {
+      "status": "PARTIAL",
+      "disk_number": 1,
+      "style": "MBR",
+      "mounted_partitions_read": [
+        {
+          "number": 1,
+          "type": "Basic",
+          "bytes": 31000000000
+        }
+      ],
+      "partitions_not_visible_to_the_walk": [
+        {
+          "number": 2,
+          "type": "Unknown",
+          "bytes": 31000000000,
+          "reason": "no mount point; Windows is not showing its files"
+        }
+      ],
+      "unallocated_bytes": 0,
+      "action": "the walk cannot see those bytes; image the disk with stage1_sd_image.py and account for them from the raw image"
+    },
+    "classify_samples": {
+      "under_device_directory": "device-written",
+      "device_written_exact_name": "device-written",
+      "filesystem_metadata": "filesystem metadata",
+      "unaccounted": "unaccounted",
+      "in_manifest": "expected"
+    },
+    "escalation": [
+      {
+        "card_path": "plant_ai/test/ov3660_800x600.jpg",
+        "required": false,
+        "brief_expected_sha256": null
+      },
+      {
+        "card_path": "plant_ai/model/cotton_disease_espdl_w8a8_optimized.espdl",
+        "required": true,
+        "brief_expected_sha256": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840"
+      },
+      {
+        "card_path": "plant_ai/test/parity_input_00.bin",
+        "required": true,
+        "brief_expected_sha256": "ed64f6c32dbea762103e36977081b96d37f272c0e5c5f3c7e50fb97baecb1d96"
+      }
+    ],
+    "checks": {
+      "system_disk_refused": true,
+      "card_like_disk_accepted": true,
+      "project_letter_refused": true,
+      "zero_size_refused": true,
+      "in_project_destination_ok": true,
+      "outside_project_refused": true,
+      "on_card_destination_refused": true,
+      "tiny_destination_refused": true,
+      "existing_image_refused": true,
+      "force_allows_existing": true,
+      "mbr_records_parsed": true,
+      "fat32_boot_sector_identified": true,
+      "fat32_label_read": true,
+      "gpt_entry_parsed": true,
+      "auditor_flags_corrupted_model": true,
+      "auditor_flags_size_only_mismatch": true,
+      "auditor_flags_missing_file": true,
+      "auditor_flags_unaccounted_file": true,
+      "auditor_ok_for_matching_file": true,
+      "auditor_buckets_device_written": true,
+      "auditor_buckets_metadata": true,
+      "brief_fails_when_card_hash_disagrees": true,
+      "brief_passes_when_card_hash_matches": true,
+      "csv_has_every_file": true,
+      "drift_not_claimed_without_change": true,
+      "drift_detected_when_content_changes": true,
+      "scratch_tree_cleaned_up": true,
+      "complete_layout_reported_complete": true,
+      "unmounted_partition_reported_partial": true,
+      "disk_found_by_letter": true,
+      "unknown_letter_has_no_disk": true,
+      "classify_buckets": true,
+      "escalate_makes_brief_files_required": true
+    },
+    "all_passed": true
+  }
+}

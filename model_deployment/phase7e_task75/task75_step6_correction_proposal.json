@@ -1,0 +1,1725 @@
+{
+  "task": "Task #75 Step 6: correction proposal options",
+  "constraint": "no correction applied, no re-export, no artifact regenerated - these are exponent arithmetic on copies of the metadata table only",
+  "violations_found": [
+    "node_conv2d_13",
+    "node_conv2d_14",
+    "node_conv2d_2",
+    "node_conv2d_3"
+  ],
+  "distinction_that_matters_for_gate_a": {
+    "runtime_incompatible": "mac_shift < 0 needs a left shift the S3 requantization primitive does not have. ESP-DL cannot execute it, so these are genuine Gate A blockers: node_conv2d_2, node_conv2d_13.",
+    "executable_but_informationless": "a large positive mac_shift is something the kernel does correctly and cheaply - it just always yields 0. node_conv2d_3 and node_conv2d_14 fall here. That is a model-quality defect which PPQ's own simulation reproduces (measured: conv2d_3/conv2d_14 nonzero = 0 on 207 images for the E07 sibling), so it is NOT a PC-vs-device divergence and must not be counted as one.",
+    "correction_to_earlier_wording": "Step 4 dimension 5 called all four 'NOT COMPATIBLE'. Only the two left-shift operators are incompatible with the runtime; the other two are compatible and constant."
+  },
+  "options": {
+    "A_export_time_exponent_fix": {
+      "label": "A: export-time exponent fix on relu_1 + relu_6",
+      "degenerate": [
+        "node_conv2d_3"
+      ],
+      "degenerate_count": 1,
+      "by_class": {
+        "normal": 53,
+        "computable_but_constant_zero": 1
+      },
+      "runtime_incompatible": [],
+      "constant_zero_but_executable": [
+        "node_conv2d_3"
+      ],
+      "bias_rule_violations": [],
+      "left_shift_nodes": [],
+      "rows": [
+        {
+          "node": 0,
+          "name": "node_Conv_506",
+          "data_exp": -6,
+          "filter_exp": -2,
+          "out_exp": -4,
+          "bias_exp": -8,
+          "bias_expected": -8,
+          "mac_shift": 4,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 2,
+          "name": "node_Conv_508",
+          "data_exp": -4,
+          "filter_exp": -2,
+          "out_exp": -5,
+          "bias_exp": -6,
+          "bias_expected": -6,
+          "mac_shift": 1,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 4,
+          "name": "node_conv2d_2",
+          "data_exp": -5,
+          "filter_exp": -12,
+          "out_exp": -17,
+          "bias_exp": -17,
+          "bias_expected": -17,
+          "mac_shift": 0,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 5,
+          "name": "node_conv2d_3",
+          "data_exp": -17,
+          "filter_exp": -12,
+          "out_exp": -7,
+          "bias_exp": -29,
+          "bias_expected": -29,
+          "mac_shift": 22,
+          "classification": "computable_but_constant_zero",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 8,
+          "name": "node_Conv_510",
+          "data_exp": -5,
+          "filter_exp": -6,
+          "out_exp": -5,
+          "bias_exp": -11,
+          "bias_expected": -11,
+          "mac_shift": 6,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 9,
+          "name": "node_Conv_512",
+          "data_exp": -5,
+          "filter_exp": -6,
+          "out_exp": -4,
+          "bias_exp": -11,
+          "bias_expected": -11,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 10,
+          "name": "node_Conv_514",
+          "data_exp": -4,
+          "filter_exp": -6,
+          "out_exp": -4,
+          "bias_exp": -10,
+          "bias_expected": -10,
+          "mac_shift": 6,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 11,
+          "name": "node_Conv_516",
+          "data_exp": -4,
+          "filter_exp": -6,
+          "out_exp": -3,
+          "bias_exp": -10,
+          "bias_expected": -10,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 12,
+          "name": "node_Conv_518",
+          "data_exp": -3,
+          "filter_exp": -5,
+          "out_exp": -2,
+          "bias_exp": -8,
+          "bias_expected": -8,
+          "mac_shift": 6,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 14,
+          "name": "node_Conv_520",
+          "data_exp": -2,
+          "filter_exp": -5,
+          "out_exp": -5,
+          "bias_exp": -7,
+          "bias_expected": -7,
+          "mac_shift": 2,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 15,
+          "name": "node_Conv_522",
+          "data_exp": -5,
+          "filter_exp": -5,
+          "out_exp": -4,
+          "bias_exp": -10,
+          "bias_expected": -10,
+          "mac_shift": 6,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 17,
+          "name": "node_Conv_524",
+          "data_exp": -4,
+          "filter_exp": -6,
+          "out_exp": -4,
+          "bias_exp": -10,
+          "bias_expected": -10,
+          "mac_shift": 6,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 19,
+          "name": "node_Conv_526",
+          "data_exp": -4,
+          "filter_exp": -2,
+          "out_exp": -3,
+          "bias_exp": -6,
+          "bias_expected": -6,
+          "mac_shift": 3,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 22,
+          "name": "node_conv2d_13",
+          "data_exp": -4,
+          "filter_exp": -6,
+          "out_exp": -10,
+          "bias_exp": -10,
+          "bias_expected": -10,
+          "mac_shift": 0,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 23,
+          "name": "node_conv2d_14",
+          "data_exp": -10,
+          "filter_exp": -6,
+          "out_exp": -6,
+          "bias_exp": -16,
+          "bias_expected": -16,
+          "mac_shift": 10,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 26,
+          "name": "node_Conv_528",
+          "data_exp": -5,
+          "filter_exp": -7,
+          "out_exp": -5,
+          "bias_exp": -12,
+          "bias_expected": -12,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 27,
+          "name": "node_Conv_530",
+          "data_exp": -5,
+          "filter_exp": -5,
+          "out_exp": -4,
+          "bias_exp": -10,
+          "bias_expected": -10,
+          "mac_shift": 6,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 29,
+          "name": "node_Conv_532",
+          "data_exp": -5,
+          "filter_exp": -1,
+          "out_exp": -3,
+          "bias_exp": -6,
+          "bias_expected": -6,
+          "mac_shift": 3,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 32,
+          "name": "node_conv2d_18",
+          "data_exp": -5,
+          "filter_exp": -5,
+          "out_exp": -5,
+          "bias_exp": -10,
+          "bias_expected": -10,
+          "mac_shift": 5,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 33,
+          "name": "node_conv2d_19",
+          "data_exp": -5,
+          "filter_exp": -5,
+          "out_exp": -4,
+          "bias_exp": -10,
+          "bias_expected": -10,
+          "mac_shift": 6,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 36,
+          "name": "node_Conv_534",
+          "data_exp": -6,
+          "filter_exp": -6,
+          "out_exp": -5,
+          "bias_exp": -12,
+          "bias_expected": -12,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 38,
+          "name": "node_Conv_536",
+          "data_exp": -5,
+          "filter_exp": -6,
+          "out_exp": -4,
+          "bias_exp": -11,
+          "bias_expected": -11,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 41,
+          "name": "node_Conv_538",
+          "data_exp": -5,
+          "filter_exp": -2,
+          "out_exp": -4,
+          "bias_exp": -7,
+          "bias_expected": -7,
+          "mac_shift": 3,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 44,
+          "name": "node_conv2d_23",
+          "data_exp": -5,
+          "filter_exp": -6,
+          "out_exp": -5,
+          "bias_exp": -11,
+          "bias_expected": -11,
+          "mac_shift": 6,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 45,
+          "name": "node_conv2d_24",
+          "data_exp": -5,
+          "filter_exp": -6,
+          "out_exp": -4,
+          "bias_exp": -11,
+          "bias_expected": -11,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 48,
+          "name": "node_Conv_540",
+          "data_exp": -5,
+          "filter_exp": -5,
+          "out_exp": -4,
+          "bias_exp": -10,
+          "bias_expected": -10,
+          "mac_shift": 6,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 50,
+          "name": "node_Conv_542",
+          "data_exp": -4,
+          "filter_exp": -6,
+          "out_exp": -3,
+          "bias_exp": -10,
+          "bias_expected": -10,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 52,
+          "name": "node_Conv_544",
+          "data_exp": -4,
+          "filter_exp": -2,
+          "out_exp": -3,
+          "bias_exp": -6,
+          "bias_expected": -6,
+          "mac_shift": 3,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 55,
+          "name": "node_conv2d_28",
+          "data_exp": -4,
+          "filter_exp": -6,
+          "out_exp": -4,
+          "bias_exp": -10,
+          "bias_expected": -10,
+          "mac_shift": 6,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 56,
+          "name": "node_conv2d_29",
+          "data_exp": -4,
+          "filter_exp": -6,
+          "out_exp": -3,
+          "bias_exp": -10,
+          "bias_expected": -10,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 59,
+          "name": "node_Conv_546",
+          "data_exp": -4,
+          "filter_exp": -7,
+          "out_exp": -5,
+          "bias_exp": -11,
+          "bias_expected": -11,
+          "mac_shift": 6,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 60,
+          "name": "node_Conv_548",
+          "data_exp": -5,
+          "filter_exp": -6,
+          "out_exp": -4,
+          "bias_exp": -11,
+          "bias_expected": -11,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 62,
+          "name": "node_Conv_550",
+          "data_exp": -6,
+          "filter_exp": -2,
+          "out_exp": -4,
+          "bias_exp": -8,
+          "bias_expected": -8,
+          "mac_shift": 4,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 65,
+          "name": "node_conv2d_33",
+          "data_exp": -6,
+          "filter_exp": -6,
+          "out_exp": -6,
+          "bias_exp": -12,
+          "bias_expected": -12,
+          "mac_shift": 6,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 66,
+          "name": "node_conv2d_34",
+          "data_exp": -6,
+          "filter_exp": -6,
+          "out_exp": -5,
+          "bias_exp": -12,
+          "bias_expected": -12,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 69,
+          "name": "node_Conv_552",
+          "data_exp": -7,
+          "filter_exp": -6,
+          "out_exp": -5,
+          "bias_exp": -13,
+          "bias_expected": -13,
+          "mac_shift": 8,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 71,
+          "name": "node_Conv_554",
+          "data_exp": -5,
+          "filter_exp": -6,
+          "out_exp": -4,
+          "bias_exp": -11,
+          "bias_expected": -11,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 73,
+          "name": "node_Conv_556",
+          "data_exp": -7,
+          "filter_exp": -3,
+          "out_exp": -3,
+          "bias_exp": -10,
+          "bias_expected": -10,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 76,
+          "name": "node_conv2d_38",
+          "data_exp": -6,
+          "filter_exp": -7,
+          "out_exp": -6,
+          "bias_exp": -13,
+          "bias_expected": -13,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 77,
+          "name": "node_conv2d_39",
+          "data_exp": -6,
+          "filter_exp": -7,
+          "out_exp": -5,
+          "bias_exp": -13,
+          "bias_expected": -13,
+          "mac_shift": 8,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 80,
+          "name": "node_Conv_558",
+          "data_exp": -6,
+          "filter_exp": -7,
+          "out_exp": -6,
+          "bias_exp": -13,
+          "bias_expected": -13,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 81,
+          "name": "node_Conv_560",
+          "data_exp": -6,
+          "filter_exp": -7,
+          "out_exp": -5,
+          "bias_exp": -13,
+          "bias_expected": -13,
+          "mac_shift": 8,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 84,
+          "name": "node_Conv_562",
+          "data_exp": -7,
+          "filter_exp": -2,
+          "out_exp": -4,
+          "bias_exp": -9,
+          "bias_expected": -9,
+          "mac_shift": 5,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 87,
+          "name": "node_conv2d_43",
+          "data_exp": -6,
+          "filter_exp": -7,
+          "out_exp": -6,
+          "bias_exp": -13,
+          "bias_expected": -13,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 88,
+          "name": "node_conv2d_44",
+          "data_exp": -6,
+          "filter_exp": -7,
+          "out_exp": -6,
+          "bias_exp": -13,
+          "bias_expected": -13,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 91,
+          "name": "node_Conv_564",
+          "data_exp": -6,
+          "filter_exp": -8,
+          "out_exp": -5,
+          "bias_exp": -14,
+          "bias_expected": -14,
+          "mac_shift": 9,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 93,
+          "name": "node_Conv_566",
+          "data_exp": -5,
+          "filter_exp": -7,
+          "out_exp": -5,
+          "bias_exp": -12,
+          "bias_expected": -12,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 95,
+          "name": "node_Conv_568",
+          "data_exp": -7,
+          "filter_exp": -3,
+          "out_exp": -5,
+          "bias_exp": -10,
+          "bias_expected": -10,
+          "mac_shift": 5,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 98,
+          "name": "node_conv2d_48",
+          "data_exp": -5,
+          "filter_exp": -7,
+          "out_exp": -5,
+          "bias_exp": -12,
+          "bias_expected": -12,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 99,
+          "name": "node_conv2d_49",
+          "data_exp": -5,
+          "filter_exp": -7,
+          "out_exp": -5,
+          "bias_exp": -12,
+          "bias_expected": -12,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 102,
+          "name": "node_Conv_570",
+          "data_exp": -7,
+          "filter_exp": -7,
+          "out_exp": -5,
+          "bias_exp": -14,
+          "bias_expected": -14,
+          "mac_shift": 9,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 104,
+          "name": "node_Conv_572",
+          "data_exp": -5,
+          "filter_exp": -7,
+          "out_exp": -4,
+          "bias_exp": -12,
+          "bias_expected": -12,
+          "mac_shift": 8,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 109,
+          "name": "node_linear",
+          "data_exp": -6,
+          "filter_exp": -10,
+          "out_exp": -6,
+          "bias_exp": -16,
+          "bias_expected": -16,
+          "mac_shift": 10,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 111,
+          "name": "node_linear_1",
+          "data_exp": -7,
+          "filter_exp": -10,
+          "out_exp": -6,
+          "bias_exp": -17,
+          "bias_expected": -17,
+          "mac_shift": 11,
+          "classification": "normal",
+          "bias_rule_ok": true
+        }
+      ],
+      "edits": [
+        {
+          "tensor": "relu_1",
+          "from_exponent": -27,
+          "to_exponent": -17
+        },
+        {
+          "tensor": "relu_6",
+          "from_exponent": -27,
+          "to_exponent": -10
+        }
+      ],
+      "tensors_downstream_that_also_move": [
+        "conv2d_14",
+        "conv2d_3"
+      ],
+      "operators_repaired": [
+        "node_conv2d_13",
+        "node_conv2d_14",
+        "node_conv2d_2"
+      ],
+      "operators_still_degenerate": [
+        "node_conv2d_3"
+      ],
+      "post_fix_headroom": [
+        {
+          "name": "node_conv2d_3",
+          "new_data_exp": -17,
+          "new_mac_shift": 22,
+          "max_abs_output_if_accumulator_at_bound": 0.1557636260986328,
+          "can_be_nonzero": false
+        },
+        {
+          "name": "node_conv2d_14",
+          "new_data_exp": -10,
+          "new_mac_shift": 10,
+          "max_abs_output_if_accumulator_at_bound": 890.0234375,
+          "can_be_nonzero": true
+        }
+      ]
+    },
+    "B_graph_rebuild_minimal_raise": {
+      "label": "B: rebuild - raise every too-fine output exponent to the minimum",
+      "degenerate": [
+        "node_conv2d_3"
+      ],
+      "degenerate_count": 1,
+      "by_class": {
+        "normal": 53,
+        "computable_but_constant_zero": 1
+      },
+      "runtime_incompatible": [],
+      "constant_zero_but_executable": [
+        "node_conv2d_3"
+      ],
+      "bias_rule_violations": [],
+      "left_shift_nodes": [],
+      "rows": [
+        {
+          "node": 0,
+          "name": "node_Conv_506",
+          "data_exp": -6,
+          "filter_exp": -2,
+          "out_exp": -4,
+          "bias_exp": -8,
+          "bias_expected": -8,
+          "mac_shift": 4,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 2,
+          "name": "node_Conv_508",
+          "data_exp": -4,
+          "filter_exp": -2,
+          "out_exp": -5,
+          "bias_exp": -6,
+          "bias_expected": -6,
+          "mac_shift": 1,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 4,
+          "name": "node_conv2d_2",
+          "data_exp": -5,
+          "filter_exp": -12,
+          "out_exp": -17,
+          "bias_exp": -17,
+          "bias_expected": -17,
+          "mac_shift": 0,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 5,
+          "name": "node_conv2d_3",
+          "data_exp": -17,
+          "filter_exp": -12,
+          "out_exp": -7,
+          "bias_exp": -29,
+          "bias_expected": -29,
+          "mac_shift": 22,
+          "classification": "computable_but_constant_zero",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 8,
+          "name": "node_Conv_510",
+          "data_exp": -5,
+          "filter_exp": -6,
+          "out_exp": -5,
+          "bias_exp": -11,
+          "bias_expected": -11,
+          "mac_shift": 6,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 9,
+          "name": "node_Conv_512",
+          "data_exp": -5,
+          "filter_exp": -6,
+          "out_exp": -4,
+          "bias_exp": -11,
+          "bias_expected": -11,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 10,
+          "name": "node_Conv_514",
+          "data_exp": -4,
+          "filter_exp": -6,
+          "out_exp": -4,
+          "bias_exp": -10,
+          "bias_expected": -10,
+          "mac_shift": 6,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 11,
+          "name": "node_Conv_516",
+          "data_exp": -4,
+          "filter_exp": -6,
+          "out_exp": -3,
+          "bias_exp": -10,
+          "bias_expected": -10,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 12,
+          "name": "node_Conv_518",
+          "data_exp": -3,
+          "filter_exp": -5,
+          "out_exp": -2,
+          "bias_exp": -8,
+          "bias_expected": -8,
+          "mac_shift": 6,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 14,
+          "name": "node_Conv_520",
+          "data_exp": -2,
+          "filter_exp": -5,
+          "out_exp": -5,
+          "bias_exp": -7,
+          "bias_expected": -7,
+          "mac_shift": 2,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 15,
+          "name": "node_Conv_522",
+          "data_exp": -5,
+          "filter_exp": -5,
+          "out_exp": -4,
+          "bias_exp": -10,
+          "bias_expected": -10,
+          "mac_shift": 6,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 17,
+          "name": "node_Conv_524",
+          "data_exp": -4,
+          "filter_exp": -6,
+          "out_exp": -4,
+          "bias_exp": -10,
+          "bias_expected": -10,
+          "mac_shift": 6,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 19,
+          "name": "node_Conv_526",
+          "data_exp": -4,
+          "filter_exp": -2,
+          "out_exp": -3,
+          "bias_exp": -6,
+          "bias_expected": -6,
+          "mac_shift": 3,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 22,
+          "name": "node_conv2d_13",
+          "data_exp": -4,
+          "filter_exp": -6,
+          "out_exp": -10,
+          "bias_exp": -10,
+          "bias_expected": -10,
+          "mac_shift": 0,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 23,
+          "name": "node_conv2d_14",
+          "data_exp": -10,
+          "filter_exp": -6,
+          "out_exp": -6,
+          "bias_exp": -16,
+          "bias_expected": -16,
+          "mac_shift": 10,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 26,
+          "name": "node_Conv_528",
+          "data_exp": -5,
+          "filter_exp": -7,
+          "out_exp": -5,
+          "bias_exp": -12,
+          "bias_expected": -12,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 27,
+          "name": "node_Conv_530",
+          "data_exp": -5,
+          "filter_exp": -5,
+          "out_exp": -4,
+          "bias_exp": -10,
+          "bias_expected": -10,
+          "mac_shift": 6,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 29,
+          "name": "node_Conv_532",
+          "data_exp": -5,
+          "filter_exp": -1,
+          "out_exp": -3,
+          "bias_exp": -6,
+          "bias_expected": -6,
+          "mac_shift": 3,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 32,
+          "name": "node_conv2d_18",
+          "data_exp": -5,
+          "filter_exp": -5,
+          "out_exp": -5,
+          "bias_exp": -10,
+          "bias_expected": -10,
+          "mac_shift": 5,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 33,
+          "name": "node_conv2d_19",
+          "data_exp": -5,
+          "filter_exp": -5,
+          "out_exp": -4,
+          "bias_exp": -10,
+          "bias_expected": -10,
+          "mac_shift": 6,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 36,
+          "name": "node_Conv_534",
+          "data_exp": -6,
+          "filter_exp": -6,
+          "out_exp": -5,
+          "bias_exp": -12,
+          "bias_expected": -12,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 38,
+          "name": "node_Conv_536",
+          "data_exp": -5,
+          "filter_exp": -6,
+          "out_exp": -4,
+          "bias_exp": -11,
+          "bias_expected": -11,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 41,
+          "name": "node_Conv_538",
+          "data_exp": -5,
+          "filter_exp": -2,
+          "out_exp": -4,
+          "bias_exp": -7,
+          "bias_expected": -7,
+          "mac_shift": 3,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 44,
+          "name": "node_conv2d_23",
+          "data_exp": -5,
+          "filter_exp": -6,
+          "out_exp": -5,
+          "bias_exp": -11,
+          "bias_expected": -11,
+          "mac_shift": 6,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 45,
+          "name": "node_conv2d_24",
+          "data_exp": -5,
+          "filter_exp": -6,
+          "out_exp": -4,
+          "bias_exp": -11,
+          "bias_expected": -11,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 48,
+          "name": "node_Conv_540",
+          "data_exp": -5,
+          "filter_exp": -5,
+          "out_exp": -4,
+          "bias_exp": -10,
+          "bias_expected": -10,
+          "mac_shift": 6,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 50,
+          "name": "node_Conv_542",
+          "data_exp": -4,
+          "filter_exp": -6,
+          "out_exp": -3,
+          "bias_exp": -10,
+          "bias_expected": -10,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 52,
+          "name": "node_Conv_544",
+          "data_exp": -4,
+          "filter_exp": -2,
+          "out_exp": -3,
+          "bias_exp": -6,
+          "bias_expected": -6,
+          "mac_shift": 3,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 55,
+          "name": "node_conv2d_28",
+          "data_exp": -4,
+          "filter_exp": -6,
+          "out_exp": -4,
+          "bias_exp": -10,
+          "bias_expected": -10,
+          "mac_shift": 6,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 56,
+          "name": "node_conv2d_29",
+          "data_exp": -4,
+          "filter_exp": -6,
+          "out_exp": -3,
+          "bias_exp": -10,
+          "bias_expected": -10,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 59,
+          "name": "node_Conv_546",
+          "data_exp": -4,
+          "filter_exp": -7,
+          "out_exp": -5,
+          "bias_exp": -11,
+          "bias_expected": -11,
+          "mac_shift": 6,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 60,
+          "name": "node_Conv_548",
+          "data_exp": -5,
+          "filter_exp": -6,
+          "out_exp": -4,
+          "bias_exp": -11,
+          "bias_expected": -11,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 62,
+          "name": "node_Conv_550",
+          "data_exp": -6,
+          "filter_exp": -2,
+          "out_exp": -4,
+          "bias_exp": -8,
+          "bias_expected": -8,
+          "mac_shift": 4,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 65,
+          "name": "node_conv2d_33",
+          "data_exp": -6,
+          "filter_exp": -6,
+          "out_exp": -6,
+          "bias_exp": -12,
+          "bias_expected": -12,
+          "mac_shift": 6,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 66,
+          "name": "node_conv2d_34",
+          "data_exp": -6,
+          "filter_exp": -6,
+          "out_exp": -5,
+          "bias_exp": -12,
+          "bias_expected": -12,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 69,
+          "name": "node_Conv_552",
+          "data_exp": -7,
+          "filter_exp": -6,
+          "out_exp": -5,
+          "bias_exp": -13,
+          "bias_expected": -13,
+          "mac_shift": 8,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 71,
+          "name": "node_Conv_554",
+          "data_exp": -5,
+          "filter_exp": -6,
+          "out_exp": -4,
+          "bias_exp": -11,
+          "bias_expected": -11,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 73,
+          "name": "node_Conv_556",
+          "data_exp": -7,
+          "filter_exp": -3,
+          "out_exp": -3,
+          "bias_exp": -10,
+          "bias_expected": -10,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 76,
+          "name": "node_conv2d_38",
+          "data_exp": -6,
+          "filter_exp": -7,
+          "out_exp": -6,
+          "bias_exp": -13,
+          "bias_expected": -13,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 77,
+          "name": "node_conv2d_39",
+          "data_exp": -6,
+          "filter_exp": -7,
+          "out_exp": -5,
+          "bias_exp": -13,
+          "bias_expected": -13,
+          "mac_shift": 8,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 80,
+          "name": "node_Conv_558",
+          "data_exp": -6,
+          "filter_exp": -7,
+          "out_exp": -6,
+          "bias_exp": -13,
+          "bias_expected": -13,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 81,
+          "name": "node_Conv_560",
+          "data_exp": -6,
+          "filter_exp": -7,
+          "out_exp": -5,
+          "bias_exp": -13,
+          "bias_expected": -13,
+          "mac_shift": 8,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 84,
+          "name": "node_Conv_562",
+          "data_exp": -7,
+          "filter_exp": -2,
+          "out_exp": -4,
+          "bias_exp": -9,
+          "bias_expected": -9,
+          "mac_shift": 5,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 87,
+          "name": "node_conv2d_43",
+          "data_exp": -6,
+          "filter_exp": -7,
+          "out_exp": -6,
+          "bias_exp": -13,
+          "bias_expected": -13,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 88,
+          "name": "node_conv2d_44",
+          "data_exp": -6,
+          "filter_exp": -7,
+          "out_exp": -6,
+          "bias_exp": -13,
+          "bias_expected": -13,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 91,
+          "name": "node_Conv_564",
+          "data_exp": -6,
+          "filter_exp": -8,
+          "out_exp": -5,
+          "bias_exp": -14,
+          "bias_expected": -14,
+          "mac_shift": 9,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 93,
+          "name": "node_Conv_566",
+          "data_exp": -5,
+          "filter_exp": -7,
+          "out_exp": -5,
+          "bias_exp": -12,
+          "bias_expected": -12,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 95,
+          "name": "node_Conv_568",
+          "data_exp": -7,
+          "filter_exp": -3,
+          "out_exp": -5,
+          "bias_exp": -10,
+          "bias_expected": -10,
+          "mac_shift": 5,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 98,
+          "name": "node_conv2d_48",
+          "data_exp": -5,
+          "filter_exp": -7,
+          "out_exp": -5,
+          "bias_exp": -12,
+          "bias_expected": -12,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 99,
+          "name": "node_conv2d_49",
+          "data_exp": -5,
+          "filter_exp": -7,
+          "out_exp": -5,
+          "bias_exp": -12,
+          "bias_expected": -12,
+          "mac_shift": 7,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 102,
+          "name": "node_Conv_570",
+          "data_exp": -7,
+          "filter_exp": -7,
+          "out_exp": -5,
+          "bias_exp": -14,
+          "bias_expected": -14,
+          "mac_shift": 9,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 104,
+          "name": "node_Conv_572",
+          "data_exp": -5,
+          "filter_exp": -7,
+          "out_exp": -4,
+          "bias_exp": -12,
+          "bias_expected": -12,
+          "mac_shift": 8,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 109,
+          "name": "node_linear",
+          "data_exp": -6,
+          "filter_exp": -10,
+          "out_exp": -6,
+          "bias_exp": -16,
+          "bias_expected": -16,
+          "mac_shift": 10,
+          "classification": "normal",
+          "bias_rule_ok": true
+        },
+        {
+          "node": 111,
+          "name": "node_linear_1",
+          "data_exp": -7,
+          "filter_exp": -10,
+          "out_exp": -6,
+          "bias_exp": -17,
+          "bias_expected": -17,
+          "mac_shift": 11,
+          "classification": "normal",
+          "bias_rule_ok": true
+        }
+      ],
+      "fixed_point_passes": 2,
+      "edit_count": 2,
+      "edits": [
+        {
+          "tensor": "relu_1",
+          "from_exponent": -27,
+          "to_exponent": -17
+        },
+        {
+          "tensor": "relu_6",
+          "from_exponent": -27,
+          "to_exponent": -10
+        }
+      ]
+    },
+    "C_plus_output_exponent_sweep": [
+      {
+        "output_exponent": -6,
+        "max_abs_logit": 1.984375,
+        "degenerate_count": 1,
+        "bias_rule_violations": []
+      },
+      {
+        "output_exponent": -5,
+        "max_abs_logit": 3.96875,
+        "degenerate_count": 1,
+        "bias_rule_violations": []
+      },
+      {
+        "output_exponent": -4,
+        "max_abs_logit": 7.9375,
+        "degenerate_count": 1,
+        "bias_rule_violations": []
+      },
+      {
+        "output_exponent": -3,
+        "max_abs_logit": 15.875,
+        "degenerate_count": 1,
+        "bias_rule_violations": []
+      }
+    ]
+  },
+  "measured_accuracy_evidence": {
+    "same_correction_already_measured": {
+      "what": "E07_shift_fixed applied exactly this rule to the same two SE activations",
+      "exponent_edits": {
+        "node_conv2d_2": {
+          "old_exponent": -27.0,
+          "old_scale": 7.450580596923828e-09,
+          "new_exponent": -17,
+          "new_scale": 7.62939453125e-06,
+          "modified_via": "node_relu_1"
+        },
+        "node_conv2d_13": {
+          "old_exponent": -27.0,
+          "old_scale": 7.450580596923828e-09,
+          "new_exponent": -11,
+          "new_scale": 0.00048828125,
+          "modified_via": "node_relu_6"
+        }
+      },
+      "required_exponents": {
+        "node_conv2d_2": {
+          "in0_exponent": -5.0,
+          "in1_exponents": [
+            -14.0,
+            -23.0,
+            -15.0,
+            -12.0,
+            -16.0,
+            -13.0,
+            -13.0,
+            -15.0
+          ],
+          "max_in1_exponent": -12.0,
+          "required_output_exponent": -17,
+          "required_output_scale": 7.62939453125e-06
+        },
+        "node_conv2d_13": {
+          "in0_exponent": -5.0,
+          "in1_exponents": [
+            -20.0,
+            -16.0,
+            -15.0,
+            -15.0,
+            -16.0,
+            -14.0,
+            -15.0,
+            -13.0,
+            -15.0,
+            -15.0,
+            -6.0,
+            -15.0,
+            -15.0,
+            -17.0,
+            -15.0,
+            -15.0,
+            -15.0,
+            -15.0,
+            -26.0,
+            -15.0,
+            -15.0,
+            -17.0,
+            -15.0,
+            -15.0
+          ],
+          "max_in1_exponent": -6.0,
+          "required_output_exponent": -11,
+          "required_output_scale": 0.00048828125
+        }
+      },
+      "initial_violations": [
+        {
+          "operation": "node_conv2d_2",
+          "type": "Conv",
+          "negative_channels": 7,
+          "total_channels": 8,
+          "min_shift": -10.0,
+          "max_shift": 1.0,
+          "shifts": [
+            -8.0,
+            1.0,
+            -7.0,
+            -10.0,
+            -6.0,
+            -9.0,
+            -9.0,
+            -7.0
+          ]
+        },
+        {
+          "operation": "node_conv2d_13",
+          "type": "Conv",
+          "negative_channels": 23,
+          "total_channels": 24,
+          "min_shift": -16.0,
+          "max_shift": 4.0,
+          "shifts": [
+            -2.0,
+            -6.0,
+            -7.0,
+            -7.0,
+            -6.0,
+            -8.0,
+            -7.0,
+            -9.0,
+            -7.0,
+            -7.0,
+            -16.0,
+            -7.0,
+            -7.0,
+            -5.0,
+            -7.0,
+            -7.0,
+            -7.0,
+            -7.0,
+            4.0,
+            -7.0,
+            -7.0,
+            -5.0,
+            -7.0,
+            -7.0
+          ]
+        }
+      ],
+      "fixed_violations": [],
+      "root_cause_as_recorded_by_the_fixer": {
+        "description": "SE block fc1 layers produce all-negative pre-ReLU outputs. After ReLU, output is all zeros. KL observer assigns exponent -27, violating shift constraint.",
+        "affected_operations": [
+          "node_conv2d_2",
+          "node_conv2d_13"
+        ],
+        "pre_relu_output_sign": "all_negative (20/20 validation images)",
+        "post_relu_output": "all_zeros",
+        "functional_impact_of_fix": "none (zeros remain zeros regardless of scale)"
+      },
+      "accuracy_before_after": {
+        "original_e07_accuracy": 0.9468599033816425,
+        "corrected_e07_accuracy": 0.9468599033816425,
+        "original_e07_macro_f1": 0.9412077801407748,
+        "corrected_e07_macro_f1": 0.9412077801407748,
+        "accuracy_diff": 0.0,
+        "macro_f1_diff": 0.0,
+        "agreement_diff": 0.0,
+        "zero_degradation_flag": true,
+        "images": 207,
+        "split": "val",
+        "original_sha256": "6dd87cb0c130e5afac97279e5d552df7b2926745265937a845e53f61b4da3141",
+        "corrected_sha256": "8fabbb832c6d0195fe86aff5ac91f5bc201dc4d8996001219b96ab4c88a042f9"
+      },
+      "se_branch_measured_dead_in_pc_simulation_too": {
+        "relu_1_all_zero": 207,
+        "relu_6_all_zero": 207,
+        "conv2d_3_nonzero": 0,
+        "conv2d_14_nonzero": 0,
+        "numerical_instability_detected": false
+      },
+      "domain": "PC, esp_ppq TorchExecutor fake-quant. NOT device.",
+      "reading": "For this architecture the SE exponent fix measured as exactly zero accuracy change, because the SE branch was already producing zeros in the PC simulation (relu_1 and relu_6 all-zero on 207/207 images, conv2d_3 and conv2d_14 never nonzero). The fix buys hardware representability, not accuracy - so proposing it should not be sold as an accuracy improvement."
+    },
+    "output_exponent_impact_measured_on_a_sibling_model": {
+      "what": "E01_shift_fixed output-exponent sweep, PC fake-quant, in-memory scale override",
+      "model": "E01_shift_fixed (in-memory scale override; artifact bytes unchanged)",
+      "num_images": 207,
+      "curve": [
+        {
+          "exponent": -6,
+          "accuracy": 0.8309178743961353,
+          "macro_f1": 0.8202311250566087,
+          "images_touching_a_rail": 207,
+          "images_with_argmax_tie": 41
+        },
+        {
+          "exponent": -5,
+          "accuracy": 0.8888888888888888,
+          "macro_f1": 0.8804242192301894,
+          "images_touching_a_rail": 204,
+          "images_with_argmax_tie": 0
+        },
+        {
+          "exponent": -4,
+          "accuracy": 0.8840579710144928,
+          "macro_f1": 0.8744847697356256,
+          "images_touching_a_rail": 95,
+          "images_with_argmax_tie": 1
+        },
+        {
+          "exponent": -3,
+          "accuracy": 0.8840579710144928,
+          "macro_f1": 0.8744847697356256,
+          "images_touching_a_rail": 0,
+          "images_with_argmax_tie": 1
+        },
+        {
+          "exponent": -2,
+          "accuracy": 0.8840579710144928,
+          "macro_f1": 0.8730512673908899,
+          "images_touching_a_rail": 0,
+          "images_with_argmax_tie": 1
+        },
+        {
+          "exponent": -1,
+          "accuracy": 0.8695652173913043,
+          "macro_f1": 0.8580702662296591,
+          "images_touching_a_rail": 0,
+          "images_with_argmax_tie": 5
+        },
+        {
+          "exponent": 0,
+          "accuracy": 0.8792270531400966,
+          "macro_f1": 0.8688173873567132,
+          "images_touching_a_rail": 0,
+          "images_with_argmax_tie": 11
+        },
+        {
+          "exponent": 1,
+          "accuracy": 0.8454106280193237,
+          "macro_f1": 0.8338516880388802,
+          "images_touching_a_rail": 0,
+          "images_with_argmax_tie": 19
+        },
+        {
+          "exponent": 2,
+          "accuracy": 0.8309178743961353,
+          "macro_f1": 0.8178731120938005,
+          "images_touching_a_rail": 0,
+          "images_with_argmax_tie": 38
+        }
+      ],
+      "production_output_exponent": -6,
+      "reading_at_that_exponent": {
+        "exponent": -6,
+        "scale": 0.015625,
+        "representable_range": [
+          -2.0,
+          1.984375
+        ],
+        "accuracy": 0.8309178743961353,
+        "macro_f1": 0.8202311250566087,
+        "saturated_high_values": 247,
+        "saturated_low_values": 523,
+        "images_touching_a_rail": 207,
+        "images_with_argmax_tie": 41
+      },
+      "caveat": "E01 is a different artifact with a different output scale range, so this bounds the direction of the effect at exponent -6 (universal rail contact and many argmax ties); it does not predict the production model's accuracy number."
+    },
+    "no_experiment_exists_for": [
+      "removing the SE branch or pinning its gate at 0.5 and measuring accuracy",
+      "the production W8A8 artifact scored for accuracy on device",
+      "an int8-domain accuracy figure for the production artifact on the untouched test split"
+    ]
+  },
+  "recommendation": {
+    "primary": "Option A - export-time exponent fix on the two SE activation tensors (relu_1, relu_6).",
+    "why": "2 exponent changes take the degenerate operator count from 4 to 1 and remove every negative mac_shift, it is the same rule already applied and measured on E07_shift_fixed, and it does not touch weights, biases, calibration data or the frozen test split.",
+    "what_it_does_not_do": "it does not improve accuracy (measured zero change) and it does not prove parity - it only removes the arithmetic that ESP-DL cannot execute, which is a prerequisite for Gate A, not Gate A itself.",
+    "secondary": "Option C's output-exponent question is a separate accuracy problem, not a Gate A problem, and must not be bundled into a parity fix - retuning the output exponent to make a parity number look better is exactly what the project rules forbid. It is worth noting that the measured E01 sweep at exponent -6, the production artifact's own output exponent, showed every one of 207 images touching a rail and 41 argmax ties.",
+    "delivery": "Options A and C are the same class of edit applied at different points; either way the artifact must be regenerated and then re-gated from scratch (integrity, then parity, then the five inputs, then camera). The production binary and hash stay as they are.",
+    "explicitly_not_recommended": {
+      "per_channel_quantization": "upstream will not support per-channel s8 on ESP32-S3 (issue #298), and this build's dispatch table contains zero per-channel rows",
+      "rely_on_the_local_asm_patch": "patches/esp-dl-3.3.14-s3-negative-mac-shift.patch only stops the NULL-pointer per-channel misbranch; it does not implement a left shift, so it cannot make nodes 4 and 22 correct",
+      "leave_it_and_claim_parity_from_test_pass": "model->test() passed 5/5 captures, but on an input whose expected output is 5/5 int8 rails - that is not evidence of arithmetic agreement"
+    }
+  },
+  "method_limits": {
+    "what_this_simulation_can_and_cannot_show": [
+      "it re-derives mac_shift and the bias-inclusive reachable-int8 set from the artifact's own exponent table, so the operator-level conclusions are arithmetic, not guesses",
+      "the bias exponent is MODELLED as the exporter's derived value (data + filter), which is what Step 3 measured to hold for all 54 operators; a re-export could in principle bake a different bias exponent and this simulation would not detect that",
+      "it does not predict accuracy. Accuracy after a fix depends on how the calibration redistributes scales, which only a re-export plus a real evaluation can answer",
+      "the stored int32 bias magnitudes are reused from the current artifact; after a genuine re-export they would be recomputed and could differ"
+    ]
+  },
+  "causal_chain": {
+    "summary": "the illegal exponents are downstream of a dead ReLU, not an arbitrary exporter mistake",
+    "links": [
+      {
+        "link": "1. SE fc1's pre-ReLU output is always negative, so ReLU zeroes the branch",
+        "evidence": "measured on the E07 sibling: 'all_negative (20/20 validation images)', post_relu_output 'all_zeros' (E07_shift_fixed/fix_report.json root_cause)",
+        "status_for_this_artifact": "same -27 signature present; not re-measured in float for this artifact"
+      },
+      {
+        "link": "2. an all-zero tensor gets an extreme exponent from the calibration observer (-27 here)",
+        "evidence": "E07 fix report: 'KL observer assigns exponent -27, violating shift constraint'",
+        "status_for_this_artifact": "confirmed - relu_1 and relu_6 are the only two tensors in the whole artifact at exponent -27"
+      },
+      {
+        "link": "3. that exponent makes fc1 need a left shift (mac_shift -10 / -17) and makes fc2's output provably zero (mac_shift +32 / +27)",
+        "evidence": "Step 4b closed form plus exhaustive enumeration over 6.7M accumulator values"
+      },
+      {
+        "link": "4. the SE gate therefore evaluates to a constant, so the residual path is scaled by a fixed number on PC and device alike",
+        "evidence": "Step 4b: HardSigmoid(alpha=1/6, beta=0.5) of a zero gate = 0.5 -> x0.5 on 'relu', x0.496094 on 'hardswish_2'"
+      }
+    ],
+    "consequence_for_the_proposal": "fixing the exponents makes the artifact hardware-representable, which is what Gate A needs, but it cannot resurrect a branch whose ReLU is already dead. The measured before/after on E07 confirms exactly that: zero accuracy change. Restoring the SE function is a training problem (task #28 territory), not an export problem."
+  }
+}

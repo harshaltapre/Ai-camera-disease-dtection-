@@ -1,0 +1,233 @@
+{
+  "task": "Task #68 Stage 1: expected SD-card contents, computed from the PC artifacts the firmware names",
+  "generated": "2026-11-06T09:24:13.170480+00:00",
+  "important": "This is what SHOULD be on the card. It is not evidence about what IS on the card -- only sd_card_audit_report.json from a real card read is that.",
+  "staged_copy_vs_source_mismatches": [],
+  "expected": [
+    {
+      "card_path": "plant_ai/model/cotton_disease_espdl_w8a8_optimized.espdl",
+      "role": "production model -- the only file the shipping firmware loads",
+      "required": true,
+      "pc_source": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\espdl_w8a8_optimized_output\\cotton_disease_espdl_w8a8_optimized.espdl",
+      "pc_bytes": 1788944,
+      "pc_sha256": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840",
+      "pc_fnv1a": "0xbf9f40a5",
+      "pc_first4": "EDL2",
+      "note": "firmware checks EDL2 magic and logs this FNV-1a; expected sha256 a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840",
+      "brief_expected_bytes": 1788944,
+      "brief_expected_sha256": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840",
+      "brief_why": "brief item 4: the model the production firmware loads"
+    },
+    {
+      "card_path": "plant_ai/test/ov3660_800x600.jpg",
+      "role": "fixed reference JPEG used by the preprocessing dumps",
+      "required": true,
+      "pc_source": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\espdl_inference\\testdata\\ov3660_800x600.jpg",
+      "pc_bytes": 56072,
+      "pc_sha256": "4a24683efd1ccbb898af5e372fc2ff60c848a1fc8252570e647a379b038b7155",
+      "pc_fnv1a": "0x7f126ef6",
+      "pc_first4": "\u00ff\u00d8\u00ff\u00e0",
+      "note": "kFixedTestJpeg, espdl_inference_main.cpp:28"
+    },
+    {
+      "card_path": "plant_ai/test/t67_0_0.jpg",
+      "role": "Task #67 hardware test slot t67_0_0 (Alternaria_Leaf)",
+      "required": true,
+      "pc_source": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7d_task67\\phase2_hw_dataset\\sd_card\\plant_ai\\test\\t67_0_0.jpg",
+      "pc_bytes": 67572,
+      "pc_sha256": "c31efefd6a945c9d721fd115b606929bb52a369c639d832801a380c544b46c0b",
+      "pc_fnv1a": "0x001351fd",
+      "pc_first4": "\u00ff\u00d8\u00ff\u00e0",
+      "note": "staged copy must equal source_sha256 c31efefd6a945c9d721fd115b606929bb52a369c639d832801a380c544b46c0b; note the dataset manifest's own sd_card_target_path_on_device says /sdcard/plant_ai/test/ov3660_800x600.jpg for every slot"
+    },
+    {
+      "card_path": "plant_ai/test/t67_0_1.jpg",
+      "role": "Task #67 hardware test slot t67_0_1 (Alternaria_Leaf)",
+      "required": true,
+      "pc_source": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7d_task67\\phase2_hw_dataset\\sd_card\\plant_ai\\test\\t67_0_1.jpg",
+      "pc_bytes": 73920,
+      "pc_sha256": "3d5be10d149e80d8405ca384e56e30c645be8b52cc36f835e2638f17a66bf95f",
+      "pc_fnv1a": "0xb91f67c4",
+      "pc_first4": "\u00ff\u00d8\u00ff\u00e0",
+      "note": "staged copy must equal source_sha256 3d5be10d149e80d8405ca384e56e30c645be8b52cc36f835e2638f17a66bf95f; note the dataset manifest's own sd_card_target_path_on_device says /sdcard/plant_ai/test/ov3660_800x600.jpg for every slot"
+    },
+    {
+      "card_path": "plant_ai/test/t67_1_0.jpg",
+      "role": "Task #67 hardware test slot t67_1_0 (Bacterial_Blight)",
+      "required": true,
+      "pc_source": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7d_task67\\phase2_hw_dataset\\sd_card\\plant_ai\\test\\t67_1_0.jpg",
+      "pc_bytes": 77337,
+      "pc_sha256": "c4be8c7765dddee8921083f7ca886ca2ba4e3d7a60f49d9f6ec8dbd6b2b1906d",
+      "pc_fnv1a": "0x13770a33",
+      "pc_first4": "\u00ff\u00d8\u00ff\u00e0",
+      "note": "staged copy must equal source_sha256 c4be8c7765dddee8921083f7ca886ca2ba4e3d7a60f49d9f6ec8dbd6b2b1906d; note the dataset manifest's own sd_card_target_path_on_device says /sdcard/plant_ai/test/ov3660_800x600.jpg for every slot"
+    },
+    {
+      "card_path": "plant_ai/test/t67_1_1.jpg",
+      "role": "Task #67 hardware test slot t67_1_1 (Bacterial_Blight)",
+      "required": true,
+      "pc_source": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7d_task67\\phase2_hw_dataset\\sd_card\\plant_ai\\test\\t67_1_1.jpg",
+      "pc_bytes": 62390,
+      "pc_sha256": "d8bfbcd5926eb170d8f4cd6bcf9032ffffaaf750e3eb905f6bb57ab963d7b336",
+      "pc_fnv1a": "0x46f041f5",
+      "pc_first4": "\u00ff\u00d8\u00ff\u00e0",
+      "note": "staged copy must equal source_sha256 d8bfbcd5926eb170d8f4cd6bcf9032ffffaaf750e3eb905f6bb57ab963d7b336; note the dataset manifest's own sd_card_target_path_on_device says /sdcard/plant_ai/test/ov3660_800x600.jpg for every slot"
+    },
+    {
+      "card_path": "plant_ai/test/t67_2_0.jpg",
+      "role": "Task #67 hardware test slot t67_2_0 (Fusarium_Wilt)",
+      "required": true,
+      "pc_source": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7d_task67\\phase2_hw_dataset\\sd_card\\plant_ai\\test\\t67_2_0.jpg",
+      "pc_bytes": 86210,
+      "pc_sha256": "6fb23f2163c031242a2cf440665abf5e549db704f6d6adb937bea750f85ee277",
+      "pc_fnv1a": "0xc394bc43",
+      "pc_first4": "\u00ff\u00d8\u00ff\u00e0",
+      "note": "staged copy must equal source_sha256 6fb23f2163c031242a2cf440665abf5e549db704f6d6adb937bea750f85ee277; note the dataset manifest's own sd_card_target_path_on_device says /sdcard/plant_ai/test/ov3660_800x600.jpg for every slot"
+    },
+    {
+      "card_path": "plant_ai/test/t67_2_1.jpg",
+      "role": "Task #67 hardware test slot t67_2_1 (Fusarium_Wilt)",
+      "required": true,
+      "pc_source": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7d_task67\\phase2_hw_dataset\\sd_card\\plant_ai\\test\\t67_2_1.jpg",
+      "pc_bytes": 102457,
+      "pc_sha256": "551c90e079d817578a2b0eb8cf59920d7e7d582a5f50b3e3d139659af9e88976",
+      "pc_fnv1a": "0x6c55fc5f",
+      "pc_first4": "\u00ff\u00d8\u00ff\u00e0",
+      "note": "staged copy must equal source_sha256 551c90e079d817578a2b0eb8cf59920d7e7d582a5f50b3e3d139659af9e88976; note the dataset manifest's own sd_card_target_path_on_device says /sdcard/plant_ai/test/ov3660_800x600.jpg for every slot"
+    },
+    {
+      "card_path": "plant_ai/test/t67_3_0.jpg",
+      "role": "Task #67 hardware test slot t67_3_0 (Healthy_Leaf)",
+      "required": true,
+      "pc_source": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7d_task67\\phase2_hw_dataset\\sd_card\\plant_ai\\test\\t67_3_0.jpg",
+      "pc_bytes": 82629,
+      "pc_sha256": "8ebea684627de06d7ba1a35e2548b5477fc9d8b40775af7cc879eb8d0f3683be",
+      "pc_fnv1a": "0x1b7a40a7",
+      "pc_first4": "\u00ff\u00d8\u00ff\u00e0",
+      "note": "staged copy must equal source_sha256 8ebea684627de06d7ba1a35e2548b5477fc9d8b40775af7cc879eb8d0f3683be; note the dataset manifest's own sd_card_target_path_on_device says /sdcard/plant_ai/test/ov3660_800x600.jpg for every slot"
+    },
+    {
+      "card_path": "plant_ai/test/t67_3_1.jpg",
+      "role": "Task #67 hardware test slot t67_3_1 (Healthy_Leaf)",
+      "required": true,
+      "pc_source": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7d_task67\\phase2_hw_dataset\\sd_card\\plant_ai\\test\\t67_3_1.jpg",
+      "pc_bytes": 67886,
+      "pc_sha256": "8d084876a6dd1ffa1d88a0df40542303dc6e29038c7a0cfa85dfca70513b0a5a",
+      "pc_fnv1a": "0x1fc76865",
+      "pc_first4": "\u00ff\u00d8\u00ff\u00e0",
+      "note": "staged copy must equal source_sha256 8d084876a6dd1ffa1d88a0df40542303dc6e29038c7a0cfa85dfca70513b0a5a; note the dataset manifest's own sd_card_target_path_on_device says /sdcard/plant_ai/test/ov3660_800x600.jpg for every slot"
+    },
+    {
+      "card_path": "plant_ai/test/t67_4_0.jpg",
+      "role": "Task #67 hardware test slot t67_4_0 (Verticillium_Wilt)",
+      "required": true,
+      "pc_source": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7d_task67\\phase2_hw_dataset\\sd_card\\plant_ai\\test\\t67_4_0.jpg",
+      "pc_bytes": 67193,
+      "pc_sha256": "c810e13d5cb0c09c7a7d68a0fbb982838656c3b3689ae57065431880d8b8611a",
+      "pc_fnv1a": "0xc0787a95",
+      "pc_first4": "\u00ff\u00d8\u00ff\u00e0",
+      "note": "staged copy must equal source_sha256 c810e13d5cb0c09c7a7d68a0fbb982838656c3b3689ae57065431880d8b8611a; note the dataset manifest's own sd_card_target_path_on_device says /sdcard/plant_ai/test/ov3660_800x600.jpg for every slot"
+    },
+    {
+      "card_path": "plant_ai/test/t67_4_1.jpg",
+      "role": "Task #67 hardware test slot t67_4_1 (Verticillium_Wilt)",
+      "required": true,
+      "pc_source": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7d_task67\\phase2_hw_dataset\\sd_card\\plant_ai\\test\\t67_4_1.jpg",
+      "pc_bytes": 64392,
+      "pc_sha256": "765e94363de0c04a87e5bc0953429feaae2f3f57572707fa77e1ac5f57a3efa2",
+      "pc_fnv1a": "0x9749543e",
+      "pc_first4": "\u00ff\u00d8\u00ff\u00e0",
+      "note": "staged copy must equal source_sha256 765e94363de0c04a87e5bc0953429feaae2f3f57572707fa77e1ac5f57a3efa2; note the dataset manifest's own sd_card_target_path_on_device says /sdcard/plant_ai/test/ov3660_800x600.jpg for every slot"
+    },
+    {
+      "card_path": "plant_ai/model/E01_pre_fix.espdl",
+      "role": "model the CURRENTLY FLASHED espdl_diag_61 loads",
+      "required": false,
+      "pc_source": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\espdl_test_3b\\sd_staging\\plant_ai\\model\\E01_pre_fix.espdl",
+      "pc_bytes": 1787920,
+      "pc_sha256": "67d11c623764317510b07081400027acd852d732ab13d4328790fc288af170b5",
+      "pc_fnv1a": "0x77cf48ca",
+      "pc_first4": "EDL2",
+      "note": "not needed for production inference; needed to reproduce Gate A diagnostics"
+    },
+    {
+      "card_path": "plant_ai/test/parity_input.bin",
+      "role": "Gate A parity input tensor (diag firmware only)",
+      "required": false,
+      "pc_source": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\espdl_test_3b\\sd_staging\\plant_ai\\test\\parity_input.bin",
+      "pc_bytes": 150528,
+      "pc_sha256": "ed64f6c32dbea762103e36977081b96d37f272c0e5c5f3c7e50fb97baecb1d96",
+      "pc_fnv1a": "0x72fb1e27",
+      "pc_first4": "MS_L",
+      "note": ""
+    },
+    {
+      "card_path": "plant_ai/test/parity_input_00.bin",
+      "role": "Gate A parity input tensor (diag firmware only)",
+      "required": true,
+      "pc_source": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\espdl_test_3b\\sd_staging\\plant_ai\\test\\parity_input_00.bin",
+      "pc_bytes": 150528,
+      "pc_sha256": "ed64f6c32dbea762103e36977081b96d37f272c0e5c5f3c7e50fb97baecb1d96",
+      "pc_fnv1a": "0x72fb1e27",
+      "pc_first4": "MS_L",
+      "note": "",
+      "brief_expected_bytes": 150528,
+      "brief_expected_sha256": "ed64f6c32dbea762103e36977081b96d37f272c0e5c5f3c7e50fb97baecb1d96",
+      "brief_why": "brief item 4: Gate A parity input tensor"
+    },
+    {
+      "card_path": "plant_ai/test/parity_input_01.bin",
+      "role": "Gate A parity input tensor (diag firmware only)",
+      "required": false,
+      "pc_source": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\espdl_test_3b\\sd_staging\\plant_ai\\test\\parity_input_01.bin",
+      "pc_bytes": 150528,
+      "pc_sha256": "3f3c5ef0a72ebd87b6bccde3190289b6622c5194791bf7fab74c78b3e0ea13a3",
+      "pc_fnv1a": "0x67c7870c",
+      "pc_first4": "?i\u007f?",
+      "note": ""
+    },
+    {
+      "card_path": "plant_ai/test/parity_input_02.bin",
+      "role": "Gate A parity input tensor (diag firmware only)",
+      "required": false,
+      "pc_source": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\espdl_test_3b\\sd_staging\\plant_ai\\test\\parity_input_02.bin",
+      "pc_bytes": 150528,
+      "pc_sha256": "dfffefcc8627bdabca4832f8708b8bd16df7f9ed1deb60bfd600c4cebc60b194",
+      "pc_fnv1a": "0x3c0c80f8",
+      "pc_first4": ":4%=",
+      "note": ""
+    },
+    {
+      "card_path": "plant_ai/test/parity_input_03.bin",
+      "role": "Gate A parity input tensor (diag firmware only)",
+      "required": false,
+      "pc_source": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\espdl_test_3b\\sd_staging\\plant_ai\\test\\parity_input_03.bin",
+      "pc_bytes": 150528,
+      "pc_sha256": "a41d637cade58b013165f6699d3f033cd2311ca16e8997b423034367773a7cd8",
+      "pc_fnv1a": "0x1353586a",
+      "pc_first4": "7ET7",
+      "note": ""
+    },
+    {
+      "card_path": "plant_ai/test/parity_input_04.bin",
+      "role": "Gate A parity input tensor (diag firmware only)",
+      "required": false,
+      "pc_source": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\espdl_test_3b\\sd_staging\\plant_ai\\test\\parity_input_04.bin",
+      "pc_bytes": 150528,
+      "pc_sha256": "bcabebda5a24601ffbb430d8a0aed06fdec9582a2329b658993e02f805f060e1",
+      "pc_fnv1a": "0xd8e26967",
+      "pc_first4": "\u007f\u007f\u007f\u007f",
+      "note": ""
+    }
+  ],
+  "device_written_paths_excluded_from_unexpected": [
+    "plant_ai/images",
+    "plant_ai/results",
+    "plant_ai/diag_61",
+    "plant_ai/test/phase62_source.jpg",
+    "plant_ai/test/phase62_tensor_int8.bin",
+    "plant_ai/test/phase62_resized_rgb.bin",
+    "plant_ai/test/phase62_stats.txt",
+    "phase61_test_capture.jpg"
+  ]
+}

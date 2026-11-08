@@ -1,0 +1,227 @@
+{
+  "task": "Task #67 Phase 1: PPQ PC evaluation of the reconstructed W8A8 graph",
+  "label": "PPQ PC fake-quant evaluation -- NOT ESP-DL hardware parity",
+  "model_reference": {
+    "production_espdl": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\espdl_w8a8_optimized_output\\cotton_disease_espdl_w8a8_optimized.espdl",
+    "production_sha256": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840",
+    "reconstruction_verified": "142/142 initialiser tensors byte-identical, 113/113 per-tensor exponents identical (phase1/espdl_tensor_diff.json)",
+    "executor": "esp_ppq.executor.TorchExecutor (float fake-quant)",
+    "input_exponent": -6,
+    "output_exponent": -6,
+    "output_int8_rounding": "floor(logits/scale + 0.5), clamp [-128,127]"
+  },
+  "leakage_audit": {
+    "method": "sha256 of file bytes, recomputed in this run",
+    "excluded": {
+      "val_identical_to_test": [
+        "val/Bacterial_Blight/val_01319.jpg",
+        "val/Fusarium_Wilt/val_00896.jpg",
+        "val/Healthy_Leaf/val_00490.jpg",
+        "val/Healthy_Leaf/val_00558.jpg",
+        "val/Healthy_Leaf/val_00604.jpg",
+        "val/Healthy_Leaf/val_00631.jpg",
+        "val/Healthy_Leaf/val_00632.jpg",
+        "val/Healthy_Leaf/val_00666.jpg",
+        "val/Healthy_Leaf/val_00667.jpg",
+        "val/Healthy_Leaf/val_00696.jpg",
+        "val/Healthy_Leaf/val_00705.jpg",
+        "val/Healthy_Leaf/val_00723.jpg",
+        "val/Healthy_Leaf/val_00725.jpg",
+        "val/Healthy_Leaf/val_00750.jpg"
+      ],
+      "val_identical_to_train": [
+        "val/Fusarium_Wilt/val_00966.jpg",
+        "val/Healthy_Leaf/val_00578.jpg",
+        "val/Healthy_Leaf/val_00652.jpg"
+      ],
+      "val_duplicated_inside_val": [
+        "val/Healthy_Leaf/val_00531.jpg",
+        "val/Healthy_Leaf/val_00782.jpg",
+        "val/Healthy_Leaf/val_00801.jpg",
+        "val/Verticillium_Wilt/val_00297.jpg"
+      ],
+      "val_used_by_a_calibration_run": [
+        "val/Alternaria_Leaf/val_00065.jpg"
+      ]
+    },
+    "counts": {
+      "val_identical_to_test": 14,
+      "val_identical_to_train": 3,
+      "val_duplicated_inside_val": 4,
+      "val_used_by_a_calibration_run": 1
+    },
+    "calibration_pool_size": 100,
+    "held_out_val_pool": 185
+  },
+  "held_out_val": {
+    "samples": 185,
+    "accuracy": 0.8594594594594595,
+    "macro_precision": 0.8484038737446198,
+    "macro_recall": 0.8634452085181898,
+    "macro_f1": 0.8508110414685026,
+    "confusion_matrix": [
+      [
+        24,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        4,
+        21,
+        2,
+        1,
+        4
+      ],
+      [
+        2,
+        2,
+        45,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        33,
+        0
+      ],
+      [
+        4,
+        5,
+        1,
+        0,
+        36
+      ]
+    ],
+    "per_class": [
+      {
+        "class": "Alternaria_Leaf",
+        "precision": 0.7058823529411765,
+        "recall": 0.96,
+        "f1": 0.8135593220338982,
+        "support": 25
+      },
+      {
+        "class": "Bacterial_Blight",
+        "precision": 0.75,
+        "recall": 0.65625,
+        "f1": 0.7,
+        "support": 32
+      },
+      {
+        "class": "Fusarium_Wilt",
+        "precision": 0.9375,
+        "recall": 0.9183673469387755,
+        "f1": 0.9278350515463918,
+        "support": 49
+      },
+      {
+        "class": "Healthy_Leaf",
+        "precision": 0.9705882352941176,
+        "recall": 1.0,
+        "f1": 0.9850746268656716,
+        "support": 33
+      },
+      {
+        "class": "Verticillium_Wilt",
+        "precision": 0.8780487804878049,
+        "recall": 0.782608695652174,
+        "f1": 0.8275862068965518,
+        "support": 46
+      }
+    ],
+    "argmax_disagreement_float_vs_int8": 0,
+    "images_with_int8_argmax_tie": 29,
+    "images_at_positive_rail": 182,
+    "images_at_negative_rail": 185
+  },
+  "test_calibration_contaminated": {
+    "samples": 207,
+    "accuracy": 0.9130434782608695,
+    "macro_precision": 0.9001749673476429,
+    "macro_recall": 0.9119420837818835,
+    "macro_f1": 0.9041573771597775,
+    "confusion_matrix": [
+      [
+        25,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        28,
+        3,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        48,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        50,
+        0
+      ],
+      [
+        5,
+        4,
+        0,
+        0,
+        38
+      ]
+    ],
+    "per_class": [
+      {
+        "class": "Alternaria_Leaf",
+        "precision": 0.8064516129032258,
+        "recall": 0.9615384615384616,
+        "f1": 0.8771929824561403,
+        "support": 26
+      },
+      {
+        "class": "Bacterial_Blight",
+        "precision": 0.8484848484848485,
+        "recall": 0.8484848484848485,
+        "f1": 0.8484848484848486,
+        "support": 33
+      },
+      {
+        "class": "Fusarium_Wilt",
+        "precision": 0.9411764705882353,
+        "recall": 0.9411764705882353,
+        "f1": 0.9411764705882353,
+        "support": 51
+      },
+      {
+        "class": "Healthy_Leaf",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 50
+      },
+      {
+        "class": "Verticillium_Wilt",
+        "precision": 0.9047619047619048,
+        "recall": 0.8085106382978723,
+        "f1": 0.853932584269663,
+        "support": 47
+      }
+    ],
+    "argmax_disagreement_float_vs_int8": 0,
+    "images_with_int8_argmax_tie": 24,
+    "images_at_positive_rail": 206,
+    "images_at_negative_rail": 207
+  },
+  "test_split_caveat": "The production export calibrated on datasets/processed/test (first 20 files per class in os.listdir order); every test image was therefore seen during calibration. Its metrics are reported for reproducibility only and are not an estimate of generalisation."
+}

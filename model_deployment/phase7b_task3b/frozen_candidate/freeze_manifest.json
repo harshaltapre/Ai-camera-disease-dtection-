@@ -1,0 +1,147 @@
+{
+  "freeze_id": "E07_SHIFT_FIXED_FROZEN_2026_11_04",
+  "frozen_at_utc": "2026-11-03T19:43:34.219180+00:00",
+  "description": "Corrected E07 (per-channel KL+eq+TQT, 100 calibration samples) with SE fc1 output exponents raised to remove negative requantization shift violations. Frozen after full 207-image validation passed with zero degradation.",
+  "source": {
+    "name": "E07_shift_fixed",
+    "directory": "model_deployment/phase7b_task3b/E07_shift_fixed",
+    "produced_by": "model_deployment/phase7b_task3b/fix_negative_shifts.py",
+    "derived_from": {
+      "name": "E07_kl_eq_tqt_100_per_channel",
+      "directory": "model_deployment/phase7b_task3/experiments/E07_kl_eq_tqt_100_per_channel",
+      "candidate_espdl_sha256": "6dd87cb0c130e5afac97279e5d552df7b2926745265937a845e53f61b4da3141",
+      "original_preserved": true
+    }
+  },
+  "correction": {
+    "ops": [
+      "node_conv2d_2",
+      "node_conv2d_13"
+    ],
+    "mechanism": "Set dominator (relu_1 / relu_6 ACTIVATED output quantization config) _scale; Conv output configs are OVERLAPPED and cannot be modified directly.",
+    "exponent_changes": {
+      "relu_1": {
+        "from": -27,
+        "to": -17
+      },
+      "relu_6": {
+        "from": -27,
+        "to": -11
+      }
+    },
+    "shift_violations_before": 2,
+    "shift_violations_after": 0,
+    "functional_impact": "None. Post-ReLU SE fc1 outputs are all-zero on 207/207 validation images, so raising the exponent of a zero tensor cannot change any downstream value.",
+    "output_scale_modified": false
+  },
+  "artifacts": {
+    "candidate.espdl": {
+      "sha256": "8fabbb832c6d0195fe86aff5ac91f5bc201dc4d8996001219b96ab4c88a042f9",
+      "bytes": 1946160
+    },
+    "candidate.info": {
+      "sha256": "2b4d5b65b56513520563ff4d13bf5f894dddc3a71e32e2489e7c8931053b7ed0"
+    },
+    "candidate.json": {
+      "sha256": "0b1d805e0b9ae9a61047039526cba832954001a4c943d9b3bca77bd4edf21a65"
+    },
+    "graph.pkl": {
+      "sha256": "7a949c6600c4af8cab53dd43d6d721742778f81199d54cbc738d2e603ff28804"
+    },
+    "fix_report.json": {
+      "sha256": "903826c1b242c80b380a77e29571847c75acf39996820e22e4fe70c7a79da62c"
+    },
+    "full_verification.json": {
+      "sha256": "ffddad7014079fcdede27972133a309ffd89c8ac9dc411da5afbd94d8d207b8c"
+    },
+    "source_conversion_config.json": {
+      "note": "Copy of E07 config.json (quantization/conversion configuration).",
+      "sha256": "362a660b43854da4ba639171f4860032aa0b011aab5471e9ad9f5d2db6439a9b"
+    },
+    "calibration_manifest.csv": {
+      "note": "Copy of E07 calibration manifest (100 samples)."
+    },
+    "fix_negative_shifts.py": {
+      "note": "Reproduction script for the correction."
+    }
+  },
+  "validation": {
+    "split": "val",
+    "images": 207,
+    "accuracy_corrected": 0.9468599033816425,
+    "accuracy_original": 0.9468599033816425,
+    "macro_f1_corrected": 0.9412077801407748,
+    "macro_precision_corrected": 0.938020740210978,
+    "macro_recall_corrected": 0.9453398916477764,
+    "pytorch_agreement_corrected": 0.966183574879227,
+    "logit_correlation_corrected": 0.9786541170541762,
+    "confusion_matrix": [
+      [
+        25,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        30,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        2,
+        48,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        50,
+        0
+      ],
+      [
+        2,
+        2,
+        0,
+        0,
+        43
+      ]
+    ],
+    "comparison": {
+      "accuracy_diff": 0.0,
+      "macro_f1_diff": 0.0,
+      "agreement_diff": 0.0,
+      "zero_degradation": true
+    },
+    "se_block_verdict": {
+      "relu_1_all_zero": 207,
+      "relu_6_all_zero": 207,
+      "conv2d_3_nonzero": 0,
+      "conv2d_14_nonzero": 0,
+      "numerical_instability_detected": false
+    },
+    "output_quantization": {
+      "scale": 0.25,
+      "exponent": -2,
+      "max_representable": 31.75,
+      "min_representable": -32.0,
+      "saturated_high_values": 0,
+      "saturated_low_values": 0,
+      "positive_rail_images": 0,
+      "observed_logit_min": -11.25,
+      "observed_logit_max": 30.5
+    },
+    "test_split_evaluated": false
+  },
+  "hardware_test": {
+    "espdl_model_sha256_for_sd_card": "8fabbb832c6d0195fe86aff5ac91f5bc201dc4d8996001219b96ab4c88a042f9",
+    "sd_card_path": "/sdcard/plant_ai/model/E07_shift_fixed.espdl",
+    "test_firmware": "firmware/esp32/espdl_test_3b",
+    "production_firmware_modified": false
+  }
+}

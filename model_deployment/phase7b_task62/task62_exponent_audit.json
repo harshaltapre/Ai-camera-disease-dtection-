@@ -1,0 +1,2334 @@
+{
+  "task": "Phase7B Task 62 (6): espdl exponent audit",
+  "model_sha256": "45cff79b75040ce0291f110c14dcbd1ad82501b1096fbe675c0501c65c71fe21",
+  "op_histogram": {
+    "Conv": 52,
+    "HardSwish": 19,
+    "ReduceMean": 10,
+    "HardSigmoid": 9,
+    "Mul": 9,
+    "RequantizeLinear": 3,
+    "Add": 6,
+    "Transpose": 1,
+    "Reshape": 1,
+    "Gemm": 2
+  },
+  "negative_mac_shift": [],
+  "large_mac_shift": [
+    {
+      "index": 5,
+      "op": "Conv",
+      "name": "node_conv2d_3",
+      "inputs": [
+        "relu_1",
+        "features.1.block.1.fc2.weight",
+        "features.1.block.1.fc2.bias"
+      ],
+      "outputs": [
+        "conv2d_3"
+      ],
+      "input_exponents": [
+        -21,
+        -12,
+        -39
+      ],
+      "output_exponents": [
+        -7
+      ],
+      "mac_shift": 26
+    }
+  ],
+  "structural_flags": [
+    {
+      "index": 108,
+      "op": "Reshape",
+      "name": "node_Reshape_575",
+      "message": "copy op with mixed exponents in=[-6, 0] out=[-6]"
+    }
+  ],
+  "fbs_vs_ppq_mismatches": [],
+  "absent_from_graph_pkl": [
+    "PPQ_Variable_10",
+    "PPQ_Variable_11",
+    "PPQ_Variable_14",
+    "PPQ_Variable_17"
+  ],
+  "overlapped_variables": 122,
+  "distinct_exponents": [
+    -39,
+    -33,
+    -21,
+    -17,
+    -16,
+    -14,
+    -13,
+    -12,
+    -11,
+    -10,
+    -9,
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0
+  ],
+  "nodes": [
+    {
+      "index": 0,
+      "op": "Conv",
+      "name": "node_Conv_506",
+      "inputs": [
+        "input",
+        "features.0.0.weight",
+        "features.0.0.weight_bias"
+      ],
+      "outputs": [
+        "getitem"
+      ],
+      "input_exponents": [
+        -6,
+        -2,
+        -8
+      ],
+      "output_exponents": [
+        -4
+      ],
+      "mac_shift": 4
+    },
+    {
+      "index": 1,
+      "op": "HardSwish",
+      "name": "n0",
+      "inputs": [
+        "getitem"
+      ],
+      "outputs": [
+        "hardswish"
+      ],
+      "input_exponents": [
+        -4
+      ],
+      "output_exponents": [
+        -4
+      ]
+    },
+    {
+      "index": 2,
+      "op": "Conv",
+      "name": "node_Conv_508",
+      "inputs": [
+        "hardswish",
+        "features.1.block.0.0.weight",
+        "features.1.block.0.0.weight_bias"
+      ],
+      "outputs": [
+        "relu"
+      ],
+      "input_exponents": [
+        -4,
+        -2,
+        -6
+      ],
+      "output_exponents": [
+        -5
+      ],
+      "mac_shift": 1
+    },
+    {
+      "index": 3,
+      "op": "ReduceMean",
+      "name": "node_mean",
+      "inputs": [
+        "relu",
+        "PPQ_Variable_0"
+      ],
+      "outputs": [
+        "mean"
+      ],
+      "input_exponents": [
+        -5,
+        0
+      ],
+      "output_exponents": [
+        -9
+      ]
+    },
+    {
+      "index": 4,
+      "op": "Conv",
+      "name": "node_conv2d_2",
+      "inputs": [
+        "mean",
+        "features.1.block.1.fc1.weight",
+        "features.1.block.1.fc1.bias"
+      ],
+      "outputs": [
+        "relu_1"
+      ],
+      "input_exponents": [
+        -9,
+        -12,
+        -21
+      ],
+      "output_exponents": [
+        -21
+      ],
+      "mac_shift": 0
+    },
+    {
+      "index": 5,
+      "op": "Conv",
+      "name": "node_conv2d_3",
+      "inputs": [
+        "relu_1",
+        "features.1.block.1.fc2.weight",
+        "features.1.block.1.fc2.bias"
+      ],
+      "outputs": [
+        "conv2d_3"
+      ],
+      "input_exponents": [
+        -21,
+        -12,
+        -39
+      ],
+      "output_exponents": [
+        -7
+      ],
+      "mac_shift": 26
+    },
+    {
+      "index": 6,
+      "op": "HardSigmoid",
+      "name": "node_hardsigmoid",
+      "inputs": [
+        "conv2d_3"
+      ],
+      "outputs": [
+        "hardsigmoid"
+      ],
+      "input_exponents": [
+        -7
+      ],
+      "output_exponents": [
+        -7
+      ]
+    },
+    {
+      "index": 7,
+      "op": "Mul",
+      "name": "node_mul_119",
+      "inputs": [
+        "hardsigmoid",
+        "relu"
+      ],
+      "outputs": [
+        "mul_119"
+      ],
+      "input_exponents": [
+        -7,
+        -5
+      ],
+      "output_exponents": [
+        -6
+      ],
+      "min_input_minus_output": -1
+    },
+    {
+      "index": 8,
+      "op": "Conv",
+      "name": "node_Conv_510",
+      "inputs": [
+        "mul_119",
+        "features.1.block.2.0.weight",
+        "features.1.block.2.0.weight_bias"
+      ],
+      "outputs": [
+        "getitem_6"
+      ],
+      "input_exponents": [
+        -6,
+        -6,
+        -12
+      ],
+      "output_exponents": [
+        -6
+      ],
+      "mac_shift": 6
+    },
+    {
+      "index": 9,
+      "op": "Conv",
+      "name": "node_Conv_512",
+      "inputs": [
+        "getitem_6",
+        "features.2.block.0.0.weight",
+        "features.2.block.0.0.weight_bias"
+      ],
+      "outputs": [
+        "relu_2"
+      ],
+      "input_exponents": [
+        -6,
+        -6,
+        -12
+      ],
+      "output_exponents": [
+        -4
+      ],
+      "mac_shift": 8
+    },
+    {
+      "index": 10,
+      "op": "Conv",
+      "name": "node_Conv_514",
+      "inputs": [
+        "relu_2",
+        "features.2.block.1.0.weight",
+        "features.2.block.1.0.weight_bias"
+      ],
+      "outputs": [
+        "relu_3"
+      ],
+      "input_exponents": [
+        -4,
+        -6,
+        -10
+      ],
+      "output_exponents": [
+        -4
+      ],
+      "mac_shift": 6
+    },
+    {
+      "index": 11,
+      "op": "Conv",
+      "name": "node_Conv_516",
+      "inputs": [
+        "relu_3",
+        "features.2.block.2.0.weight",
+        "features.2.block.2.0.weight_bias"
+      ],
+      "outputs": [
+        "getitem_15"
+      ],
+      "input_exponents": [
+        -4,
+        -6,
+        -10
+      ],
+      "output_exponents": [
+        -3
+      ],
+      "mac_shift": 7
+    },
+    {
+      "index": 12,
+      "op": "Conv",
+      "name": "node_Conv_518",
+      "inputs": [
+        "getitem_15",
+        "features.3.block.0.0.weight",
+        "features.3.block.0.0.weight_bias"
+      ],
+      "outputs": [
+        "relu_4"
+      ],
+      "input_exponents": [
+        -3,
+        -5,
+        -8
+      ],
+      "output_exponents": [
+        -3
+      ],
+      "mac_shift": 5
+    },
+    {
+      "index": 13,
+      "op": "RequantizeLinear",
+      "name": "PPQ_Operation_1",
+      "inputs": [
+        "getitem_15",
+        "PPQ_Variable_12",
+        "PPQ_Variable_13"
+      ],
+      "outputs": [
+        "PPQ_Variable_11"
+      ],
+      "input_exponents": [
+        -3,
+        0,
+        0
+      ],
+      "output_exponents": [
+        -4
+      ]
+    },
+    {
+      "index": 14,
+      "op": "Conv",
+      "name": "node_Conv_520",
+      "inputs": [
+        "relu_4",
+        "features.3.block.1.0.weight",
+        "features.3.block.1.0.weight_bias"
+      ],
+      "outputs": [
+        "relu_5"
+      ],
+      "input_exponents": [
+        -3,
+        -5,
+        -8
+      ],
+      "output_exponents": [
+        -5
+      ],
+      "mac_shift": 3
+    },
+    {
+      "index": 15,
+      "op": "Conv",
+      "name": "node_Conv_522",
+      "inputs": [
+        "relu_5",
+        "features.3.block.2.0.weight",
+        "features.3.block.2.0.weight_bias"
+      ],
+      "outputs": [
+        "getitem_24"
+      ],
+      "input_exponents": [
+        -5,
+        -5,
+        -10
+      ],
+      "output_exponents": [
+        -4
+      ],
+      "mac_shift": 6
+    },
+    {
+      "index": 16,
+      "op": "Add",
+      "name": "node_add_51",
+      "inputs": [
+        "getitem_24",
+        "PPQ_Variable_11"
+      ],
+      "outputs": [
+        "add_51"
+      ],
+      "input_exponents": [
+        -4,
+        -4
+      ],
+      "output_exponents": [
+        -4
+      ],
+      "min_input_minus_output": 0
+    },
+    {
+      "index": 17,
+      "op": "Conv",
+      "name": "node_Conv_524",
+      "inputs": [
+        "add_51",
+        "features.4.block.0.0.weight",
+        "features.4.block.0.0.weight_bias"
+      ],
+      "outputs": [
+        "getitem_27"
+      ],
+      "input_exponents": [
+        -4,
+        -6,
+        -10
+      ],
+      "output_exponents": [
+        -4
+      ],
+      "mac_shift": 6
+    },
+    {
+      "index": 18,
+      "op": "HardSwish",
+      "name": "n0_2",
+      "inputs": [
+        "getitem_27"
+      ],
+      "outputs": [
+        "hardswish_1"
+      ],
+      "input_exponents": [
+        -4
+      ],
+      "output_exponents": [
+        -4
+      ]
+    },
+    {
+      "index": 19,
+      "op": "Conv",
+      "name": "node_Conv_526",
+      "inputs": [
+        "hardswish_1",
+        "features.4.block.1.0.weight",
+        "features.4.block.1.0.weight_bias"
+      ],
+      "outputs": [
+        "getitem_30"
+      ],
+      "input_exponents": [
+        -4,
+        -2,
+        -6
+      ],
+      "output_exponents": [
+        -3
+      ],
+      "mac_shift": 3
+    },
+    {
+      "index": 20,
+      "op": "HardSwish",
+      "name": "n0_3",
+      "inputs": [
+        "getitem_30"
+      ],
+      "outputs": [
+        "hardswish_2"
+      ],
+      "input_exponents": [
+        -3
+      ],
+      "output_exponents": [
+        -3
+      ]
+    },
+    {
+      "index": 21,
+      "op": "ReduceMean",
+      "name": "node_mean_1",
+      "inputs": [
+        "hardswish_2",
+        "PPQ_Variable_1"
+      ],
+      "outputs": [
+        "mean_1"
+      ],
+      "input_exponents": [
+        -3,
+        0
+      ],
+      "output_exponents": [
+        -4
+      ]
+    },
+    {
+      "index": 22,
+      "op": "Conv",
+      "name": "node_conv2d_13",
+      "inputs": [
+        "mean_1",
+        "features.4.block.2.fc1.weight",
+        "features.4.block.2.fc1.bias"
+      ],
+      "outputs": [
+        "relu_6"
+      ],
+      "input_exponents": [
+        -4,
+        -6,
+        -10
+      ],
+      "output_exponents": [
+        -10
+      ],
+      "mac_shift": 0
+    },
+    {
+      "index": 23,
+      "op": "Conv",
+      "name": "node_conv2d_14",
+      "inputs": [
+        "relu_6",
+        "features.4.block.2.fc2.weight",
+        "features.4.block.2.fc2.bias"
+      ],
+      "outputs": [
+        "conv2d_14"
+      ],
+      "input_exponents": [
+        -10,
+        -6,
+        -33
+      ],
+      "output_exponents": [
+        -6
+      ],
+      "mac_shift": 10
+    },
+    {
+      "index": 24,
+      "op": "HardSigmoid",
+      "name": "node_hardsigmoid_1",
+      "inputs": [
+        "conv2d_14"
+      ],
+      "outputs": [
+        "hardsigmoid_1"
+      ],
+      "input_exponents": [
+        -6
+      ],
+      "output_exponents": [
+        -8
+      ]
+    },
+    {
+      "index": 25,
+      "op": "Mul",
+      "name": "node_mul_381",
+      "inputs": [
+        "hardsigmoid_1",
+        "hardswish_2"
+      ],
+      "outputs": [
+        "mul_381"
+      ],
+      "input_exponents": [
+        -8,
+        -3
+      ],
+      "output_exponents": [
+        -5
+      ],
+      "min_input_minus_output": -3
+    },
+    {
+      "index": 26,
+      "op": "Conv",
+      "name": "node_Conv_528",
+      "inputs": [
+        "mul_381",
+        "features.4.block.3.0.weight",
+        "features.4.block.3.0.weight_bias"
+      ],
+      "outputs": [
+        "getitem_33"
+      ],
+      "input_exponents": [
+        -5,
+        -7,
+        -12
+      ],
+      "output_exponents": [
+        -5
+      ],
+      "mac_shift": 7
+    },
+    {
+      "index": 27,
+      "op": "Conv",
+      "name": "node_Conv_530",
+      "inputs": [
+        "getitem_33",
+        "features.5.block.0.0.weight",
+        "features.5.block.0.0.weight_bias"
+      ],
+      "outputs": [
+        "getitem_36"
+      ],
+      "input_exponents": [
+        -5,
+        -5,
+        -10
+      ],
+      "output_exponents": [
+        -4
+      ],
+      "mac_shift": 6
+    },
+    {
+      "index": 28,
+      "op": "RequantizeLinear",
+      "name": "PPQ_Operation_2",
+      "inputs": [
+        "getitem_33",
+        "PPQ_Variable_15",
+        "PPQ_Variable_16"
+      ],
+      "outputs": [
+        "PPQ_Variable_14"
+      ],
+      "input_exponents": [
+        -5,
+        0,
+        0
+      ],
+      "output_exponents": [
+        -4
+      ]
+    },
+    {
+      "index": 29,
+      "op": "HardSwish",
+      "name": "n0_4",
+      "inputs": [
+        "getitem_36"
+      ],
+      "outputs": [
+        "hardswish_3"
+      ],
+      "input_exponents": [
+        -4
+      ],
+      "output_exponents": [
+        -5
+      ]
+    },
+    {
+      "index": 30,
+      "op": "Conv",
+      "name": "node_Conv_532",
+      "inputs": [
+        "hardswish_3",
+        "features.5.block.1.0.weight",
+        "features.5.block.1.0.weight_bias"
+      ],
+      "outputs": [
+        "getitem_39"
+      ],
+      "input_exponents": [
+        -5,
+        -1,
+        -6
+      ],
+      "output_exponents": [
+        -3
+      ],
+      "mac_shift": 3
+    },
+    {
+      "index": 31,
+      "op": "HardSwish",
+      "name": "n0_5",
+      "inputs": [
+        "getitem_39"
+      ],
+      "outputs": [
+        "hardswish_4"
+      ],
+      "input_exponents": [
+        -3
+      ],
+      "output_exponents": [
+        -4
+      ]
+    },
+    {
+      "index": 32,
+      "op": "ReduceMean",
+      "name": "node_mean_2",
+      "inputs": [
+        "hardswish_4",
+        "PPQ_Variable_2"
+      ],
+      "outputs": [
+        "mean_2"
+      ],
+      "input_exponents": [
+        -4,
+        0
+      ],
+      "output_exponents": [
+        -5
+      ]
+    },
+    {
+      "index": 33,
+      "op": "Conv",
+      "name": "node_conv2d_18",
+      "inputs": [
+        "mean_2",
+        "features.5.block.2.fc1.weight",
+        "features.5.block.2.fc1.bias"
+      ],
+      "outputs": [
+        "relu_7"
+      ],
+      "input_exponents": [
+        -5,
+        -5,
+        -10
+      ],
+      "output_exponents": [
+        -5
+      ],
+      "mac_shift": 5
+    },
+    {
+      "index": 34,
+      "op": "Conv",
+      "name": "node_conv2d_19",
+      "inputs": [
+        "relu_7",
+        "features.5.block.2.fc2.weight",
+        "features.5.block.2.fc2.bias"
+      ],
+      "outputs": [
+        "conv2d_19"
+      ],
+      "input_exponents": [
+        -5,
+        -5,
+        -10
+      ],
+      "output_exponents": [
+        -4
+      ],
+      "mac_shift": 6
+    },
+    {
+      "index": 35,
+      "op": "HardSigmoid",
+      "name": "node_hardsigmoid_2",
+      "inputs": [
+        "conv2d_19"
+      ],
+      "outputs": [
+        "hardsigmoid_2"
+      ],
+      "input_exponents": [
+        -4
+      ],
+      "output_exponents": [
+        -7
+      ]
+    },
+    {
+      "index": 36,
+      "op": "Mul",
+      "name": "node_mul_613",
+      "inputs": [
+        "hardsigmoid_2",
+        "hardswish_4"
+      ],
+      "outputs": [
+        "mul_613"
+      ],
+      "input_exponents": [
+        -7,
+        -4
+      ],
+      "output_exponents": [
+        -5
+      ],
+      "min_input_minus_output": -2
+    },
+    {
+      "index": 37,
+      "op": "Conv",
+      "name": "node_Conv_534",
+      "inputs": [
+        "mul_613",
+        "features.5.block.3.0.weight",
+        "features.5.block.3.0.weight_bias"
+      ],
+      "outputs": [
+        "getitem_42"
+      ],
+      "input_exponents": [
+        -5,
+        -6,
+        -11
+      ],
+      "output_exponents": [
+        -4
+      ],
+      "mac_shift": 7
+    },
+    {
+      "index": 38,
+      "op": "Add",
+      "name": "node_add_126",
+      "inputs": [
+        "getitem_42",
+        "PPQ_Variable_14"
+      ],
+      "outputs": [
+        "add_126"
+      ],
+      "input_exponents": [
+        -4,
+        -4
+      ],
+      "output_exponents": [
+        -4
+      ],
+      "min_input_minus_output": 0
+    },
+    {
+      "index": 39,
+      "op": "Conv",
+      "name": "node_Conv_536",
+      "inputs": [
+        "add_126",
+        "features.6.block.0.0.weight",
+        "features.6.block.0.0.weight_bias"
+      ],
+      "outputs": [
+        "getitem_45"
+      ],
+      "input_exponents": [
+        -4,
+        -6,
+        -10
+      ],
+      "output_exponents": [
+        -4
+      ],
+      "mac_shift": 6
+    },
+    {
+      "index": 40,
+      "op": "HardSwish",
+      "name": "n0_6",
+      "inputs": [
+        "getitem_45"
+      ],
+      "outputs": [
+        "hardswish_5"
+      ],
+      "input_exponents": [
+        -4
+      ],
+      "output_exponents": [
+        -5
+      ]
+    },
+    {
+      "index": 41,
+      "op": "Conv",
+      "name": "node_Conv_538",
+      "inputs": [
+        "hardswish_5",
+        "features.6.block.1.0.weight",
+        "features.6.block.1.0.weight_bias"
+      ],
+      "outputs": [
+        "getitem_48"
+      ],
+      "input_exponents": [
+        -5,
+        -2,
+        -7
+      ],
+      "output_exponents": [
+        -4
+      ],
+      "mac_shift": 3
+    },
+    {
+      "index": 42,
+      "op": "HardSwish",
+      "name": "n0_7",
+      "inputs": [
+        "getitem_48"
+      ],
+      "outputs": [
+        "hardswish_6"
+      ],
+      "input_exponents": [
+        -4
+      ],
+      "output_exponents": [
+        -4
+      ]
+    },
+    {
+      "index": 43,
+      "op": "ReduceMean",
+      "name": "node_mean_3",
+      "inputs": [
+        "hardswish_6",
+        "PPQ_Variable_3"
+      ],
+      "outputs": [
+        "mean_3"
+      ],
+      "input_exponents": [
+        -4,
+        0
+      ],
+      "output_exponents": [
+        -5
+      ]
+    },
+    {
+      "index": 44,
+      "op": "Conv",
+      "name": "node_conv2d_23",
+      "inputs": [
+        "mean_3",
+        "features.6.block.2.fc1.weight",
+        "features.6.block.2.fc1.bias"
+      ],
+      "outputs": [
+        "relu_8"
+      ],
+      "input_exponents": [
+        -5,
+        -6,
+        -11
+      ],
+      "output_exponents": [
+        -5
+      ],
+      "mac_shift": 6
+    },
+    {
+      "index": 45,
+      "op": "Conv",
+      "name": "node_conv2d_24",
+      "inputs": [
+        "relu_8",
+        "features.6.block.2.fc2.weight",
+        "features.6.block.2.fc2.bias"
+      ],
+      "outputs": [
+        "conv2d_24"
+      ],
+      "input_exponents": [
+        -5,
+        -6,
+        -11
+      ],
+      "output_exponents": [
+        -4
+      ],
+      "mac_shift": 7
+    },
+    {
+      "index": 46,
+      "op": "HardSigmoid",
+      "name": "node_hardsigmoid_3",
+      "inputs": [
+        "conv2d_24"
+      ],
+      "outputs": [
+        "hardsigmoid_3"
+      ],
+      "input_exponents": [
+        -4
+      ],
+      "output_exponents": [
+        -7
+      ]
+    },
+    {
+      "index": 47,
+      "op": "Mul",
+      "name": "node_mul_849",
+      "inputs": [
+        "hardsigmoid_3",
+        "hardswish_6"
+      ],
+      "outputs": [
+        "mul_849"
+      ],
+      "input_exponents": [
+        -7,
+        -4
+      ],
+      "output_exponents": [
+        -5
+      ],
+      "min_input_minus_output": -2
+    },
+    {
+      "index": 48,
+      "op": "Conv",
+      "name": "node_Conv_540",
+      "inputs": [
+        "mul_849",
+        "features.6.block.3.0.weight",
+        "features.6.block.3.0.weight_bias"
+      ],
+      "outputs": [
+        "getitem_51"
+      ],
+      "input_exponents": [
+        -5,
+        -5,
+        -10
+      ],
+      "output_exponents": [
+        -4
+      ],
+      "mac_shift": 6
+    },
+    {
+      "index": 49,
+      "op": "Add",
+      "name": "node_add_169",
+      "inputs": [
+        "getitem_51",
+        "add_126"
+      ],
+      "outputs": [
+        "add_169"
+      ],
+      "input_exponents": [
+        -4,
+        -4
+      ],
+      "output_exponents": [
+        -4
+      ],
+      "min_input_minus_output": 0
+    },
+    {
+      "index": 50,
+      "op": "Conv",
+      "name": "node_Conv_542",
+      "inputs": [
+        "add_169",
+        "features.7.block.0.0.weight",
+        "features.7.block.0.0.weight_bias"
+      ],
+      "outputs": [
+        "getitem_54"
+      ],
+      "input_exponents": [
+        -4,
+        -6,
+        -10
+      ],
+      "output_exponents": [
+        -3
+      ],
+      "mac_shift": 7
+    },
+    {
+      "index": 51,
+      "op": "HardSwish",
+      "name": "n0_8",
+      "inputs": [
+        "getitem_54"
+      ],
+      "outputs": [
+        "hardswish_7"
+      ],
+      "input_exponents": [
+        -3
+      ],
+      "output_exponents": [
+        -4
+      ]
+    },
+    {
+      "index": 52,
+      "op": "Conv",
+      "name": "node_Conv_544",
+      "inputs": [
+        "hardswish_7",
+        "features.7.block.1.0.weight",
+        "features.7.block.1.0.weight_bias"
+      ],
+      "outputs": [
+        "getitem_57"
+      ],
+      "input_exponents": [
+        -4,
+        -2,
+        -6
+      ],
+      "output_exponents": [
+        -3
+      ],
+      "mac_shift": 3
+    },
+    {
+      "index": 53,
+      "op": "HardSwish",
+      "name": "n0_9",
+      "inputs": [
+        "getitem_57"
+      ],
+      "outputs": [
+        "hardswish_8"
+      ],
+      "input_exponents": [
+        -3
+      ],
+      "output_exponents": [
+        -3
+      ]
+    },
+    {
+      "index": 54,
+      "op": "ReduceMean",
+      "name": "node_mean_4",
+      "inputs": [
+        "hardswish_8",
+        "PPQ_Variable_4"
+      ],
+      "outputs": [
+        "mean_4"
+      ],
+      "input_exponents": [
+        -3,
+        0
+      ],
+      "output_exponents": [
+        -4
+      ]
+    },
+    {
+      "index": 55,
+      "op": "Conv",
+      "name": "node_conv2d_28",
+      "inputs": [
+        "mean_4",
+        "features.7.block.2.fc1.weight",
+        "features.7.block.2.fc1.bias"
+      ],
+      "outputs": [
+        "relu_9"
+      ],
+      "input_exponents": [
+        -4,
+        -6,
+        -10
+      ],
+      "output_exponents": [
+        -4
+      ],
+      "mac_shift": 6
+    },
+    {
+      "index": 56,
+      "op": "Conv",
+      "name": "node_conv2d_29",
+      "inputs": [
+        "relu_9",
+        "features.7.block.2.fc2.weight",
+        "features.7.block.2.fc2.bias"
+      ],
+      "outputs": [
+        "conv2d_29"
+      ],
+      "input_exponents": [
+        -4,
+        -6,
+        -10
+      ],
+      "output_exponents": [
+        -3
+      ],
+      "mac_shift": 7
+    },
+    {
+      "index": 57,
+      "op": "HardSigmoid",
+      "name": "node_hardsigmoid_4",
+      "inputs": [
+        "conv2d_29"
+      ],
+      "outputs": [
+        "hardsigmoid_4"
+      ],
+      "input_exponents": [
+        -3
+      ],
+      "output_exponents": [
+        -7
+      ]
+    },
+    {
+      "index": 58,
+      "op": "Mul",
+      "name": "node_mul_1085",
+      "inputs": [
+        "hardsigmoid_4",
+        "hardswish_8"
+      ],
+      "outputs": [
+        "mul_1085"
+      ],
+      "input_exponents": [
+        -7,
+        -3
+      ],
+      "output_exponents": [
+        -4
+      ],
+      "min_input_minus_output": -3
+    },
+    {
+      "index": 59,
+      "op": "Conv",
+      "name": "node_Conv_546",
+      "inputs": [
+        "mul_1085",
+        "features.7.block.3.0.weight",
+        "features.7.block.3.0.weight_bias"
+      ],
+      "outputs": [
+        "getitem_60"
+      ],
+      "input_exponents": [
+        -4,
+        -7,
+        -11
+      ],
+      "output_exponents": [
+        -4
+      ],
+      "mac_shift": 7
+    },
+    {
+      "index": 60,
+      "op": "Conv",
+      "name": "node_Conv_548",
+      "inputs": [
+        "getitem_60",
+        "features.8.block.0.0.weight",
+        "features.8.block.0.0.weight_bias"
+      ],
+      "outputs": [
+        "getitem_63"
+      ],
+      "input_exponents": [
+        -4,
+        -6,
+        -10
+      ],
+      "output_exponents": [
+        -4
+      ],
+      "mac_shift": 6
+    },
+    {
+      "index": 61,
+      "op": "RequantizeLinear",
+      "name": "PPQ_Operation_3",
+      "inputs": [
+        "getitem_60",
+        "PPQ_Variable_18",
+        "PPQ_Variable_19"
+      ],
+      "outputs": [
+        "PPQ_Variable_17"
+      ],
+      "input_exponents": [
+        -4,
+        0,
+        0
+      ],
+      "output_exponents": [
+        -5
+      ]
+    },
+    {
+      "index": 62,
+      "op": "HardSwish",
+      "name": "n0_10",
+      "inputs": [
+        "getitem_63"
+      ],
+      "outputs": [
+        "hardswish_9"
+      ],
+      "input_exponents": [
+        -4
+      ],
+      "output_exponents": [
+        -6
+      ]
+    },
+    {
+      "index": 63,
+      "op": "Conv",
+      "name": "node_Conv_550",
+      "inputs": [
+        "hardswish_9",
+        "features.8.block.1.0.weight",
+        "features.8.block.1.0.weight_bias"
+      ],
+      "outputs": [
+        "getitem_66"
+      ],
+      "input_exponents": [
+        -6,
+        -2,
+        -8
+      ],
+      "output_exponents": [
+        -3
+      ],
+      "mac_shift": 5
+    },
+    {
+      "index": 64,
+      "op": "HardSwish",
+      "name": "n0_11",
+      "inputs": [
+        "getitem_66"
+      ],
+      "outputs": [
+        "hardswish_10"
+      ],
+      "input_exponents": [
+        -3
+      ],
+      "output_exponents": [
+        -5
+      ]
+    },
+    {
+      "index": 65,
+      "op": "ReduceMean",
+      "name": "node_mean_5",
+      "inputs": [
+        "hardswish_10",
+        "PPQ_Variable_5"
+      ],
+      "outputs": [
+        "mean_5"
+      ],
+      "input_exponents": [
+        -5,
+        0
+      ],
+      "output_exponents": [
+        -6
+      ]
+    },
+    {
+      "index": 66,
+      "op": "Conv",
+      "name": "node_conv2d_33",
+      "inputs": [
+        "mean_5",
+        "features.8.block.2.fc1.weight",
+        "features.8.block.2.fc1.bias"
+      ],
+      "outputs": [
+        "relu_10"
+      ],
+      "input_exponents": [
+        -6,
+        -6,
+        -12
+      ],
+      "output_exponents": [
+        -6
+      ],
+      "mac_shift": 6
+    },
+    {
+      "index": 67,
+      "op": "Conv",
+      "name": "node_conv2d_34",
+      "inputs": [
+        "relu_10",
+        "features.8.block.2.fc2.weight",
+        "features.8.block.2.fc2.bias"
+      ],
+      "outputs": [
+        "conv2d_34"
+      ],
+      "input_exponents": [
+        -6,
+        -6,
+        -12
+      ],
+      "output_exponents": [
+        -5
+      ],
+      "mac_shift": 7
+    },
+    {
+      "index": 68,
+      "op": "HardSigmoid",
+      "name": "node_hardsigmoid_5",
+      "inputs": [
+        "conv2d_34"
+      ],
+      "outputs": [
+        "hardsigmoid_5"
+      ],
+      "input_exponents": [
+        -5
+      ],
+      "output_exponents": [
+        -7
+      ]
+    },
+    {
+      "index": 69,
+      "op": "Mul",
+      "name": "node_mul_1317",
+      "inputs": [
+        "hardsigmoid_5",
+        "hardswish_10"
+      ],
+      "outputs": [
+        "mul_1317"
+      ],
+      "input_exponents": [
+        -7,
+        -5
+      ],
+      "output_exponents": [
+        -7
+      ],
+      "min_input_minus_output": 0
+    },
+    {
+      "index": 70,
+      "op": "Conv",
+      "name": "node_Conv_552",
+      "inputs": [
+        "mul_1317",
+        "features.8.block.3.0.weight",
+        "features.8.block.3.0.weight_bias"
+      ],
+      "outputs": [
+        "getitem_69"
+      ],
+      "input_exponents": [
+        -7,
+        -6,
+        -13
+      ],
+      "output_exponents": [
+        -5
+      ],
+      "mac_shift": 8
+    },
+    {
+      "index": 71,
+      "op": "Add",
+      "name": "node_add_244",
+      "inputs": [
+        "getitem_69",
+        "PPQ_Variable_17"
+      ],
+      "outputs": [
+        "add_244"
+      ],
+      "input_exponents": [
+        -5,
+        -5
+      ],
+      "output_exponents": [
+        -5
+      ],
+      "min_input_minus_output": 0
+    },
+    {
+      "index": 72,
+      "op": "Conv",
+      "name": "node_Conv_554",
+      "inputs": [
+        "add_244",
+        "features.9.block.0.0.weight",
+        "features.9.block.0.0.weight_bias"
+      ],
+      "outputs": [
+        "getitem_72"
+      ],
+      "input_exponents": [
+        -5,
+        -6,
+        -11
+      ],
+      "output_exponents": [
+        -4
+      ],
+      "mac_shift": 7
+    },
+    {
+      "index": 73,
+      "op": "HardSwish",
+      "name": "n0_12",
+      "inputs": [
+        "getitem_72"
+      ],
+      "outputs": [
+        "hardswish_11"
+      ],
+      "input_exponents": [
+        -4
+      ],
+      "output_exponents": [
+        -6
+      ]
+    },
+    {
+      "index": 74,
+      "op": "Conv",
+      "name": "node_Conv_556",
+      "inputs": [
+        "hardswish_11",
+        "features.9.block.1.0.weight",
+        "features.9.block.1.0.weight_bias"
+      ],
+      "outputs": [
+        "getitem_75"
+      ],
+      "input_exponents": [
+        -6,
+        -3,
+        -9
+      ],
+      "output_exponents": [
+        -3
+      ],
+      "mac_shift": 6
+    },
+    {
+      "index": 75,
+      "op": "HardSwish",
+      "name": "n0_13",
+      "inputs": [
+        "getitem_75"
+      ],
+      "outputs": [
+        "hardswish_12"
+      ],
+      "input_exponents": [
+        -3
+      ],
+      "output_exponents": [
+        -5
+      ]
+    },
+    {
+      "index": 76,
+      "op": "ReduceMean",
+      "name": "node_mean_6",
+      "inputs": [
+        "hardswish_12",
+        "PPQ_Variable_6"
+      ],
+      "outputs": [
+        "mean_6"
+      ],
+      "input_exponents": [
+        -5,
+        0
+      ],
+      "output_exponents": [
+        -6
+      ]
+    },
+    {
+      "index": 77,
+      "op": "Conv",
+      "name": "node_conv2d_38",
+      "inputs": [
+        "mean_6",
+        "features.9.block.2.fc1.weight",
+        "features.9.block.2.fc1.bias"
+      ],
+      "outputs": [
+        "relu_11"
+      ],
+      "input_exponents": [
+        -6,
+        -7,
+        -13
+      ],
+      "output_exponents": [
+        -6
+      ],
+      "mac_shift": 7
+    },
+    {
+      "index": 78,
+      "op": "Conv",
+      "name": "node_conv2d_39",
+      "inputs": [
+        "relu_11",
+        "features.9.block.2.fc2.weight",
+        "features.9.block.2.fc2.bias"
+      ],
+      "outputs": [
+        "conv2d_39"
+      ],
+      "input_exponents": [
+        -6,
+        -7,
+        -13
+      ],
+      "output_exponents": [
+        -5
+      ],
+      "mac_shift": 8
+    },
+    {
+      "index": 79,
+      "op": "HardSigmoid",
+      "name": "node_hardsigmoid_6",
+      "inputs": [
+        "conv2d_39"
+      ],
+      "outputs": [
+        "hardsigmoid_6"
+      ],
+      "input_exponents": [
+        -5
+      ],
+      "output_exponents": [
+        -7
+      ]
+    },
+    {
+      "index": 80,
+      "op": "Mul",
+      "name": "node_mul_1553",
+      "inputs": [
+        "hardsigmoid_6",
+        "hardswish_12"
+      ],
+      "outputs": [
+        "mul_1553"
+      ],
+      "input_exponents": [
+        -7,
+        -5
+      ],
+      "output_exponents": [
+        -6
+      ],
+      "min_input_minus_output": -1
+    },
+    {
+      "index": 81,
+      "op": "Conv",
+      "name": "node_Conv_558",
+      "inputs": [
+        "mul_1553",
+        "features.9.block.3.0.weight",
+        "features.9.block.3.0.weight_bias"
+      ],
+      "outputs": [
+        "getitem_78"
+      ],
+      "input_exponents": [
+        -6,
+        -7,
+        -13
+      ],
+      "output_exponents": [
+        -5
+      ],
+      "mac_shift": 8
+    },
+    {
+      "index": 82,
+      "op": "Conv",
+      "name": "node_Conv_560",
+      "inputs": [
+        "getitem_78",
+        "features.10.block.0.0.weight",
+        "features.10.block.0.0.weight_bias"
+      ],
+      "outputs": [
+        "getitem_81"
+      ],
+      "input_exponents": [
+        -5,
+        -7,
+        -12
+      ],
+      "output_exponents": [
+        -5
+      ],
+      "mac_shift": 7
+    },
+    {
+      "index": 83,
+      "op": "HardSwish",
+      "name": "n0_14",
+      "inputs": [
+        "getitem_81"
+      ],
+      "outputs": [
+        "hardswish_13"
+      ],
+      "input_exponents": [
+        -5
+      ],
+      "output_exponents": [
+        -6
+      ]
+    },
+    {
+      "index": 84,
+      "op": "Conv",
+      "name": "node_Conv_562",
+      "inputs": [
+        "hardswish_13",
+        "features.10.block.1.0.weight",
+        "features.10.block.1.0.weight_bias"
+      ],
+      "outputs": [
+        "getitem_84"
+      ],
+      "input_exponents": [
+        -6,
+        -2,
+        -8
+      ],
+      "output_exponents": [
+        -4
+      ],
+      "mac_shift": 4
+    },
+    {
+      "index": 85,
+      "op": "HardSwish",
+      "name": "n0_15",
+      "inputs": [
+        "getitem_84"
+      ],
+      "outputs": [
+        "hardswish_14"
+      ],
+      "input_exponents": [
+        -4
+      ],
+      "output_exponents": [
+        -6
+      ]
+    },
+    {
+      "index": 86,
+      "op": "ReduceMean",
+      "name": "node_mean_7",
+      "inputs": [
+        "hardswish_14",
+        "PPQ_Variable_7"
+      ],
+      "outputs": [
+        "mean_7"
+      ],
+      "input_exponents": [
+        -6,
+        0
+      ],
+      "output_exponents": [
+        -6
+      ]
+    },
+    {
+      "index": 87,
+      "op": "Conv",
+      "name": "node_conv2d_43",
+      "inputs": [
+        "mean_7",
+        "features.10.block.2.fc1.weight",
+        "features.10.block.2.fc1.bias"
+      ],
+      "outputs": [
+        "relu_12"
+      ],
+      "input_exponents": [
+        -6,
+        -7,
+        -13
+      ],
+      "output_exponents": [
+        -5
+      ],
+      "mac_shift": 8
+    },
+    {
+      "index": 88,
+      "op": "Conv",
+      "name": "node_conv2d_44",
+      "inputs": [
+        "relu_12",
+        "features.10.block.2.fc2.weight",
+        "features.10.block.2.fc2.bias"
+      ],
+      "outputs": [
+        "conv2d_44"
+      ],
+      "input_exponents": [
+        -5,
+        -7,
+        -12
+      ],
+      "output_exponents": [
+        -5
+      ],
+      "mac_shift": 7
+    },
+    {
+      "index": 89,
+      "op": "HardSigmoid",
+      "name": "node_hardsigmoid_7",
+      "inputs": [
+        "conv2d_44"
+      ],
+      "outputs": [
+        "hardsigmoid_7"
+      ],
+      "input_exponents": [
+        -5
+      ],
+      "output_exponents": [
+        -7
+      ]
+    },
+    {
+      "index": 90,
+      "op": "Mul",
+      "name": "node_mul_1785",
+      "inputs": [
+        "hardsigmoid_7",
+        "hardswish_14"
+      ],
+      "outputs": [
+        "mul_1785"
+      ],
+      "input_exponents": [
+        -7,
+        -6
+      ],
+      "output_exponents": [
+        -6
+      ],
+      "min_input_minus_output": -1
+    },
+    {
+      "index": 91,
+      "op": "Conv",
+      "name": "node_Conv_564",
+      "inputs": [
+        "mul_1785",
+        "features.10.block.3.0.weight",
+        "features.10.block.3.0.weight_bias"
+      ],
+      "outputs": [
+        "getitem_87"
+      ],
+      "input_exponents": [
+        -6,
+        -8,
+        -14
+      ],
+      "output_exponents": [
+        -5
+      ],
+      "mac_shift": 9
+    },
+    {
+      "index": 92,
+      "op": "Add",
+      "name": "node_add_319",
+      "inputs": [
+        "getitem_87",
+        "getitem_78"
+      ],
+      "outputs": [
+        "add_319"
+      ],
+      "input_exponents": [
+        -5,
+        -5
+      ],
+      "output_exponents": [
+        -5
+      ],
+      "min_input_minus_output": 0
+    },
+    {
+      "index": 93,
+      "op": "Conv",
+      "name": "node_Conv_566",
+      "inputs": [
+        "add_319",
+        "features.11.block.0.0.weight",
+        "features.11.block.0.0.weight_bias"
+      ],
+      "outputs": [
+        "getitem_90"
+      ],
+      "input_exponents": [
+        -5,
+        -7,
+        -12
+      ],
+      "output_exponents": [
+        -5
+      ],
+      "mac_shift": 7
+    },
+    {
+      "index": 94,
+      "op": "HardSwish",
+      "name": "n0_16",
+      "inputs": [
+        "getitem_90"
+      ],
+      "outputs": [
+        "hardswish_15"
+      ],
+      "input_exponents": [
+        -5
+      ],
+      "output_exponents": [
+        -7
+      ]
+    },
+    {
+      "index": 95,
+      "op": "Conv",
+      "name": "node_Conv_568",
+      "inputs": [
+        "hardswish_15",
+        "features.11.block.1.0.weight",
+        "features.11.block.1.0.weight_bias"
+      ],
+      "outputs": [
+        "getitem_93"
+      ],
+      "input_exponents": [
+        -7,
+        -3,
+        -10
+      ],
+      "output_exponents": [
+        -4
+      ],
+      "mac_shift": 6
+    },
+    {
+      "index": 96,
+      "op": "HardSwish",
+      "name": "n0_17",
+      "inputs": [
+        "getitem_93"
+      ],
+      "outputs": [
+        "hardswish_16"
+      ],
+      "input_exponents": [
+        -4
+      ],
+      "output_exponents": [
+        -5
+      ]
+    },
+    {
+      "index": 97,
+      "op": "ReduceMean",
+      "name": "node_mean_8",
+      "inputs": [
+        "hardswish_16",
+        "PPQ_Variable_8"
+      ],
+      "outputs": [
+        "mean_8"
+      ],
+      "input_exponents": [
+        -5,
+        0
+      ],
+      "output_exponents": [
+        -5
+      ]
+    },
+    {
+      "index": 98,
+      "op": "Conv",
+      "name": "node_conv2d_48",
+      "inputs": [
+        "mean_8",
+        "features.11.block.2.fc1.weight",
+        "features.11.block.2.fc1.bias"
+      ],
+      "outputs": [
+        "relu_13"
+      ],
+      "input_exponents": [
+        -5,
+        -7,
+        -12
+      ],
+      "output_exponents": [
+        -5
+      ],
+      "mac_shift": 7
+    },
+    {
+      "index": 99,
+      "op": "Conv",
+      "name": "node_conv2d_49",
+      "inputs": [
+        "relu_13",
+        "features.11.block.2.fc2.weight",
+        "features.11.block.2.fc2.bias"
+      ],
+      "outputs": [
+        "conv2d_49"
+      ],
+      "input_exponents": [
+        -5,
+        -7,
+        -12
+      ],
+      "output_exponents": [
+        -5
+      ],
+      "mac_shift": 7
+    },
+    {
+      "index": 100,
+      "op": "HardSigmoid",
+      "name": "node_hardsigmoid_8",
+      "inputs": [
+        "conv2d_49"
+      ],
+      "outputs": [
+        "hardsigmoid_8"
+      ],
+      "input_exponents": [
+        -5
+      ],
+      "output_exponents": [
+        -7
+      ]
+    },
+    {
+      "index": 101,
+      "op": "Mul",
+      "name": "node_mul_2021",
+      "inputs": [
+        "hardsigmoid_8",
+        "hardswish_16"
+      ],
+      "outputs": [
+        "mul_2021"
+      ],
+      "input_exponents": [
+        -7,
+        -5
+      ],
+      "output_exponents": [
+        -7
+      ],
+      "min_input_minus_output": 0
+    },
+    {
+      "index": 102,
+      "op": "Conv",
+      "name": "node_Conv_570",
+      "inputs": [
+        "mul_2021",
+        "features.11.block.3.0.weight",
+        "features.11.block.3.0.weight_bias"
+      ],
+      "outputs": [
+        "getitem_96"
+      ],
+      "input_exponents": [
+        -7,
+        -7,
+        -14
+      ],
+      "output_exponents": [
+        -5
+      ],
+      "mac_shift": 9
+    },
+    {
+      "index": 103,
+      "op": "Add",
+      "name": "node_add_362",
+      "inputs": [
+        "getitem_96",
+        "add_319"
+      ],
+      "outputs": [
+        "add_362"
+      ],
+      "input_exponents": [
+        -5,
+        -5
+      ],
+      "output_exponents": [
+        -5
+      ],
+      "min_input_minus_output": 0
+    },
+    {
+      "index": 104,
+      "op": "Conv",
+      "name": "node_Conv_572",
+      "inputs": [
+        "add_362",
+        "features.12.0.weight",
+        "features.12.0.weight_bias"
+      ],
+      "outputs": [
+        "getitem_99"
+      ],
+      "input_exponents": [
+        -5,
+        -7,
+        -12
+      ],
+      "output_exponents": [
+        -4
+      ],
+      "mac_shift": 8
+    },
+    {
+      "index": 105,
+      "op": "HardSwish",
+      "name": "n0_18",
+      "inputs": [
+        "getitem_99"
+      ],
+      "outputs": [
+        "hardswish_17"
+      ],
+      "input_exponents": [
+        -4
+      ],
+      "output_exponents": [
+        -6
+      ]
+    },
+    {
+      "index": 106,
+      "op": "ReduceMean",
+      "name": "node_mean_9",
+      "inputs": [
+        "hardswish_17",
+        "PPQ_Variable_9"
+      ],
+      "outputs": [
+        "mean_9"
+      ],
+      "input_exponents": [
+        -6,
+        0
+      ],
+      "output_exponents": [
+        -6
+      ]
+    },
+    {
+      "index": 107,
+      "op": "Transpose",
+      "name": "PPQ_Operation_0",
+      "inputs": [
+        "mean_9"
+      ],
+      "outputs": [
+        "PPQ_Variable_10"
+      ],
+      "input_exponents": [
+        -6
+      ],
+      "output_exponents": [
+        -6
+      ]
+    },
+    {
+      "index": 108,
+      "op": "Reshape",
+      "name": "node_Reshape_575",
+      "inputs": [
+        "PPQ_Variable_10",
+        "val_403"
+      ],
+      "outputs": [
+        "view"
+      ],
+      "input_exponents": [
+        -6,
+        0
+      ],
+      "output_exponents": [
+        -6
+      ]
+    },
+    {
+      "index": 109,
+      "op": "Gemm",
+      "name": "node_linear",
+      "inputs": [
+        "view",
+        "classifier.0.weight",
+        "classifier.0.bias"
+      ],
+      "outputs": [
+        "linear"
+      ],
+      "input_exponents": [
+        -6,
+        -10,
+        -16
+      ],
+      "output_exponents": [
+        -6
+      ],
+      "mac_shift": 10
+    },
+    {
+      "index": 110,
+      "op": "HardSwish",
+      "name": "n0_19",
+      "inputs": [
+        "linear"
+      ],
+      "outputs": [
+        "hardswish_18"
+      ],
+      "input_exponents": [
+        -6
+      ],
+      "output_exponents": [
+        -7
+      ]
+    },
+    {
+      "index": 111,
+      "op": "Gemm",
+      "name": "node_linear_1",
+      "inputs": [
+        "hardswish_18",
+        "classifier.3.weight",
+        "classifier.3.bias"
+      ],
+      "outputs": [
+        "output"
+      ],
+      "input_exponents": [
+        -7,
+        -10,
+        -17
+      ],
+      "output_exponents": [
+        -5
+      ],
+      "mac_shift": 12
+    }
+  ]
+}

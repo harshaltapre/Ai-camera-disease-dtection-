@@ -1,0 +1,213 @@
+{
+  "gate_a_pass": false,
+  "tolerance": 0,
+  "device_results_meta": {
+    "model_loaded": true,
+    "embedded_test_passed": true,
+    "model_sha256_computed": true,
+    "model_sha256_matches": true,
+    "input_exponent": -6,
+    "output_exponent": -5,
+    "error": "",
+    "memory": {
+      "internal_used_by_model": null,
+      "psram_used_by_model": null
+    },
+    "latency_us": {
+      "avg": null,
+      "min": null,
+      "max": null
+    }
+  },
+  "per_index": [
+    {
+      "index": 0,
+      "status": "exact",
+      "source": "parity_raw_output_00.bin",
+      "filename": "val_00002.jpg",
+      "class_name": "Alternaria_Leaf",
+      "true_label": 0,
+      "pc_raw": [
+        127,
+        -5,
+        -128,
+        -128,
+        60
+      ],
+      "device_raw": [
+        127,
+        -5,
+        -128,
+        -128,
+        60
+      ],
+      "max_abs_diff": 0,
+      "device_predicted_class": 0,
+      "pc_predicted_class": 0,
+      "predicted_class_agrees": true,
+      "device_prediction_correct": true,
+      "repeated_inference_identical": true,
+      "device_input_fnv1a": "0x72fb1e27",
+      "pc_input_fnv1a": "0x72fb1e27",
+      "device_dequantized": [
+        3.96875,
+        -0.15625,
+        -4.0,
+        -4.0,
+        1.875
+      ]
+    },
+    {
+      "index": 1,
+      "status": "exact",
+      "source": "parity_raw_output_01.bin",
+      "filename": "val_01160.jpg",
+      "class_name": "Bacterial_Blight",
+      "true_label": 1,
+      "pc_raw": [
+        44,
+        127,
+        -57,
+        -128,
+        -77
+      ],
+      "device_raw": [
+        44,
+        127,
+        -57,
+        -128,
+        -77
+      ],
+      "max_abs_diff": 0,
+      "device_predicted_class": 1,
+      "pc_predicted_class": 1,
+      "predicted_class_agrees": true,
+      "device_prediction_correct": true,
+      "repeated_inference_identical": true,
+      "device_input_fnv1a": "0x67c7870c",
+      "pc_input_fnv1a": "0x67c7870c",
+      "device_dequantized": [
+        1.375,
+        3.96875,
+        -1.78125,
+        -4.0,
+        -2.40625
+      ]
+    },
+    {
+      "index": 2,
+      "status": "mismatch",
+      "source": "parity_raw_output_02.bin",
+      "filename": "val_00821.jpg",
+      "class_name": "Fusarium_Wilt",
+      "true_label": 2,
+      "pc_raw": [
+        -67,
+        -70,
+        127,
+        -121,
+        -128
+      ],
+      "device_raw": [
+        -60,
+        -70,
+        127,
+        -121,
+        -128
+      ],
+      "max_abs_diff": 7,
+      "device_predicted_class": 2,
+      "pc_predicted_class": 2,
+      "predicted_class_agrees": true,
+      "device_prediction_correct": true,
+      "repeated_inference_identical": true,
+      "device_input_fnv1a": "0x3c0c80f8",
+      "pc_input_fnv1a": "0x3c0c80f8",
+      "device_dequantized": [
+        -1.875,
+        -2.1875,
+        3.96875,
+        -3.78125,
+        -4.0
+      ]
+    },
+    {
+      "index": 3,
+      "status": "exact",
+      "source": "parity_raw_output_03.bin",
+      "filename": "val_00488.jpg",
+      "class_name": "Healthy_Leaf",
+      "true_label": 3,
+      "pc_raw": [
+        -80,
+        -128,
+        -128,
+        127,
+        3
+      ],
+      "device_raw": [
+        -80,
+        -128,
+        -128,
+        127,
+        3
+      ],
+      "max_abs_diff": 0,
+      "device_predicted_class": 3,
+      "pc_predicted_class": 3,
+      "predicted_class_agrees": true,
+      "device_prediction_correct": true,
+      "repeated_inference_identical": true,
+      "device_input_fnv1a": "0x1353586a",
+      "pc_input_fnv1a": "0x1353586a",
+      "device_dequantized": [
+        -2.5,
+        -4.0,
+        -4.0,
+        3.96875,
+        0.09375
+      ]
+    },
+    {
+      "index": 4,
+      "status": "exact",
+      "source": "parity_raw_output_04.bin",
+      "filename": "val_00179.jpg",
+      "class_name": "Verticillium_Wilt",
+      "true_label": 4,
+      "pc_raw": [
+        -2,
+        -15,
+        -47,
+        -128,
+        127
+      ],
+      "device_raw": [
+        -2,
+        -15,
+        -47,
+        -128,
+        127
+      ],
+      "max_abs_diff": 0,
+      "device_predicted_class": 4,
+      "pc_predicted_class": 4,
+      "predicted_class_agrees": true,
+      "device_prediction_correct": true,
+      "repeated_inference_identical": true,
+      "device_input_fnv1a": "0xd8e26967",
+      "pc_input_fnv1a": "0xd8e26967",
+      "device_dequantized": [
+        -0.0625,
+        -0.46875,
+        -1.46875,
+        -4.0,
+        3.96875
+      ]
+    }
+  ],
+  "class_agreement": {
+    "agreed": 5,
+    "of": 5
+  }
+}

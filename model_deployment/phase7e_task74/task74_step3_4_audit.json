@@ -1,0 +1,178 @@
+{
+  "run_sites": [
+    {
+      "line": 214,
+      "function": "benchmark_model",
+      "path": "benchmark",
+      "populated_by": "fill_deterministic_input (deterministic test vector)",
+      "restore_verified_by_hash": false,
+      "hash_guard_halts_on_mismatch": false,
+      "output_read_after_run": false,
+      "output_exponent_read_after_run": false,
+      "size_gate_before_run": false
+    },
+    {
+      "line": 233,
+      "function": "benchmark_model",
+      "path": "benchmark",
+      "populated_by": "fill_deterministic_input (deterministic test vector)",
+      "restore_verified_by_hash": false,
+      "hash_guard_halts_on_mismatch": false,
+      "output_read_after_run": false,
+      "output_exponent_read_after_run": false,
+      "size_gate_before_run": false
+    },
+    {
+      "line": 1328,
+      "function": "app_main",
+      "path": "production",
+      "populated_by": "memcpy from immutable staging buffer",
+      "restore_verified_by_hash": true,
+      "hash_guard_halts_on_mismatch": true,
+      "output_read_after_run": true,
+      "output_exponent_read_after_run": true,
+      "size_gate_before_run": false
+    },
+    {
+      "line": 1627,
+      "function": "app_main",
+      "path": "production",
+      "populated_by": "memcpy from immutable staging buffer",
+      "restore_verified_by_hash": true,
+      "hash_guard_halts_on_mismatch": true,
+      "output_read_after_run": true,
+      "output_exponent_read_after_run": true,
+      "size_gate_before_run": false
+    }
+  ],
+  "run_site_count": 4,
+  "other_files_with_run_calls": {
+    "vendored_library_never_instantiated": [
+      "firmware\\esp32\\espdl_inference\\components\\espressif__esp-dl\\vision\\classification\\dl_cls_base.cpp",
+      "firmware\\esp32\\espdl_inference\\components\\espressif__esp-dl\\vision\\detect\\dl_detect_base.cpp",
+      "firmware\\esp32\\espdl_inference\\components\\espressif__esp-dl\\vision\\recognition\\dl_feat_base.cpp"
+    ],
+    "not_in_build_sources": [
+      "firmware\\esp32\\espdl_inference\\main\\espdl_inference_main.cpp.phase63a.backup"
+    ]
+  },
+  "staging_analysis": {
+    "staging_declared": true,
+    "staging_size_from_model": true,
+    "preprocessing_targets_staging": 2,
+    "preprocessing_targets_graph_input": 1,
+    "restore_sites": [
+      1311,
+      1613
+    ]
+  },
+  "allocations_in_main": [
+    {
+      "file": "main",
+      "line": 751,
+      "text": "new dl::Model(kModelPath, fbs::MODEL_LOCATION_IN_SDCARD)"
+    },
+    {
+      "file": "main",
+      "line": 785,
+      "text": "heap_caps_malloc(g_input_staging_size, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT)"
+    },
+    {
+      "file": "main",
+      "line": 789,
+      "text": "heap_caps_malloc(g_input_staging_size, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT)"
+    }
+  ],
+  "frees_in_main": [
+    {
+      "file": "main",
+      "line": 528,
+      "text": "heap_caps_free(jpeg)"
+    },
+    {
+      "file": "main",
+      "line": 532,
+      "text": "heap_caps_free(jpeg)"
+    },
+    {
+      "file": "main",
+      "line": 912,
+      "text": "free(jpeg_data)"
+    },
+    {
+      "file": "main",
+      "line": 934,
+      "text": "free(jpeg_data)"
+    },
+    {
+      "file": "main",
+      "line": 978,
+      "text": "free(jpeg_data)"
+    },
+    {
+      "file": "main",
+      "line": 997,
+      "text": "free(jpeg_data)"
+    },
+    {
+      "file": "main",
+      "line": 1153,
+      "text": "free(jpeg_data)"
+    },
+    {
+      "file": "main",
+      "line": 1280,
+      "text": "heap_caps_free(jpeg_copy)"
+    },
+    {
+      "file": "main",
+      "line": 1542,
+      "text": "heap_caps_free(jpeg_copy)"
+    },
+    {
+      "file": "main",
+      "line": 1581,
+      "text": "heap_caps_free(jpeg_copy)"
+    },
+    {
+      "file": "main",
+      "line": 1722,
+      "text": "heap_caps_free(g_input_staging_buffer)"
+    }
+  ],
+  "lifecycle_checks": {
+    "staging_psram_then_internal_then_halt": true,
+    "staging_freed_at_exit": true,
+    "model_object_never_deleted": true,
+    "json_buffer_is_static_not_stack": true,
+    "jpeg_copy_allocated_psram_only": true,
+    "jpeg_copy_has_no_internal_fallback": true,
+    "camera_fb_returned_on_all_capture_paths": true,
+    "capture_failure_forwards_fb_get_failures": true,
+    "sd_files_closed_with_fclose": 2,
+    "sd_has_no_fsync": true,
+    "save_removes_previous_record_on_write_failure": true,
+    "read_file_uses_malloc_and_free_matches": true,
+    "idle_forever_never_returns": true,
+    "resize_coefficient_tables_freed_by_raii": true,
+    "preprocessing_error_paths_free_rgb": true,
+    "preprocessing_frees_intermediate": true,
+    "main_task_stack_bytes": 8192,
+    "largest_stack_array_in_main": [
+      4096,
+      116
+    ],
+    "task_wdt_enabled": true,
+    "task_wdt_panics": false,
+    "task_wdt_timeout_s": 5
+  },
+  "footprint_estimate": {
+    "staging_bytes": 150528,
+    "decoded_rgb_at_2048x1536": 9437184,
+    "resized_rgb": 150528,
+    "resize_intermediate_at_2048x1536": 1032192,
+    "json_buffer_static_bss": 2048,
+    "note": "Sizes are computed from the declared buffer sizes and a representative OV3660 frame; the actual decoded frame size is only known on device."
+  },
+  "disclaimer": "Source inspection only.  No statement in this file is evidence of runtime stability on the ESP32-S3."
+}

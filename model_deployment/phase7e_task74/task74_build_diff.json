@@ -1,0 +1,67 @@
+{
+  "generated": "2026-11-06T17:53:56.015539+00:00",
+  "task73_preserved_copy": {
+    "path": "firmware\\esp32\\flash_backups\\20261107_task74_preaudit_task73_build\\espdl_inference.bin",
+    "elf_sha256": "ade43256c451665bd4bccd544bd81f09d9712bc535cf444dd3c0666c97bf4ef3",
+    "bytes": 1410544,
+    "sha256": "1c1bd4c973b6e38e1edb2de2208a7d7c8ca3cb7368d8f2fda4b4d1b553863fc9",
+    "image_magic": "0xe9",
+    "segments": 6,
+    "entry_point": "0x40375538",
+    "descriptor_found": true,
+    "time": "22:58:46",
+    "date": "Nov  6 2026",
+    "idf_version": "v5.5.6",
+    "elf_sha256_field_offset": "0xb0",
+    "elf_sha256_field": "ade43256c451665bd4bccd544bd81f09d9712bc535cf444dd3c0666c97bf4ef3",
+    "elf_sha256_field_matches_actual_elf": true
+  },
+  "regression_build": {
+    "path": "firmware\\esp32\\espdl_inference\\build\\espdl_inference.bin",
+    "elf_sha256": "4a5f00af40d11276c830f07880298e76a73d65da425798c15fbad64250c8faef",
+    "bytes": 1410544,
+    "sha256": "2a007eff4ecf79d732ae207762283f6fd817463f3297c51c38bab95b951861ac",
+    "image_magic": "0xe9",
+    "segments": 6,
+    "entry_point": "0x40375538",
+    "descriptor_found": true,
+    "time": "23:19:09",
+    "date": "Nov  6 2026",
+    "idf_version": "v5.5.6",
+    "elf_sha256_field_offset": "0xb0",
+    "elf_sha256_field": "4a5f00af40d11276c830f07880298e76a73d65da425798c15fbad64250c8faef",
+    "elf_sha256_field_matches_actual_elf": true
+  },
+  "sha_identical": false,
+  "size_identical": true,
+  "entry_point_identical": true,
+  "idf_version_identical": true,
+  "descriptor_elf_field_verified": [
+    true,
+    true
+  ],
+  "build_time_changed": true,
+  "build_time": [
+    "22:58:46",
+    "23:19:09"
+  ],
+  "differing_byte_count": 70,
+  "differing_byte_blocks": [
+    {
+      "offset_start": "0x71",
+      "offset_end": "0xd0",
+      "span_bytes": 95
+    },
+    {
+      "offset_start": "0x1585cf",
+      "offset_end": "0x1585f0",
+      "span_bytes": 33
+    },
+    {
+      "equal_length": true
+    }
+  ],
+  "differing_bytes_in_program_body": 0,
+  "differing_body_offsets": [],
+  "code_and_rodata_byte_identical": true
+}

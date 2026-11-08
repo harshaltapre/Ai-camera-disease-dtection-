@@ -1,0 +1,109 @@
+{
+  "task": "Phase7B Task 62 (6): embedded test-value reproduction",
+  "model": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7b_task3b\\E01_shift_fixed\\candidate.espdl",
+  "model_sha256": "45cff79b75040ce0291f110c14dcbd1ad82501b1096fbe675c0501c65c71fe21",
+  "embedded": {
+    "input_name": "input",
+    "input_dims": [
+      1,
+      224,
+      224,
+      3
+    ],
+    "input_sha256": "8aa7f6f0b92be144558215060300672bbc503f9f6a84ea9aa194b9a397da4a4a",
+    "input_bytes": 150528,
+    "output_int8": [
+      127,
+      -57,
+      -128,
+      -105,
+      -56
+    ],
+    "output_matches_logged_gt": true
+  },
+  "graph": {
+    "input_name": "input",
+    "input_scale": 0.015625,
+    "output_name": "output",
+    "output_scale": 0.03125,
+    "n_nodes": 122
+  },
+  "input_identity": {
+    "index": 0,
+    "filename": "val_00065.jpg",
+    "class_name": "Alternaria_Leaf",
+    "true_label": 0,
+    "convention": "ppq_half_even"
+  },
+  "exporter_self_consistency": {
+    "pc_int8": [
+      127,
+      -57,
+      -128,
+      -105,
+      -56
+    ],
+    "gt_int8": [
+      127,
+      -57,
+      -128,
+      -105,
+      -56
+    ],
+    "agree": true,
+    "pc_logits_float": [
+      3.96875,
+      -1.78125,
+      -4.0,
+      -3.28125,
+      -1.75
+    ]
+  },
+  "device_parity_on_embedded": {
+    "pc_int8_from_exact_bytes": [
+      127,
+      -57,
+      -128,
+      -105,
+      -56
+    ],
+    "pc_logits_float": [
+      3.96875,
+      -1.78125,
+      -4.0,
+      -3.28125,
+      -1.75
+    ],
+    "device_s5_int8": [
+      -2,
+      127,
+      -128,
+      -128,
+      -3
+    ],
+    "embedded_gt_int8": [
+      127,
+      -57,
+      -128,
+      -105,
+      -56
+    ],
+    "pc_vs_gt_delta": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "device_vs_gt_delta": [
+      -129,
+      184,
+      0,
+      -23,
+      53
+    ],
+    "device_vs_pc_total_abs_diff": 389,
+    "input_saturated_bytes": 2258,
+    "input_elements": 150528
+  }
+}

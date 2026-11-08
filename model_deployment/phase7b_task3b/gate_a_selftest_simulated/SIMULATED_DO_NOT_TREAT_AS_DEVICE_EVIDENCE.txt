@@ -1,0 +1,4 @@
+This folder is a tooling self-test for compare_parity_all.py.
+The 'device' results here were generated on the PC from
+parity_e01/parity_pc_reference.json. They are NOT ESP32-S3 evidence.
+Gate A remains NOT RUN until real SD-card data replaces these files.

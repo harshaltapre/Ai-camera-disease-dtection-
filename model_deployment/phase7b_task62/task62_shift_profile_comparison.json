@@ -1,0 +1,1428 @@
+{
+  "e01_sha256": "45cff79b75040ce0291f110c14dcbd1ad82501b1096fbe675c0501c65c71fe21",
+  "production_sha256": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840",
+  "op_sequence_identical": false,
+  "shift_profiles": {
+    "production": {
+      "Conv": [
+        4,
+        1,
+        -10,
+        32,
+        6,
+        7,
+        6,
+        7,
+        6,
+        2,
+        6,
+        6,
+        3,
+        -17,
+        27,
+        7,
+        6,
+        3,
+        5,
+        6,
+        7,
+        7,
+        3,
+        6,
+        7,
+        6,
+        7,
+        3,
+        6,
+        7,
+        6,
+        7,
+        4,
+        6,
+        7,
+        8,
+        7,
+        7,
+        7,
+        8,
+        7,
+        8,
+        5,
+        7,
+        7,
+        9,
+        7,
+        5,
+        7,
+        7,
+        9,
+        8
+      ],
+      "HardSwish": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        -1,
+        2,
+        0,
+        3,
+        2,
+        2,
+        2,
+        2,
+        0,
+        2,
+        1
+      ],
+      "HardSigmoid": [
+        0,
+        2,
+        3,
+        3,
+        4,
+        2,
+        2,
+        1,
+        2
+      ],
+      "Transpose": [
+        0
+      ],
+      "Gemm": [
+        10,
+        11
+      ]
+    },
+    "E01_fixed": {
+      "Conv": [
+        4,
+        1,
+        0,
+        26,
+        6,
+        8,
+        6,
+        7,
+        5,
+        3,
+        6,
+        6,
+        3,
+        0,
+        10,
+        7,
+        6,
+        3,
+        5,
+        6,
+        7,
+        6,
+        3,
+        6,
+        7,
+        6,
+        7,
+        3,
+        6,
+        7,
+        7,
+        6,
+        5,
+        6,
+        7,
+        8,
+        7,
+        6,
+        7,
+        8,
+        8,
+        7,
+        4,
+        8,
+        7,
+        9,
+        7,
+        6,
+        7,
+        7,
+        9,
+        8
+      ],
+      "HardSwish": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1
+      ],
+      "HardSigmoid": [
+        0,
+        2,
+        3,
+        3,
+        4,
+        2,
+        2,
+        2,
+        2
+      ],
+      "Transpose": [
+        0
+      ],
+      "Gemm": [
+        10,
+        12
+      ]
+    }
+  },
+  "nodes_needing_larger_shift": [
+    {
+      "index": 89,
+      "op": "HardSigmoid",
+      "name": "node_hardsigmoid_7",
+      "production_shift": 1,
+      "e01_shift": 2
+    },
+    {
+      "index": 96,
+      "op": "HardSwish",
+      "name": "n0_17",
+      "production_shift": 0,
+      "e01_shift": 1
+    }
+  ],
+  "e01_only_left_shifts": [],
+  "differing_nodes": [
+    {
+      "index": 3,
+      "op": "ReduceMean",
+      "name": "node_mean",
+      "production_in": [
+        -5,
+        0
+      ],
+      "production_out": [
+        -5
+      ],
+      "production_mac": null,
+      "e01_in": [
+        -5,
+        0
+      ],
+      "e01_out": [
+        -9
+      ],
+      "e01_mac": null
+    },
+    {
+      "index": 4,
+      "op": "Conv",
+      "name": "node_conv2d_2",
+      "production_in": [
+        -5,
+        -12,
+        -17
+      ],
+      "production_out": [
+        -27
+      ],
+      "production_mac": -10,
+      "e01_in": [
+        -9,
+        -12,
+        -21
+      ],
+      "e01_out": [
+        -21
+      ],
+      "e01_mac": 0
+    },
+    {
+      "index": 5,
+      "op": "Conv",
+      "name": "node_conv2d_3",
+      "production_in": [
+        -27,
+        -12,
+        -39
+      ],
+      "production_out": [
+        -7
+      ],
+      "production_mac": 32,
+      "e01_in": [
+        -21,
+        -12,
+        -39
+      ],
+      "e01_out": [
+        -7
+      ],
+      "e01_mac": 26
+    },
+    {
+      "index": 7,
+      "op": "Mul",
+      "name": "node_mul_119",
+      "production_in": [
+        -7,
+        -5
+      ],
+      "production_out": [
+        -5
+      ],
+      "production_mac": null,
+      "e01_in": [
+        -7,
+        -5
+      ],
+      "e01_out": [
+        -6
+      ],
+      "e01_mac": null
+    },
+    {
+      "index": 8,
+      "op": "Conv",
+      "name": "node_Conv_510",
+      "production_in": [
+        -5,
+        -6,
+        -11
+      ],
+      "production_out": [
+        -5
+      ],
+      "production_mac": 6,
+      "e01_in": [
+        -6,
+        -6,
+        -12
+      ],
+      "e01_out": [
+        -6
+      ],
+      "e01_mac": 6
+    },
+    {
+      "index": 9,
+      "op": "Conv",
+      "name": "node_Conv_512",
+      "production_in": [
+        -5,
+        -6,
+        -11
+      ],
+      "production_out": [
+        -4
+      ],
+      "production_mac": 7,
+      "e01_in": [
+        -6,
+        -6,
+        -12
+      ],
+      "e01_out": [
+        -4
+      ],
+      "e01_mac": 8
+    },
+    {
+      "index": 12,
+      "op": "Conv",
+      "name": "node_Conv_518",
+      "production_in": [
+        -3,
+        -5,
+        -8
+      ],
+      "production_out": [
+        -2
+      ],
+      "production_mac": 6,
+      "e01_in": [
+        -3,
+        -5,
+        -8
+      ],
+      "e01_out": [
+        -3
+      ],
+      "e01_mac": 5
+    },
+    {
+      "index": 14,
+      "op": "Conv",
+      "name": "node_Conv_520",
+      "production_in": [
+        -2,
+        -5,
+        -7
+      ],
+      "production_out": [
+        -5
+      ],
+      "production_mac": 2,
+      "e01_in": [
+        -3,
+        -5,
+        -8
+      ],
+      "e01_out": [
+        -5
+      ],
+      "e01_mac": 3
+    },
+    {
+      "index": 22,
+      "op": "Conv",
+      "name": "node_conv2d_13",
+      "production_in": [
+        -4,
+        -6,
+        -10
+      ],
+      "production_out": [
+        -27
+      ],
+      "production_mac": -17,
+      "e01_in": [
+        -4,
+        -6,
+        -10
+      ],
+      "e01_out": [
+        -10
+      ],
+      "e01_mac": 0
+    },
+    {
+      "index": 23,
+      "op": "Conv",
+      "name": "node_conv2d_14",
+      "production_in": [
+        -27,
+        -6,
+        -33
+      ],
+      "production_out": [
+        -6
+      ],
+      "production_mac": 27,
+      "e01_in": [
+        -10,
+        -6,
+        -33
+      ],
+      "e01_out": [
+        -6
+      ],
+      "e01_mac": 10
+    },
+    {
+      "index": 28,
+      "op": "RequantizeLinear",
+      "name": "PPQ_Operation_2",
+      "production_in": [
+        -4
+      ],
+      "production_out": [
+        -5
+      ],
+      "production_mac": null,
+      "e01_in": [
+        -5,
+        0,
+        0
+      ],
+      "e01_out": [
+        -4
+      ],
+      "e01_mac": null
+    },
+    {
+      "index": 29,
+      "op": "HardSwish",
+      "name": "n0_4",
+      "production_in": [
+        -5,
+        -1,
+        -6
+      ],
+      "production_out": [
+        -3
+      ],
+      "production_mac": 3,
+      "e01_in": [
+        -4
+      ],
+      "e01_out": [
+        -5
+      ],
+      "e01_mac": null
+    },
+    {
+      "index": 30,
+      "op": "Conv",
+      "name": "node_Conv_532",
+      "production_in": [
+        -3
+      ],
+      "production_out": [
+        -4
+      ],
+      "production_mac": null,
+      "e01_in": [
+        -5,
+        -1,
+        -6
+      ],
+      "e01_out": [
+        -3
+      ],
+      "e01_mac": 3
+    },
+    {
+      "index": 31,
+      "op": "HardSwish",
+      "name": "n0_5",
+      "production_in": [
+        -4,
+        0
+      ],
+      "production_out": [
+        -5
+      ],
+      "production_mac": null,
+      "e01_in": [
+        -3
+      ],
+      "e01_out": [
+        -4
+      ],
+      "e01_mac": null
+    },
+    {
+      "index": 32,
+      "op": "ReduceMean",
+      "name": "node_mean_2",
+      "production_in": [
+        -5,
+        -5,
+        -10
+      ],
+      "production_out": [
+        -5
+      ],
+      "production_mac": 5,
+      "e01_in": [
+        -4,
+        0
+      ],
+      "e01_out": [
+        -5
+      ],
+      "e01_mac": null
+    },
+    {
+      "index": 33,
+      "op": "Conv",
+      "name": "node_conv2d_18",
+      "production_in": [
+        -5,
+        -5,
+        -10
+      ],
+      "production_out": [
+        -4
+      ],
+      "production_mac": 6,
+      "e01_in": [
+        -5,
+        -5,
+        -10
+      ],
+      "e01_out": [
+        -5
+      ],
+      "e01_mac": 5
+    },
+    {
+      "index": 34,
+      "op": "Conv",
+      "name": "node_conv2d_19",
+      "production_in": [
+        -4
+      ],
+      "production_out": [
+        -7
+      ],
+      "production_mac": null,
+      "e01_in": [
+        -5,
+        -5,
+        -10
+      ],
+      "e01_out": [
+        -4
+      ],
+      "e01_mac": 6
+    },
+    {
+      "index": 35,
+      "op": "HardSigmoid",
+      "name": "node_hardsigmoid_2",
+      "production_in": [
+        -7,
+        -4
+      ],
+      "production_out": [
+        -6
+      ],
+      "production_mac": null,
+      "e01_in": [
+        -4
+      ],
+      "e01_out": [
+        -7
+      ],
+      "e01_mac": null
+    },
+    {
+      "index": 36,
+      "op": "Mul",
+      "name": "node_mul_613",
+      "production_in": [
+        -6,
+        -6,
+        -12
+      ],
+      "production_out": [
+        -5
+      ],
+      "production_mac": 7,
+      "e01_in": [
+        -7,
+        -4
+      ],
+      "e01_out": [
+        -5
+      ],
+      "e01_mac": null
+    },
+    {
+      "index": 37,
+      "op": "Conv",
+      "name": "node_Conv_534",
+      "production_in": [
+        -5,
+        -5
+      ],
+      "production_out": [
+        -5
+      ],
+      "production_mac": null,
+      "e01_in": [
+        -5,
+        -6,
+        -11
+      ],
+      "e01_out": [
+        -4
+      ],
+      "e01_mac": 7
+    },
+    {
+      "index": 38,
+      "op": "Add",
+      "name": "node_add_126",
+      "production_in": [
+        -5,
+        -6,
+        -11
+      ],
+      "production_out": [
+        -4
+      ],
+      "production_mac": 7,
+      "e01_in": [
+        -4,
+        -4
+      ],
+      "e01_out": [
+        -4
+      ],
+      "e01_mac": null
+    },
+    {
+      "index": 39,
+      "op": "Conv",
+      "name": "node_Conv_536",
+      "production_in": [
+        -5,
+        0,
+        0
+      ],
+      "production_out": [
+        -4
+      ],
+      "production_mac": null,
+      "e01_in": [
+        -4,
+        -6,
+        -10
+      ],
+      "e01_out": [
+        -4
+      ],
+      "e01_mac": 6
+    },
+    {
+      "index": 53,
+      "op": "HardSwish",
+      "name": "n0_9",
+      "production_in": [
+        -3
+      ],
+      "production_out": [
+        -2
+      ],
+      "production_mac": null,
+      "e01_in": [
+        -3
+      ],
+      "e01_out": [
+        -3
+      ],
+      "e01_mac": null
+    },
+    {
+      "index": 54,
+      "op": "ReduceMean",
+      "name": "node_mean_4",
+      "production_in": [
+        -2,
+        0
+      ],
+      "production_out": [
+        -4
+      ],
+      "production_mac": null,
+      "e01_in": [
+        -3,
+        0
+      ],
+      "e01_out": [
+        -4
+      ],
+      "e01_mac": null
+    },
+    {
+      "index": 58,
+      "op": "Mul",
+      "name": "node_mul_1085",
+      "production_in": [
+        -7,
+        -2
+      ],
+      "production_out": [
+        -4
+      ],
+      "production_mac": null,
+      "e01_in": [
+        -7,
+        -3
+      ],
+      "e01_out": [
+        -4
+      ],
+      "e01_mac": null
+    },
+    {
+      "index": 59,
+      "op": "Conv",
+      "name": "node_Conv_546",
+      "production_in": [
+        -4,
+        -7,
+        -11
+      ],
+      "production_out": [
+        -5
+      ],
+      "production_mac": 6,
+      "e01_in": [
+        -4,
+        -7,
+        -11
+      ],
+      "e01_out": [
+        -4
+      ],
+      "e01_mac": 7
+    },
+    {
+      "index": 60,
+      "op": "Conv",
+      "name": "node_Conv_548",
+      "production_in": [
+        -5,
+        -6,
+        -11
+      ],
+      "production_out": [
+        -4
+      ],
+      "production_mac": 7,
+      "e01_in": [
+        -4,
+        -6,
+        -10
+      ],
+      "e01_out": [
+        -4
+      ],
+      "e01_mac": 6
+    },
+    {
+      "index": 61,
+      "op": "RequantizeLinear",
+      "name": "PPQ_Operation_3",
+      "production_in": [
+        -4
+      ],
+      "production_out": [
+        -6
+      ],
+      "production_mac": null,
+      "e01_in": [
+        -4,
+        0,
+        0
+      ],
+      "e01_out": [
+        -5
+      ],
+      "e01_mac": null
+    },
+    {
+      "index": 62,
+      "op": "HardSwish",
+      "name": "n0_10",
+      "production_in": [
+        -6,
+        -2,
+        -8
+      ],
+      "production_out": [
+        -4
+      ],
+      "production_mac": 4,
+      "e01_in": [
+        -4
+      ],
+      "e01_out": [
+        -6
+      ],
+      "e01_mac": null
+    },
+    {
+      "index": 63,
+      "op": "Conv",
+      "name": "node_Conv_550",
+      "production_in": [
+        -4
+      ],
+      "production_out": [
+        -4
+      ],
+      "production_mac": null,
+      "e01_in": [
+        -6,
+        -2,
+        -8
+      ],
+      "e01_out": [
+        -3
+      ],
+      "e01_mac": 5
+    },
+    {
+      "index": 64,
+      "op": "HardSwish",
+      "name": "n0_11",
+      "production_in": [
+        -4,
+        0
+      ],
+      "production_out": [
+        -6
+      ],
+      "production_mac": null,
+      "e01_in": [
+        -3
+      ],
+      "e01_out": [
+        -5
+      ],
+      "e01_mac": null
+    },
+    {
+      "index": 65,
+      "op": "ReduceMean",
+      "name": "node_mean_5",
+      "production_in": [
+        -6,
+        -6,
+        -12
+      ],
+      "production_out": [
+        -6
+      ],
+      "production_mac": 6,
+      "e01_in": [
+        -5,
+        0
+      ],
+      "e01_out": [
+        -6
+      ],
+      "e01_mac": null
+    },
+    {
+      "index": 66,
+      "op": "Conv",
+      "name": "node_conv2d_33",
+      "production_in": [
+        -6,
+        -6,
+        -12
+      ],
+      "production_out": [
+        -5
+      ],
+      "production_mac": 7,
+      "e01_in": [
+        -6,
+        -6,
+        -12
+      ],
+      "e01_out": [
+        -6
+      ],
+      "e01_mac": 6
+    },
+    {
+      "index": 67,
+      "op": "Conv",
+      "name": "node_conv2d_34",
+      "production_in": [
+        -5
+      ],
+      "production_out": [
+        -7
+      ],
+      "production_mac": null,
+      "e01_in": [
+        -6,
+        -6,
+        -12
+      ],
+      "e01_out": [
+        -5
+      ],
+      "e01_mac": 7
+    },
+    {
+      "index": 68,
+      "op": "HardSigmoid",
+      "name": "node_hardsigmoid_5",
+      "production_in": [
+        -7,
+        -4
+      ],
+      "production_out": [
+        -7
+      ],
+      "production_mac": null,
+      "e01_in": [
+        -5
+      ],
+      "e01_out": [
+        -7
+      ],
+      "e01_mac": null
+    },
+    {
+      "index": 69,
+      "op": "Mul",
+      "name": "node_mul_1317",
+      "production_in": [
+        -7,
+        -6,
+        -13
+      ],
+      "production_out": [
+        -5
+      ],
+      "production_mac": 8,
+      "e01_in": [
+        -7,
+        -5
+      ],
+      "e01_out": [
+        -7
+      ],
+      "e01_mac": null
+    },
+    {
+      "index": 70,
+      "op": "Conv",
+      "name": "node_Conv_552",
+      "production_in": [
+        -5,
+        -5
+      ],
+      "production_out": [
+        -5
+      ],
+      "production_mac": null,
+      "e01_in": [
+        -7,
+        -6,
+        -13
+      ],
+      "e01_out": [
+        -5
+      ],
+      "e01_mac": 8
+    },
+    {
+      "index": 71,
+      "op": "Add",
+      "name": "node_add_244",
+      "production_in": [
+        -5,
+        -6,
+        -11
+      ],
+      "production_out": [
+        -4
+      ],
+      "production_mac": 7,
+      "e01_in": [
+        -5,
+        -5
+      ],
+      "e01_out": [
+        -5
+      ],
+      "e01_mac": null
+    },
+    {
+      "index": 72,
+      "op": "Conv",
+      "name": "node_Conv_554",
+      "production_in": [
+        -4
+      ],
+      "production_out": [
+        -7
+      ],
+      "production_mac": null,
+      "e01_in": [
+        -5,
+        -6,
+        -11
+      ],
+      "e01_out": [
+        -4
+      ],
+      "e01_mac": 7
+    },
+    {
+      "index": 73,
+      "op": "HardSwish",
+      "name": "n0_12",
+      "production_in": [
+        -7,
+        -3,
+        -10
+      ],
+      "production_out": [
+        -3
+      ],
+      "production_mac": 7,
+      "e01_in": [
+        -4
+      ],
+      "e01_out": [
+        -6
+      ],
+      "e01_mac": null
+    },
+    {
+      "index": 74,
+      "op": "Conv",
+      "name": "node_Conv_556",
+      "production_in": [
+        -3
+      ],
+      "production_out": [
+        -5
+      ],
+      "production_mac": null,
+      "e01_in": [
+        -6,
+        -3,
+        -9
+      ],
+      "e01_out": [
+        -3
+      ],
+      "e01_mac": 6
+    },
+    {
+      "index": 75,
+      "op": "HardSwish",
+      "name": "n0_13",
+      "production_in": [
+        -5,
+        0
+      ],
+      "production_out": [
+        -6
+      ],
+      "production_mac": null,
+      "e01_in": [
+        -3
+      ],
+      "e01_out": [
+        -5
+      ],
+      "e01_mac": null
+    },
+    {
+      "index": 76,
+      "op": "ReduceMean",
+      "name": "node_mean_6",
+      "production_in": [
+        -6,
+        -7,
+        -13
+      ],
+      "production_out": [
+        -6
+      ],
+      "production_mac": 7,
+      "e01_in": [
+        -5,
+        0
+      ],
+      "e01_out": [
+        -6
+      ],
+      "e01_mac": null
+    },
+    {
+      "index": 77,
+      "op": "Conv",
+      "name": "node_conv2d_38",
+      "production_in": [
+        -6,
+        -7,
+        -13
+      ],
+      "production_out": [
+        -5
+      ],
+      "production_mac": 8,
+      "e01_in": [
+        -6,
+        -7,
+        -13
+      ],
+      "e01_out": [
+        -6
+      ],
+      "e01_mac": 7
+    },
+    {
+      "index": 78,
+      "op": "Conv",
+      "name": "node_conv2d_39",
+      "production_in": [
+        -5
+      ],
+      "production_out": [
+        -7
+      ],
+      "production_mac": null,
+      "e01_in": [
+        -6,
+        -7,
+        -13
+      ],
+      "e01_out": [
+        -5
+      ],
+      "e01_mac": 8
+    },
+    {
+      "index": 79,
+      "op": "HardSigmoid",
+      "name": "node_hardsigmoid_6",
+      "production_in": [
+        -7,
+        -5
+      ],
+      "production_out": [
+        -6
+      ],
+      "production_mac": null,
+      "e01_in": [
+        -5
+      ],
+      "e01_out": [
+        -7
+      ],
+      "e01_mac": null
+    },
+    {
+      "index": 80,
+      "op": "Mul",
+      "name": "node_mul_1553",
+      "production_in": [
+        -6,
+        -7,
+        -13
+      ],
+      "production_out": [
+        -6
+      ],
+      "production_mac": 7,
+      "e01_in": [
+        -7,
+        -5
+      ],
+      "e01_out": [
+        -6
+      ],
+      "e01_mac": null
+    },
+    {
+      "index": 82,
+      "op": "Conv",
+      "name": "node_Conv_560",
+      "production_in": [
+        -6,
+        0,
+        0
+      ],
+      "production_out": [
+        -5
+      ],
+      "production_mac": null,
+      "e01_in": [
+        -5,
+        -7,
+        -12
+      ],
+      "e01_out": [
+        -5
+      ],
+      "e01_mac": 7
+    },
+    {
+      "index": 83,
+      "op": "HardSwish",
+      "name": "n0_14",
+      "production_in": [
+        -5
+      ],
+      "production_out": [
+        -7
+      ],
+      "production_mac": null,
+      "e01_in": [
+        -5
+      ],
+      "e01_out": [
+        -6
+      ],
+      "e01_mac": null
+    },
+    {
+      "index": 84,
+      "op": "Conv",
+      "name": "node_Conv_562",
+      "production_in": [
+        -7,
+        -2,
+        -9
+      ],
+      "production_out": [
+        -4
+      ],
+      "production_mac": 5,
+      "e01_in": [
+        -6,
+        -2,
+        -8
+      ],
+      "e01_out": [
+        -4
+      ],
+      "e01_mac": 4
+    },
+    {
+      "index": 87,
+      "op": "Conv",
+      "name": "node_conv2d_43",
+      "production_in": [
+        -6,
+        -7,
+        -13
+      ],
+      "production_out": [
+        -6
+      ],
+      "production_mac": 7,
+      "e01_in": [
+        -6,
+        -7,
+        -13
+      ],
+      "e01_out": [
+        -5
+      ],
+      "e01_mac": 8
+    },
+    {
+      "index": 88,
+      "op": "Conv",
+      "name": "node_conv2d_44",
+      "production_in": [
+        -6,
+        -7,
+        -13
+      ],
+      "production_out": [
+        -6
+      ],
+      "production_mac": 7,
+      "e01_in": [
+        -5,
+        -7,
+        -12
+      ],
+      "e01_out": [
+        -5
+      ],
+      "e01_mac": 7
+    },
+    {
+      "index": 89,
+      "op": "HardSigmoid",
+      "name": "node_hardsigmoid_7",
+      "production_in": [
+        -6
+      ],
+      "production_out": [
+        -7
+      ],
+      "production_mac": null,
+      "e01_in": [
+        -5
+      ],
+      "e01_out": [
+        -7
+      ],
+      "e01_mac": null
+    },
+    {
+      "index": 95,
+      "op": "Conv",
+      "name": "node_Conv_568",
+      "production_in": [
+        -7,
+        -3,
+        -10
+      ],
+      "production_out": [
+        -5
+      ],
+      "production_mac": 5,
+      "e01_in": [
+        -7,
+        -3,
+        -10
+      ],
+      "e01_out": [
+        -4
+      ],
+      "e01_mac": 6
+    },
+    {
+      "index": 96,
+      "op": "HardSwish",
+      "name": "n0_17",
+      "production_in": [
+        -5
+      ],
+      "production_out": [
+        -5
+      ],
+      "production_mac": null,
+      "e01_in": [
+        -4
+      ],
+      "e01_out": [
+        -5
+      ],
+      "e01_mac": null
+    },
+    {
+      "index": 111,
+      "op": "Gemm",
+      "name": "node_linear_1",
+      "production_in": [
+        -7,
+        -10,
+        -17
+      ],
+      "production_out": [
+        -6
+      ],
+      "production_mac": 11,
+      "e01_in": [
+        -7,
+        -10,
+        -17
+      ],
+      "e01_out": [
+        -5
+      ],
+      "e01_mac": 12
+    }
+  ]
+}

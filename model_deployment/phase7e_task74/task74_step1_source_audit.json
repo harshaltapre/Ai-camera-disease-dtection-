@@ -1,0 +1,237 @@
+{
+  "groups": {
+    "1_shared_summariser": {
+      "definitions_in_header": 1,
+      "definition_sites_in_header": [
+        43
+      ],
+      "call_sites_in_main": [
+        1350,
+        1652
+      ],
+      "header_reference_sites": [
+        43
+      ],
+      "no_reimplemented_scan_in_main": true,
+      "included_by_exactly_one_translation_unit": true,
+      "lowest_index_tiebreak_kept": true,
+      "tie_array_cannot_overflow": true
+    },
+    "2_3_tie_detection": {
+      "6.3": {
+        "block_line_start": 1200,
+        "block_line_end": 1463,
+        "calls_shared_summariser": true,
+        "summariser_line": 1350,
+        "status_from_tie_count": true,
+        "ambiguous_logged": true,
+        "tied_indices_formatted": true,
+        "tied_names_formatted": true,
+        "writes_a_json_record": false,
+        "prediction_passed_to_record": false,
+        "staging_restore_before_run": true,
+        "restore_hash_guard": true,
+        "all_five_raw_values_iterated": true
+      },
+      "6.4": {
+        "block_line_start": 1463,
+        "block_line_end": 1709,
+        "calls_shared_summariser": true,
+        "summariser_line": 1652,
+        "status_from_tie_count": true,
+        "ambiguous_logged": true,
+        "tied_indices_formatted": true,
+        "tied_names_formatted": true,
+        "writes_a_json_record": true,
+        "prediction_passed_to_record": true,
+        "staging_restore_before_run": true,
+        "restore_hash_guard": true,
+        "all_five_raw_values_iterated": true
+      }
+    },
+    "4_five_raw_outputs": {
+      "raw_array_specifiers": 5,
+      "raw_array_arguments": 5,
+      "all_five_named_explicitly": true,
+      "dequantized_array_has_five_floats": true,
+      "int8_casts_present": true
+    },
+    "5_status": {
+      "valid_constant": "VALID",
+      "ambiguous_constant": "AMBIGUOUS",
+      "constants_used_not_literals": true,
+      "status_field_rendered": true,
+      "single_source_of_decision": true
+    },
+    "6_tied_indices_names": {
+      "index_formatter_defined": true,
+      "name_formatter_defined": true,
+      "names_use_kClassNames": true,
+      "indices_are_raw_ints": true,
+      "json_arrays_preformatted_by_helpers": true,
+      "json_helper_buffers": {
+        "tied_indices_json": "32",
+        "tied_names_json": "192"
+      },
+      "log_helper_buffers": {
+        "tied_indices_log": "24",
+        "tied_names_log": "160"
+      },
+      "truncation_is_silent_in_helpers": true,
+      "helper_capacity_adequate_for_five_names": true
+    },
+    "7_json_generation_parsing": {
+      "builder_defined_in_header": true,
+      "called_from_main": true,
+      "guarded_appends": 5,
+      "fail_stage_reported_for_every_append": true,
+      "printf_attribute_on_appender": true,
+      "step2_renderer_artifact": true,
+      "step2_renderer_evidence": true
+    },
+    "8_buffer_bounds": {
+      "record_buffer": "static char json_buffer[2048]",
+      "buffer_is_static": true,
+      "capacity_passed_as_sizeof": true,
+      "appender_checks_before_advancing": true,
+      "truncated_record_never_written": true,
+      "no_unchecked_snprintf_accumulation_in_header": true,
+      "unchecked_pattern_still_present_in_log_helper": true,
+      "unchecked_pattern_lines": [
+        299,
+        306,
+        312,
+        429
+      ]
+    },
+    "9_timestamp_units": {
+      "record_key": "timestamp_ms",
+      "struct_field": "timestamp_us",
+      "scaled_to_ms_at_the_call": true,
+      "specifier": "\\\"timestamp_ms\\\": %lld",
+      "source_is_esp_timer_micros": true,
+      "timing_fields_use_priu32": true,
+      "no_zero_padded_bare_numbers": true,
+      "padded_form_only_in_strings": true
+    },
+    "10_error_paths": {
+      "failure_record_sites": [
+        {
+          "line": 1510,
+          "status": "capture_failed",
+          "prediction_null": true,
+          "error_msg_supplied": true
+        },
+        {
+          "line": 1545,
+          "status": "image_save_failed",
+          "prediction_null": true,
+          "error_msg_supplied": true
+        },
+        {
+          "line": 1589,
+          "status": "preprocessing_failed",
+          "prediction_null": true,
+          "error_msg_supplied": true
+        }
+      ],
+      "every_failure_passes_null_prediction": true,
+      "every_failure_site_supplies_an_error_message": true,
+      "absent_prediction_renders_null_not_zero": true,
+      "failure_sites_pass_output_exponent_zero": true,
+      "capture_error_paths_free_the_frame": true,
+      "camera_component_nulls_output_on_failure": true,
+      "camera_component_releases_fb_on_every_exit": true,
+      "restore_mismatch_halts_instead_of_recording": true,
+      "output_size_mismatch_halts": true
+    },
+    "defects": {
+      "stale_reference_to_nonexistent_host_selftest": {
+        "claimed_in": [
+          "prediction_record.h:4",
+          "espdl_inference_main.cpp:63"
+        ],
+        "file_exists": false,
+        "impact": "The header says the record logic is compiled and exercised on the host. No such file exists and no host C++ compiler is installed, so nothing has ever executed this code off-device."
+      },
+      "json_never_emitted_on_serial": true,
+      "output_exponent_never_validated": true,
+      "input_exponent_mismatch_is_warning_only": true,
+      "input_zero_point_hardcoded": true,
+      "model_integrity_is_fnv1a_logged_only": true,
+      "edl2_magic_mismatch_is_warning_only": true,
+      "failure_records_claim_output_exponent_zero": true,
+      "unchecked_snprintf_pattern_remains_in_log_tensor_samples": true
+    }
+  },
+  "required": {
+    "1_shared_summariser.definitions_in_header==1": true,
+    "1_shared_summariser.two_call_sites": true,
+    "1_shared_summariser.no_reimplemented_scan_in_main": true,
+    "1_shared_summariser.included_by_exactly_one_translation_unit": true,
+    "1_shared_summariser.lowest_index_tiebreak_kept": true,
+    "1_shared_summariser.tie_array_cannot_overflow": true,
+    "2_3.6.3.calls_shared_summariser": true,
+    "2_3.6.3.status_from_tie_count": true,
+    "2_3.6.3.ambiguous_logged": true,
+    "2_3.6.3.tied_indices_formatted": true,
+    "2_3.6.3.tied_names_formatted": true,
+    "2_3.6.3.staging_restore_before_run": true,
+    "2_3.6.3.restore_hash_guard": true,
+    "2_3.6.3.all_five_raw_values_iterated": true,
+    "2_3.6.4.calls_shared_summariser": true,
+    "2_3.6.4.status_from_tie_count": true,
+    "2_3.6.4.ambiguous_logged": true,
+    "2_3.6.4.tied_indices_formatted": true,
+    "2_3.6.4.tied_names_formatted": true,
+    "2_3.6.4.staging_restore_before_run": true,
+    "2_3.6.4.restore_hash_guard": true,
+    "2_3.6.4.all_five_raw_values_iterated": true,
+    "2_3.6.4.prediction_passed_to_record": true,
+    "2_3.6.3.is_serial_only_by_design": true,
+    "4.all_five_named_explicitly": true,
+    "4.dequantized_array_has_five_floats": true,
+    "4.int8_casts_present": true,
+    "5.constants_used_not_literals": true,
+    "5.status_field_rendered": true,
+    "5.single_source_of_decision": true,
+    "6.indices_formatted": true,
+    "6.names_from_class_table": true,
+    "6.helper_capacity_adequate": true,
+    "7.builder_defined_in_header": true,
+    "7.called_from_main": true,
+    "7.fail_stage_reported_for_every_append": true,
+    "7.printf_attribute_on_appender": true,
+    "7.step2_renderer_artifact": true,
+    "7.step2_renderer_evidence": true,
+    "7.guarded_appends_is_five": true,
+    "8.buffer_bounds": true,
+    "9.scaled_to_ms_at_the_call": true,
+    "9.source_is_esp_timer_micros": true,
+    "9.timing_fields_use_priu32": true,
+    "9.no_zero_padded_bare_numbers": true,
+    "9.padded_form_only_in_strings": true,
+    "10.every_failure_passes_null_prediction": true,
+    "10.every_failure_site_supplies_an_error_message": true,
+    "10.absent_prediction_renders_null_not_zero": true,
+    "10.failure_sites_pass_output_exponent_zero": true,
+    "10.capture_error_paths_free_the_frame": true,
+    "10.camera_component_nulls_output_on_failure": true,
+    "10.camera_component_releases_fb_on_every_exit": true,
+    "10.restore_mismatch_halts_instead_of_recording": true,
+    "10.output_size_mismatch_halts": true
+  },
+  "all_required_pass": true,
+  "failing": [],
+  "defects_found": [
+    "json_never_emitted_on_serial",
+    "output_exponent_never_validated",
+    "input_exponent_mismatch_is_warning_only",
+    "input_zero_point_hardcoded",
+    "model_integrity_is_fnv1a_logged_only",
+    "edl2_magic_mismatch_is_warning_only",
+    "failure_records_claim_output_exponent_zero",
+    "unchecked_snprintf_pattern_remains_in_log_tensor_samples",
+    "stale_reference_to_nonexistent_host_selftest"
+  ]
+}

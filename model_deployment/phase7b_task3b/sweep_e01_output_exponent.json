@@ -1,0 +1,164 @@
+{
+  "task": "Phase7B Task 3E-3: E01 output exponent sweep (PC simulation only)",
+  "model": "E01_shift_fixed (in-memory scale override; artifact bytes unchanged)",
+  "espdl_sha256": "45cff79b75040ce0291f110c14dcbd1ad82501b1096fbe675c0501c65c71fe21",
+  "num_images": 207,
+  "results": [
+    {
+      "exponent": -6,
+      "scale": 0.015625,
+      "representable_range": [
+        -2.0,
+        1.984375
+      ],
+      "accuracy": 0.8309178743961353,
+      "macro_f1": 0.8202311250566087,
+      "saturated_high_values": 247,
+      "saturated_low_values": 523,
+      "images_touching_a_rail": 207,
+      "images_with_argmax_tie": 41
+    },
+    {
+      "exponent": -5,
+      "scale": 0.03125,
+      "representable_range": [
+        -4.0,
+        3.96875
+      ],
+      "accuracy": 0.8888888888888888,
+      "macro_f1": 0.8804242192301894,
+      "saturated_high_values": 163,
+      "saturated_low_values": 263,
+      "images_touching_a_rail": 204,
+      "images_with_argmax_tie": 0
+    },
+    {
+      "exponent": -4,
+      "scale": 0.0625,
+      "representable_range": [
+        -8.0,
+        7.9375
+      ],
+      "accuracy": 0.8840579710144928,
+      "macro_f1": 0.8744847697356256,
+      "saturated_high_values": 95,
+      "saturated_low_values": 0,
+      "images_touching_a_rail": 95,
+      "images_with_argmax_tie": 1
+    },
+    {
+      "exponent": -3,
+      "scale": 0.125,
+      "representable_range": [
+        -16.0,
+        15.875
+      ],
+      "accuracy": 0.8840579710144928,
+      "macro_f1": 0.8744847697356256,
+      "saturated_high_values": 0,
+      "saturated_low_values": 0,
+      "images_touching_a_rail": 0,
+      "images_with_argmax_tie": 1
+    },
+    {
+      "exponent": -2,
+      "scale": 0.25,
+      "representable_range": [
+        -32.0,
+        31.75
+      ],
+      "accuracy": 0.8840579710144928,
+      "macro_f1": 0.8730512673908899,
+      "saturated_high_values": 0,
+      "saturated_low_values": 0,
+      "images_touching_a_rail": 0,
+      "images_with_argmax_tie": 1
+    },
+    {
+      "exponent": -1,
+      "scale": 0.5,
+      "representable_range": [
+        -64.0,
+        63.5
+      ],
+      "accuracy": 0.8695652173913043,
+      "macro_f1": 0.8580702662296591,
+      "saturated_high_values": 0,
+      "saturated_low_values": 0,
+      "images_touching_a_rail": 0,
+      "images_with_argmax_tie": 5
+    },
+    {
+      "exponent": 0,
+      "scale": 1.0,
+      "representable_range": [
+        -128.0,
+        127.0
+      ],
+      "accuracy": 0.8792270531400966,
+      "macro_f1": 0.8688173873567132,
+      "saturated_high_values": 0,
+      "saturated_low_values": 0,
+      "images_touching_a_rail": 0,
+      "images_with_argmax_tie": 11
+    },
+    {
+      "exponent": 1,
+      "scale": 2.0,
+      "representable_range": [
+        -256.0,
+        254.0
+      ],
+      "accuracy": 0.8454106280193237,
+      "macro_f1": 0.8338516880388802,
+      "saturated_high_values": 0,
+      "saturated_low_values": 0,
+      "images_touching_a_rail": 0,
+      "images_with_argmax_tie": 19
+    },
+    {
+      "exponent": 2,
+      "scale": 4.0,
+      "representable_range": [
+        -512.0,
+        508.0
+      ],
+      "accuracy": 0.8309178743961353,
+      "macro_f1": 0.8178731120938005,
+      "saturated_high_values": 0,
+      "saturated_low_values": 0,
+      "images_touching_a_rail": 0,
+      "images_with_argmax_tie": 38
+    }
+  ],
+  "best_accuracy": {
+    "exponent": -5,
+    "scale": 0.03125,
+    "representable_range": [
+      -4.0,
+      3.96875
+    ],
+    "accuracy": 0.8888888888888888,
+    "macro_f1": 0.8804242192301894,
+    "saturated_high_values": 163,
+    "saturated_low_values": 263,
+    "images_touching_a_rail": 204,
+    "images_with_argmax_tie": 0
+  },
+  "narrowest_zero_clipping_exponent": {
+    "exponent": -3,
+    "scale": 0.125,
+    "representable_range": [
+      -16.0,
+      15.875
+    ],
+    "accuracy": 0.8840579710144928,
+    "macro_f1": 0.8744847697356256,
+    "saturated_high_values": 0,
+    "saturated_low_values": 0,
+    "images_touching_a_rail": 0,
+    "images_with_argmax_tie": 1
+  },
+  "narrowest_zero_clipping_and_zero_tie_exponent": null,
+  "note": "PC-side ESP-PPQ simulation. No device run; E01 hardware parity remains NOT MEASURED."
+}

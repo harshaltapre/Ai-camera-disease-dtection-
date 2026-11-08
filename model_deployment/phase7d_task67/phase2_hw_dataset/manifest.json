@@ -1,0 +1,676 @@
+{
+  "task": "Task #67 Phase 2: five-class held-out hardware test set",
+  "model": {
+    "name": "cotton_disease_espdl_w8a8_optimized.espdl",
+    "sha256": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840",
+    "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\espdl_w8a8_optimized_output\\cotton_disease_espdl_w8a8_optimized.espdl",
+    "input_exponent": -6,
+    "output_exponent": -6
+  },
+  "selection": {
+    "source_split": "val",
+    "reason": "the production pipeline calibrated on datasets/processed/test (candidate_a_optimized_w8a8.py:34,84), so only val can be held out",
+    "per_class": 2,
+    "eligible_pool_per_class": {
+      "0": 25,
+      "4": 46,
+      "3": 33,
+      "2": 49,
+      "1": 32
+    },
+    "excluded_from_val": [
+      {
+        "image": "val/Alternaria_Leaf/val_00065.jpg",
+        "reason": "used as calibration input by phase7b_task3a/root_cause_investigation.py"
+      },
+      {
+        "image": "val/Verticillium_Wilt/val_00297.jpg",
+        "reason": "duplicate of another val image"
+      },
+      {
+        "image": "val/Healthy_Leaf/val_00490.jpg",
+        "reason": "byte-identical to a test image (test is the production calibration pool)"
+      },
+      {
+        "image": "val/Healthy_Leaf/val_00631.jpg",
+        "reason": "byte-identical to a test image (test is the production calibration pool)"
+      },
+      {
+        "image": "val/Healthy_Leaf/val_00531.jpg",
+        "reason": "duplicate of another val image"
+      },
+      {
+        "image": "val/Healthy_Leaf/val_00696.jpg",
+        "reason": "byte-identical to a test image (test is the production calibration pool)"
+      },
+      {
+        "image": "val/Healthy_Leaf/val_00667.jpg",
+        "reason": "byte-identical to a test image (test is the production calibration pool)"
+      },
+      {
+        "image": "val/Healthy_Leaf/val_00652.jpg",
+        "reason": "byte-identical to a train image"
+      },
+      {
+        "image": "val/Healthy_Leaf/val_00666.jpg",
+        "reason": "byte-identical to a test image (test is the production calibration pool)"
+      },
+      {
+        "image": "val/Healthy_Leaf/val_00801.jpg",
+        "reason": "duplicate of another val image"
+      },
+      {
+        "image": "val/Healthy_Leaf/val_00725.jpg",
+        "reason": "byte-identical to a test image (test is the production calibration pool)"
+      },
+      {
+        "image": "val/Healthy_Leaf/val_00632.jpg",
+        "reason": "byte-identical to a test image (test is the production calibration pool)"
+      },
+      {
+        "image": "val/Healthy_Leaf/val_00578.jpg",
+        "reason": "byte-identical to a train image"
+      },
+      {
+        "image": "val/Healthy_Leaf/val_00604.jpg",
+        "reason": "byte-identical to a test image (test is the production calibration pool)"
+      },
+      {
+        "image": "val/Healthy_Leaf/val_00705.jpg",
+        "reason": "byte-identical to a test image (test is the production calibration pool)"
+      },
+      {
+        "image": "val/Healthy_Leaf/val_00558.jpg",
+        "reason": "byte-identical to a test image (test is the production calibration pool)"
+      },
+      {
+        "image": "val/Healthy_Leaf/val_00723.jpg",
+        "reason": "byte-identical to a test image (test is the production calibration pool)"
+      },
+      {
+        "image": "val/Healthy_Leaf/val_00782.jpg",
+        "reason": "duplicate of another val image"
+      },
+      {
+        "image": "val/Healthy_Leaf/val_00750.jpg",
+        "reason": "byte-identical to a test image (test is the production calibration pool)"
+      },
+      {
+        "image": "val/Fusarium_Wilt/val_00896.jpg",
+        "reason": "byte-identical to a test image (test is the production calibration pool)"
+      },
+      {
+        "image": "val/Fusarium_Wilt/val_00966.jpg",
+        "reason": "byte-identical to a train image"
+      },
+      {
+        "image": "val/Bacterial_Blight/val_01319.jpg",
+        "reason": "byte-identical to a test image (test is the production calibration pool)"
+      }
+    ],
+    "rank_rule": "evenly spaced ranks in sorted-filename order"
+  },
+  "device_readback_note": "The current firmware infers on camera frames only; its SD path (Phase 6.2) preprocesses without inference but dumps the exact int8 tensor to plant_ai/test/phase62_tensor_int8.bin. hardware_tensor_sha256 is meant to be filled from that dump so PC and device can be compared on identical bytes.",
+  "images": [
+    {
+      "slot": "t67_0_0",
+      "true_label": 0,
+      "true_class": "Alternaria_Leaf",
+      "label_verified_by_visual_inspection": {
+        "verdict": "supported",
+        "confidence": "moderate",
+        "observation": "Detached cotton leaf with purple-red interveinal blotches and yellow chlorotic margins. Consistent with Alternaria leaf spot, though the same reddish blotching appears in the Verticillium_Wilt images of this set.",
+        "inspected_date": "2026-11-06",
+        "agrees_with_dataset_label": true
+      },
+      "source_image": "val/Alternaria_Leaf/val_00031.jpg",
+      "source_sha256": "c31efefd6a945c9d721fd115b606929bb52a369c639d832801a380c544b46c0b",
+      "source_bytes": 67572,
+      "source_fnv1a": "0x001351fd",
+      "decoded_width": 700,
+      "decoded_height": 700,
+      "jpeg_baseline": true,
+      "sd_card_copy": "model_deployment/phase7d_task67/phase2_hw_dataset/sd_card/plant_ai/test/t67_0_0.jpg",
+      "sd_card_target_path_on_device": "/sdcard/plant_ai/test/ov3660_800x600.jpg",
+      "preprocessed_tensor_sha256": "69131c538b7946de12128d8cd595ab5198b0724000a21fcf897932d59a0268b5",
+      "preprocessed_tensor_fnv1a": "0xd75c7528",
+      "preprocessed_tensor_file": "t67_0_0_val_00031_int8_nhwc.bin",
+      "preprocessed_tensor_bytes": 150528,
+      "preprocessed_tensor_layout": "NHWC int8, 224x224x3, exponent -6, zero_point 0, round-half-up, clamp [-128,127]",
+      "tensor_int8_min": -119,
+      "tensor_int8_max": 120,
+      "tensor_count_neg128": 0,
+      "tensor_count_pos127": 0,
+      "hardware_output_int8": null,
+      "hardware_predicted_class": null,
+      "hardware_latency_ms": null,
+      "hardware_model_sha256": null,
+      "hardware_tensor_sha256": null,
+      "hardware_run_id": null,
+      "pc_fakequant_logits": [
+        1.98438,
+        -1.70312,
+        -1.75,
+        -2.0,
+        -1.01562
+      ],
+      "pc_fakequant_int8_output": [
+        127,
+        -109,
+        -112,
+        -128,
+        -65
+      ],
+      "pc_fakequant_predicted_class": 0,
+      "pc_fakequant_predicted_class_name": "Alternaria_Leaf",
+      "pc_fakequant_int8_tie": false,
+      "pc_reference_status": "PPQ TorchExecutor fake-quant on the PC-preprocessed tensor; not an ESP-DL hardware result and not an independent ground truth"
+    },
+    {
+      "slot": "t67_0_1",
+      "true_label": 0,
+      "true_class": "Alternaria_Leaf",
+      "label_verified_by_visual_inspection": {
+        "verdict": "supported",
+        "confidence": "moderate",
+        "observation": "Extensive reddish-purple discoloration between still-green veins, leaf flat and not wilted. Compatible with Alternaria; not distinguishable on appearance alone from the Verticillium_Wilt class images here.",
+        "inspected_date": "2026-11-06",
+        "agrees_with_dataset_label": true
+      },
+      "source_image": "val/Alternaria_Leaf/val_00124.jpg",
+      "source_sha256": "3d5be10d149e80d8405ca384e56e30c645be8b52cc36f835e2638f17a66bf95f",
+      "source_bytes": 73920,
+      "source_fnv1a": "0xb91f67c4",
+      "decoded_width": 700,
+      "decoded_height": 700,
+      "jpeg_baseline": true,
+      "sd_card_copy": "model_deployment/phase7d_task67/phase2_hw_dataset/sd_card/plant_ai/test/t67_0_1.jpg",
+      "sd_card_target_path_on_device": "/sdcard/plant_ai/test/ov3660_800x600.jpg",
+      "preprocessed_tensor_sha256": "95b8b817a607154b7101e05859db4b0e6f6c13b71e708f74deee868bae164583",
+      "preprocessed_tensor_fnv1a": "0x165cdcf5",
+      "preprocessed_tensor_file": "t67_0_1_val_00124_int8_nhwc.bin",
+      "preprocessed_tensor_bytes": 150528,
+      "preprocessed_tensor_layout": "NHWC int8, 224x224x3, exponent -6, zero_point 0, round-half-up, clamp [-128,127]",
+      "tensor_int8_min": -127,
+      "tensor_int8_max": 127,
+      "tensor_count_neg128": 0,
+      "tensor_count_pos127": 1649,
+      "hardware_output_int8": null,
+      "hardware_predicted_class": null,
+      "hardware_latency_ms": null,
+      "hardware_model_sha256": null,
+      "hardware_tensor_sha256": null,
+      "hardware_run_id": null,
+      "pc_fakequant_logits": [
+        1.98438,
+        -1.82812,
+        -2.0,
+        -2.0,
+        -2.0
+      ],
+      "pc_fakequant_int8_output": [
+        127,
+        -117,
+        -128,
+        -128,
+        -128
+      ],
+      "pc_fakequant_predicted_class": 0,
+      "pc_fakequant_predicted_class_name": "Alternaria_Leaf",
+      "pc_fakequant_int8_tie": false,
+      "pc_reference_status": "PPQ TorchExecutor fake-quant on the PC-preprocessed tensor; not an ESP-DL hardware result and not an independent ground truth"
+    },
+    {
+      "slot": "t67_1_0",
+      "true_label": 1,
+      "true_class": "Bacterial_Blight",
+      "label_verified_by_visual_inspection": {
+        "verdict": "partially_supported",
+        "confidence": "low",
+        "observation": "Tan necrotic sectors, broad yellow chlorosis and several holes. Necrotic spots with yellow surrounding tissue fit bacterial blight, but no water-soaked angular lesions are visible and the tissue loss could equally be insect feeding.",
+        "inspected_date": "2026-11-06",
+        "agrees_with_dataset_label": true
+      },
+      "source_image": "val/Bacterial_Blight/val_01234.jpg",
+      "source_sha256": "c4be8c7765dddee8921083f7ca886ca2ba4e3d7a60f49d9f6ec8dbd6b2b1906d",
+      "source_bytes": 77337,
+      "source_fnv1a": "0x13770a33",
+      "decoded_width": 700,
+      "decoded_height": 700,
+      "jpeg_baseline": true,
+      "sd_card_copy": "model_deployment/phase7d_task67/phase2_hw_dataset/sd_card/plant_ai/test/t67_1_0.jpg",
+      "sd_card_target_path_on_device": "/sdcard/plant_ai/test/ov3660_800x600.jpg",
+      "preprocessed_tensor_sha256": "8082fa202851c469d416085babf11cbb18b46ee67b4137ff0cfbb56ad75359d1",
+      "preprocessed_tensor_fnv1a": "0x44fdfe0b",
+      "preprocessed_tensor_file": "t67_1_0_val_01234_int8_nhwc.bin",
+      "preprocessed_tensor_bytes": 150528,
+      "preprocessed_tensor_layout": "NHWC int8, 224x224x3, exponent -6, zero_point 0, round-half-up, clamp [-128,127]",
+      "tensor_int8_min": -114,
+      "tensor_int8_max": 127,
+      "tensor_count_neg128": 0,
+      "tensor_count_pos127": 10,
+      "hardware_output_int8": null,
+      "hardware_predicted_class": null,
+      "hardware_latency_ms": null,
+      "hardware_model_sha256": null,
+      "hardware_tensor_sha256": null,
+      "hardware_run_id": null,
+      "pc_fakequant_logits": [
+        -0.73438,
+        0.26562,
+        1.98438,
+        -2.0,
+        -2.0
+      ],
+      "pc_fakequant_int8_output": [
+        -47,
+        17,
+        127,
+        -128,
+        -128
+      ],
+      "pc_fakequant_predicted_class": 2,
+      "pc_fakequant_predicted_class_name": "Fusarium_Wilt",
+      "pc_fakequant_int8_tie": false,
+      "pc_reference_status": "PPQ TorchExecutor fake-quant on the PC-preprocessed tensor; not an ESP-DL hardware result and not an independent ground truth"
+    },
+    {
+      "slot": "t67_1_1",
+      "true_label": 1,
+      "true_class": "Bacterial_Blight",
+      "label_verified_by_visual_inspection": {
+        "verdict": "not_supported",
+        "confidence": "high",
+        "observation": "Green leaf dominated by large insect-feeding holes. No foliar lesion, chlorosis, necrotic margin or water-soaked angular spot is visible, so nothing in the image backs a Bacterial_Blight label.",
+        "inspected_date": "2026-11-06",
+        "agrees_with_dataset_label": false
+      },
+      "source_image": "val/Bacterial_Blight/val_01307.jpg",
+      "source_sha256": "d8bfbcd5926eb170d8f4cd6bcf9032ffffaaf750e3eb905f6bb57ab963d7b336",
+      "source_bytes": 62390,
+      "source_fnv1a": "0x46f041f5",
+      "decoded_width": 700,
+      "decoded_height": 700,
+      "jpeg_baseline": true,
+      "sd_card_copy": "model_deployment/phase7d_task67/phase2_hw_dataset/sd_card/plant_ai/test/t67_1_1.jpg",
+      "sd_card_target_path_on_device": "/sdcard/plant_ai/test/ov3660_800x600.jpg",
+      "preprocessed_tensor_sha256": "27793000409efcefc66929cf0cf9e42a42fb13f7e3f1137f1e50634947ccf937",
+      "preprocessed_tensor_fnv1a": "0x057b938f",
+      "preprocessed_tensor_file": "t67_1_1_val_01307_int8_nhwc.bin",
+      "preprocessed_tensor_bytes": 150528,
+      "preprocessed_tensor_layout": "NHWC int8, 224x224x3, exponent -6, zero_point 0, round-half-up, clamp [-128,127]",
+      "tensor_int8_min": -125,
+      "tensor_int8_max": 127,
+      "tensor_count_neg128": 0,
+      "tensor_count_pos127": 19206,
+      "hardware_output_int8": null,
+      "hardware_predicted_class": null,
+      "hardware_latency_ms": null,
+      "hardware_model_sha256": null,
+      "hardware_tensor_sha256": null,
+      "hardware_run_id": null,
+      "pc_fakequant_logits": [
+        0.35938,
+        1.98438,
+        -2.0,
+        -2.0,
+        -1.5625
+      ],
+      "pc_fakequant_int8_output": [
+        23,
+        127,
+        -128,
+        -128,
+        -100
+      ],
+      "pc_fakequant_predicted_class": 1,
+      "pc_fakequant_predicted_class_name": "Bacterial_Blight",
+      "pc_fakequant_int8_tie": false,
+      "pc_reference_status": "PPQ TorchExecutor fake-quant on the PC-preprocessed tensor; not an ESP-DL hardware result and not an independent ground truth"
+    },
+    {
+      "slot": "t67_2_0",
+      "true_label": 2,
+      "true_class": "Fusarium_Wilt",
+      "label_verified_by_visual_inspection": {
+        "verdict": "partially_supported",
+        "confidence": "moderate",
+        "observation": "Uniformly yellow, slightly drooping leaf with a few residual green flecks. Compatible with Fusarium wilt chlorosis, but the same appearance occurs with ordinary senescence or nutrient chlorosis.",
+        "inspected_date": "2026-11-06",
+        "agrees_with_dataset_label": true
+      },
+      "source_image": "val/Fusarium_Wilt/val_00934.jpg",
+      "source_sha256": "6fb23f2163c031242a2cf440665abf5e549db704f6d6adb937bea750f85ee277",
+      "source_bytes": 86210,
+      "source_fnv1a": "0xc394bc43",
+      "decoded_width": 700,
+      "decoded_height": 700,
+      "jpeg_baseline": true,
+      "sd_card_copy": "model_deployment/phase7d_task67/phase2_hw_dataset/sd_card/plant_ai/test/t67_2_0.jpg",
+      "sd_card_target_path_on_device": "/sdcard/plant_ai/test/ov3660_800x600.jpg",
+      "preprocessed_tensor_sha256": "d4c341030c2ee41ef6c6607790cf5052ed3a2b6909e6c0161e278ce7a6e3a50c",
+      "preprocessed_tensor_fnv1a": "0x9440f923",
+      "preprocessed_tensor_file": "t67_2_0_val_00934_int8_nhwc.bin",
+      "preprocessed_tensor_bytes": 150528,
+      "preprocessed_tensor_layout": "NHWC int8, 224x224x3, exponent -6, zero_point 0, round-half-up, clamp [-128,127]",
+      "tensor_int8_min": -113,
+      "tensor_int8_max": 127,
+      "tensor_count_neg128": 0,
+      "tensor_count_pos127": 15014,
+      "hardware_output_int8": null,
+      "hardware_predicted_class": null,
+      "hardware_latency_ms": null,
+      "hardware_model_sha256": null,
+      "hardware_tensor_sha256": null,
+      "hardware_run_id": null,
+      "pc_fakequant_logits": [
+        -2.0,
+        -2.0,
+        1.98438,
+        -2.0,
+        -2.0
+      ],
+      "pc_fakequant_int8_output": [
+        -128,
+        -128,
+        127,
+        -128,
+        -128
+      ],
+      "pc_fakequant_predicted_class": 2,
+      "pc_fakequant_predicted_class_name": "Fusarium_Wilt",
+      "pc_fakequant_int8_tie": false,
+      "pc_reference_status": "PPQ TorchExecutor fake-quant on the PC-preprocessed tensor; not an ESP-DL hardware result and not an independent ground truth"
+    },
+    {
+      "slot": "t67_2_1",
+      "true_label": 2,
+      "true_class": "Fusarium_Wilt",
+      "label_verified_by_visual_inspection": {
+        "verdict": "supported",
+        "confidence": "moderate",
+        "observation": "Yellow-green mottling with brown marginal and tip necrosis and some leaf curling. Consistent with wilt-induced chlorosis progressing from the margins.",
+        "inspected_date": "2026-11-06",
+        "agrees_with_dataset_label": true
+      },
+      "source_image": "val/Fusarium_Wilt/val_01047.jpg",
+      "source_sha256": "551c90e079d817578a2b0eb8cf59920d7e7d582a5f50b3e3d139659af9e88976",
+      "source_bytes": 102457,
+      "source_fnv1a": "0x6c55fc5f",
+      "decoded_width": 700,
+      "decoded_height": 700,
+      "jpeg_baseline": true,
+      "sd_card_copy": "model_deployment/phase7d_task67/phase2_hw_dataset/sd_card/plant_ai/test/t67_2_1.jpg",
+      "sd_card_target_path_on_device": "/sdcard/plant_ai/test/ov3660_800x600.jpg",
+      "preprocessed_tensor_sha256": "6fa587d1e667a3899b7fdbada55fa97d3ba7b26a46ba81245caae13cf598a790",
+      "preprocessed_tensor_fnv1a": "0x6de2a732",
+      "preprocessed_tensor_file": "t67_2_1_val_01047_int8_nhwc.bin",
+      "preprocessed_tensor_bytes": 150528,
+      "preprocessed_tensor_layout": "NHWC int8, 224x224x3, exponent -6, zero_point 0, round-half-up, clamp [-128,127]",
+      "tensor_int8_min": -111,
+      "tensor_int8_max": 127,
+      "tensor_count_neg128": 0,
+      "tensor_count_pos127": 17647,
+      "hardware_output_int8": null,
+      "hardware_predicted_class": null,
+      "hardware_latency_ms": null,
+      "hardware_model_sha256": null,
+      "hardware_tensor_sha256": null,
+      "hardware_run_id": null,
+      "pc_fakequant_logits": [
+        -2.0,
+        -1.9375,
+        1.98438,
+        -2.0,
+        -2.0
+      ],
+      "pc_fakequant_int8_output": [
+        -128,
+        -124,
+        127,
+        -128,
+        -128
+      ],
+      "pc_fakequant_predicted_class": 2,
+      "pc_fakequant_predicted_class_name": "Fusarium_Wilt",
+      "pc_fakequant_int8_tie": false,
+      "pc_reference_status": "PPQ TorchExecutor fake-quant on the PC-preprocessed tensor; not an ESP-DL hardware result and not an independent ground truth"
+    },
+    {
+      "slot": "t67_3_0",
+      "true_label": 3,
+      "true_class": "Healthy_Leaf",
+      "label_verified_by_visual_inspection": {
+        "verdict": "supported",
+        "confidence": "high",
+        "observation": "Turgid, evenly green lamina with pale veins and no lesion, chlorotic patch, or necrotic edge. Clearly healthy.",
+        "inspected_date": "2026-11-06",
+        "agrees_with_dataset_label": true
+      },
+      "source_image": "val/Healthy_Leaf/val_00586.jpg",
+      "source_sha256": "8ebea684627de06d7ba1a35e2548b5477fc9d8b40775af7cc879eb8d0f3683be",
+      "source_bytes": 82629,
+      "source_fnv1a": "0x1b7a40a7",
+      "decoded_width": 700,
+      "decoded_height": 700,
+      "jpeg_baseline": true,
+      "sd_card_copy": "model_deployment/phase7d_task67/phase2_hw_dataset/sd_card/plant_ai/test/t67_3_0.jpg",
+      "sd_card_target_path_on_device": "/sdcard/plant_ai/test/ov3660_800x600.jpg",
+      "preprocessed_tensor_sha256": "61f167890d6a814a8fffeb8bd8938614a10b5ba0ee216eee386bc4172761bd1f",
+      "preprocessed_tensor_fnv1a": "0x01d6bb48",
+      "preprocessed_tensor_file": "t67_3_0_val_00586_int8_nhwc.bin",
+      "preprocessed_tensor_bytes": 150528,
+      "preprocessed_tensor_layout": "NHWC int8, 224x224x3, exponent -6, zero_point 0, round-half-up, clamp [-128,127]",
+      "tensor_int8_min": -111,
+      "tensor_int8_max": 127,
+      "tensor_count_neg128": 0,
+      "tensor_count_pos127": 353,
+      "hardware_output_int8": null,
+      "hardware_predicted_class": null,
+      "hardware_latency_ms": null,
+      "hardware_model_sha256": null,
+      "hardware_tensor_sha256": null,
+      "hardware_run_id": null,
+      "pc_fakequant_logits": [
+        -2.0,
+        -2.0,
+        -2.0,
+        1.98438,
+        -0.29688
+      ],
+      "pc_fakequant_int8_output": [
+        -128,
+        -128,
+        -128,
+        127,
+        -19
+      ],
+      "pc_fakequant_predicted_class": 3,
+      "pc_fakequant_predicted_class_name": "Healthy_Leaf",
+      "pc_fakequant_int8_tie": false,
+      "pc_reference_status": "PPQ TorchExecutor fake-quant on the PC-preprocessed tensor; not an ESP-DL hardware result and not an independent ground truth"
+    },
+    {
+      "slot": "t67_3_1",
+      "true_label": 3,
+      "true_class": "Healthy_Leaf",
+      "label_verified_by_visual_inspection": {
+        "verdict": "supported",
+        "confidence": "high",
+        "observation": "Turgid green leaf, one tiny pale dot, no disease signs. Clearly healthy.",
+        "inspected_date": "2026-11-06",
+        "agrees_with_dataset_label": true
+      },
+      "source_image": "val/Healthy_Leaf/val_00694.jpg",
+      "source_sha256": "8d084876a6dd1ffa1d88a0df40542303dc6e29038c7a0cfa85dfca70513b0a5a",
+      "source_bytes": 67886,
+      "source_fnv1a": "0x1fc76865",
+      "decoded_width": 700,
+      "decoded_height": 700,
+      "jpeg_baseline": true,
+      "sd_card_copy": "model_deployment/phase7d_task67/phase2_hw_dataset/sd_card/plant_ai/test/t67_3_1.jpg",
+      "sd_card_target_path_on_device": "/sdcard/plant_ai/test/ov3660_800x600.jpg",
+      "preprocessed_tensor_sha256": "a8a27f7d5a4ba14d35206ef25f6c6825710a8525a632cb816dd862bb6dc9f8b4",
+      "preprocessed_tensor_fnv1a": "0x5a0f2270",
+      "preprocessed_tensor_file": "t67_3_1_val_00694_int8_nhwc.bin",
+      "preprocessed_tensor_bytes": 150528,
+      "preprocessed_tensor_layout": "NHWC int8, 224x224x3, exponent -6, zero_point 0, round-half-up, clamp [-128,127]",
+      "tensor_int8_min": -109,
+      "tensor_int8_max": 127,
+      "tensor_count_neg128": 0,
+      "tensor_count_pos127": 11615,
+      "hardware_output_int8": null,
+      "hardware_predicted_class": null,
+      "hardware_latency_ms": null,
+      "hardware_model_sha256": null,
+      "hardware_tensor_sha256": null,
+      "hardware_run_id": null,
+      "pc_fakequant_logits": [
+        -2.0,
+        -2.0,
+        -2.0,
+        1.98438,
+        -0.0625
+      ],
+      "pc_fakequant_int8_output": [
+        -128,
+        -128,
+        -128,
+        127,
+        -4
+      ],
+      "pc_fakequant_predicted_class": 3,
+      "pc_fakequant_predicted_class_name": "Healthy_Leaf",
+      "pc_fakequant_int8_tie": false,
+      "pc_reference_status": "PPQ TorchExecutor fake-quant on the PC-preprocessed tensor; not an ESP-DL hardware result and not an independent ground truth"
+    },
+    {
+      "slot": "t67_4_0",
+      "true_label": 4,
+      "true_class": "Verticillium_Wilt",
+      "label_verified_by_visual_inspection": {
+        "verdict": "partially_supported",
+        "confidence": "moderate",
+        "observation": "Dark green leaf with reddish-brown blotching concentrated at the margins and between veins. Consistent with Verticillium wilt, but visually close to the Alternaria_Leaf images in this set.",
+        "inspected_date": "2026-11-06",
+        "agrees_with_dataset_label": true
+      },
+      "source_image": "val/Verticillium_Wilt/val_00266.jpg",
+      "source_sha256": "c810e13d5cb0c09c7a7d68a0fbb982838656c3b3689ae57065431880d8b8611a",
+      "source_bytes": 67193,
+      "source_fnv1a": "0xc0787a95",
+      "decoded_width": 700,
+      "decoded_height": 700,
+      "jpeg_baseline": true,
+      "sd_card_copy": "model_deployment/phase7d_task67/phase2_hw_dataset/sd_card/plant_ai/test/t67_4_0.jpg",
+      "sd_card_target_path_on_device": "/sdcard/plant_ai/test/ov3660_800x600.jpg",
+      "preprocessed_tensor_sha256": "02570dd9ba1e7c9393457c94d29f9ab4f8fa196382bb8c1f4e3e2d04c6b88970",
+      "preprocessed_tensor_fnv1a": "0x8a691672",
+      "preprocessed_tensor_file": "t67_4_0_val_00266_int8_nhwc.bin",
+      "preprocessed_tensor_bytes": 150528,
+      "preprocessed_tensor_layout": "NHWC int8, 224x224x3, exponent -6, zero_point 0, round-half-up, clamp [-128,127]",
+      "tensor_int8_min": -128,
+      "tensor_int8_max": 127,
+      "tensor_count_neg128": 11,
+      "tensor_count_pos127": 19641,
+      "hardware_output_int8": null,
+      "hardware_predicted_class": null,
+      "hardware_latency_ms": null,
+      "hardware_model_sha256": null,
+      "hardware_tensor_sha256": null,
+      "hardware_run_id": null,
+      "pc_fakequant_logits": [
+        1.98438,
+        1.98438,
+        -2.0,
+        -2.0,
+        0.875
+      ],
+      "pc_fakequant_int8_output": [
+        127,
+        127,
+        -128,
+        -128,
+        56
+      ],
+      "pc_fakequant_predicted_class": 0,
+      "pc_fakequant_predicted_class_name": "Alternaria_Leaf",
+      "pc_fakequant_int8_tie": true,
+      "pc_reference_status": "PPQ TorchExecutor fake-quant on the PC-preprocessed tensor; not an ESP-DL hardware result and not an independent ground truth"
+    },
+    {
+      "slot": "t67_4_1",
+      "true_label": 4,
+      "true_class": "Verticillium_Wilt",
+      "label_verified_by_visual_inspection": {
+        "verdict": "supported",
+        "confidence": "moderate",
+        "observation": "Cupped, wilted leaf with brown necrotic margins and interveinal bronzing over a dull green base. Consistent with a vascular wilt.",
+        "inspected_date": "2026-11-06",
+        "agrees_with_dataset_label": true
+      },
+      "source_image": "val/Verticillium_Wilt/val_00384.jpg",
+      "source_sha256": "765e94363de0c04a87e5bc0953429feaae2f3f57572707fa77e1ac5f57a3efa2",
+      "source_bytes": 64392,
+      "source_fnv1a": "0x9749543e",
+      "decoded_width": 700,
+      "decoded_height": 700,
+      "jpeg_baseline": true,
+      "sd_card_copy": "model_deployment/phase7d_task67/phase2_hw_dataset/sd_card/plant_ai/test/t67_4_1.jpg",
+      "sd_card_target_path_on_device": "/sdcard/plant_ai/test/ov3660_800x600.jpg",
+      "preprocessed_tensor_sha256": "86aa9856daab8b99291a0d3653771c1281a1f12e26d43019ce24755ac6b96c5b",
+      "preprocessed_tensor_fnv1a": "0xc3aa5cf0",
+      "preprocessed_tensor_file": "t67_4_1_val_00384_int8_nhwc.bin",
+      "preprocessed_tensor_bytes": 150528,
+      "preprocessed_tensor_layout": "NHWC int8, 224x224x3, exponent -6, zero_point 0, round-half-up, clamp [-128,127]",
+      "tensor_int8_min": -128,
+      "tensor_int8_max": 127,
+      "tensor_count_neg128": 10,
+      "tensor_count_pos127": 22506,
+      "hardware_output_int8": null,
+      "hardware_predicted_class": null,
+      "hardware_latency_ms": null,
+      "hardware_model_sha256": null,
+      "hardware_tensor_sha256": null,
+      "hardware_run_id": null,
+      "pc_fakequant_logits": [
+        0.39062,
+        1.90625,
+        -2.0,
+        -2.0,
+        1.98438
+      ],
+      "pc_fakequant_int8_output": [
+        25,
+        122,
+        -128,
+        -128,
+        127
+      ],
+      "pc_fakequant_predicted_class": 4,
+      "pc_fakequant_predicted_class_name": "Verticillium_Wilt",
+      "pc_fakequant_int8_tie": false,
+      "pc_reference_status": "PPQ TorchExecutor fake-quant on the PC-preprocessed tensor; not an ESP-DL hardware result and not an independent ground truth"
+    }
+  ],
+  "label_verification": {
+    "method": "Each of the 10 selected images was opened and inspected individually. The model output for that image was not consulted before the verdict was written, so the check is independent of the classifier under test.",
+    "inspected_date": "2026-11-06",
+    "inspector": "agent visual inspection (Qoder), not a certified plant pathologist",
+    "result_counts": {
+      "supported": 6,
+      "partially_supported": 3,
+      "not_supported": 1
+    },
+    "disputed_slots": [
+      "t67_1_1"
+    ],
+    "dataset_label_provenance": "Labels originate from the 'label' column of datasets/raw/cotton/raw/*.parquet. No per-file label audit exists in this repository, so directory labels are not independently verified ground truth.",
+    "structural_findings": [
+      "Alternaria_Leaf and Verticillium_Wilt images in this set share a reddish-purple interveinal blotch signature; appearance alone does not separate the two classes reliably.",
+      "t67_1_1 (Bacterial_Blight/val_01307.jpg) shows insect damage only and is recorded as label-disputed; it must not be counted as verified ground truth when scoring hardware accuracy.",
+      "Two of the ten images (t67_1_0, t67_2_0) are compatible with their label but not distinctive; treat them as weak ground truth."
+    ],
+    "consequence_for_phase_3": "Hardware accuracy computed against these directory labels measures agreement with a label source that is itself unverified. Report accuracy with the disputed slot excluded, and do not describe the result as independently verified accuracy."
+  }
+}

@@ -1,6 +1,7 @@
 #include "camera_driver.h"
 #include "storage_manager.h"
 #include "preprocessing.h"
+#include "prediction_record.h"
 #include "dl_model_base.hpp"
 #include "esp_camera.h"
 #include "esp_heap_caps.h"
@@ -34,6 +35,12 @@ static constexpr const char *kStatsDump = "plant_ai/test/phase62_stats.txt";
 static constexpr int kPrepRuns = 10;
 static constexpr int kInferenceRuns = 5;
 
+// Input staging buffer for deterministic inference (Task #64)
+// ESP-DL reuses the graph-input buffer as scratch, so we must repopulate
+// before every inference from an immutable staging buffer.
+static int8_t *g_input_staging_buffer = NULL;
+static size_t g_input_staging_size = 0;
+
 // Phase 6.3A camera stability blocks (consecutive captures, no delay).
 static constexpr int kStabilityCaptures10 = 10;
 static constexpr int kStabilityCaptures50 = 50;
@@ -52,26 +59,34 @@ static constexpr int kMaxDecodeDumpsPerBlock = 2;
 static constexpr int kInspectionRuns = 10;
 static constexpr const char *kImagesDir = "plant_ai/images";
 static constexpr const char *kResultsDir = "plant_ai/results";
-static constexpr const char *kModelVersion = "cotton_disease_espdl_w8a8_optimized";
-
-// Class mapping (must match training)
-static const char *kClassNames[5] = {
-    "Alternaria_Leaf",
-    "Bacterial_Blight",
-    "Fusarium_Wilt",
-    "Healthy_Leaf",
-    "Verticillium_Wilt"
-};
+// Class mapping (kClassNames), model version and the prediction/record helpers
+// live in prediction_record.h so that the host self-test compiles the same code.
 
 static constexpr int kBenchmarkWarmup = 3;
 static constexpr int kBenchmarkIterations = 20;
 
+// Task #65A: Enhanced memory tracking with minimum free heap tracking
+static size_t g_min_free_internal = SIZE_MAX;
+static size_t g_min_free_psram = SIZE_MAX;
+
 static void log_memory(const char *stage)
 {
-    ESP_LOGI(TAG, "%s: free internal=%u B, free PSRAM=%u B",
+    const size_t free_internal = heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
+    const size_t free_psram = heap_caps_get_free_size(MALLOC_CAP_SPIRAM);
+    
+    if (free_internal < g_min_free_internal) {
+        g_min_free_internal = free_internal;
+    }
+    if (free_psram < g_min_free_psram) {
+        g_min_free_psram = free_psram;
+    }
+    
+    ESP_LOGI(TAG, "%s: free internal=%u B (min=%u B), free PSRAM=%u B (min=%u B)",
              stage,
-             (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
-             (unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
+             (unsigned)free_internal,
+             (unsigned)g_min_free_internal,
+             (unsigned)free_psram,
+             (unsigned)g_min_free_psram);
 }
 
 static void log_tensors(const char *role, const std::map<std::string, dl::TensorBase *> &tensors)
@@ -89,6 +104,27 @@ static void log_tensors(const char *role, const std::map<std::string, dl::Tensor
                  tensor->get_exponent(),
                  tensor->get_bytes());
     }
+}
+
+// Task #65A: Simple FNV-1a hash for model file verification
+static uint32_t fnv1a_hash_file(const char *path)
+{
+    FILE *f = fopen(path, "rb");
+    if (!f) return 0;
+    
+    uint32_t hash = 2166136261u;
+    uint8_t buf[4096];
+    size_t bytes_read;
+    
+    while ((bytes_read = fread(buf, 1, sizeof(buf), f)) > 0) {
+        for (size_t i = 0; i < bytes_read; i++) {
+            hash ^= buf[i];
+            hash *= 16777619u;
+        }
+    }
+    
+    fclose(f);
+    return hash;
 }
 
 static bool check_model_header()
@@ -112,6 +148,11 @@ static bool check_model_header()
     if (strcmp(magic, "EDL2") != 0) {
         ESP_LOGW(TAG, "Expected EDL2 magic, got '%s'", magic);
     }
+    
+    // Task #65A: Log model file hash for verification
+    const uint32_t model_hash = fnv1a_hash_file(kModelPath);
+    ESP_LOGI(TAG, "Model FNV-1a hash: 0x%08x", (unsigned)model_hash);
+    
     return true;
 }
 
@@ -616,7 +657,9 @@ static bool ensure_result_directories()
     return true;
 }
 
-// Phase 6.4: Save inspection result as JSON
+// Phase 6.4: Save inspection result as JSON.  Rendering lives in
+// prediction_record.h (build_inspection_json); this function only stamps the
+// time and writes the rendered record to storage.
 static bool save_inspection_result(int inspection_id,
                                    const char *image_filename,
                                    const char *predicted_class,
@@ -627,62 +670,43 @@ static bool save_inspection_result(int inspection_id,
                                    uint32_t prep_ms,
                                    uint32_t inference_ms,
                                    const char *status,
+                                   const PredictionSummary *prediction,
                                    const char *error_msg = NULL)
 {
     static char json_buffer[2048];
 
-    // Build JSON manually (no JSON library needed for simple format)
-    int n = snprintf(json_buffer, sizeof(json_buffer),
-        "{\n"
-        "  \"inspection_id\": %03d,\n"
-        "  \"image_filename\": \"%s\",\n"
-        "  \"timestamp_ms\": %lld,\n"
-        "  \"predicted_class\": \"%s\",\n"
-        "  \"status\": \"%s\"",
+    const InspectionRecord record = {
         inspection_id,
         image_filename,
         (long long)esp_timer_get_time(),
         predicted_class,
-        status);
-
-    if (error_msg) {
-        n += snprintf(json_buffer + n, sizeof(json_buffer) - (size_t)n,
-            ",\n  \"error\": \"%s\"",
-            error_msg);
-    }
-
-    n += snprintf(json_buffer + n, sizeof(json_buffer) - (size_t)n,
-        ",\n  \"raw_outputs_int8\": [%d,%d,%d,%d,%d],\n"
-        "  \"dequantized_outputs\": [%.6f,%.6f,%.6f,%.6f,%.6f],\n"
-        "  \"output_exponent\": %d,\n"
-        "  \"capture_time_ms\": %" PRIu32 ",\n"
-        "  \"preprocessing_time_ms\": %" PRIu32 ",\n"
-        "  \"inference_time_ms\": %" PRIu32 ",\n"
-        "  \"model_version\": \"%s\"\n"
-        "}",
-        (int)raw_outputs[0], (int)raw_outputs[1], (int)raw_outputs[2],
-        (int)raw_outputs[3], (int)raw_outputs[4],
-        dequantized_outputs[0], dequantized_outputs[1], dequantized_outputs[2],
-        dequantized_outputs[3], dequantized_outputs[4],
+        status,
+        raw_outputs,
+        dequantized_outputs,
         output_exponent,
+        prediction,
+        error_msg,
         capture_ms,
         prep_ms,
-        inference_ms,
-        kModelVersion);
+        inference_ms
+    };
 
-    if (n < 0 || n >= (int)sizeof(json_buffer)) {
-        ESP_LOGE(TAG, "JSON buffer truncated");
+    size_t json_len = 0;
+    const char *fail_stage = NULL;
+    if (!build_inspection_json(json_buffer, sizeof(json_buffer), &json_len,
+                               record, &fail_stage)) {
+        ESP_LOGE(TAG, "JSON record not written, buffer too small (%s)",
+                 fail_stage ? fail_stage : "unknown stage");
         return false;
     }
 
-    // Save JSON file
     char json_filename[64];
     snprintf(json_filename, sizeof(json_filename),
              "%s/inspection_%03d.json", kResultsDir, inspection_id);
 
     const esp_err_t err = storage_manager_save_file(json_filename,
                                                      (const uint8_t *)json_buffer,
-                                                     (size_t)n);
+                                                     json_len);
     if (err != ESP_OK) {
         ESP_LOGE(TAG, "Failed to save JSON result: %s", esp_err_to_name(err));
         return false;
@@ -746,6 +770,31 @@ extern "C" void app_main(void)
     }
 
     log_memory("after model load");
+
+    // Allocate input staging buffer for deterministic inference (Task #64)
+    dl::TensorBase *input = model->get_input();
+    if (!input || !input->get_element_ptr()) {
+        ESP_LOGE(TAG, "Model input tensor missing");
+        idle_forever();
+    }
+    g_input_staging_size = (size_t)input->get_bytes();
+    ESP_LOGI(TAG, "Model input tensor: %zu bytes", g_input_staging_size);
+    
+    // Allocate staging buffer in PSRAM first, fallback to internal RAM
+    const char *staging_region = "psram";
+    g_input_staging_buffer = (int8_t *)heap_caps_malloc(g_input_staging_size, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+    if (!g_input_staging_buffer) {
+        staging_region = "internal_ram";
+        ESP_LOGW(TAG, "PSRAM allocation failed, trying internal RAM");
+        g_input_staging_buffer = (int8_t *)heap_caps_malloc(g_input_staging_size, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
+    }
+    if (!g_input_staging_buffer) {
+        ESP_LOGE(TAG, "Failed to allocate input staging buffer (%zu bytes)", g_input_staging_size);
+        idle_forever();
+    }
+    ESP_LOGI(TAG, "Input staging buffer allocated at %p (%zu bytes) in %s",
+             g_input_staging_buffer, g_input_staging_size, staging_region);
+    log_memory("after staging alloc");
 
     // Run model test (Phase 4)
     ESP_LOGI(TAG, "Running model->test() on the embedded reference input ...");
@@ -857,7 +906,7 @@ extern "C" void app_main(void)
     const uint32_t jpeg_hash = preprocessing_tensor_hash((const int8_t *)jpeg_data, jpeg_len);
     ESP_LOGI(TAG, "Phase 6.2: JPEG bytes=%u FNV-1a=0x%08x", (unsigned)jpeg_len, (unsigned)jpeg_hash);
 
-    dl::TensorBase *input = model->get_input();
+    // Input tensor already obtained earlier (line 757) for staging buffer allocation
     if (!input || !input->get_element_ptr()) {
         ESP_LOGE(TAG, "Model input tensor missing");
         free(jpeg_data);
@@ -1210,8 +1259,8 @@ extern "C" void app_main(void)
 
             log_memory("after capture");
 
-            // Preprocess into model input tensor
-            ESP_LOGI(TAG, "Phase 6.3: Preprocessing captured image...");
+            // Preprocess into STAGING buffer (Task #64: avoid direct graph-input writes)
+            ESP_LOGI(TAG, "Phase 6.3: Preprocessing captured image into staging buffer...");
             prep_timings = {};
             decoded_width = 0;
             decoded_height = 0;
@@ -1221,7 +1270,7 @@ extern "C" void app_main(void)
                                          jpeg_copy_len,
                                          input_exponent,
                                          input_zero_point,
-                                         tensor_data,
+                                         g_input_staging_buffer,  // Stage into staging buffer
                                          NULL,
                                          &decoded_width,
                                          &decoded_height,
@@ -1255,18 +1304,23 @@ extern "C" void app_main(void)
                  decoded_height,
                  PREPROCESS_INPUT_WIDTH,
                  PREPROCESS_INPUT_HEIGHT,
-                 prep_us / 1000.0);
+                 prep_us / 100.0);
 
-        // Debug: Verify input tensor was populated
-        const uint32_t input_hash = preprocessing_tensor_hash(tensor_data, (size_t)tensor_bytes);
-        ESP_LOGI(TAG, "Phase 6.3: Input tensor hash=0x%08x (should change between runs)", (unsigned)input_hash);
+        // Task #64: Repopulate model input tensor from staging buffer before inference
+        ESP_LOGI(TAG, "Phase 6.3: Restoring input from staging buffer...");
+        memcpy(tensor_data, g_input_staging_buffer, g_input_staging_size);
+        
+        // Task #64: Verify copy integrity
+        const uint32_t staging_hash = preprocessing_tensor_hash(g_input_staging_buffer, g_input_staging_size);
+        const uint32_t tensor_hash = preprocessing_tensor_hash(tensor_data, g_input_staging_size);
+        if (staging_hash != tensor_hash) {
+            ESP_LOGE(TAG, "Phase 6.3: INPUT RESTORE FAILED - staging_hash=0x%08x tensor_hash=0x%08x",
+                     (unsigned)staging_hash, (unsigned)tensor_hash);
+            idle_forever();
+        }
+        ESP_LOGI(TAG, "Phase 6.3: Input restore verified (hash=0x%08x)", (unsigned)tensor_hash);
 
-        // Sample input tensor values
-        ESP_LOGI(TAG, "Phase 6.3: Input tensor first8: %d %d %d %d %d %d %d %d",
-                 (int)tensor_data[0], (int)tensor_data[1], (int)tensor_data[2], (int)tensor_data[3],
-                 (int)tensor_data[4], (int)tensor_data[5], (int)tensor_data[6], (int)tensor_data[7]);
-
-        log_memory("after preprocessing");
+        log_memory("after input restore");
 
         // Run inference
         ESP_LOGI(TAG, "Phase 6.3: Running ESP-DL inference...");
@@ -1292,20 +1346,32 @@ extern "C" void app_main(void)
                      dequantized);
         }
 
-        // Find predicted class (argmax)
-        int max_idx = 0;
-        int8_t max_val = output_data[0];
-        for (int i = 1; i < 5; i++) {
-            if (output_data[i] > max_val) {
-                max_val = output_data[i];
-                max_idx = i;
+        // Find predicted class (argmax) with tie detection (Task #70 / Task #73)
+        const PredictionSummary prediction = summarize_prediction(output_data);
+        char tied_indices_log[24];
+        char tied_names_log[160];
+        format_tied_indices(prediction, tied_indices_log, sizeof(tied_indices_log));
+        format_tied_names(prediction, tied_names_log, sizeof(tied_names_log));
+
+        if (prediction.tie_count > 1) {
+            ESP_LOGW(TAG, "Phase 6.3: AMBIGUOUS PREDICTION - %d classes tied at max value %d",
+                     prediction.tie_count, (int)prediction.max_val);
+            ESP_LOGW(TAG, "Phase 6.3: Tied class indices: [%s] (tie-break selects lowest index)",
+                     tied_indices_log);
+            ESP_LOGW(TAG, "Phase 6.3: Tied class names: [%s]", tied_names_log);
+            for (int i = 0; i < prediction.tie_count; i++) {
+                ESP_LOGW(TAG, "Phase 6.3:   Tied class %d: %s (value %d)",
+                         prediction.tied_indices[i], kClassNames[prediction.tied_indices[i]],
+                         (int)output_data[prediction.tied_indices[i]]);
             }
         }
 
-        ESP_LOGI(TAG, "Phase 6.3: Predicted class: %s (index %d, raw value %d)",
-                 kClassNames[max_idx],
-                 max_idx,
-                 (int)max_val);
+        ESP_LOGI(TAG, "Phase 6.3: Predicted class: %s (index %d, raw value %d, tie_count=%d, status=%s)",
+                 kClassNames[prediction.max_idx],
+                 prediction.max_idx,
+                 (int)prediction.max_val,
+                 prediction.tie_count,
+                 prediction.tie_count > 1 ? kStatusAmbiguous : kStatusValid);
 
         // Summary timing
         ESP_LOGI(TAG, "Phase 6.3: Timing summary - capture=%.2f ms, preprocessing=%.2f ms, inference=%.2f ms, total=%.2f ms",
@@ -1451,6 +1517,7 @@ extern "C" void app_main(void)
                                   0,
                                   0,
                                   "capture_failed",
+                                  NULL,
                                   "maximum capture attempts exceeded");
             continue;
         }
@@ -1485,13 +1552,14 @@ extern "C" void app_main(void)
                                   0,
                                   0,
                                   "image_save_failed",
+                                  NULL,
                                   esp_err_to_name(save_err));
             continue;
         }
 
         ESP_LOGI(TAG, "Phase 6.4: Saved image: %s", image_filename);
 
-        // Preprocess
+        // Preprocess into STAGING buffer (Task #64)
         int decoded_width = 0;
         int decoded_height = 0;
         preprocessing_timings_t prep_timings = {};
@@ -1503,7 +1571,7 @@ extern "C" void app_main(void)
                                      jpeg_copy_len,
                                      input_exponent,
                                      input_zero_point,
-                                     tensor_data,
+                                     g_input_staging_buffer,  // Stage into staging buffer
                                      NULL,
                                      &decoded_width,
                                      &decoded_height,
@@ -1528,6 +1596,7 @@ extern "C" void app_main(void)
                                   (uint32_t)(prep_us / 1000),
                                   0,
                                   "preprocessing_failed",
+                                  NULL,
                                   esp_err_to_name(prep_err));
             continue;
         }
@@ -1539,9 +1608,19 @@ extern "C" void app_main(void)
                  PREPROCESS_INPUT_HEIGHT,
                  prep_us / 1000.0);
 
-        // Phase 2 diagnostic: Log input tensor hash to check if inputs are identical
-        const uint32_t input_hash = preprocessing_tensor_hash(tensor_data, (size_t)tensor_bytes);
-        ESP_LOGI(TAG, "Phase 6.4: Input tensor hash=0x%08x (should differ if camera moved)", (unsigned)input_hash);
+        // Task #64: Repopulate model input tensor from staging buffer before inference
+        ESP_LOGI(TAG, "Phase 6.4: Restoring input from staging buffer...");
+        memcpy(tensor_data, g_input_staging_buffer, g_input_staging_size);
+        
+        // Task #64: Verify copy integrity
+        const uint32_t staging_hash = preprocessing_tensor_hash(g_input_staging_buffer, g_input_staging_size);
+        const uint32_t tensor_hash = preprocessing_tensor_hash(tensor_data, g_input_staging_size);
+        if (staging_hash != tensor_hash) {
+            ESP_LOGE(TAG, "Phase 6.4: INPUT RESTORE FAILED - staging_hash=0x%08x tensor_hash=0x%08x",
+                     (unsigned)staging_hash, (unsigned)tensor_hash);
+            idle_forever();
+        }
+        ESP_LOGI(TAG, "Phase 6.4: Input restore verified (hash=0x%08x)", (unsigned)tensor_hash);
 
         // Run inference
         const int64_t inference_start_us = esp_timer_get_time();
@@ -1560,19 +1639,39 @@ extern "C" void app_main(void)
             dequantized[i] = output_data[i] * powf(2.0f, output_exponent);
         }
 
-        // Find predicted class
-        int max_idx = 0;
-        int8_t max_val = output_data[0];
-        for (int i = 1; i < 5; i++) {
-            if (output_data[i] > max_val) {
-                max_val = output_data[i];
-                max_idx = i;
-            }
+        ESP_LOGI(TAG, "Phase 6.4: Raw output values (int8, exponent=%d):", output_exponent);
+        for (int i = 0; i < 5; i++) {
+            ESP_LOGI(TAG, "Phase 6.4:   [%d] %s: %d (dequantized: %.6f)",
+                     i,
+                     kClassNames[i],
+                     (int)output_data[i],
+                     dequantized[i]);
         }
 
-        const char *predicted_class = kClassNames[max_idx];
-        ESP_LOGI(TAG, "Phase 6.4: Predicted class: %s (index %d, raw value %d)",
-                 predicted_class, max_idx, (int)max_val);
+        // Find predicted class with the same tie detection as Phase 6.3
+        const PredictionSummary prediction = summarize_prediction(output_data);
+        char tied_indices_log[24];
+        char tied_names_log[160];
+        format_tied_indices(prediction, tied_indices_log, sizeof(tied_indices_log));
+        format_tied_names(prediction, tied_names_log, sizeof(tied_names_log));
+        const char *prediction_status =
+            prediction.tie_count > 1 ? kStatusAmbiguous : kStatusValid;
+
+        if (prediction.tie_count > 1) {
+            ESP_LOGW(TAG, "Phase 6.4: AMBIGUOUS PREDICTION - %d classes tied at max value %d",
+                     prediction.tie_count, (int)prediction.max_val);
+            ESP_LOGW(TAG, "Phase 6.4: Tied class indices: [%s] (tie-break selects lowest index)",
+                     tied_indices_log);
+            ESP_LOGW(TAG, "Phase 6.4: Tied class names: [%s]", tied_names_log);
+        }
+
+        const char *predicted_class = kClassNames[prediction.max_idx];
+        ESP_LOGI(TAG, "Phase 6.4: Predicted class: %s (index %d, raw value %d, tie_count=%d, status=%s)",
+                 predicted_class,
+                 prediction.max_idx,
+                 (int)prediction.max_val,
+                 prediction.tie_count,
+                 prediction_status);
 
         // Save JSON result
         const bool saved = save_inspection_result(inspection_id,
@@ -1584,7 +1683,8 @@ extern "C" void app_main(void)
                                                   (uint32_t)(capture_us / 1000),
                                                   (uint32_t)(prep_us / 1000),
                                                   (uint32_t)(inference_us / 1000),
-                                                  "success");
+                                                  prediction_status,
+                                                  &prediction);
 
         if (saved) {
             ++successful_saves;
@@ -1616,6 +1716,17 @@ extern "C" void app_main(void)
     ESP_LOGI(TAG, "Phase 6.4 RESULT: %s",
              (successful_saves == kInspectionRuns) ? "PASS" : "FAIL");
     ESP_LOGI(TAG, "Phase 6.4 COMPLETE");
+
+    // Task #64: Cleanup staging buffer
+    if (g_input_staging_buffer) {
+        heap_caps_free(g_input_staging_buffer);
+        g_input_staging_buffer = NULL;
+        ESP_LOGI(TAG, "Input staging buffer freed");
+        log_memory("after staging free");
+    }
+
+    ESP_LOGI(TAG, "Worst-case free heap: internal=%u B, psram=%u B",
+             (unsigned)g_min_free_internal, (unsigned)g_min_free_psram);
 
     idle_forever();
 }

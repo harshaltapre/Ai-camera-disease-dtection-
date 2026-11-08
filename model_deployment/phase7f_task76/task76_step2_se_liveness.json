@@ -1,0 +1,1291 @@
+{
+  "task": "Task #76 Step 2: SE branch liveness on the production checkpoint",
+  "measurement_mode": "floating-point PyTorch eval-mode inference from mobilenet_v3_small_best.pt, plus an ONNXRuntime parity check against the ONNX the artifact was quantized from",
+  "not_hardware_evidence": "No ESP-DL integer kernel was executed. These numbers say what the float model computes, not what the S3 computes.",
+  "generated_utc": "2026-11-07T17:41:44+00:00",
+  "torch": "2.15.0+cpu",
+  "architecture_fidelity": {
+    "checkpoint": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\mobilenet_v3_small_best.pt",
+    "checkpoint_sha256": "af830de18e2e543e296652aab8448602b4c3abdb4bac7cc8d4343e874c899a4a",
+    "checkpoint_meta": {
+      "epoch": 23,
+      "val_acc": 95.65217391304348
+    },
+    "builder": "model_deployment/phase7b_task3/common.py:load_pytorch_model (torchvision.models.mobilenet_v3_small(weights=None) + 5-class classifier, load_state_dict(strict=True))",
+    "strict_load_succeeded": true,
+    "parameter_tensors": 244,
+    "parameter_elements": 1522981,
+    "artifact_initializer_count": 142,
+    "weight_tensors": 54,
+    "bias_tensors": 20,
+    "fused_weight_bias_tensors": 34,
+    "link_a_checkpoint_vs_onnx": {
+      "tensors_checked": 74,
+      "exact_shape_and_value_matches": -130,
+      "problems": [
+        {
+          "tensor": "features.0.0.weight",
+          "reason": "values differ",
+          "max_abs_difference": 21.69724702835083
+        },
+        {
+          "tensor": "features.0.1.weight",
+          "reason": "absent from ONNX",
+          "checkpoint_shape": [
+            16
+          ]
+        },
+        {
+          "tensor": "features.0.1.bias",
+          "reason": "absent from ONNX",
+          "checkpoint_shape": [
+            16
+          ]
+        },
+        {
+          "tensor": "features.0.1.running_mean",
+          "reason": "absent from ONNX",
+          "checkpoint_shape": [
+            16
+          ]
+        },
+        {
+          "tensor": "features.0.1.running_var",
+          "reason": "absent from ONNX",
+          "checkpoint_shape": [
+            16
+          ]
+        },
+        {
+          "tensor": "features.0.1.num_batches_tracked",
+          "reason": "absent from ONNX",
+          "checkpoint_shape": []
+        },
+        {
+          "tensor": "features.1.block.0.0.weight",
+          "reason": "values differ",
+          "max_abs_difference": 20.181079626083374
+        },
+        {
+          "tensor": "features.1.block.0.1.weight",
+          "reason": "absent from ONNX",
+          "checkpoint_shape": [
+            16
+          ]
+        },
+        {
+          "tensor": "features.1.block.0.1.bias",
+          "reason": "absent from ONNX",
+          "checkpoint_shape": [
+            16
+          ]
+        },
+        {
+          "tensor": "features.1.block.0.1.running_mean",
+          "reason": "absent from ONNX",
+          "checkpoint_shape": [
+            16
+          ]
+        },
+        {
+          "tensor": "features.1.block.0.1.running_var",
+          "reason": "absent from ONNX",
+          "checkpoint_shape": [
+            16
+          ]
+        },
+        {
+          "tensor": "features.1.block.0.1.num_batches_tracked",
+          "reason": "absent from ONNX",
+          "checkpoint_shape": []
+        },
+        {
+          "tensor": "features.1.block.2.0.weight",
+          "reason": "values differ",
+          "max_abs_difference": 3.0472822189331055
+        },
+        {
+          "tensor": "features.1.block.2.1.weight",
+          "reason": "absent from ONNX",
+          "checkpoint_shape": [
+            16
+          ]
+        },
+        {
+          "tensor": "features.1.block.2.1.bias",
+          "reason": "absent from ONNX",
+          "checkpoint_shape": [
+            16
+          ]
+        },
+        {
+          "tensor": "features.1.block.2.1.running_mean",
+          "reason": "absent from ONNX",
+          "checkpoint_shape": [
+            16
+          ]
+        },
+        {
+          "tensor": "features.1.block.2.1.running_var",
+          "reason": "absent from ONNX",
+          "checkpoint_shape": [
+            16
+          ]
+        },
+        {
+          "tensor": "features.1.block.2.1.num_batches_tracked",
+          "reason": "absent from ONNX",
+          "checkpoint_shape": []
+        },
+        {
+          "tensor": "features.2.block.0.0.weight",
+          "reason": "values differ",
+          "max_abs_difference": 3.0521548688411713
+        },
+        {
+          "tensor": "features.2.block.0.1.weight",
+          "reason": "absent from ONNX",
+          "checkpoint_shape": [
+            72
+          ]
+        }
+      ],
+      "problem_count": 204
+    },
+    "link_b_onnx_vs_artifact": {
+      "tensors_checked": 109,
+      "element_count_matches": 42,
+      "problems": [
+        {
+          "tensor": "HardSigmoid_lut_1",
+          "reason": "absent from ONNX",
+          "artifact_elements": 256
+        },
+        {
+          "tensor": "HardSigmoid_lut_10",
+          "reason": "absent from ONNX",
+          "artifact_elements": 256
+        },
+        {
+          "tensor": "HardSigmoid_lut_14",
+          "reason": "absent from ONNX",
+          "artifact_elements": 256
+        },
+        {
+          "tensor": "HardSigmoid_lut_3",
+          "reason": "absent from ONNX",
+          "artifact_elements": 256
+        },
+        {
+          "tensor": "HardSigmoid_lut_6",
+          "reason": "absent from ONNX",
+          "artifact_elements": 256
+        },
+        {
+          "tensor": "HardSigmoid_lut_8",
+          "reason": "absent from ONNX",
+          "artifact_elements": 256
+        },
+        {
+          "tensor": "HardSwish_lut_0",
+          "reason": "absent from ONNX",
+          "artifact_elements": 256
+        },
+        {
+          "tensor": "HardSwish_lut_11",
+          "reason": "absent from ONNX",
+          "artifact_elements": 256
+        },
+        {
+          "tensor": "HardSwish_lut_12",
+          "reason": "absent from ONNX",
+          "artifact_elements": 256
+        },
+        {
+          "tensor": "HardSwish_lut_13",
+          "reason": "absent from ONNX",
+          "artifact_elements": 256
+        },
+        {
+          "tensor": "HardSwish_lut_15",
+          "reason": "absent from ONNX",
+          "artifact_elements": 256
+        },
+        {
+          "tensor": "HardSwish_lut_16",
+          "reason": "absent from ONNX",
+          "artifact_elements": 256
+        },
+        {
+          "tensor": "HardSwish_lut_2",
+          "reason": "absent from ONNX",
+          "artifact_elements": 256
+        },
+        {
+          "tensor": "HardSwish_lut_4",
+          "reason": "absent from ONNX",
+          "artifact_elements": 256
+        },
+        {
+          "tensor": "HardSwish_lut_5",
+          "reason": "absent from ONNX",
+          "artifact_elements": 256
+        },
+        {
+          "tensor": "HardSwish_lut_7",
+          "reason": "absent from ONNX",
+          "artifact_elements": 256
+        },
+        {
+          "tensor": "HardSwish_lut_9",
+          "reason": "absent from ONNX",
+          "artifact_elements": 256
+        },
+        {
+          "tensor": "PPQ_Variable_0",
+          "reason": "absent from ONNX",
+          "artifact_elements": 2
+        },
+        {
+          "tensor": "PPQ_Variable_1",
+          "reason": "absent from ONNX",
+          "artifact_elements": 2
+        },
+        {
+          "tensor": "PPQ_Variable_12",
+          "reason": "absent from ONNX",
+          "artifact_elements": 0
+        }
+      ],
+      "problem_count": 67
+    }
+  },
+  "onnx_parity": {
+    "onnx_path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\mobilenet_v3_small.onnx",
+    "onnx_sha256": "418a30abb08d4d0b6cacb133510cc63f4b5fcbf7021a02093d1e9c747d1154f5",
+    "images": 24,
+    "max_abs_logit_difference": 1.71661376953125e-05,
+    "mean_abs_logit_difference": 9.456649422645569e-06,
+    "conclusion": "The ONNX that was quantized into the production artifact computes the same function as the checkpoint-loaded architecture, so float activations measured through this model describe the production graph."
+  },
+  "capture": {
+    "images_run": 207,
+    "images_in_order": "manifest_samples('val') order, identical for every branch",
+    "branch_results": {
+      "relu_1": {
+        "images": 207,
+        "channels": 8,
+        "module_path": "features.1.block.1",
+        "pre_relu_source": "features.1.block.1.fc1 output",
+        "post_relu_source": "features.1.block.1.activation output",
+        "pre_relu": {
+          "count": 1656,
+          "min": -0.08717359602451324,
+          "max": -2.7489568310556933e-05,
+          "mean": -0.023915070188139365,
+          "std": 0.02221504176437959,
+          "mean_abs": 0.023915070188139365,
+          "pct_negative": 100.0,
+          "pct_zero": 0.0,
+          "pct_positive": 0.0
+        },
+        "post_relu": {
+          "count": 1656,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "mean_abs": 0.0,
+          "pct_negative": 0.0,
+          "pct_zero": 100.0,
+          "pct_positive": 0.0
+        },
+        "gate_produced_by_this_branch": {
+          "description": "scale_activation output, i.e. the multiplier the SE branch actually applies to the main path",
+          "per_channel_values_first_image": [
+            0.58931822,
+            0.6058408,
+            0.56265092,
+            0.30843738,
+            0.38598958,
+            0.72708154,
+            0.44128504,
+            0.42193493,
+            0.59222168,
+            0.43758819,
+            0.60900956,
+            0.45916381,
+            0.42807749,
+            0.47981933,
+            0.52885902,
+            0.44173476
+          ],
+          "per_channel_min": [
+            0.58931822,
+            0.6058408,
+            0.56265092,
+            0.30843738,
+            0.38598958,
+            0.72708154,
+            0.44128504,
+            0.42193493,
+            0.59222168,
+            0.43758819,
+            0.60900956,
+            0.45916381,
+            0.42807749,
+            0.47981933,
+            0.52885902,
+            0.44173476
+          ],
+          "per_channel_max": [
+            0.58931822,
+            0.6058408,
+            0.56265092,
+            0.30843738,
+            0.38598958,
+            0.72708154,
+            0.44128504,
+            0.42193493,
+            0.59222168,
+            0.43758819,
+            0.60900956,
+            0.45916381,
+            0.42807749,
+            0.47981933,
+            0.52885902,
+            0.44173476
+          ],
+          "max_across_image_std": 0.0,
+          "is_constant_across_the_validation_set": true,
+          "gate_std": 0.10296945702293166,
+          "meaning": "A constant gate is a fixed per-channel scaling: the branch conveys no input-dependent information, in float."
+        },
+        "fc2_output_before_scale_activation": {
+          "count": 3312,
+          "min": -1.1493756771087646,
+          "max": 1.3624893426895142,
+          "mean": 0.0071295988745987415,
+          "std": 0.6178167481059691,
+          "mean_abs": 0.5291067189536989,
+          "pct_negative": 56.25,
+          "pct_zero": 0.0,
+          "pct_positive": 43.75
+        },
+        "images_whole_branch_zero_after_relu": 207,
+        "images_whole_branch_negative_before_relu": 207,
+        "per_channel_pct_zero_after_relu": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "per_channel_max_after_relu": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quantization_view_at_current_exponent": {
+          "exponent": -27,
+          "scale": 7.450580596923828e-09,
+          "representable_max_abs": 9.462237358093262e-07,
+          "pct_encoding_to_zero": 100.0,
+          "pct_encoding_nonzero": 0.0,
+          "max_abs_code": 0,
+          "pct_clipped_at_rail": 0.0,
+          "smallest_nonzero_float_that_survives": 3.725290298461914e-09
+        },
+        "quantization_view_at_option_a_exponent": {
+          "exponent": -17,
+          "scale": 7.62939453125e-06,
+          "representable_max_abs": 0.00096893310546875,
+          "pct_encoding_to_zero": 100.0,
+          "pct_encoding_nonzero": 0.0,
+          "max_abs_code": 0,
+          "pct_clipped_at_rail": 0.0,
+          "smallest_nonzero_float_that_survives": 3.814697265625e-06
+        },
+        "post_relu_percentiles": {
+          "50": 0.0,
+          "90": 0.0,
+          "99": 0.0,
+          "99.9": 0.0,
+          "100": 0.0
+        },
+        "by_population": {
+          "leak_free_185": {
+            "images": 185,
+            "post_relu": {
+              "count": 1480,
+              "min": 0.0,
+              "max": 0.0,
+              "mean": 0.0,
+              "std": 0.0,
+              "mean_abs": 0.0,
+              "pct_negative": 0.0,
+              "pct_zero": 100.0,
+              "pct_positive": 0.0
+            },
+            "pct_images_branch_all_zero": 100.0,
+            "pct_encoding_nonzero_at_current_exponent": 0.0,
+            "pct_encoding_nonzero_at_option_a": 0.0
+          },
+          "all_207_val": {
+            "images": 207,
+            "post_relu": {
+              "count": 1656,
+              "min": 0.0,
+              "max": 0.0,
+              "mean": 0.0,
+              "std": 0.0,
+              "mean_abs": 0.0,
+              "pct_negative": 0.0,
+              "pct_zero": 100.0,
+              "pct_positive": 0.0
+            },
+            "pct_images_branch_all_zero": 100.0,
+            "pct_encoding_nonzero_at_current_exponent": 0.0,
+            "pct_encoding_nonzero_at_option_a": 0.0
+          }
+        }
+      },
+      "relu_6": {
+        "images": 207,
+        "channels": 24,
+        "module_path": "features.4.block.2",
+        "pre_relu_source": "features.4.block.2.fc1 output",
+        "post_relu_source": "features.4.block.2.activation output",
+        "pre_relu": {
+          "count": 4968,
+          "min": -6.6410675048828125,
+          "max": -3.308036866656039e-08,
+          "mean": -0.2655946164780162,
+          "std": 0.7718278472302328,
+          "mean_abs": 0.2655946164780162,
+          "pct_negative": 100.0,
+          "pct_zero": 0.0,
+          "pct_positive": 0.0
+        },
+        "post_relu": {
+          "count": 4968,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "mean_abs": 0.0,
+          "pct_negative": 0.0,
+          "pct_zero": 100.0,
+          "pct_positive": 0.0
+        },
+        "gate_produced_by_this_branch": {
+          "description": "scale_activation output, i.e. the multiplier the SE branch actually applies to the main path",
+          "per_channel_values_first_image": [
+            0.5377984,
+            0.54157525,
+            0.60686702,
+            0.58294314,
+            0.33405069,
+            0.68700594,
+            0.50212902,
+            0.55724865,
+            0.18804313,
+            0.60676306,
+            0.61113995,
+            0.66762871,
+            0.63865697,
+            0.54354548,
+            0.69672489,
+            0.58772802,
+            0.68824536,
+            0.57007086,
+            0.63491863,
+            0.60067087,
+            0.57116175,
+            0.49838519,
+            0.49310359,
+            0.60112947,
+            0.64361387,
+            0.69166476,
+            0.43038902,
+            0.46384132,
+            0.62001085,
+            0.54665327,
+            0.62119204,
+            0.58688408,
+            0.56585866,
+            0.67577988,
+            0.55981237,
+            0.52276367,
+            0.58474725,
+            0.58555657,
+            0.63030034,
+            0.58009857,
+            0.49498054,
+            0.56021214,
+            0.41276801,
+            0.43491352,
+            0.52805716,
+            0.57136899,
+            0.56647241,
+            0.4281722,
+            0.51035249,
+            0.46260726,
+            0.26693848,
+            0.67793852,
+            0.55637926,
+            0.6000486,
+            0.57772839,
+            0.28048387,
+            0.42144099,
+            0.46285644,
+            0.56483138,
+            0.60723275,
+            0.59275466,
+            0.51952797,
+            0.46258369,
+            0.56346625,
+            0.50258994,
+            0.58871502,
+            0.52282971,
+            0.59365886,
+            0.56334072,
+            0.48092902,
+            0.49911264,
+            0.56395286,
+            0.51571238,
+            0.30057043,
+            0.65791184,
+            0.55445468,
+            0.63296598,
+            0.57765442,
+            0.69498634,
+            0.4814063,
+            0.51812875,
+            0.59662849,
+            0.53229004,
+            0.56795198,
+            0.39489698,
+            0.59818095,
+            0.5489834,
+            0.47343373,
+            0.62340701,
+            0.54638761,
+            0.2614733,
+            0.69134927,
+            0.59207106,
+            0.4371703,
+            0.44734824,
+            0.68661648
+          ],
+          "per_channel_min": [
+            0.5377984,
+            0.54157525,
+            0.60686702,
+            0.58294314,
+            0.33405069,
+            0.68700594,
+            0.50212902,
+            0.55724865,
+            0.18804313,
+            0.60676306,
+            0.61113995,
+            0.66762871,
+            0.63865697,
+            0.54354548,
+            0.69672489,
+            0.58772802,
+            0.68824536,
+            0.57007086,
+            0.63491863,
+            0.60067087,
+            0.57116175,
+            0.49838519,
+            0.49310359,
+            0.60112947,
+            0.64361387,
+            0.69166476,
+            0.43038902,
+            0.46384132,
+            0.62001085,
+            0.54665327,
+            0.62119204,
+            0.58688408,
+            0.56585866,
+            0.67577988,
+            0.55981237,
+            0.52276367,
+            0.58474725,
+            0.58555657,
+            0.63030034,
+            0.58009857,
+            0.49498054,
+            0.56021214,
+            0.41276801,
+            0.43491352,
+            0.52805716,
+            0.57136899,
+            0.56647241,
+            0.4281722,
+            0.51035249,
+            0.46260726,
+            0.26693848,
+            0.67793852,
+            0.55637926,
+            0.6000486,
+            0.57772839,
+            0.28048387,
+            0.42144099,
+            0.46285644,
+            0.56483138,
+            0.60723275,
+            0.59275466,
+            0.51952797,
+            0.46258369,
+            0.56346625,
+            0.50258994,
+            0.58871502,
+            0.52282971,
+            0.59365886,
+            0.56334072,
+            0.48092902,
+            0.49911264,
+            0.56395286,
+            0.51571238,
+            0.30057043,
+            0.65791184,
+            0.55445468,
+            0.63296598,
+            0.57765442,
+            0.69498634,
+            0.4814063,
+            0.51812875,
+            0.59662849,
+            0.53229004,
+            0.56795198,
+            0.39489698,
+            0.59818095,
+            0.5489834,
+            0.47343373,
+            0.62340701,
+            0.54638761,
+            0.2614733,
+            0.69134927,
+            0.59207106,
+            0.4371703,
+            0.44734824,
+            0.68661648
+          ],
+          "per_channel_max": [
+            0.5377984,
+            0.54157525,
+            0.60686702,
+            0.58294314,
+            0.33405069,
+            0.68700594,
+            0.50212902,
+            0.55724865,
+            0.18804313,
+            0.60676306,
+            0.61113995,
+            0.66762871,
+            0.63865697,
+            0.54354548,
+            0.69672489,
+            0.58772802,
+            0.68824536,
+            0.57007086,
+            0.63491863,
+            0.60067087,
+            0.57116175,
+            0.49838519,
+            0.49310359,
+            0.60112947,
+            0.64361387,
+            0.69166476,
+            0.43038902,
+            0.46384132,
+            0.62001085,
+            0.54665327,
+            0.62119204,
+            0.58688408,
+            0.56585866,
+            0.67577988,
+            0.55981237,
+            0.52276367,
+            0.58474725,
+            0.58555657,
+            0.63030034,
+            0.58009857,
+            0.49498054,
+            0.56021214,
+            0.41276801,
+            0.43491352,
+            0.52805716,
+            0.57136899,
+            0.56647241,
+            0.4281722,
+            0.51035249,
+            0.46260726,
+            0.26693848,
+            0.67793852,
+            0.55637926,
+            0.6000486,
+            0.57772839,
+            0.28048387,
+            0.42144099,
+            0.46285644,
+            0.56483138,
+            0.60723275,
+            0.59275466,
+            0.51952797,
+            0.46258369,
+            0.56346625,
+            0.50258994,
+            0.58871502,
+            0.52282971,
+            0.59365886,
+            0.56334072,
+            0.48092902,
+            0.49911264,
+            0.56395286,
+            0.51571238,
+            0.30057043,
+            0.65791184,
+            0.55445468,
+            0.63296598,
+            0.57765442,
+            0.69498634,
+            0.4814063,
+            0.51812875,
+            0.59662849,
+            0.53229004,
+            0.56795198,
+            0.39489698,
+            0.59818095,
+            0.5489834,
+            0.47343373,
+            0.62340701,
+            0.54638761,
+            0.2614733,
+            0.69134927,
+            0.59207106,
+            0.4371703,
+            0.44734824,
+            0.68661648
+          ],
+          "max_across_image_std": 0.0,
+          "is_constant_across_the_validation_set": true,
+          "gate_std": 0.10002614770840425,
+          "meaning": "A constant gate is a fixed per-channel scaling: the branch conveys no input-dependent information, in float."
+        },
+        "fc2_output_before_scale_activation": {
+          "count": 19872,
+          "min": -1.8717411756515503,
+          "max": 1.180349588394165,
+          "mean": 0.26424535555027734,
+          "std": 0.6001569028014897,
+          "mean_abs": 0.5377579974301625,
+          "pct_negative": 26.041666666666668,
+          "pct_zero": 0.0,
+          "pct_positive": 73.95833333333334
+        },
+        "images_whole_branch_zero_after_relu": 207,
+        "images_whole_branch_negative_before_relu": 207,
+        "per_channel_pct_zero_after_relu": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "per_channel_max_after_relu": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quantization_view_at_current_exponent": {
+          "exponent": -27,
+          "scale": 7.450580596923828e-09,
+          "representable_max_abs": 9.462237358093262e-07,
+          "pct_encoding_to_zero": 100.0,
+          "pct_encoding_nonzero": 0.0,
+          "max_abs_code": 0,
+          "pct_clipped_at_rail": 0.0,
+          "smallest_nonzero_float_that_survives": 3.725290298461914e-09
+        },
+        "quantization_view_at_option_a_exponent": {
+          "exponent": -10,
+          "scale": 0.0009765625,
+          "representable_max_abs": 0.1240234375,
+          "pct_encoding_to_zero": 100.0,
+          "pct_encoding_nonzero": 0.0,
+          "max_abs_code": 0,
+          "pct_clipped_at_rail": 0.0,
+          "smallest_nonzero_float_that_survives": 0.00048828125
+        },
+        "post_relu_percentiles": {
+          "50": 0.0,
+          "90": 0.0,
+          "99": 0.0,
+          "99.9": 0.0,
+          "100": 0.0
+        },
+        "by_population": {
+          "leak_free_185": {
+            "images": 185,
+            "post_relu": {
+              "count": 4440,
+              "min": 0.0,
+              "max": 0.0,
+              "mean": 0.0,
+              "std": 0.0,
+              "mean_abs": 0.0,
+              "pct_negative": 0.0,
+              "pct_zero": 100.0,
+              "pct_positive": 0.0
+            },
+            "pct_images_branch_all_zero": 100.0,
+            "pct_encoding_nonzero_at_current_exponent": 0.0,
+            "pct_encoding_nonzero_at_option_a": 0.0
+          },
+          "all_207_val": {
+            "images": 207,
+            "post_relu": {
+              "count": 4968,
+              "min": 0.0,
+              "max": 0.0,
+              "mean": 0.0,
+              "std": 0.0,
+              "mean_abs": 0.0,
+              "pct_negative": 0.0,
+              "pct_zero": 100.0,
+              "pct_positive": 0.0
+            },
+            "pct_images_branch_all_zero": 100.0,
+            "pct_encoding_nonzero_at_current_exponent": 0.0,
+            "pct_encoding_nonzero_at_option_a": 0.0
+          }
+        }
+      }
+    },
+    "populations": {
+      "leak_free_185": {
+        "images": 185,
+        "sample_names": [
+          "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\datasets\\processed\\val\\Alternaria_Leaf\\val_00082.jpg",
+          "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\datasets\\processed\\val\\Alternaria_Leaf\\val_00162.jpg",
+          "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\datasets\\processed\\val\\Alternaria_Leaf\\val_00164.jpg",
+          "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\datasets\\processed\\val\\Alternaria_Leaf\\val_00019.jpg",
+          "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\datasets\\processed\\val\\Alternaria_Leaf\\val_00018.jpg"
+        ]
+      },
+      "all_207_val": {
+        "images": 207,
+        "sample_names": [
+          "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\datasets\\processed\\val\\Alternaria_Leaf\\val_00065.jpg",
+          "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\datasets\\processed\\val\\Alternaria_Leaf\\val_00082.jpg",
+          "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\datasets\\processed\\val\\Alternaria_Leaf\\val_00162.jpg",
+          "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\datasets\\processed\\val\\Alternaria_Leaf\\val_00164.jpg",
+          "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\datasets\\processed\\val\\Alternaria_Leaf\\val_00019.jpg"
+        ]
+      }
+    }
+  },
+  "float_weights_and_biases": {
+    "relu_1": {
+      "module_path": "features.1.block.1",
+      "fc1_weight": {
+        "shape": [
+          8,
+          16,
+          1,
+          1
+        ],
+        "count": 128,
+        "min": -0.02154327929019928,
+        "max": 0.013040044344961643,
+        "mean": -0.0009443615413819601,
+        "std": 0.004312326226240715,
+        "absmax": 0.02154327929019928,
+        "all_zero": false
+      },
+      "fc1_bias": {
+        "shape": [
+          8
+        ],
+        "count": 8,
+        "min": -0.005191660951822996,
+        "max": -1.3949973988458542e-13,
+        "mean": -0.0013543390068836494,
+        "std": 0.0016151205260096664,
+        "absmax": 0.005191660951822996,
+        "all_zero": false
+      },
+      "fc2_weight": {
+        "shape": [
+          16,
+          8,
+          1,
+          1
+        ],
+        "count": 128,
+        "min": -0.025877641513943672,
+        "max": 0.02432454563677311,
+        "mean": -4.3090838837332e-05,
+        "std": 0.006312596217868879,
+        "absmax": 0.025877641513943672,
+        "all_zero": false
+      },
+      "fc2_bias": {
+        "shape": [
+          16
+        ],
+        "count": 16,
+        "min": -1.1493756771087646,
+        "max": 1.3624893426895142,
+        "mean": 0.0071295988745987415,
+        "std": 0.6178167481059691,
+        "absmax": 1.3624893426895142,
+        "all_zero": false
+      },
+      "fc1_bias_all_negative": true,
+      "artifact_fc1_weight_exponent": [
+        -12
+      ],
+      "artifact_fc1_bias_exponent": [
+        -17
+      ]
+    },
+    "relu_6": {
+      "module_path": "features.4.block.2",
+      "fc1_weight": {
+        "shape": [
+          24,
+          96,
+          1,
+          1
+        ],
+        "count": 2304,
+        "min": -2.3385753631591797,
+        "max": 0.17090053856372833,
+        "mean": -0.002209802029099407,
+        "std": 0.05213225034875963,
+        "absmax": 2.3385753631591797,
+        "all_zero": false
+      },
+      "fc1_bias": {
+        "shape": [
+          24
+        ],
+        "count": 24,
+        "min": -0.001429752097465098,
+        "max": 0.0001348707010038197,
+        "mean": -0.00033302467378609296,
+        "std": 0.0003333524501404519,
+        "absmax": 0.001429752097465098,
+        "all_zero": false
+      },
+      "fc2_weight": {
+        "shape": [
+          96,
+          24,
+          1,
+          1
+        ],
+        "count": 2304,
+        "min": -0.616717517375946,
+        "max": 0.36126509308815,
+        "mean": 0.002320632004690624,
+        "std": 0.028472279238532332,
+        "absmax": 0.616717517375946,
+        "all_zero": false
+      },
+      "fc2_bias": {
+        "shape": [
+          96
+        ],
+        "count": 96,
+        "min": -1.8717411756515503,
+        "max": 1.180349588394165,
+        "mean": 0.26424535555027734,
+        "std": 0.6001569028014897,
+        "absmax": 1.8717411756515503,
+        "all_zero": false
+      },
+      "fc1_bias_all_negative": false,
+      "artifact_fc1_weight_exponent": [
+        -6
+      ],
+      "artifact_fc1_bias_exponent": [
+        -10
+      ]
+    }
+  },
+  "floating_point_pytorch_accuracy": {
+    "mode": "FP32 PyTorch eval mode - NOT PPQ fake-quant, NOT ESP-DL integer inference",
+    "by_population": {
+      "leak_free_185": {
+        "images": 185,
+        "float_accuracy": 0.9513513513513514,
+        "metrics": {
+          "accuracy": 0.9513513513513514,
+          "macro_precision": 0.9529487179487178,
+          "macro_recall": 0.9520432564330079,
+          "macro_f1": 0.9521252247051415,
+          "confusion_matrix": [
+            [
+              24,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              29,
+              1,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              47,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              0,
+              33,
+              0
+            ],
+            [
+              2,
+              1,
+              0,
+              0,
+              43
+            ]
+          ],
+          "per_class": [
+            {
+              "class": "Alternaria_Leaf",
+              "precision": 0.9230769230769231,
+              "recall": 0.96,
+              "f1": 0.9411764705882353,
+              "support": 25
+            },
+            {
+              "class": "Bacterial_Blight",
+              "precision": 0.9666666666666667,
+              "recall": 0.90625,
+              "f1": 0.9354838709677419,
+              "support": 32
+            },
+            {
+              "class": "Fusarium_Wilt",
+              "precision": 0.9791666666666666,
+              "recall": 0.9591836734693877,
+              "f1": 0.9690721649484536,
+              "support": 49
+            },
+            {
+              "class": "Healthy_Leaf",
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 33
+            },
+            {
+              "class": "Verticillium_Wilt",
+              "precision": 0.8958333333333334,
+              "recall": 0.9347826086956522,
+              "f1": 0.9148936170212766,
+              "support": 46
+            }
+          ]
+        }
+      },
+      "all_207_val": {
+        "images": 207,
+        "float_accuracy": 0.9565217391304348,
+        "metrics": {
+          "accuracy": 0.9565217391304348,
+          "macro_precision": 0.9543254090166533,
+          "macro_recall": 0.9535167794241637,
+          "macro_f1": 0.9535719845569461,
+          "confusion_matrix": [
+            [
+              25,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              30,
+              1,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              49,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              0,
+              50,
+              0
+            ],
+            [
+              2,
+              1,
+              0,
+              0,
+              44
+            ]
+          ],
+          "per_class": [
+            {
+              "class": "Alternaria_Leaf",
+              "precision": 0.9259259259259259,
+              "recall": 0.9615384615384616,
+              "f1": 0.9433962264150944,
+              "support": 26
+            },
+            {
+              "class": "Bacterial_Blight",
+              "precision": 0.967741935483871,
+              "recall": 0.9090909090909091,
+              "f1": 0.9374999999999999,
+              "support": 33
+            },
+            {
+              "class": "Fusarium_Wilt",
+              "precision": 0.98,
+              "recall": 0.9607843137254902,
+              "f1": 0.9702970297029702,
+              "support": 51
+            },
+            {
+              "class": "Healthy_Leaf",
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 50
+            },
+            {
+              "class": "Verticillium_Wilt",
+              "precision": 0.8979591836734694,
+              "recall": 0.9361702127659575,
+              "f1": 0.9166666666666666,
+              "support": 47
+            }
+          ]
+        }
+      }
+    }
+  },
+  "provenance_hygiene": {
+    "files_read": [
+      "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\mobilenet_v3_small_best.pt",
+      "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\mobilenet_v3_small.onnx",
+      "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\datasets\\metadata\\split_manifest.csv",
+      "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7d_task67\\phase1_eval\\held_out_val_predictions.csv",
+      "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261107_task75_preaudit\\production_model\\cotton_disease_espdl_w8a8_optimized.espdl",
+      "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7f_task76\\task76_step1_verify_original.json"
+    ],
+    "no_e07_artifact_was_read": true,
+    "note": "Every number in this step is measured from the production checkpoint, the production ONNX or the production .espdl. No E07 artifact was opened. The only file taken from phase7b_task3 is common.py, used as the architecture builder and dataset loader - it contributes code, not measurements."
+  },
+  "verdict": {
+    "architecture_fidelity_ok": false,
+    "onnx_parity_ok": true,
+    "branch_liveness": {
+      "relu_1": {
+        "genuinely_dead_in_float": true,
+        "float_post_relu_pct_zero": 100.0,
+        "float_pre_relu_pct_negative": 100.0,
+        "float_max_post_relu": 0.0,
+        "lsb_at_current_exponent": 7.450580596923828e-09,
+        "half_lsb_at_current_exponent": 3.725290298461914e-09,
+        "pct_surviving_quantization_at_current_exponent": 0.0,
+        "pct_surviving_quantization_at_option_a": 0.0,
+        "max_abs_int8_code_at_current_exponent": 0,
+        "max_abs_int8_code_at_option_a": 0,
+        "reading": "the branch outputs nothing even in float; no exponent change can revive it."
+      },
+      "relu_6": {
+        "genuinely_dead_in_float": true,
+        "float_post_relu_pct_zero": 100.0,
+        "float_pre_relu_pct_negative": 100.0,
+        "float_max_post_relu": 0.0,
+        "lsb_at_current_exponent": 7.450580596923828e-09,
+        "half_lsb_at_current_exponent": 3.725290298461914e-09,
+        "pct_surviving_quantization_at_current_exponent": 0.0,
+        "pct_surviving_quantization_at_option_a": 0.0,
+        "max_abs_int8_code_at_current_exponent": 0,
+        "max_abs_int8_code_at_option_a": 0,
+        "reading": "the branch outputs nothing even in float; no exponent change can revive it."
+      }
+    }
+  },
+  "runtime_seconds": 10.1
+}

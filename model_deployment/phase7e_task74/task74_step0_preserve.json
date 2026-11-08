@@ -1,0 +1,35 @@
+{
+  "task": "Task #74 Step 6 precondition: preserve Task #73 build",
+  "generated": "2026-11-06T18:24:37.877228+00:00",
+  "writes": "only D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261107_task74_preaudit_task73_build; nothing existing was modified or deleted",
+  "files": {
+    "espdl_inference.bin": {
+      "existing_copy_sha256": "1c1bd4c973b6e38e1edb2de2208a7d7c8ca3cb7368d8f2fda4b4d1b553863fc9",
+      "matches_task73_record": true,
+      "current_build_sha256": "2a007eff4ecf79d732ae207762283f6fd817463f3297c51c38bab95b951861ac",
+      "note": "copy not re-taken; build/ may already be a later build"
+    },
+    "espdl_inference.elf": {
+      "existing_copy_sha256": "ade43256c451665bd4bccd544bd81f09d9712bc535cf444dd3c0666c97bf4ef3",
+      "matches_task73_record": true,
+      "current_build_sha256": "4a5f00af40d11276c830f07880298e76a73d65da425798c15fbad64250c8faef",
+      "note": "copy not re-taken; build/ may already be a later build"
+    },
+    "bootloader.bin": {
+      "existing_copy_sha256": "be24e180025b1afe58ac649da3ea4a9a5f947bd22b745df737d29074fd509e14",
+      "matches_task73_record": true,
+      "current_build_sha256": "85b2455b72cce77fc040937293c7fd4e7737cacca169ad8b00c4935099f069d8",
+      "note": "copy not re-taken; build/ may already be a later build"
+    },
+    "partition-table.bin": {
+      "existing_copy_sha256": "fd8026bff850ca0dee41c41305160317fffe604dda30a9bd5a701ac82d96fa17",
+      "matches_task73_record": true,
+      "current_build_sha256": "fd8026bff850ca0dee41c41305160317fffe604dda30a9bd5a701ac82d96fa17",
+      "note": "copy not re-taken; build/ may already be a later build"
+    }
+  },
+  "preserved_copy": {
+    "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261107_task74_preaudit_task73_build",
+    "status": "PRE-EXISTING, left untouched"
+  }
+}

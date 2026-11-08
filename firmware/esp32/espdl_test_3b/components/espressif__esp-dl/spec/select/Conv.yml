@@ -5822,3 +5822,936 @@ rules:
     body: dl_c_s8_depthwise_conv2d_hwc1
     border: dl_c_s8_depthwise_conv2d_hwc1
     tail: dl_c_s8_dw_tail_bias_per_ch_prelu
+
+# --- Task 3D-2: pie_v1 (esp32s3) s8 per-channel select rows ---
+# tie728 s8 Conv/depthwise kernels branch internally on mac_shift==INT_MIN to
+# perform per-channel requantization; one kernel serves per-tensor and per-channel.
+# These rows register the per_ch=1 packed keys absent from stock ESP-DL 3.3.14.
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "11"
+    bias: false
+    act: linear
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_conv2d_11cn
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "33"
+    bias: false
+    act: linear
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_conv2d_33cn
+    border: dl_tie728_s8_conv2d_hwcn
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "hw"
+    bias: false
+    act: linear
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_conv2d_hwcn
+    border: dl_tie728_s8_conv2d_hwcn
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "11"
+    bias: false
+    act: relu
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_conv2d_11cn_relu
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "33"
+    bias: false
+    act: relu
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_conv2d_33cn_relu
+    border: dl_tie728_s8_conv2d_hwcn_relu
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "hw"
+    bias: false
+    act: relu
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_conv2d_hwcn_relu
+    border: dl_tie728_s8_conv2d_hwcn_relu
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "11"
+    bias: false
+    act: leakyrelu
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_conv2d_11cn_relu
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "33"
+    bias: false
+    act: leakyrelu
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_conv2d_33cn_relu
+    border: dl_tie728_s8_conv2d_hwcn_relu
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "hw"
+    bias: false
+    act: leakyrelu
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_conv2d_hwcn_relu
+    border: dl_tie728_s8_conv2d_hwcn_relu
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "11"
+    bias: false
+    act: prelu
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_conv2d_11cn_prelu
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "33"
+    bias: false
+    act: prelu
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_conv2d_33cn_prelu
+    border: dl_tie728_s8_conv2d_hwcn_prelu
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "hw"
+    bias: false
+    act: prelu
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_conv2d_hwcn_prelu
+    border: dl_tie728_s8_conv2d_hwcn_prelu
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "11"
+    bias: true
+    act: linear
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_conv2d_11cn
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "33"
+    bias: true
+    act: linear
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_conv2d_33cn
+    border: dl_tie728_s8_conv2d_hwcn
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "hw"
+    bias: true
+    act: linear
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_conv2d_hwcn
+    border: dl_tie728_s8_conv2d_hwcn
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "11"
+    bias: true
+    act: relu
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_conv2d_11cn_relu
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "33"
+    bias: true
+    act: relu
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_conv2d_33cn_relu
+    border: dl_tie728_s8_conv2d_hwcn_relu
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "hw"
+    bias: true
+    act: relu
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_conv2d_hwcn_relu
+    border: dl_tie728_s8_conv2d_hwcn_relu
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "11"
+    bias: true
+    act: leakyrelu
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_conv2d_11cn_relu
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "33"
+    bias: true
+    act: leakyrelu
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_conv2d_33cn_relu
+    border: dl_tie728_s8_conv2d_hwcn_relu
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "hw"
+    bias: true
+    act: leakyrelu
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_conv2d_hwcn_relu
+    border: dl_tie728_s8_conv2d_hwcn_relu
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "11"
+    bias: true
+    act: prelu
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_conv2d_11cn_prelu
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "33"
+    bias: true
+    act: prelu
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_conv2d_33cn_prelu
+    border: dl_tie728_s8_conv2d_hwcn_prelu
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "hw"
+    bias: true
+    act: prelu
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_conv2d_hwcn_prelu
+    border: dl_tie728_s8_conv2d_hwcn_prelu
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "11"
+    bias: false
+    act: linear
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_conv2d_11cn
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "33"
+    bias: false
+    act: linear
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_conv2d_33cn
+    border: dl_tie728_s8_unaligned_conv2d_hwcn
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "hw"
+    bias: false
+    act: linear
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_conv2d_hwcn
+    border: dl_tie728_s8_unaligned_conv2d_hwcn
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "11"
+    bias: false
+    act: relu
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_conv2d_11cn
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "33"
+    bias: false
+    act: relu
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_conv2d_33cn
+    border: dl_tie728_s8_unaligned_conv2d_hwcn
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "hw"
+    bias: false
+    act: relu
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_conv2d_hwcn
+    border: dl_tie728_s8_unaligned_conv2d_hwcn
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "11"
+    bias: false
+    act: leakyrelu
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_conv2d_11cn
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "33"
+    bias: false
+    act: leakyrelu
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_conv2d_33cn
+    border: dl_tie728_s8_unaligned_conv2d_hwcn
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "hw"
+    bias: false
+    act: leakyrelu
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_conv2d_hwcn
+    border: dl_tie728_s8_unaligned_conv2d_hwcn
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "11"
+    bias: false
+    act: prelu
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_conv2d_11cn
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "33"
+    bias: false
+    act: prelu
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_conv2d_33cn
+    border: dl_tie728_s8_unaligned_conv2d_hwcn
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "hw"
+    bias: false
+    act: prelu
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_conv2d_hwcn
+    border: dl_tie728_s8_unaligned_conv2d_hwcn
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "11"
+    bias: true
+    act: linear
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_conv2d_11cn
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "33"
+    bias: true
+    act: linear
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_conv2d_33cn
+    border: dl_tie728_s8_unaligned_conv2d_hwcn
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "hw"
+    bias: true
+    act: linear
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_conv2d_hwcn
+    border: dl_tie728_s8_unaligned_conv2d_hwcn
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "11"
+    bias: true
+    act: relu
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_conv2d_11cn
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "33"
+    bias: true
+    act: relu
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_conv2d_33cn
+    border: dl_tie728_s8_unaligned_conv2d_hwcn
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "hw"
+    bias: true
+    act: relu
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_conv2d_hwcn
+    border: dl_tie728_s8_unaligned_conv2d_hwcn
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "11"
+    bias: true
+    act: leakyrelu
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_conv2d_11cn
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "33"
+    bias: true
+    act: leakyrelu
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_conv2d_33cn
+    border: dl_tie728_s8_unaligned_conv2d_hwcn
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "hw"
+    bias: true
+    act: leakyrelu
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_conv2d_hwcn
+    border: dl_tie728_s8_unaligned_conv2d_hwcn
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "11"
+    bias: true
+    act: prelu
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_conv2d_11cn
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "33"
+    bias: true
+    act: prelu
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_conv2d_33cn
+    border: dl_tie728_s8_unaligned_conv2d_hwcn
+  - target: pie_v1
+    dtype: s8
+    group: "1"
+    kshape: "hw"
+    bias: true
+    act: prelu
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_conv2d_hwcn
+    border: dl_tie728_s8_unaligned_conv2d_hwcn
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "33"
+    bias: false
+    act: linear
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_depthwise_conv2d_33c1
+    border: dl_tie728_s8_depthwise_conv2d_hwc1
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "11"
+    bias: false
+    act: linear
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_depthwise_conv2d_hwc1
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "hw"
+    bias: false
+    act: linear
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_depthwise_conv2d_hwc1
+    border: dl_tie728_s8_depthwise_conv2d_hwc1
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "33"
+    bias: false
+    act: relu
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_depthwise_conv2d_33c1_relu
+    border: dl_tie728_s8_depthwise_conv2d_hwc1_relu
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "11"
+    bias: false
+    act: relu
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_depthwise_conv2d_hwc1_relu
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "hw"
+    bias: false
+    act: relu
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_depthwise_conv2d_hwc1_relu
+    border: dl_tie728_s8_depthwise_conv2d_hwc1_relu
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "33"
+    bias: false
+    act: leakyrelu
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_depthwise_conv2d_33c1_relu
+    border: dl_tie728_s8_depthwise_conv2d_hwc1_relu
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "11"
+    bias: false
+    act: leakyrelu
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_depthwise_conv2d_hwc1_relu
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "hw"
+    bias: false
+    act: leakyrelu
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_depthwise_conv2d_hwc1_relu
+    border: dl_tie728_s8_depthwise_conv2d_hwc1_relu
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "33"
+    bias: false
+    act: prelu
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_depthwise_conv2d_33c1_prelu
+    border: dl_tie728_s8_depthwise_conv2d_hwc1_prelu
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "11"
+    bias: false
+    act: prelu
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_depthwise_conv2d_hwc1_prelu
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "hw"
+    bias: false
+    act: prelu
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_depthwise_conv2d_hwc1_prelu
+    border: dl_tie728_s8_depthwise_conv2d_hwc1_prelu
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "33"
+    bias: true
+    act: linear
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_depthwise_conv2d_33c1
+    border: dl_tie728_s8_depthwise_conv2d_hwc1
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "11"
+    bias: true
+    act: linear
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_depthwise_conv2d_hwc1
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "hw"
+    bias: true
+    act: linear
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_depthwise_conv2d_hwc1
+    border: dl_tie728_s8_depthwise_conv2d_hwc1
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "33"
+    bias: true
+    act: relu
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_depthwise_conv2d_33c1_relu
+    border: dl_tie728_s8_depthwise_conv2d_hwc1_relu
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "11"
+    bias: true
+    act: relu
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_depthwise_conv2d_hwc1_relu
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "hw"
+    bias: true
+    act: relu
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_depthwise_conv2d_hwc1_relu
+    border: dl_tie728_s8_depthwise_conv2d_hwc1_relu
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "33"
+    bias: true
+    act: leakyrelu
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_depthwise_conv2d_33c1_relu
+    border: dl_tie728_s8_depthwise_conv2d_hwc1_relu
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "11"
+    bias: true
+    act: leakyrelu
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_depthwise_conv2d_hwc1_relu
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "hw"
+    bias: true
+    act: leakyrelu
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_depthwise_conv2d_hwc1_relu
+    border: dl_tie728_s8_depthwise_conv2d_hwc1_relu
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "33"
+    bias: true
+    act: prelu
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_depthwise_conv2d_33c1_prelu
+    border: dl_tie728_s8_depthwise_conv2d_hwc1_prelu
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "11"
+    bias: true
+    act: prelu
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_depthwise_conv2d_hwc1_prelu
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "hw"
+    bias: true
+    act: prelu
+    per_ch: true
+    c_align: true
+    body: dl_tie728_s8_depthwise_conv2d_hwc1_prelu
+    border: dl_tie728_s8_depthwise_conv2d_hwc1_prelu
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "33"
+    bias: false
+    act: linear
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_depthwise_conv2d_33c1
+    border: dl_tie728_s8_unaligned_depthwise_conv2d_hwc1
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "11"
+    bias: false
+    act: linear
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_depthwise_conv2d_hwc1
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "hw"
+    bias: false
+    act: linear
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_depthwise_conv2d_hwc1
+    border: dl_tie728_s8_unaligned_depthwise_conv2d_hwc1
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "33"
+    bias: false
+    act: relu
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_depthwise_conv2d_33c1
+    border: dl_tie728_s8_unaligned_depthwise_conv2d_hwc1
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "11"
+    bias: false
+    act: relu
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_depthwise_conv2d_hwc1
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "hw"
+    bias: false
+    act: relu
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_depthwise_conv2d_hwc1
+    border: dl_tie728_s8_unaligned_depthwise_conv2d_hwc1
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "33"
+    bias: false
+    act: leakyrelu
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_depthwise_conv2d_33c1
+    border: dl_tie728_s8_unaligned_depthwise_conv2d_hwc1
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "11"
+    bias: false
+    act: leakyrelu
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_depthwise_conv2d_hwc1
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "hw"
+    bias: false
+    act: leakyrelu
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_depthwise_conv2d_hwc1
+    border: dl_tie728_s8_unaligned_depthwise_conv2d_hwc1
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "33"
+    bias: false
+    act: prelu
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_depthwise_conv2d_33c1
+    border: dl_tie728_s8_unaligned_depthwise_conv2d_hwc1
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "11"
+    bias: false
+    act: prelu
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_depthwise_conv2d_hwc1
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "hw"
+    bias: false
+    act: prelu
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_depthwise_conv2d_hwc1
+    border: dl_tie728_s8_unaligned_depthwise_conv2d_hwc1
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "33"
+    bias: true
+    act: linear
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_depthwise_conv2d_33c1
+    border: dl_tie728_s8_unaligned_depthwise_conv2d_hwc1
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "11"
+    bias: true
+    act: linear
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_depthwise_conv2d_hwc1
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "hw"
+    bias: true
+    act: linear
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_depthwise_conv2d_hwc1
+    border: dl_tie728_s8_unaligned_depthwise_conv2d_hwc1
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "33"
+    bias: true
+    act: relu
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_depthwise_conv2d_33c1
+    border: dl_tie728_s8_unaligned_depthwise_conv2d_hwc1
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "11"
+    bias: true
+    act: relu
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_depthwise_conv2d_hwc1
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "hw"
+    bias: true
+    act: relu
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_depthwise_conv2d_hwc1
+    border: dl_tie728_s8_unaligned_depthwise_conv2d_hwc1
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "33"
+    bias: true
+    act: leakyrelu
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_depthwise_conv2d_33c1
+    border: dl_tie728_s8_unaligned_depthwise_conv2d_hwc1
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "11"
+    bias: true
+    act: leakyrelu
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_depthwise_conv2d_hwc1
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "hw"
+    bias: true
+    act: leakyrelu
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_depthwise_conv2d_hwc1
+    border: dl_tie728_s8_unaligned_depthwise_conv2d_hwc1
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "33"
+    bias: true
+    act: prelu
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_depthwise_conv2d_33c1
+    border: dl_tie728_s8_unaligned_depthwise_conv2d_hwc1
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "11"
+    bias: true
+    act: prelu
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_depthwise_conv2d_hwc1
+  - target: pie_v1
+    dtype: s8
+    group: "dw"
+    kshape: "hw"
+    bias: true
+    act: prelu
+    per_ch: true
+    c_align: false
+    body: dl_tie728_s8_unaligned_depthwise_conv2d_hwc1
+    border: dl_tie728_s8_unaligned_depthwise_conv2d_hwc1

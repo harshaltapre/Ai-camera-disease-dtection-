@@ -1,0 +1,583 @@
+{
+  "task": "Task #73 Steps 2-5 corrections and Step 6 build evidence",
+  "generated": "2026-11-06T17:39:36.038994+00:00",
+  "verification_levels": {
+    "source": "present in the C++ this task compiled",
+    "literal-text": "JSON rendered from the real format literals lifted out of prediction_record.h and parsed with json; a text check of the actual strings, not an execution of the device code path (no host C++ compiler here)",
+    "mapping": "agreement between firmware, training, export and evaluation definitions",
+    "build-log": "measured from this task's ESP-IDF build log",
+    "artifact": "found by byte search in this task's built .bin/.elf",
+    "hardware-tested": "NONE - the board was not flashed, no COM port was present and no device produced a prediction"
+  },
+  "results": {
+    "phase63_uses_shared_summarizer": true,
+    "phase64_uses_shared_summarizer": true,
+    "phase63_no_inline_argmax_left": true,
+    "phase64_no_inline_argmax_left": true,
+    "phase63_logs_ambiguous_status": true,
+    "phase63_logs_five_raw_values": true,
+    "phase63_logs_max_output_value": true,
+    "phase63_logs_tied_indices": true,
+    "phase63_logs_tied_names": true,
+    "phase63_logs_tie_count": true,
+    "phase63_emits_ambiguous_warning": true,
+    "phase64_logs_ambiguous_status": true,
+    "phase64_logs_five_raw_values": true,
+    "phase64_logs_max_output_value": true,
+    "phase64_logs_tied_indices": true,
+    "phase64_logs_tied_names": true,
+    "phase64_logs_tie_count": true,
+    "phase64_emits_ambiguous_warning": true,
+    "lowest_index_fallback_preserved": true,
+    "tie_break_is_labelled_as_fallback": true,
+    "placeholder_specifiers_remaining": [],
+    "no_placeholder_specifier_anywhere": true,
+    "old_placeholder_call_is_gone": true,
+    "prediction_logic_defined_once": true,
+    "json_required_fields": {
+      "frame/image id": true,
+      "image filename": true,
+      "timestamp": true,
+      "five raw int8 outputs": true,
+      "predicted class": true,
+      "status VALID or AMBIGUOUS": true,
+      "max output value": true,
+      "tie count": true,
+      "tied class indices": true,
+      "tied class names": true,
+      "inference duration": true
+    },
+    "json_all_required_fields_present": true,
+    "json_tied_class_names_also_persisted": true,
+    "json_no_zero_padded_numeric_fields": true,
+    "json_timestamp_scaled_to_milliseconds": true,
+    "priu32_expansion": {
+      "measured_by_target_cpp": "lu",
+      "candidate": "D:\\Espressif\\tools\\xtensa-esp-elf\\esp-14.2.0_20260121\\xtensa-esp-elf\\bin\\xtensa-esp32s3-elf-cpp.exe",
+      "used": "lu"
+    },
+    "json_append_segments_in_source": [
+      "{\n  \"inspection_id\": %d,\n  \"image_filename\": \"%s\",\n  \"timestamp_ms\": %lld,\n  \"predicted_class\": \"%s\",\n  \"status\": \"%s\",\n  \"raw_outputs_int8\": [%d,%d,%d,%d,%d],\n  \"dequantized_outputs\": [%.6f,%.6f,%.6f,%.6f,%.6f],\n  \"output_exponent\": %d",
+      ",\n  \"max_output_int8\": %d,\n  \"tie_count\": %d,\n  \"tied_class_indices\": [%s],\n  \"tied_class_names\": [%s]",
+      ",\n  \"max_output_int8\": null,\n  \"tie_count\": null,\n  \"tied_class_indices\": [],\n  \"tied_class_names\": []",
+      ",\n  \"error\": \"%s\"",
+      ",\n  \"capture_time_ms\": %lu,\n  \"preprocessing_time_ms\": %lu,\n  \"inference_time_ms\": %lu,\n  \"model_version\": \"%s\"\n}\n"
+    ],
+    "json_segment_count_as_expected": true,
+    "json_rendered_cases": {
+      "no_tie": {
+        "inspection_id": 1,
+        "image_filename": "plant_ai/images/inspection_001.jpg",
+        "timestamp_ms": 1234567890,
+        "predicted_class": "Bacterial_Blight",
+        "status": "VALID",
+        "raw_outputs_int8": [
+          -24,
+          12,
+          -81,
+          -96,
+          -48
+        ],
+        "dequantized_outputs": [
+          -0.375,
+          0.1875,
+          -1.265625,
+          -1.5,
+          -0.75
+        ],
+        "output_exponent": -6,
+        "max_output_int8": 12,
+        "tie_count": 1,
+        "tied_class_indices": [
+          1
+        ],
+        "tied_class_names": [
+          "Bacterial_Blight"
+        ],
+        "capture_time_ms": 120,
+        "preprocessing_time_ms": 340,
+        "inference_time_ms": 315,
+        "model_version": "cotton_disease_espdl_w8a8_optimized"
+      },
+      "two_way_tie": {
+        "inspection_id": 1,
+        "image_filename": "plant_ai/images/inspection_001.jpg",
+        "timestamp_ms": 1234567890,
+        "predicted_class": "Alternaria_Leaf",
+        "status": "AMBIGUOUS",
+        "raw_outputs_int8": [
+          -2,
+          -2,
+          -81,
+          -96,
+          -48
+        ],
+        "dequantized_outputs": [
+          -0.03125,
+          -0.03125,
+          -1.265625,
+          -1.5,
+          -0.75
+        ],
+        "output_exponent": -6,
+        "max_output_int8": -2,
+        "tie_count": 2,
+        "tied_class_indices": [
+          0,
+          1
+        ],
+        "tied_class_names": [
+          "Alternaria_Leaf",
+          "Bacterial_Blight"
+        ],
+        "capture_time_ms": 120,
+        "preprocessing_time_ms": 340,
+        "inference_time_ms": 315,
+        "model_version": "cotton_disease_espdl_w8a8_optimized"
+      },
+      "all_five_tie": {
+        "inspection_id": 1,
+        "image_filename": "plant_ai/images/inspection_001.jpg",
+        "timestamp_ms": 1234567890,
+        "predicted_class": "Alternaria_Leaf",
+        "status": "AMBIGUOUS",
+        "raw_outputs_int8": [
+          -2,
+          -2,
+          -2,
+          -2,
+          -2
+        ],
+        "dequantized_outputs": [
+          -0.03125,
+          -0.03125,
+          -0.03125,
+          -0.03125,
+          -0.03125
+        ],
+        "output_exponent": -6,
+        "max_output_int8": -2,
+        "tie_count": 5,
+        "tied_class_indices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "tied_class_names": [
+          "Alternaria_Leaf",
+          "Bacterial_Blight",
+          "Fusarium_Wilt",
+          "Healthy_Leaf",
+          "Verticillium_Wilt"
+        ],
+        "capture_time_ms": 120,
+        "preprocessing_time_ms": 340,
+        "inference_time_ms": 315,
+        "model_version": "cotton_disease_espdl_w8a8_optimized"
+      },
+      "no_prediction_error_path": {
+        "inspection_id": 7,
+        "image_filename": "none",
+        "timestamp_ms": 1,
+        "predicted_class": "unknown",
+        "status": "capture_failed",
+        "raw_outputs_int8": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "dequantized_outputs": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "output_exponent": 0,
+        "max_output_int8": null,
+        "tie_count": null,
+        "tied_class_indices": [],
+        "tied_class_names": [],
+        "error": "maximum capture attempts exceeded",
+        "capture_time_ms": 0,
+        "preprocessing_time_ms": 0,
+        "inference_time_ms": 0,
+        "model_version": "cotton_disease_espdl_w8a8_optimized"
+      }
+    },
+    "json_all_cases_parse_and_match": true,
+    "json_append_calls": 5,
+    "json_truncation_checked_at_every_append": true,
+    "json_truncation_blocks_the_storage_write": true,
+    "json_length_passed_to_writer": true,
+    "json_call_site_argument_counts": [
+      12,
+      12,
+      12,
+      11
+    ],
+    "json_call_site_prediction_argument": [
+      "NULL",
+      "NULL",
+      "NULL",
+      "&prediction"
+    ],
+    "json_all_call_sites_pass_prediction": true,
+    "json_hardcoded_success_status_removed": true,
+    "json_status_comes_from_tie_count": true,
+    "staging_size_from_get_bytes": true,
+    "staging_psram_attempted_first": true,
+    "staging_internal_ram_fallback_exists": true,
+    "staging_allocation_failure_halts": true,
+    "staging_region_logged": true,
+    "restore_memcpy_count": 2,
+    "both_prediction_paths_restore_before_run": true,
+    "integrity_hashed_before_every_run": true,
+    "integrity_failure_halts": true,
+    "preprocessing_writes_staging_on_both_paths": true,
+    "phase62_runs_no_inference": true,
+    "inference_call_sites_total": 4,
+    "memory_diagnostics_still_present": true,
+    "staging_buffer_freed_at_end": true,
+    "firmware_kClassNames": [
+      "Alternaria_Leaf",
+      "Bacterial_Blight",
+      "Fusarium_Wilt",
+      "Healthy_Leaf",
+      "Verticillium_Wilt"
+    ],
+    "firmware_matches_expected_order": true,
+    "training_class_index_is_implicit_imagefolder_order": true,
+    "training_class_index_evidence": [
+      "class_to_idx = {v: int(k) for k, v in idx_to_class.items()}",
+      "class_to_idx = train_dataset.class_to_idx",
+      "idx_to_class = {idx: class_name for class_name, idx in class_to_idx.items()}"
+    ],
+    "mapping_sources": {
+      "training: process_cotton_v2.py CLASS_MAPPING": {
+        "path": "model_training\\scripts\\process_cotton_v2.py",
+        "exists": true,
+        "line": 29,
+        "order": [
+          "Alternaria_Leaf",
+          "Bacterial_Blight",
+          "Fusarium_Wilt",
+          "Healthy_Leaf",
+          "Verticillium_Wilt"
+        ],
+        "agrees": true
+      },
+      "export: convert_onnx_to_espdl.py CLASS_ORDER": {
+        "path": "model_deployment\\convert_onnx_to_espdl.py",
+        "exists": true,
+        "line": 42,
+        "order": [
+          "Alternaria_Leaf",
+          "Bacterial_Blight",
+          "Fusarium_Wilt",
+          "Healthy_Leaf",
+          "Verticillium_Wilt"
+        ],
+        "agrees": true
+      },
+      "pc evaluation: evaluate_espdl_quantized_model.py CLASS_ORDER": {
+        "path": "model_deployment\\evaluate_espdl_quantized_model.py",
+        "exists": true,
+        "line": 46,
+        "order": [
+          "Alternaria_Leaf",
+          "Bacterial_Blight",
+          "Fusarium_Wilt",
+          "Healthy_Leaf",
+          "Verticillium_Wilt"
+        ],
+        "agrees": true
+      },
+      "artifact: class_mapping.json (repo root)": {
+        "path": "class_mapping.json",
+        "exists": true,
+        "order": [
+          "Alternaria_Leaf",
+          "Bacterial_Blight",
+          "Fusarium_Wilt",
+          "Healthy_Leaf",
+          "Verticillium_Wilt"
+        ],
+        "agrees": true
+      },
+      "artifact: datasets/metadata/class_mapping.json": {
+        "path": "datasets\\metadata\\class_mapping.json",
+        "exists": true,
+        "order": [
+          "Alternaria_Leaf",
+          "Bacterial_Blight",
+          "Fusarium_Wilt",
+          "Healthy_Leaf",
+          "Verticillium_Wilt"
+        ],
+        "agrees": true
+      },
+      "artifact: model_training/outputs/class_mapping.json": {
+        "path": "model_training\\outputs\\class_mapping.json",
+        "exists": true,
+        "order": [
+          "Alternaria_Leaf",
+          "Bacterial_Blight",
+          "Fusarium_Wilt",
+          "Healthy_Leaf",
+          "Verticillium_Wilt"
+        ],
+        "agrees": true
+      },
+      "artifact: deployment_int8/labels.txt": {
+        "path": "model_deployment/cotton_disease_deployment_int8/labels.txt",
+        "exists": true,
+        "order": [
+          "Alternaria_Leaf",
+          "Bacterial_Blight",
+          "Fusarium_Wilt",
+          "Healthy_Leaf",
+          "Verticillium_Wilt"
+        ],
+        "agrees": true
+      },
+      "dataset folders: datasets/processed/train": {
+        "path": "datasets/processed/train",
+        "exists": true,
+        "order": [
+          "Alternaria_Leaf",
+          "Bacterial_Blight",
+          "Fusarium_Wilt",
+          "Healthy_Leaf",
+          "Verticillium_Wilt"
+        ],
+        "agrees": true
+      },
+      "dataset folders: datasets/processed/val": {
+        "path": "datasets/processed/val",
+        "exists": true,
+        "order": [
+          "Alternaria_Leaf",
+          "Bacterial_Blight",
+          "Fusarium_Wilt",
+          "Healthy_Leaf",
+          "Verticillium_Wilt"
+        ],
+        "agrees": true
+      },
+      "dataset folders: datasets/processed/test": {
+        "path": "datasets/processed/test",
+        "exists": true,
+        "order": [
+          "Alternaria_Leaf",
+          "Bacterial_Blight",
+          "Fusarium_Wilt",
+          "Healthy_Leaf",
+          "Verticillium_Wilt"
+        ],
+        "agrees": true
+      }
+    },
+    "mapping_all_sources_agree": true,
+    "mapping_missing_sources": [],
+    "mapping_disagreements": [],
+    "build_log_present": true,
+    "environment_error_lines": [
+      "OSError: ESP_ROM_ELF_DIR environment variable is not defined. Please try to run IDF \"install\" and \"export\" scripts.",
+      "OSError: ESP_ROM_ELF_DIR environment variable is not defined. Please try to run IDF \"install\" and \"export\" scripts."
+    ],
+    "compiler_errors": [],
+    "compiler_warnings": [],
+    "build_not_halted_by_ninja": true,
+    "task67_log_environment_error_count": 2,
+    "this_log_environment_error_count": 2,
+    "same_environment_errors_in_task67_log": true,
+    "build_executed_successfully": true,
+    "app_partition": {
+      "binary": "0x1585f0",
+      "partition": "0x400000",
+      "free": "0x2a7a10",
+      "free_percent": 66
+    },
+    "built_artifacts": {
+      "app": {
+        "path": "espdl_inference.bin",
+        "bytes": 1410544,
+        "sha256": "1c1bd4c973b6e38e1edb2de2208a7d7c8ca3cb7368d8f2fda4b4d1b553863fc9"
+      },
+      "elf": {
+        "path": "espdl_inference.elf",
+        "bytes": 22987096,
+        "sha256": "ade43256c451665bd4bccd544bd81f09d9712bc535cf444dd3c0666c97bf4ef3"
+      },
+      "partition_table": {
+        "path": "partition_table/partition-table.bin",
+        "bytes": 3072,
+        "sha256": "fd8026bff850ca0dee41c41305160317fffe604dda30a9bd5a701ac82d96fa17"
+      },
+      "bootloader": {
+        "path": "bootloader/bootloader.bin",
+        "bytes": 20464,
+        "sha256": "be24e180025b1afe58ac649da3ea4a9a5f947bd22b745df737d29074fd509e14"
+      }
+    },
+    "artifact_probes": {
+      "json_field_tie_count": {
+        "needle": "\"tie_count\"",
+        "in_bin": true,
+        "in_elf": true
+      },
+      "json_field_tied_class_indices": {
+        "needle": "\"tied_class_indices\"",
+        "in_bin": true,
+        "in_elf": true
+      },
+      "json_field_tied_class_names": {
+        "needle": "\"tied_class_names\"",
+        "in_bin": true,
+        "in_elf": true
+      },
+      "json_field_max_output_int8": {
+        "needle": "\"max_output_int8\"",
+        "in_bin": true,
+        "in_elf": true
+      },
+      "ambiguous_status_string": {
+        "needle": "AMBIGUOUS",
+        "in_bin": true,
+        "in_elf": true
+      },
+      "tied_names_log_format": {
+        "needle": "Tied class names: [%s]",
+        "in_bin": true,
+        "in_elf": true
+      },
+      "tied_indices_log_format": {
+        "needle": "Tied class indices: [%s]",
+        "in_bin": true,
+        "in_elf": true
+      },
+      "phase64_raw_output_log": {
+        "needle": "Phase 6.4:   [%d] %s: %d (dequantized: %.6f)",
+        "in_bin": true,
+        "in_elf": true
+      },
+      "truncation_refusal_message": {
+        "needle": "JSON record not written, buffer too small (%s)",
+        "in_bin": true,
+        "in_elf": true
+      },
+      "old_placeholder_gone": {
+        "needle": "Tied class indices: %s",
+        "in_bin": false,
+        "in_elf": false
+      },
+      "checkpoint_after_staging_alloc": {
+        "needle": "after staging alloc",
+        "in_bin": true,
+        "in_elf": true
+      },
+      "checkpoint_after_staging_free": {
+        "needle": "after staging free",
+        "in_bin": true,
+        "in_elf": true
+      },
+      "worst_case_heap_line": {
+        "needle": "Worst-case free heap: internal=%u B, psram=%u B",
+        "in_bin": true,
+        "in_elf": true
+      },
+      "class_alternaria": {
+        "needle": "Alternaria_Leaf",
+        "in_bin": true,
+        "in_elf": true
+      },
+      "class_verticillium": {
+        "needle": "Verticillium_Wilt",
+        "in_bin": true,
+        "in_elf": true
+      }
+    },
+    "negative_probe_old_placeholder_absent_from_bin": true,
+    "task67_verified_binary_changed": true,
+    "task67_verified_binary_was_1408592": 1408592,
+    "preserved_prebuild_verified_copy": {
+      "path": "firmware\\esp32\\flash_backups\\20261106_task73_prebuild_verified",
+      "bytes": 1408592,
+      "sha256": "28bd61c6f62151d321921f41ccbed86e5f0290ef555780d6972dd69a721d0f47",
+      "unchanged_from_recorded": true
+    },
+    "previous_build_archive": {
+      "path": "firmware\\esp32\\flash_backups\\20261106_task67_production_build",
+      "bytes": 1408144,
+      "sha256": "7d447b4e7c1968c7d90ac20f260837fa624324d868519fd030e54736694dafef",
+      "unchanged_from_recorded": true
+    },
+    "check_summary": {
+      "phase63_uses_shared_summarizer": true,
+      "phase64_uses_shared_summarizer": true,
+      "phase63_no_inline_argmax_left": true,
+      "phase64_no_inline_argmax_left": true,
+      "phase63_logs_ambiguous_status": true,
+      "phase63_logs_five_raw_values": true,
+      "phase63_logs_max_output_value": true,
+      "phase63_logs_tied_indices": true,
+      "phase63_logs_tied_names": true,
+      "phase63_logs_tie_count": true,
+      "phase63_emits_ambiguous_warning": true,
+      "phase64_logs_ambiguous_status": true,
+      "phase64_logs_five_raw_values": true,
+      "phase64_logs_max_output_value": true,
+      "phase64_logs_tied_indices": true,
+      "phase64_logs_tied_names": true,
+      "phase64_logs_tie_count": true,
+      "phase64_emits_ambiguous_warning": true,
+      "lowest_index_fallback_preserved": true,
+      "tie_break_is_labelled_as_fallback": true,
+      "no_placeholder_specifier_anywhere": true,
+      "old_placeholder_call_is_gone": true,
+      "prediction_logic_defined_once": true,
+      "json_all_required_fields_present": true,
+      "json_tied_class_names_also_persisted": true,
+      "json_no_zero_padded_numeric_fields": true,
+      "json_timestamp_scaled_to_milliseconds": true,
+      "json_segment_count_as_expected": true,
+      "json_all_cases_parse_and_match": true,
+      "json_truncation_checked_at_every_append": true,
+      "json_truncation_blocks_the_storage_write": true,
+      "json_length_passed_to_writer": true,
+      "json_all_call_sites_pass_prediction": true,
+      "json_hardcoded_success_status_removed": true,
+      "json_status_comes_from_tie_count": true,
+      "staging_size_from_get_bytes": true,
+      "staging_psram_attempted_first": true,
+      "staging_internal_ram_fallback_exists": true,
+      "staging_allocation_failure_halts": true,
+      "staging_region_logged": true,
+      "both_prediction_paths_restore_before_run": true,
+      "integrity_hashed_before_every_run": true,
+      "integrity_failure_halts": true,
+      "preprocessing_writes_staging_on_both_paths": true,
+      "phase62_runs_no_inference": true,
+      "memory_diagnostics_still_present": true,
+      "staging_buffer_freed_at_end": true,
+      "firmware_matches_expected_order": true,
+      "training_class_index_is_implicit_imagefolder_order": true,
+      "mapping_all_sources_agree": true,
+      "build_log_present": true,
+      "build_not_halted_by_ninja": true,
+      "same_environment_errors_in_task67_log": true,
+      "build_executed_successfully": true,
+      "negative_probe_old_placeholder_absent_from_bin": true,
+      "task67_verified_binary_changed": true,
+      "class_mapping_all_sources_agree": true,
+      "build_log_has_zero_compiler_errors": true,
+      "build_log_has_zero_compiler_warnings": true
+    },
+    "all_passed": true
+  }
+}

@@ -1,0 +1,95 @@
+NOTE: results.json not available - analysing the serial capture only. Alias map, per-run SHA-256 and latency detail beyond the log lines are absent.
+running project  : espdl_diag_61 (ELF SHA256 02b5f45af)
+memcpy verifies  : 12 verified, 0 mismatched
+task watchdog    : fired 1 time(s) - see log; runs keep their own esp_timer measurements
+file NOT written : /sdcard/plant_ai/diag_61/s3_raw_output.bin (directory is created only when results.json is saved)
+measurements from: D:/Student Projects/Plant_Disease_Identifier -loacal/firmware/esp32/espdl_diag_61/diag_61_run1.log (20 runs)
+model            : /sdcard/plant_ai/model/E01_shift_fixed.espdl (1787920 B)
+model sha256 ok  : True (45cff79b75040ce0291f110c14dcbd1ad82501b1096fbe675c0501c65c71fe21)
+input sha256 ok  : True (device 0x72fb1e27 / PC 0x72fb1e27, 150528 B)
+exponents        : input -6 (ok True), output -5 (ok True)
+dtypes           : input int8, output int8 (size 5)
+buffer addresses : input 0x3c3072a0, output 0x3c3072a0, shared=True
+PC reference     : intact=True over 3 checks
+                   after S1: INTACT
+                   after S2: INTACT
+                   before S3 memcpy: INTACT
+
+S4 alias map: 0 tensors scanned, 0 overlap the input buffer (log reports 0 overlapping)
+
+ESP-DL memory map : fbs_model=1787904 B, others=26892 B, parameter=1550736 B, parameter_copy=0 B, total=2166028 B, variable=351232 B
+  heap            : model_load: internal=353755 B, PSRAM=8207404 B
+  heap            : model_load: internal=313615 B, PSRAM=6041376 B
+  heap            : s3_model_load: internal=331927 B, PSRAM=8207404 B
+  heap            : s3_model_load: internal=296291 B, PSRAM=6041376 B
+  heap            : s5_model_load: internal=330795 B, PSRAM=8207404 B
+  heap            : s5_model_load: internal=295159 B, PSRAM=6041376 B
+  heap            : after_all_stages: internal=330603 B, PSRAM=8207336 B
+
+S1 memcpy-once
+  runs                     : 10
+  distinct output vectors  : 10
+  outputs identical        : False
+  runs with !=5 outputs    : []
+    run 00 out=[44, 127, -128, -106, -19] input_fnv_after=0x32405a3d
+    run 01 out=[-118, 127, -128, -128, 75] input_fnv_after=0x9629fcd6
+    run 02 out=[-102, 127, -128, -128, 61] input_fnv_after=0xc84fc527
+    run 03 out=[-106, 127, -128, -128, 65] input_fnv_after=0x678e65ab
+    run 04 out=[-102, 127, -128, -128, 58] input_fnv_after=0xd0539acf
+    run 05 out=[-112, 127, -128, -128, 69] input_fnv_after=0x6b4e9113
+    run 06 out=[-105, 127, -128, -128, 65] input_fnv_after=0xe278b7e4
+    run 07 out=[-114, 127, -128, -128, 65] input_fnv_after=0x5ef09e1c
+    run 08 out=[-106, 127, -128, -128, 64] input_fnv_after=0x6f12a3d9
+    run 09 out=[-113, 127, -128, -128, 71] input_fnv_after=0x3e9cf07f
+  runs mutating input      : [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  input stable             : False
+  input == PC reference    : False (drifted runs [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]) - measured AFTER each run, before any re-populate
+  run 0 changed ranges   : [0+847,848+122,971+412,1384+10313,11698+3982,15681+661,16343+2011,18355+668,19024+747,19772+421,20194+178,20373+221,20595+208,20804+262,21067+1308,22376+678,23055+700,23756+857,24614+576,25191+589,25781+96,25878+1183,27062+14,27077+37,27115+12,27128+135,27264+176,27441+1090,28532+563,29096+104,29201+544,29746+1726,...]
+  run 1 changed ranges   : [0+1,3+17,21+3,25+2,28+28,57+19,77+1,79+12,92+3,96+8,105+4,110+4,115+19,135+4,140+21,162+22,185+11,197+3,201+48,250+26,277+28,306+39,346+7,354+8,363+8,372+37,410+21,432+15,448+12,461+38,500+13,514+4,...]
+  run 2 changed ranges   : [0+1,4+4,10+1,12+2,16+8,25+5,32+11,45+12,58+2,61+2,65+1,67+3,71+1,73+1,77+5,83+1,85+3,89+2,92+4,97+2,100+4,105+6,112+6,121+1,123+4,128+5,136+3,140+8,149+4,154+16,171+1,176+1,...]
+  run 3 changed ranges   : [0+1,4+3,8+1,10+2,13+1,15+1,20+2,24+5,32+2,35+1,38+2,41+2,44+3,48+1,51+1,53+1,55+1,57+1,60+1,62+1,65+1,67+2,70+1,72+1,74+1,77+2,80+2,83+1,85+1,87+1,90+5,96+2,...]
+  run 4 changed ranges   : [0+1,4+4,13+2,17+1,19+1,21+1,24+6,31+2,36+1,38+1,40+1,42+1,46+1,48+1,51+2,54+1,57+2,61+2,64+2,72+2,76+2,79+4,85+2,90+1,92+3,98+1,100+1,105+2,108+3,113+5,119+3,123+5,...]
+  run 5 changed ranges   : [0+1,4+2,8+1,10+1,13+1,15+1,20+1,24+4,29+1,31+2,35+4,46+1,48+6,55+1,57+6,64+2,68+2,72+6,79+5,85+2,90+2,93+3,97+2,100+1,102+1,104+3,108+3,112+1,115+3,122+1,124+1,126+1,...]
+  latency                  : 294009..300851 us (mean 294737 us)
+
+S2 memcpy-every-run
+  runs                     : 10
+  distinct output vectors  : 1
+  outputs identical        : True
+  runs with !=5 outputs    : []
+    run 00 out=[44, 127, -128, -106, -19] input_fnv_after=0x32405a3d
+    run 01 out=[44, 127, -128, -106, -19] input_fnv_after=0x32405a3d
+    run 02 out=[44, 127, -128, -106, -19] input_fnv_after=0x32405a3d
+    run 03 out=[44, 127, -128, -106, -19] input_fnv_after=0x32405a3d
+    run 04 out=[44, 127, -128, -106, -19] input_fnv_after=0x32405a3d
+    run 05 out=[44, 127, -128, -106, -19] input_fnv_after=0x32405a3d
+    run 06 out=[44, 127, -128, -106, -19] input_fnv_after=0x32405a3d
+    run 07 out=[44, 127, -128, -106, -19] input_fnv_after=0x32405a3d
+    run 08 out=[44, 127, -128, -106, -19] input_fnv_after=0x32405a3d
+    run 09 out=[44, 127, -128, -106, -19] input_fnv_after=0x32405a3d
+  runs mutating input      : [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  input stable             : False
+  input == PC reference    : False (drifted runs [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]) - measured AFTER each run, before any re-populate
+  run 0 changed ranges   : [0+847,848+122,971+412,1384+10313,11698+3982,15681+661,16343+2011,18355+668,19024+747,19772+421,20194+178,20373+221,20595+208,20804+262,21067+1308,22376+678,23055+700,23756+857,24614+576,25191+589,25781+96,25878+1183,27062+14,27077+37,27115+12,27128+135,27264+176,27441+1090,28532+563,29096+104,29201+544,29746+1726,...]
+  run 1 changed ranges   : [0+847,848+122,971+412,1384+10313,11698+3982,15681+661,16343+2011,18355+668,19024+747,19772+421,20194+178,20373+221,20595+208,20804+262,21067+1308,22376+678,23055+700,23756+857,24614+576,25191+589,25781+96,25878+1183,27062+14,27077+37,27115+12,27128+135,27264+176,27441+1090,28532+563,29096+104,29201+544,29746+1726,...]
+  run 2 changed ranges   : [0+847,848+122,971+412,1384+10313,11698+3982,15681+661,16343+2011,18355+668,19024+747,19772+421,20194+178,20373+221,20595+208,20804+262,21067+1308,22376+678,23055+700,23756+857,24614+576,25191+589,25781+96,25878+1183,27062+14,27077+37,27115+12,27128+135,27264+176,27441+1090,28532+563,29096+104,29201+544,29746+1726,...]
+  run 3 changed ranges   : [0+847,848+122,971+412,1384+10313,11698+3982,15681+661,16343+2011,18355+668,19024+747,19772+421,20194+178,20373+221,20595+208,20804+262,21067+1308,22376+678,23055+700,23756+857,24614+576,25191+589,25781+96,25878+1183,27062+14,27077+37,27115+12,27128+135,27264+176,27441+1090,28532+563,29096+104,29201+544,29746+1726,...]
+  run 4 changed ranges   : [0+847,848+122,971+412,1384+10313,11698+3982,15681+661,16343+2011,18355+668,19024+747,19772+421,20194+178,20373+221,20595+208,20804+262,21067+1308,22376+678,23055+700,23756+857,24614+576,25191+589,25781+96,25878+1183,27062+14,27077+37,27115+12,27128+135,27264+176,27441+1090,28532+563,29096+104,29201+544,29746+1726,...]
+  run 5 changed ranges   : [0+847,848+122,971+412,1384+10313,11698+3982,15681+661,16343+2011,18355+668,19024+747,19772+421,20194+178,20373+221,20595+208,20804+262,21067+1308,22376+678,23055+700,23756+857,24614+576,25191+589,25781+96,25878+1183,27062+14,27077+37,27115+12,27128+135,27264+176,27441+1090,28532+563,29096+104,29201+544,29746+1726,...]
+  latency                  : 293950..294146 us (mean 294056 us)
+
+S3 cold single-shot vs PC
+  device : [44, 127, -128, -106, -19]
+  PC     : [127, -5, -128, -128, 60]  (val_00002.jpg)
+  match  : False
+  output SHA-256: 33a5657c9a7a514577078095b363fff6f36998fbfbd817576d620b2b2a5408a1
+  latency: 300276 us
+  input SHA before/after the run: n/a from log / n/a from log
+  bytes that one run took from its own input: 150355 ([0+847,848+122,971+412,1384+10313,11698+3982,15681+661,16343+2011,18355+668,19024+747,19772+421,20194+178,20373+221,20595+208,20804+262,21067+1308,22376+678,23055+700,23756+857,24614+576,25191+589,25781+96,25878+1183,27062+14,27077+37,27115+12,27128+135,27264+176,27441+1090,28532+563,29096+104,29201+544,29746+1726,...])
+  S5 model->test(): passed=False, infer=[-2, 127, -128, -128, -3], ground truth=[127, -57, -128, -105, -56] (output)
+    compare_elements: ground truth 127.0000000000 vs infer -2.0000000000 (epsilon 0.0005000000)
+
+Classification
+  C (methodology): ESP-DL reuses the graph-input buffer; re-populating before every run restores determinism
+  B/E (arithmetic): with a freshly populated input the device is deterministic but disagrees with the PC reference
+  B/E (corroboration): the embedded model->test() self-check fails on the model's own ground-truth vector

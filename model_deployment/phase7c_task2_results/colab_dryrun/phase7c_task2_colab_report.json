@@ -1,0 +1,894 @@
+{
+  "task": "Phase 7C Task 2 - TFLite validation (Colab)",
+  "runtime": {
+    "tflite_runtime": "ai_edge_litert",
+    "pytorch": "2.15.0+cpu",
+    "onnxruntime": "1.31.1",
+    "numpy": "2.4.6"
+  },
+  "artifact_sha256": {
+    "checkpoint": "af830de18e2e543e296652aab8448602b4c3abdb4bac7cc8d4343e874c899a4a",
+    "onnx": "418a30abb08d4d0b6cacb133510cc63f4b5fcbf7021a02093d1e9c747d1154f5",
+    "tflite_fp32": "00845dacee817a0a98777b290172c130135beaf72fad03ba2c6659cd191c4632",
+    "tflite_int8": "abc0fd795b0d7e16fb6765b6512b481aafc6f43300dc69bcecf75998dce8f0ef",
+    "class_mapping": "28170e52c82a767b6e81a947e187cc1144885749a5df03e474faba094b44784b",
+    "manifest": "4e7575899177625829b1f41226f2b25e9519613fa8381e34f34d898a1e64812a"
+  },
+  "checkpoint_meta": {
+    "epoch": 23,
+    "val_acc": 95.65217391304348
+  },
+  "dataset": {
+    "split": "val",
+    "images": 207,
+    "classes": [
+      "Alternaria_Leaf",
+      "Bacterial_Blight",
+      "Fusarium_Wilt",
+      "Healthy_Leaf",
+      "Verticillium_Wilt"
+    ],
+    "class_order_source": "class_mapping.json cross-checked against split_manifest.csv label column"
+  },
+  "intake_probe": {
+    "images_probed": 15,
+    "per_class": 3,
+    "convention_agreement_rates": {
+      "normalized_float_quantized_to_int8": 0.2,
+      "raw_pixel_uint8_old_script_path": 0.2
+    },
+    "distinct_output_vectors_in_probe": 1,
+    "artifact_input_insensitive": true,
+    "convention_used": "normalized_float_quantized_to_int8"
+  },
+  "results": {
+    "pytorch": {
+      "accuracy": 0.9565217391304348,
+      "macro_precision": 0.9543254090166533,
+      "macro_recall": 0.9535167794241637,
+      "macro_f1": 0.9535719845569461,
+      "confusion_matrix": [
+        [
+          25,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          30,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          49,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          50,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          44
+        ]
+      ],
+      "per_class": [
+        {
+          "class": "Alternaria_Leaf",
+          "predicted": 27,
+          "support": 26,
+          "precision": 0.9259259259259259,
+          "recall": 0.9615384615384616,
+          "f1": 0.9433962264150944
+        },
+        {
+          "class": "Bacterial_Blight",
+          "predicted": 31,
+          "support": 33,
+          "precision": 0.967741935483871,
+          "recall": 0.9090909090909091,
+          "f1": 0.9374999999999999
+        },
+        {
+          "class": "Fusarium_Wilt",
+          "predicted": 50,
+          "support": 51,
+          "precision": 0.98,
+          "recall": 0.9607843137254902,
+          "f1": 0.9702970297029702
+        },
+        {
+          "class": "Healthy_Leaf",
+          "predicted": 50,
+          "support": 50,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "class": "Verticillium_Wilt",
+          "predicted": 49,
+          "support": 47,
+          "precision": 0.8979591836734694,
+          "recall": 0.9361702127659575,
+          "f1": 0.9166666666666666
+        }
+      ]
+    },
+    "onnx": {
+      "accuracy": 0.9565217391304348,
+      "macro_precision": 0.9543254090166533,
+      "macro_recall": 0.9535167794241637,
+      "macro_f1": 0.9535719845569461,
+      "confusion_matrix": [
+        [
+          25,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          30,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          49,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          50,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          44
+        ]
+      ],
+      "per_class": [
+        {
+          "class": "Alternaria_Leaf",
+          "predicted": 27,
+          "support": 26,
+          "precision": 0.9259259259259259,
+          "recall": 0.9615384615384616,
+          "f1": 0.9433962264150944
+        },
+        {
+          "class": "Bacterial_Blight",
+          "predicted": 31,
+          "support": 33,
+          "precision": 0.967741935483871,
+          "recall": 0.9090909090909091,
+          "f1": 0.9374999999999999
+        },
+        {
+          "class": "Fusarium_Wilt",
+          "predicted": 50,
+          "support": 51,
+          "precision": 0.98,
+          "recall": 0.9607843137254902,
+          "f1": 0.9702970297029702
+        },
+        {
+          "class": "Healthy_Leaf",
+          "predicted": 50,
+          "support": 50,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "class": "Verticillium_Wilt",
+          "predicted": 49,
+          "support": 47,
+          "precision": 0.8979591836734694,
+          "recall": 0.9361702127659575,
+          "f1": 0.9166666666666666
+        }
+      ]
+    },
+    "tflite_fp32": {
+      "accuracy": 0.9565217391304348,
+      "macro_precision": 0.9543254090166533,
+      "macro_recall": 0.9535167794241637,
+      "macro_f1": 0.9535719845569461,
+      "confusion_matrix": [
+        [
+          25,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          30,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          49,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          50,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          44
+        ]
+      ],
+      "per_class": [
+        {
+          "class": "Alternaria_Leaf",
+          "predicted": 27,
+          "support": 26,
+          "precision": 0.9259259259259259,
+          "recall": 0.9615384615384616,
+          "f1": 0.9433962264150944
+        },
+        {
+          "class": "Bacterial_Blight",
+          "predicted": 31,
+          "support": 33,
+          "precision": 0.967741935483871,
+          "recall": 0.9090909090909091,
+          "f1": 0.9374999999999999
+        },
+        {
+          "class": "Fusarium_Wilt",
+          "predicted": 50,
+          "support": 51,
+          "precision": 0.98,
+          "recall": 0.9607843137254902,
+          "f1": 0.9702970297029702
+        },
+        {
+          "class": "Healthy_Leaf",
+          "predicted": 50,
+          "support": 50,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "class": "Verticillium_Wilt",
+          "predicted": 49,
+          "support": 47,
+          "precision": 0.8979591836734694,
+          "recall": 0.9361702127659575,
+          "f1": 0.9166666666666666
+        }
+      ]
+    },
+    "tflite_int8": {
+      "accuracy": 0.12560386473429952,
+      "macro_precision": 0.025120772946859903,
+      "macro_recall": 0.2,
+      "macro_f1": 0.04463519313304721,
+      "confusion_matrix": [
+        [
+          26,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          33,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          51,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          50,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          47,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "per_class": [
+        {
+          "class": "Alternaria_Leaf",
+          "predicted": 207,
+          "support": 26,
+          "precision": 0.12560386473429952,
+          "recall": 1.0,
+          "f1": 0.22317596566523604
+        },
+        {
+          "class": "Bacterial_Blight",
+          "predicted": 0,
+          "support": 33,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "class": "Fusarium_Wilt",
+          "predicted": 0,
+          "support": 51,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "class": "Healthy_Leaf",
+          "predicted": 0,
+          "support": 50,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "class": "Verticillium_Wilt",
+          "predicted": 0,
+          "support": 47,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      ]
+    }
+  },
+  "full_run_int8_distinct_output_vectors": 1,
+  "prediction_agreement": {
+    "onnx_vs_pytorch": 1.0,
+    "tflite_fp32_vs_pytorch": 1.0,
+    "tflite_int8_vs_pytorch": 0.13043478260869565,
+    "tflite_int8_vs_tflite_fp32": 0.13043478260869565
+  },
+  "quantization_analysis": {
+    "int8_input": {
+      "dtype": "int8",
+      "scale": 0.01865844801068306,
+      "zero_point": -14,
+      "layout": "NHWC 224x224x3",
+      "represented_range": [
+        -2.127063073217869,
+        2.6308411695063114
+      ],
+      "selected_feeding_convention": "normalized_float_quantized_to_int8"
+    },
+    "int8_output": {
+      "dtype": "int8",
+      "scale": 0.00390625,
+      "zero_point": -128,
+      "represented_range": [
+        0.0,
+        0.99609375
+      ],
+      "sums_to_one_mean": 0.99609375
+    },
+    "fp32_output_is_probabilities": false,
+    "int8_output_is_probabilities": true,
+    "probability_domain_errors": {
+      "torch_vs_tflite_fp32": {
+        "mae": 6.011177339633366e-08,
+        "max_abs": 3.5436568569524596e-06,
+        "p95_abs": 1.4812662581450898e-07
+      },
+      "torch_vs_tflite_int8": {
+        "mae": 0.31243856427700023,
+        "max_abs": 0.80078125,
+        "p95_abs": 0.8007812404563018
+      },
+      "tflite_fp32_vs_tflite_int8": {
+        "mae": 0.312438570594043,
+        "max_abs": 0.80078125,
+        "p95_abs": 0.8007812404563627
+      }
+    },
+    "logit_domain_errors": {
+      "torch_vs_tflite_fp32": {
+        "mae": 7.702378727099745e-06,
+        "max_abs": 8.20159912109375e-05,
+        "p95_abs": 2.288818359375e-05
+      },
+      "note": "The INT8 artifact emits softmax probabilities, so no logit-domain comparison is defined for it."
+    },
+    "int8_input_quantization_roundtrip": {
+      "mean_abs": 0.004648115893186062,
+      "max_abs": 0.009326037019491196,
+      "p95_abs": 0.008878007531166077,
+      "theoretical_half_step": 0.00932922400534153,
+      "elements": 3010560,
+      "probe_images": 20,
+      "probe_selection": "class-stratified, 4 per class"
+    }
+  },
+  "operators": {
+    "tflite_int8": {
+      "total_operators": 114,
+      "unique_operators": 11,
+      "histogram": {
+        "CONV_2D": 43,
+        "MUL": 19,
+        "HARD_SWISH": 19,
+        "DEPTHWISE_CONV_2D": 11,
+        "MEAN": 10,
+        "ADD": 7,
+        "SHAPE": 1,
+        "STRIDED_SLICE": 1,
+        "PACK": 1,
+        "RESHAPE": 1,
+        "SOFTMAX": 1
+      },
+      "subgraph_count": 1
+    },
+    "tflite_fp32": {
+      "total_operators": 113,
+      "unique_operators": 9,
+      "histogram": {
+        "CONV_2D": 41,
+        "HARD_SWISH": 19,
+        "MUL": 18,
+        "DEPTHWISE_CONV_2D": 11,
+        "MEAN": 10,
+        "ADD": 6,
+        "PAD": 5,
+        "FULLY_CONNECTED": 2,
+        "TRANSPOSE": 1
+      },
+      "subgraph_count": 1
+    }
+  },
+  "tensor_integrity": {
+    "tflite_int8": {
+      "total_elements": 1546867,
+      "nonzero_elements": 1278534,
+      "nonzero_fraction": 0.8265313048891728,
+      "all_zero_tensors_ge_500_elems": 21,
+      "all_zero_tensors": [
+        {
+          "tensor": "arith.constant6",
+          "elements": 4096,
+          "shape": [
+            1024
+          ]
+        },
+        {
+          "tensor": "MobileNetV3Small_1/expanded_conv_10_squeeze_excite_conv_1_2/convolution",
+          "elements": 82944,
+          "shape": [
+            576,
+            1,
+            1,
+            144
+          ]
+        },
+        {
+          "tensor": "MobileNetV3Small_1/expanded_conv_9_squeeze_excite_conv_1_2/convolution",
+          "elements": 82944,
+          "shape": [
+            576,
+            1,
+            1,
+            144
+          ]
+        },
+        {
+          "tensor": "arith.constant18",
+          "elements": 2304,
+          "shape": [
+            576
+          ]
+        },
+        {
+          "tensor": "arith.constant181",
+          "elements": 2304,
+          "shape": [
+            576
+          ]
+        },
+        {
+          "tensor": "arith.constant182",
+          "elements": 2304,
+          "shape": [
+            576
+          ]
+        },
+        {
+          "tensor": "arith.constant183",
+          "elements": 2304,
+          "shape": [
+            576
+          ]
+        },
+        {
+          "tensor": "arith.constant184",
+          "elements": 2304,
+          "shape": [
+            576
+          ]
+        },
+        {
+          "tensor": "MobileNetV3Small_1/expanded_conv_8_squeeze_excite_conv_1_2/convolution",
+          "elements": 20736,
+          "shape": [
+            288,
+            1,
+            1,
+            72
+          ]
+        },
+        {
+          "tensor": "arith.constant7",
+          "elements": 1152,
+          "shape": [
+            288
+          ]
+        },
+        {
+          "tensor": "arith.constant71",
+          "elements": 1152,
+          "shape": [
+            288
+          ]
+        },
+        {
+          "tensor": "arith.constant15",
+          "elements": 576,
+          "shape": [
+            144
+          ]
+        },
+        {
+          "tensor": "arith.constant151",
+          "elements": 576,
+          "shape": [
+            144
+          ]
+        },
+        {
+          "tensor": "arith.constant152",
+          "elements": 576,
+          "shape": [
+            144
+          ]
+        },
+        {
+          "tensor": "arith.constant153",
+          "elements": 576,
+          "shape": [
+            144
+          ]
+        },
+        {
+          "tensor": "MobileNetV3Small_1/expanded_conv_5_squeeze_excite_conv_1_2/convolution",
+          "elements": 15360,
+          "shape": [
+            240,
+            1,
+            1,
+            64
+          ]
+        },
+        {
+          "tensor": "MobileNetV3Small_1/expanded_conv_4_squeeze_excite_conv_1_2/convolution",
+          "elements": 15360,
+          "shape": [
+            240,
+            1,
+            1,
+            64
+          ]
+        },
+        {
+          "tensor": "arith.constant10",
+          "elements": 960,
+          "shape": [
+            240
+          ]
+        },
+        {
+          "tensor": "arith.constant101",
+          "elements": 960,
+          "shape": [
+            240
+          ]
+        },
+        {
+          "tensor": "arith.constant102",
+          "elements": 960,
+          "shape": [
+            240
+          ]
+        },
+        {
+          "tensor": "arith.constant103",
+          "elements": 960,
+          "shape": [
+            240
+          ]
+        }
+      ]
+    },
+    "tflite_fp32": {
+      "total_elements": 6067792,
+      "nonzero_elements": 6045275,
+      "nonzero_fraction": 0.9962890949459046,
+      "all_zero_tensors_ge_500_elems": 0,
+      "all_zero_tensors": []
+    }
+  },
+  "misclassified": {
+    "pytorch": [
+      "val_00090.jpg",
+      "val_00266.jpg",
+      "val_00230.jpg",
+      "val_00413.jpg",
+      "val_00942.jpg",
+      "val_01028.jpg",
+      "val_01266.jpg",
+      "val_01228.jpg",
+      "val_01273.jpg"
+    ],
+    "onnx": [
+      "val_00090.jpg",
+      "val_00266.jpg",
+      "val_00230.jpg",
+      "val_00413.jpg",
+      "val_00942.jpg",
+      "val_01028.jpg",
+      "val_01266.jpg",
+      "val_01228.jpg",
+      "val_01273.jpg"
+    ],
+    "tflite_fp32": [
+      "val_00090.jpg",
+      "val_00266.jpg",
+      "val_00230.jpg",
+      "val_00413.jpg",
+      "val_00942.jpg",
+      "val_01028.jpg",
+      "val_01266.jpg",
+      "val_01228.jpg",
+      "val_01273.jpg"
+    ],
+    "tflite_int8": [
+      "val_00233.jpg",
+      "val_00404.jpg",
+      "val_00345.jpg",
+      "val_00433.jpg",
+      "val_00203.jpg",
+      "val_00266.jpg",
+      "val_00477.jpg",
+      "val_00218.jpg",
+      "val_00291.jpg",
+      "val_00355.jpg",
+      "val_00252.jpg",
+      "val_00298.jpg",
+      "val_00297.jpg",
+      "val_00289.jpg",
+      "val_00444.jpg",
+      "val_00426.jpg",
+      "val_00381.jpg",
+      "val_00282.jpg",
+      "val_00320.jpg",
+      "val_00263.jpg",
+      "val_00197.jpg",
+      "val_00369.jpg",
+      "val_00462.jpg",
+      "val_00377.jpg",
+      "val_00386.jpg",
+      "val_00255.jpg",
+      "val_00371.jpg",
+      "val_00384.jpg",
+      "val_00284.jpg",
+      "val_00431.jpg",
+      "val_00190.jpg",
+      "val_00464.jpg",
+      "val_00182.jpg",
+      "val_00277.jpg",
+      "val_00482.jpg",
+      "val_00230.jpg",
+      "val_00415.jpg",
+      "val_00397.jpg",
+      "val_00195.jpg",
+      "val_00239.jpg",
+      "val_00310.jpg",
+      "val_00246.jpg",
+      "val_00398.jpg",
+      "val_00179.jpg",
+      "val_00346.jpg",
+      "val_00265.jpg",
+      "val_00413.jpg",
+      "val_00490.jpg",
+      "val_00680.jpg",
+      "val_00631.jpg",
+      "val_00531.jpg",
+      "val_00696.jpg",
+      "val_00628.jpg",
+      "val_00766.jpg",
+      "val_00562.jpg",
+      "val_00667.jpg",
+      "val_00652.jpg",
+      "val_00492.jpg",
+      "val_00515.jpg",
+      "val_00593.jpg",
+      "val_00666.jpg",
+      "val_00579.jpg",
+      "val_00709.jpg",
+      "val_00759.jpg",
+      "val_00563.jpg",
+      "val_00801.jpg",
+      "val_00694.jpg",
+      "val_00725.jpg",
+      "val_00527.jpg",
+      "val_00632.jpg",
+      "val_00586.jpg",
+      "val_00578.jpg",
+      "val_00540.jpg",
+      "val_00662.jpg",
+      "val_00548.jpg",
+      "val_00604.jpg",
+      "val_00664.jpg",
+      "val_00488.jpg",
+      "val_00798.jpg",
+      "val_00738.jpg",
+      "val_00807.jpg",
+      "val_00794.jpg",
+      "val_00705.jpg",
+      "val_00622.jpg",
+      "val_00558.jpg",
+      "val_00684.jpg",
+      "val_00785.jpg",
+      "val_00815.jpg",
+      "val_00723.jpg",
+      "val_00516.jpg",
+      "val_00661.jpg",
+      "val_00594.jpg",
+      "val_00782.jpg",
+      "val_00509.jpg",
+      "val_00750.jpg",
+      "val_00630.jpg",
+      "val_00714.jpg",
+      "val_01100.jpg",
+      "val_00896.jpg",
+      "val_01000.jpg",
+      "val_00843.jpg",
+      "val_00873.jpg",
+      "val_01141.jpg",
+      "val_01067.jpg",
+      "val_01017.jpg",
+      "val_00926.jpg",
+      "val_00908.jpg",
+      "val_00900.jpg",
+      "val_00897.jpg",
+      "val_01133.jpg",
+      "val_01137.jpg",
+      "val_00929.jpg",
+      "val_01147.jpg",
+      "val_00934.jpg",
+      "val_00970.jpg",
+      "val_00958.jpg",
+      "val_00834.jpg",
+      "val_00966.jpg",
+      "val_01121.jpg",
+      "val_01003.jpg",
+      "val_01084.jpg",
+      "val_01080.jpg",
+      "val_01020.jpg",
+      "val_01117.jpg",
+      "val_01012.jpg",
+      "val_01062.jpg",
+      "val_00975.jpg",
+      "val_00997.jpg",
+      "val_01073.jpg",
+      "val_01134.jpg",
+      "val_00821.jpg",
+      "val_00823.jpg",
+      "val_00981.jpg",
+      "val_00999.jpg",
+      "val_01150.jpg",
+      "val_00875.jpg",
+      "val_01021.jpg",
+      "val_00942.jpg",
+      "val_00849.jpg",
+      "val_01047.jpg",
+      "val_00955.jpg",
+      "val_00998.jpg",
+      "val_00890.jpg",
+      "val_01028.jpg",
+      "val_00902.jpg",
+      "val_00893.jpg",
+      "val_01079.jpg",
+      "val_00919.jpg",
+      "val_01332.jpg",
+      "val_01171.jpg",
+      "val_01331.jpg",
+      "val_01268.jpg",
+      "val_01280.jpg",
+      "val_01185.jpg",
+      "val_01368.jpg",
+      "val_01160.jpg",
+      "val_01266.jpg",
+      "val_01291.jpg",
+      "val_01307.jpg",
+      "val_01248.jpg",
+      "val_01319.jpg",
+      "val_01370.jpg",
+      "val_01298.jpg",
+      "val_01294.jpg",
+      "val_01322.jpg",
+      "val_01358.jpg",
+      "val_01317.jpg",
+      "val_01179.jpg",
+      "val_01180.jpg",
+      "val_01184.jpg",
+      "val_01344.jpg",
+      "val_01234.jpg",
+      "val_01310.jpg",
+      "val_01224.jpg",
+      "val_01274.jpg",
+      "val_01347.jpg",
+      "val_01223.jpg",
+      "val_01228.jpg",
+      "val_01273.jpg",
+      "val_01222.jpg",
+      "val_01193.jpg"
+    ]
+  },
+  "decision_criteria": {
+    "accuracy_target": 0.9,
+    "macro_f1_target": 0.88,
+    "int8_accuracy": 0.12560386473429952,
+    "int8_macro_f1": 0.04463519313304721,
+    "meets_targets": false,
+    "recommendation": "NO-GO - artifact is input-insensitive, re-conversion required"
+  },
+  "scope_note": "PC-side numbers from a desktop TFLite/LiteRT runtime on the validation split. NOT ESP32-S3 hardware results. The held-out test split was never loaded and is not present in the bundle."
+}

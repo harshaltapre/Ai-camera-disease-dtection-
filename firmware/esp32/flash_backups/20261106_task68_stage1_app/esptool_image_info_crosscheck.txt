@@ -1,0 +1,18 @@
+=== prior_backup_images/app_0x10000_0x400000_extracted_image.bin
+File size: 1056800 (bytes)
+Detected image type: ESP32-S3
+6 segments
+Checksum: 31 (valid)
+Validation Hash: 59a343de702e46f76cc4881798d2e60c24288f1c45647e2b3206839d5a73b453 (valid)
+=== prior_backup_images/espdl_test_3b_factory_app_0x10000_0x400000_20261105_extracted_image.bin
+File size: 1209104 (bytes)
+Detected image type: ESP32-S3
+6 segments
+Checksum: d2 (valid)
+Validation Hash: dbb8584b75f2d419cdc67f74df5f601818c1b93ecfa9efb14df33d01cb50d519 (valid)
+=== app_factory_0x10000_1226848B_image.bin
+File size: 1226848 (bytes)
+Detected image type: ESP32-S3
+6 segments
+Checksum: d5 (valid)
+Validation Hash: b686c2d47e504086b6fa96195a29be5bb12c2d1da462f49997fbb1ec57ced047 (valid)

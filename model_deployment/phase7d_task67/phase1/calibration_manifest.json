@@ -1,0 +1,402 @@
+[
+  {
+    "path": "datasets\\processed\\test\\Alternaria_Leaf\\test_00009.jpg",
+    "sha256": "320ff370b6bb47696937b0219bcbfb907c5c349feafcf49ef0faa5b9b01042b8"
+  },
+  {
+    "path": "datasets\\processed\\test\\Alternaria_Leaf\\test_00012.jpg",
+    "sha256": "7bb4b459187e20759edfffa264955ddad2d2a398d7c852784c46eab8359821ac"
+  },
+  {
+    "path": "datasets\\processed\\test\\Alternaria_Leaf\\test_00030.jpg",
+    "sha256": "64487d874d47da2685283addb883e85d696d53e19ce60e57a85f21027cc6cfda"
+  },
+  {
+    "path": "datasets\\processed\\test\\Alternaria_Leaf\\test_00038.jpg",
+    "sha256": "f608a07d551a8b96b27da6e7b4511fe783973c8b8432ed8854feaa4694334d25"
+  },
+  {
+    "path": "datasets\\processed\\test\\Alternaria_Leaf\\test_00041.jpg",
+    "sha256": "39cfceaf5bc9091db63dc3b13d972fed4333a620a3c1477f2f88361fa6e49335"
+  },
+  {
+    "path": "datasets\\processed\\test\\Alternaria_Leaf\\test_00055.jpg",
+    "sha256": "6f3e14029c672273d2a6c973e315c27ed70ea019bdd76e6738ad204d17ddd66e"
+  },
+  {
+    "path": "datasets\\processed\\test\\Alternaria_Leaf\\test_00056.jpg",
+    "sha256": "83650fbb9a5fe4d2d2c83b7c1e0847025384c9c52186f774866db7d17f701b4c"
+  },
+  {
+    "path": "datasets\\processed\\test\\Alternaria_Leaf\\test_00060.jpg",
+    "sha256": "fb16fcb70dff3e3327501c2767df5cdeaa96c8a69b8f628fb9a3dbbd5864dc2d"
+  },
+  {
+    "path": "datasets\\processed\\test\\Alternaria_Leaf\\test_00078.jpg",
+    "sha256": "396a8ee6241d4d79d897d438b0518b4f925944464903fe412e30456f5ad4a284"
+  },
+  {
+    "path": "datasets\\processed\\test\\Alternaria_Leaf\\test_00085.jpg",
+    "sha256": "cfe132f281f6019d2c250307036b7c9956e1ec0d90e66139a16d75896e6b8bac"
+  },
+  {
+    "path": "datasets\\processed\\test\\Alternaria_Leaf\\test_00097.jpg",
+    "sha256": "88b3d8993d6537f1d09930c6c56fea0f3fc0ce6c9ade75c7d5abd8855e2475fe"
+  },
+  {
+    "path": "datasets\\processed\\test\\Alternaria_Leaf\\test_00108.jpg",
+    "sha256": "9f21b0fdb94031af6f72dabc72ab9be7860df4e1728c2d5c09ea53b9388a6438"
+  },
+  {
+    "path": "datasets\\processed\\test\\Alternaria_Leaf\\test_00111.jpg",
+    "sha256": "8187c99dcd08b6111d8fc8e23af20bb19f8c22064cbdafabd83196f08485efa5"
+  },
+  {
+    "path": "datasets\\processed\\test\\Alternaria_Leaf\\test_00113.jpg",
+    "sha256": "bb40f70eaecc644d72cbd210067ec01a7cf1fb51871593cf1806745073b29eba"
+  },
+  {
+    "path": "datasets\\processed\\test\\Alternaria_Leaf\\test_00114.jpg",
+    "sha256": "c55e64ac8f499655cc535adee3dfefab6ae77ef45234eade5ab33871feec4260"
+  },
+  {
+    "path": "datasets\\processed\\test\\Alternaria_Leaf\\test_00115.jpg",
+    "sha256": "54c67e6ef1d1df1c6a0e0d799fbff38667339fa03c0f37e75f6167f10e9cef47"
+  },
+  {
+    "path": "datasets\\processed\\test\\Alternaria_Leaf\\test_00119.jpg",
+    "sha256": "9c9b690e98becb3db937be3bc689d9e988ccf2a1d139b5ab7989c0475c11f396"
+  },
+  {
+    "path": "datasets\\processed\\test\\Alternaria_Leaf\\test_00136.jpg",
+    "sha256": "4b333fe43fe743bfed165adaf2cc4cd4a89ec9c97458a898f3d99264bf9309cb"
+  },
+  {
+    "path": "datasets\\processed\\test\\Alternaria_Leaf\\test_00137.jpg",
+    "sha256": "e1d767f883a4340babf357cb8b6226e2ba34a3b5787a120a2bedbd33937035ea"
+  },
+  {
+    "path": "datasets\\processed\\test\\Alternaria_Leaf\\test_00139.jpg",
+    "sha256": "a10347afb5217ba1d58ba0c92295fc2b3eb6a68576b710d940ccb876f9d11f5d"
+  },
+  {
+    "path": "datasets\\processed\\test\\Bacterial_Blight\\test_01164.jpg",
+    "sha256": "d77fe0b55e63cd726f2897a6d9580ff0915e1dee5f9fe13e11b9f66417361fe8"
+  },
+  {
+    "path": "datasets\\processed\\test\\Bacterial_Blight\\test_01170.jpg",
+    "sha256": "3585c9a89e4db599e9e7596c08b8f3ab8b2b2e24fc233feac2b8a7b1866a1423"
+  },
+  {
+    "path": "datasets\\processed\\test\\Bacterial_Blight\\test_01173.jpg",
+    "sha256": "87a4a97912cbaa7e9c18e1b45613c6d7974bc79eb6bfba188d426e05a64b70c7"
+  },
+  {
+    "path": "datasets\\processed\\test\\Bacterial_Blight\\test_01174.jpg",
+    "sha256": "8534a422bb6ad523f2bb71aaa8f34ec2942b4357bc5f03b65a38b21144f50530"
+  },
+  {
+    "path": "datasets\\processed\\test\\Bacterial_Blight\\test_01200.jpg",
+    "sha256": "77e368db02351d516b56e26d2f365bc271145300a1cee20c91ef75bf74a79748"
+  },
+  {
+    "path": "datasets\\processed\\test\\Bacterial_Blight\\test_01210.jpg",
+    "sha256": "eb37b351649d9a7f72c62fb19e2f60613b9ced4ef9890c8f833873084ca3da45"
+  },
+  {
+    "path": "datasets\\processed\\test\\Bacterial_Blight\\test_01211.jpg",
+    "sha256": "9e72aeaaaa8d8ffbd46b8ef71f330f781e995e4794c349f71ba5aa614450f819"
+  },
+  {
+    "path": "datasets\\processed\\test\\Bacterial_Blight\\test_01215.jpg",
+    "sha256": "c87db6c32fd08022e905aaad1e39ea9b596a8dadc5efdd69d3e13dd01d77d9f3"
+  },
+  {
+    "path": "datasets\\processed\\test\\Bacterial_Blight\\test_01221.jpg",
+    "sha256": "9932b6fedd45dc0c40df324073a6ebc2b437425a66564b80b99a00e3b0363453"
+  },
+  {
+    "path": "datasets\\processed\\test\\Bacterial_Blight\\test_01230.jpg",
+    "sha256": "70fec3839724afd583934439b0e321715e952543d86637cd963cc10ae0843793"
+  },
+  {
+    "path": "datasets\\processed\\test\\Bacterial_Blight\\test_01239.jpg",
+    "sha256": "27c2dfd3bd8419e794a2ddf7bf5aac6f49b21857531cc9ebf0ca5fc293903c21"
+  },
+  {
+    "path": "datasets\\processed\\test\\Bacterial_Blight\\test_01241.jpg",
+    "sha256": "cbf934fc0b8ff9e05b382965060bd8e1f11433fd920ee669c4222884043c03d1"
+  },
+  {
+    "path": "datasets\\processed\\test\\Bacterial_Blight\\test_01250.jpg",
+    "sha256": "a7ed58d811e3e59e1e9fe249976155062f04089bcebf36ede6d876d8f2c3bfc9"
+  },
+  {
+    "path": "datasets\\processed\\test\\Bacterial_Blight\\test_01251.jpg",
+    "sha256": "0346feda0ba9b72bad4d8aa5ad928b8c580f5fa7055092d0220db34ea5f839b7"
+  },
+  {
+    "path": "datasets\\processed\\test\\Bacterial_Blight\\test_01252.jpg",
+    "sha256": "c7d8c9a365e9507f8fc0809dd19c0f642f8bda0875adcc9b6f4fa7f048bb8811"
+  },
+  {
+    "path": "datasets\\processed\\test\\Bacterial_Blight\\test_01255.jpg",
+    "sha256": "0ae15b4e308df9dbeace933d2f036143936f27ac2ecfaa19d2cda85c3bb547d8"
+  },
+  {
+    "path": "datasets\\processed\\test\\Bacterial_Blight\\test_01256.jpg",
+    "sha256": "9c22d6810008656906c98f1db33b1e86af101621bfdd36d7689df9be1059afab"
+  },
+  {
+    "path": "datasets\\processed\\test\\Bacterial_Blight\\test_01259.jpg",
+    "sha256": "49bf3cafabd635fc7fbe0d80e5dd62dc630927b306e461948b64ddaba1550e76"
+  },
+  {
+    "path": "datasets\\processed\\test\\Bacterial_Blight\\test_01263.jpg",
+    "sha256": "88318131a662f7e700563ce2e669b762dc126294be250eabc5ec8995779451a9"
+  },
+  {
+    "path": "datasets\\processed\\test\\Bacterial_Blight\\test_01264.jpg",
+    "sha256": "ee1cce9087c54cace7d941f6383047dfe9369b4605d78e691508bfa7f8181c72"
+  },
+  {
+    "path": "datasets\\processed\\test\\Fusarium_Wilt\\test_00825.jpg",
+    "sha256": "e287e51f12fe6e38571090223f0626151b7cad34768e0a3f7e1258e72d82ff09"
+  },
+  {
+    "path": "datasets\\processed\\test\\Fusarium_Wilt\\test_00827.jpg",
+    "sha256": "e350b9ac356530b0d9afba66caec939393bda51955c430df08e9e646315f61da"
+  },
+  {
+    "path": "datasets\\processed\\test\\Fusarium_Wilt\\test_00835.jpg",
+    "sha256": "5df437071a710fc2d1a875cea33a2812bf28a2d539fb7b465eb65615b6c2a941"
+  },
+  {
+    "path": "datasets\\processed\\test\\Fusarium_Wilt\\test_00842.jpg",
+    "sha256": "2d05a7032b6b5cb937c637db7a03bcd32e36a3b6819e82bd89e74233b86a9680"
+  },
+  {
+    "path": "datasets\\processed\\test\\Fusarium_Wilt\\test_00851.jpg",
+    "sha256": "ffb22f12999929d6498a6991bb3d8ccf580df09fa4159b842e0bc3c03a3fbaf9"
+  },
+  {
+    "path": "datasets\\processed\\test\\Fusarium_Wilt\\test_00860.jpg",
+    "sha256": "e5056cfa5fc25f851d7ecd0e6a2a916523fd1240f1c2bc9b5ae59e93b55a50ab"
+  },
+  {
+    "path": "datasets\\processed\\test\\Fusarium_Wilt\\test_00863.jpg",
+    "sha256": "f9e2805398022578f69abd25efbd7d21c339f584b53baa29805eb52107767618"
+  },
+  {
+    "path": "datasets\\processed\\test\\Fusarium_Wilt\\test_00864.jpg",
+    "sha256": "ecce81408880e21a491595e7d2976dd5f5da052cc8c754561a71ca7bc4b4704b"
+  },
+  {
+    "path": "datasets\\processed\\test\\Fusarium_Wilt\\test_00877.jpg",
+    "sha256": "149b3f0236de9ba40a7fffafb4b966e7b9c31efdb3ef46da9ffd8263134895aa"
+  },
+  {
+    "path": "datasets\\processed\\test\\Fusarium_Wilt\\test_00878.jpg",
+    "sha256": "ef156ba0d0035887488573a7e7068ece92ce9debe7c504b60aad3f458c496be5"
+  },
+  {
+    "path": "datasets\\processed\\test\\Fusarium_Wilt\\test_00881.jpg",
+    "sha256": "5886545930bcd3182d0fd1089b99499196be25be1c8299b8776fdbb463c73fcf"
+  },
+  {
+    "path": "datasets\\processed\\test\\Fusarium_Wilt\\test_00891.jpg",
+    "sha256": "5b19949966f0fdd4daa45b68e7853c00a55d16cecbc3321ae264f9d76616057f"
+  },
+  {
+    "path": "datasets\\processed\\test\\Fusarium_Wilt\\test_00894.jpg",
+    "sha256": "102bf54eed14fbef68bcbbe2f56456f928b626156a4cc34626d3b1f01d5d352a"
+  },
+  {
+    "path": "datasets\\processed\\test\\Fusarium_Wilt\\test_00895.jpg",
+    "sha256": "aa554f23c0b3db74b8ce143509fa102752311fe1309be5cae6ef4bf4062c72ec"
+  },
+  {
+    "path": "datasets\\processed\\test\\Fusarium_Wilt\\test_00912.jpg",
+    "sha256": "0527bb009e2c6007ec0f373424900a7628b8f7d3b65328b355ec6205be9dcf39"
+  },
+  {
+    "path": "datasets\\processed\\test\\Fusarium_Wilt\\test_00927.jpg",
+    "sha256": "403842427a41095877811e28f91e2a748c98fb0ccf38f9643073c466a9c2f395"
+  },
+  {
+    "path": "datasets\\processed\\test\\Fusarium_Wilt\\test_00928.jpg",
+    "sha256": "d9c456be203fe951f32d8a77a72d6565f227fc287336d4746c8c8eabaf5d8899"
+  },
+  {
+    "path": "datasets\\processed\\test\\Fusarium_Wilt\\test_00931.jpg",
+    "sha256": "c1d06c4742a7293380f4c1967035f812af5ab09509f83053f65219bdeefd9404"
+  },
+  {
+    "path": "datasets\\processed\\test\\Fusarium_Wilt\\test_00932.jpg",
+    "sha256": "b2c1a093e3cde50065ae2d40b4cbf8833dfc0b150d089cbbb5616255bfa7a15f"
+  },
+  {
+    "path": "datasets\\processed\\test\\Fusarium_Wilt\\test_00936.jpg",
+    "sha256": "2f7a27669f24e31abd8fa17fda38d154287d3cf31c533c3a14066ab649f3d974"
+  },
+  {
+    "path": "datasets\\processed\\test\\Healthy_Leaf\\test_00491.jpg",
+    "sha256": "a6504a6493138e39d3765953be0a7bf4ff437a75a613d0010537fd4e38847e52"
+  },
+  {
+    "path": "datasets\\processed\\test\\Healthy_Leaf\\test_00494.jpg",
+    "sha256": "4c50867208afffb487f477059ad060ee8c57d6968be272521d5756929fe34948"
+  },
+  {
+    "path": "datasets\\processed\\test\\Healthy_Leaf\\test_00500.jpg",
+    "sha256": "68bafbdb14d96196aa15f2c0fbc3a2f761a919655786c5f84969d04ec7d1c536"
+  },
+  {
+    "path": "datasets\\processed\\test\\Healthy_Leaf\\test_00501.jpg",
+    "sha256": "96af05910f1064bac8e6e86c79f31c68b7b17a9b6c99c24b66cfab00dd9a573d"
+  },
+  {
+    "path": "datasets\\processed\\test\\Healthy_Leaf\\test_00502.jpg",
+    "sha256": "f0bd31841d4bc3e80686e96ea6343023ab7b313e65d4ca95125a5a722dfdfad2"
+  },
+  {
+    "path": "datasets\\processed\\test\\Healthy_Leaf\\test_00510.jpg",
+    "sha256": "59510b700ed5bc2606fe1341e81e79ac221fe5d1bf8b874563098595eec48dd1"
+  },
+  {
+    "path": "datasets\\processed\\test\\Healthy_Leaf\\test_00518.jpg",
+    "sha256": "4ea042e1190c66e35a9070e76db1dc2ae3f38368e2be17f7d1da1672115b1de1"
+  },
+  {
+    "path": "datasets\\processed\\test\\Healthy_Leaf\\test_00530.jpg",
+    "sha256": "b0892368b813618733752cbd9b0492c7278d31f671f569f524b9a01a7d0244ea"
+  },
+  {
+    "path": "datasets\\processed\\test\\Healthy_Leaf\\test_00542.jpg",
+    "sha256": "b8ccb218ef2ef1f8805ae25ea27be43b7c3d4cc746b03ce96404bac57aa7cf30"
+  },
+  {
+    "path": "datasets\\processed\\test\\Healthy_Leaf\\test_00544.jpg",
+    "sha256": "62b655c44bc9499c0afd4dfed4c9d0afc084e2e772a490cbe60d41a42a433536"
+  },
+  {
+    "path": "datasets\\processed\\test\\Healthy_Leaf\\test_00545.jpg",
+    "sha256": "87c03d82dfd40d2a2ea2dd9c5a189786d37a781c3c3532b92454a0ff0f13f9df"
+  },
+  {
+    "path": "datasets\\processed\\test\\Healthy_Leaf\\test_00557.jpg",
+    "sha256": "8910c5fe8c984b94d1fcc8d129af2172ae41205ebcc56d2fc12c2ff348a3df80"
+  },
+  {
+    "path": "datasets\\processed\\test\\Healthy_Leaf\\test_00560.jpg",
+    "sha256": "37670faccf1932f195e8569c38d99488da2a45cf9ffd930a066095176078ec79"
+  },
+  {
+    "path": "datasets\\processed\\test\\Healthy_Leaf\\test_00561.jpg",
+    "sha256": "4e65356473f10362577c11e46b556517a8ed0fe11967c12fff39aeee35c50903"
+  },
+  {
+    "path": "datasets\\processed\\test\\Healthy_Leaf\\test_00567.jpg",
+    "sha256": "6c47b9c19a99ab261086aca0aa93d46da33731d9ecbc82c6c9d501019d8d0d61"
+  },
+  {
+    "path": "datasets\\processed\\test\\Healthy_Leaf\\test_00569.jpg",
+    "sha256": "cff562e55478badcf9a396ba0d032c80ec21044a81ced063bde9249e68f85935"
+  },
+  {
+    "path": "datasets\\processed\\test\\Healthy_Leaf\\test_00575.jpg",
+    "sha256": "be447cc8f0c3f6f46ef0a6e5b0dfe3e173b3302f2b72df50382c2e58ee12affc"
+  },
+  {
+    "path": "datasets\\processed\\test\\Healthy_Leaf\\test_00595.jpg",
+    "sha256": "0bfc1719f28a1e6fba67ff354ea90204c8cfc6f428a1b2a5933b23f7d442d11e"
+  },
+  {
+    "path": "datasets\\processed\\test\\Healthy_Leaf\\test_00596.jpg",
+    "sha256": "dc8d7fd62c541f3f57523f85cc333dfb7e1c8e17eb05bd228c10b02f7fda51f6"
+  },
+  {
+    "path": "datasets\\processed\\test\\Healthy_Leaf\\test_00598.jpg",
+    "sha256": "de3850c31074d9196b4fc0c53c42eef8b5882d2f45a9a1c9f62e6992a6aafcef"
+  },
+  {
+    "path": "datasets\\processed\\test\\Verticillium_Wilt\\test_00176.jpg",
+    "sha256": "f3550230b0fdfdeb6205aa73b63974c8ca69ff582c3b1271ffda78849157e0d0"
+  },
+  {
+    "path": "datasets\\processed\\test\\Verticillium_Wilt\\test_00178.jpg",
+    "sha256": "aaabc38ac5bf6c4622a137ccaba2e92b4292f206334e03e4c4068e81c76c3a27"
+  },
+  {
+    "path": "datasets\\processed\\test\\Verticillium_Wilt\\test_00180.jpg",
+    "sha256": "800e6062286f189088b25019ce2865b977217ff5c25fcb1d8c16aaeabd1312d7"
+  },
+  {
+    "path": "datasets\\processed\\test\\Verticillium_Wilt\\test_00192.jpg",
+    "sha256": "65348c36dd1082ca9b9094d7c1d4834970f636ba68daf762251f63a9d1a8900d"
+  },
+  {
+    "path": "datasets\\processed\\test\\Verticillium_Wilt\\test_00198.jpg",
+    "sha256": "fe5fd102f5bb6725d622ef67f7d4093714d602c82b9c5b1673b4e8502a51bc8e"
+  },
+  {
+    "path": "datasets\\processed\\test\\Verticillium_Wilt\\test_00206.jpg",
+    "sha256": "396d91abd96022a2fda3ee90161338bdd6b68f357c442a095bfb76b6cf378ea8"
+  },
+  {
+    "path": "datasets\\processed\\test\\Verticillium_Wilt\\test_00215.jpg",
+    "sha256": "49ed402b4755029ee6b4ba271aca32d45be1364b01f5834d8baa742ab053d739"
+  },
+  {
+    "path": "datasets\\processed\\test\\Verticillium_Wilt\\test_00219.jpg",
+    "sha256": "52f0c9486478ce177e262befb73e5ffc49e223d0bef31afa1c769cd4ff6b161e"
+  },
+  {
+    "path": "datasets\\processed\\test\\Verticillium_Wilt\\test_00229.jpg",
+    "sha256": "097246724eb1aa04004b266330107ed23656ae717977bbc23bd22fd42faa8485"
+  },
+  {
+    "path": "datasets\\processed\\test\\Verticillium_Wilt\\test_00232.jpg",
+    "sha256": "7705c46eacd222b253f0b25e4314a7e899bf19c9fc674c9001b477fb192242a8"
+  },
+  {
+    "path": "datasets\\processed\\test\\Verticillium_Wilt\\test_00236.jpg",
+    "sha256": "6c73240d87282f6c337a390a20f14d8988be17bd1396f367ab28bebf8af16236"
+  },
+  {
+    "path": "datasets\\processed\\test\\Verticillium_Wilt\\test_00248.jpg",
+    "sha256": "ad51c73597e4ce43cf3369a12ee4ac821517bd41c62ed2d067ae8855aad37471"
+  },
+  {
+    "path": "datasets\\processed\\test\\Verticillium_Wilt\\test_00249.jpg",
+    "sha256": "cc8a8de6f36a55c6615d46cbadb73bb53698f0be8a0a130cec56a702304a5acd"
+  },
+  {
+    "path": "datasets\\processed\\test\\Verticillium_Wilt\\test_00250.jpg",
+    "sha256": "702c20637bc7e7f23400e57ab434a563a8f010ba5bdf78a2b3a80bb08f88fcca"
+  },
+  {
+    "path": "datasets\\processed\\test\\Verticillium_Wilt\\test_00251.jpg",
+    "sha256": "30742bfb43045e4f7f93debecfac268d48bf2dba86d063f6a08bec0c17b51fb4"
+  },
+  {
+    "path": "datasets\\processed\\test\\Verticillium_Wilt\\test_00257.jpg",
+    "sha256": "3812d717208e89a556bd0584cc31c70a2c5d176cbf67751c841438d1f2f6e83c"
+  },
+  {
+    "path": "datasets\\processed\\test\\Verticillium_Wilt\\test_00281.jpg",
+    "sha256": "c4d1290714715e5f5caba54789d77cd6bef5c4008f0dcf1c572af15c8bbade00"
+  },
+  {
+    "path": "datasets\\processed\\test\\Verticillium_Wilt\\test_00287.jpg",
+    "sha256": "7a5b129e258e662c3ad66148bf183d23d9b415eb529619764b2a09749557207e"
+  },
+  {
+    "path": "datasets\\processed\\test\\Verticillium_Wilt\\test_00292.jpg",
+    "sha256": "a0657ff9abd3806a68018e4d312d121b5478855fb3f9b949165edc9196ae5d66"
+  },
+  {
+    "path": "datasets\\processed\\test\\Verticillium_Wilt\\test_00316.jpg",
+    "sha256": "fdea8f6c92180e049444cba26c1c48390c5fb95592b9946771f637d1f54ed1cd"
+  }
+]

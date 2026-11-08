@@ -1,0 +1,22 @@
+{
+  "generated": "2026-11-06T11:41:20.060617+00:00",
+  "root": "D:\\",
+  "problems": [
+    "D: hosts Windows or this project; it cannot be the card",
+    "the disk hosting D: was already excluded as a card candidate: ['hosts C:/D: (OS or this project)', 'Windows marks it IsBoot/IsSystem', 'contains a Windows System volume (EFI/boot partition)', 'internal bus NVMe', 'MediaType reports fixed hard disk']"
+  ],
+  "volume_information": {
+    "readable": true,
+    "label": "New Volume",
+    "filesystem": "NTFS",
+    "volume_serial": "0x54377500",
+    "max_component_length": 255,
+    "fs_flags": "0x03E72EFF",
+    "read_only_volume": false,
+    "total_bytes": 214775623680,
+    "free_bytes": 148935888896,
+    "cluster_free_bytes": 148935888896,
+    "identity_snapshot_generated": "2026-11-06T11:41:13.011022+00:00",
+    "drive_type": "FIXED"
+  }
+}

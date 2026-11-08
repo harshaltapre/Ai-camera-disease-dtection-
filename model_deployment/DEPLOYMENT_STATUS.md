@@ -1,5 +1,13 @@
 # Deployment Status Report
 
+> **⚠ SUPERSEDED (2026-11-04).** This report predates the ESP-DL deployment path and the
+> Phase 7B/7C findings. Its TFLite conclusions no longer hold: the TFLite INT8 artifact
+> measured **12.56 %** validation accuracy and is provably input-insensitive, and the
+> "questionable ESP32-S3 compatibility" concern was overtaken by the actual ESP-DL per-channel
+> kernel limitation. The tensor-arena figure below was never measured on device.
+> Use `PROJECT_MASTER_STATUS.md` (repo root) as the single authoritative status document.
+> Content is preserved below for history only.
+
 ## Completed Work
 
 ### 1. Training (Completed)

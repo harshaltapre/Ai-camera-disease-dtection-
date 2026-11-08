@@ -1,0 +1,134 @@
+{
+  "_instruction": "Copy this file to the device-run archive and fill it from serial logs and SD readback. A null means NOT RUN. Never replace a null with an assumed value, and never mark a test passed without the evidence path recorded in 'source'.",
+  "run_meta": {
+    "run_id": null,
+    "executed_date": null,
+    "operator": null,
+    "com_port": null,
+    "device_mac": "1c:db:d4:45:96:10",
+    "esp_idf_version": "v5.5.6",
+    "firmware_bin_sha256_expected": "28bd61c6f62151d321921f41ccbed86e5f0290ef555780d6972dd69a721d0f47",
+    "firmware_bin_sha256_actual": null,
+    "model_sha256_expected": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840",
+    "model_sha256_actual_on_sd": null,
+    "pre_flash_backup_verified": null,
+    "flashing_approval_reference": null,
+    "option_b_firmware_used": null,
+    "source": null
+  },
+  "tests": {
+    "H-01_model_identity": {
+      "status": "NOT RUN",
+      "expected_magic": "EDL2",
+      "expected_fnv1a": "0xbf9f40a5",
+      "actual_magic": null,
+      "actual_fnv1a": null,
+      "source": null
+    },
+    "H-02_embedded_reference_vector": {
+      "status": "NOT RUN",
+      "model_test_return": null,
+      "source": null
+    },
+    "H-03_repeated_inference_determinism": {
+      "status": "NOT RUN",
+      "expected_output_variations": 0,
+      "actual_output_variations": null,
+      "warmup_output_int8": null,
+      "final_output_int8": null,
+      "latency_min_ms": null,
+      "latency_max_ms": null,
+      "latency_avg_ms": null,
+      "source": null
+    },
+    "H-04_identical_input_tensor": {
+      "status": "NOT RUN",
+      "requires": "Option A: one boot per image, tensor dump readback",
+      "per_slot": {},
+      "byte_identical_count": null,
+      "source": null
+    },
+    "H-05_input_staging_integrity": {
+      "status": "NOT RUN",
+      "restore_verified_runs": null,
+      "input_restore_failures": null,
+      "source": null
+    },
+    "H-06_five_classes_on_device": {
+      "status": "NOT RUN",
+      "requires": "Option B firmware change -- not present in the reviewed build",
+      "per_slot": {},
+      "source": null
+    },
+    "H-07_pc_vs_device_classification": {
+      "status": "NOT RUN",
+      "requires": "H-06",
+      "agreement_count": null,
+      "per_element_deltas": null,
+      "disagreements_explained_as": null,
+      "source": null
+    },
+    "H-08_accuracy_and_confusion": {
+      "status": "NOT RUN",
+      "requires": "H-06",
+      "accuracy_all_10": null,
+      "accuracy_excluding_disputed": null,
+      "disputed_slot": "t67_1_1",
+      "macro_precision": null,
+      "macro_recall": null,
+      "macro_f1": null,
+      "confusion_matrix_5x5": null,
+      "label_basis": "visually screened directory labels, not certified ground truth; n=10 so one error moves accuracy 10 points",
+      "source": null
+    },
+    "H-09_int8_argmax_ties": {
+      "status": "NOT RUN",
+      "tie_count": null,
+      "tie_slots": null,
+      "note": "firmware argmax uses strict '>', so the lowest class index wins a tie",
+      "source": null
+    },
+    "H-10_camera_to_prediction": {
+      "status": "NOT RUN",
+      "inspections_expected": 10,
+      "inspections_produced": null,
+      "json_matches_serial": null,
+      "source": null
+    },
+    "H-11_sd_storage": {
+      "status": "NOT RUN",
+      "json_parse_rate": null,
+      "tensor_dump_bytes_expected": 150528,
+      "truncated_files": null,
+      "source": null
+    },
+    "H-12_memory": {
+      "status": "NOT RUN",
+      "staging_region": null,
+      "after_staging_alloc_present": null,
+      "after_staging_free_present": null,
+      "worst_case_internal_free_bytes": null,
+      "worst_case_psram_free_bytes": null,
+      "heap_returns_to_baseline": null,
+      "source": null
+    },
+    "H-13_camera_stability": {
+      "status": "NOT RUN",
+      "captures_expected_total": 180,
+      "unrecovered_failures": null,
+      "recaptures_within_3_attempts": null,
+      "brownouts_or_reboots": null,
+      "note": "Task #63A results were on an older build and do not count for this one",
+      "source": null
+    }
+  },
+  "readiness": {
+    "all_tests_have_evidence": null,
+    "blockers_open": [
+      "hardware flashing approval not granted",
+      "Option B SD-JPEG inference path not implemented",
+      "no verified pre-flash read_flash backup exists yet"
+    ],
+    "decision": null
+  }
+}

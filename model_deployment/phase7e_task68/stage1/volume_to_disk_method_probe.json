@@ -1,0 +1,132 @@
+{
+  "task": "Task #68 Stage 1: which method maps volume->disk",
+  "generated": "2026-11-06T11:17:35.129636+00:00",
+  "read_only": true,
+  "methods": {
+    "access=0 share=READ|WRITE": {
+      "\\\\?\\Volume{f40a1254-d63b-425e-bb2e-f1deba4c0681}\\": {
+        "open": "FAILED",
+        "winerror": 3,
+        "message": "The system cannot find the path specified."
+      },
+      "\\\\?\\Volume{d38f0adc-1718-4e29-8150-49b2e40ea443}\\": {
+        "open": "FAILED",
+        "winerror": 3,
+        "message": "The system cannot find the path specified."
+      }
+    },
+    "access=0 share=READ|WRITE|DELETE": {
+      "\\\\?\\Volume{f40a1254-d63b-425e-bb2e-f1deba4c0681}\\": {
+        "open": "FAILED",
+        "winerror": 3,
+        "message": "The system cannot find the path specified."
+      },
+      "\\\\?\\Volume{d38f0adc-1718-4e29-8150-49b2e40ea443}\\": {
+        "open": "FAILED",
+        "winerror": 3,
+        "message": "The system cannot find the path specified."
+      }
+    },
+    "access=GENERIC_READ share=READ|WRITE|DELETE": {
+      "\\\\?\\Volume{f40a1254-d63b-425e-bb2e-f1deba4c0681}\\": {
+        "open": "FAILED",
+        "winerror": 5,
+        "message": "Access is denied."
+      },
+      "\\\\?\\Volume{d38f0adc-1718-4e29-8150-49b2e40ea443}\\": {
+        "open": "FAILED",
+        "winerror": 3,
+        "message": "The system cannot find the path specified."
+      }
+    },
+    "access=0 share=R|W|D flags=SEQ_SCAN": {
+      "\\\\?\\Volume{f40a1254-d63b-425e-bb2e-f1deba4c0681}\\": {
+        "open": "FAILED",
+        "winerror": 3,
+        "message": "The system cannot find the path specified."
+      },
+      "\\\\?\\Volume{d38f0adc-1718-4e29-8150-49b2e40ea443}\\": {
+        "open": "FAILED",
+        "winerror": 3,
+        "message": "The system cannot find the path specified."
+      }
+    },
+    "powershell Get-Partition": {
+      "ok": true,
+      "partitions": [
+        {
+          "DiskNumber": 0,
+          "PartitionNumber": 1,
+          "Offset": 1048576,
+          "Size": 272629760,
+          "Type": "System",
+          "IsSystem": true,
+          "IsBoot": false,
+          "AccessPaths": [
+            "\\\\?\\Volume{f40a1254-d63b-425e-bb2e-f1deba4c0681}\\"
+          ]
+        },
+        {
+          "DiskNumber": 0,
+          "PartitionNumber": 2,
+          "Offset": 273678336,
+          "Size": 16777216,
+          "Type": "Reserved",
+          "IsSystem": false,
+          "IsBoot": false,
+          "AccessPaths": null
+        },
+        {
+          "DiskNumber": 0,
+          "PartitionNumber": 3,
+          "Offset": 290455552,
+          "Size": 294860619776,
+          "Type": "Basic",
+          "IsSystem": false,
+          "IsBoot": true,
+          "AccessPaths": [
+            "C:\\",
+            "\\\\?\\Volume{dbb6949b-d220-41a4-b2f0-e36524195b1b}\\"
+          ]
+        },
+        {
+          "DiskNumber": 0,
+          "PartitionNumber": 4,
+          "Offset": 295151075328,
+          "Size": 1106247680,
+          "Type": "Recovery",
+          "IsSystem": false,
+          "IsBoot": false,
+          "AccessPaths": [
+            "\\\\?\\Volume{04016ff7-4bc5-4e00-b17d-6b3a10244e32}\\"
+          ]
+        },
+        {
+          "DiskNumber": 0,
+          "PartitionNumber": 5,
+          "Offset": 296259420160,
+          "Size": 214775627776,
+          "Type": "Basic",
+          "IsSystem": false,
+          "IsBoot": false,
+          "AccessPaths": [
+            "D:\\",
+            "\\\\?\\Volume{d38f0adc-1718-4e29-8150-49b2e40ea443}\\"
+          ]
+        },
+        {
+          "DiskNumber": 0,
+          "PartitionNumber": 6,
+          "Offset": 511036096512,
+          "Size": 1073741824,
+          "Type": "Recovery",
+          "IsSystem": false,
+          "IsBoot": false,
+          "AccessPaths": [
+            "\\\\?\\Volume{ad543116-4f40-49bd-951d-f710f24ddc70}\\"
+          ]
+        }
+      ]
+    }
+  }
+}

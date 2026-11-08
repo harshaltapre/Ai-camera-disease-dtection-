@@ -1,0 +1,225 @@
+{
+  "source": {
+    "e07_graph": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7b_task3\\experiments\\E07_kl_eq_tqt_100_per_channel\\graph.pkl",
+    "e07_espdl": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7b_task3\\experiments\\E07_kl_eq_tqt_100_per_channel\\candidate.espdl",
+    "e07_espdl_sha256": "6dd87cb0c130e5afac97279e5d552df7b2926745265937a845e53f61b4da3141"
+  },
+  "output": {
+    "fixed_graph": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7b_task3b\\E07_shift_fixed\\graph.pkl",
+    "fixed_espdl": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7b_task3b\\E07_shift_fixed\\candidate.espdl",
+    "fixed_espdl_sha256": "8fabbb832c6d0195fe86aff5ac91f5bc201dc4d8996001219b96ab4c88a042f9",
+    "fixed_espdl_size": 1946160
+  },
+  "root_cause": {
+    "description": "SE block fc1 layers produce all-negative pre-ReLU outputs. After ReLU, output is all zeros. KL observer assigns exponent -27, violating shift constraint.",
+    "affected_operations": [
+      "node_conv2d_2",
+      "node_conv2d_13"
+    ],
+    "pre_relu_output_sign": "all_negative (20/20 validation images)",
+    "post_relu_output": "all_zeros",
+    "functional_impact_of_fix": "none (zeros remain zeros regardless of scale)"
+  },
+  "fixes_applied": {
+    "node_conv2d_2": {
+      "old_exponent": -27.0,
+      "old_scale": 7.450580596923828e-09,
+      "new_exponent": -17,
+      "new_scale": 7.62939453125e-06,
+      "modified_via": "node_relu_1"
+    },
+    "node_conv2d_13": {
+      "old_exponent": -27.0,
+      "old_scale": 7.450580596923828e-09,
+      "new_exponent": -11,
+      "new_scale": 0.00048828125,
+      "modified_via": "node_relu_6"
+    }
+  },
+  "required_exponents": {
+    "node_conv2d_2": {
+      "in0_exponent": -5.0,
+      "in1_exponents": [
+        -14.0,
+        -23.0,
+        -15.0,
+        -12.0,
+        -16.0,
+        -13.0,
+        -13.0,
+        -15.0
+      ],
+      "max_in1_exponent": -12.0,
+      "required_output_exponent": -17,
+      "required_output_scale": 7.62939453125e-06
+    },
+    "node_conv2d_13": {
+      "in0_exponent": -5.0,
+      "in1_exponents": [
+        -20.0,
+        -16.0,
+        -15.0,
+        -15.0,
+        -16.0,
+        -14.0,
+        -15.0,
+        -13.0,
+        -15.0,
+        -15.0,
+        -6.0,
+        -15.0,
+        -15.0,
+        -17.0,
+        -15.0,
+        -15.0,
+        -15.0,
+        -15.0,
+        -26.0,
+        -15.0,
+        -15.0,
+        -17.0,
+        -15.0,
+        -15.0
+      ],
+      "max_in1_exponent": -6.0,
+      "required_output_exponent": -11,
+      "required_output_scale": 0.00048828125
+    }
+  },
+  "initial_violations": [
+    {
+      "operation": "node_conv2d_2",
+      "type": "Conv",
+      "negative_channels": 7,
+      "total_channels": 8,
+      "min_shift": -10.0,
+      "max_shift": 1.0,
+      "shifts": [
+        -8.0,
+        1.0,
+        -7.0,
+        -10.0,
+        -6.0,
+        -9.0,
+        -9.0,
+        -7.0
+      ]
+    },
+    {
+      "operation": "node_conv2d_13",
+      "type": "Conv",
+      "negative_channels": 23,
+      "total_channels": 24,
+      "min_shift": -16.0,
+      "max_shift": 4.0,
+      "shifts": [
+        -2.0,
+        -6.0,
+        -7.0,
+        -7.0,
+        -6.0,
+        -8.0,
+        -7.0,
+        -9.0,
+        -7.0,
+        -7.0,
+        -16.0,
+        -7.0,
+        -7.0,
+        -5.0,
+        -7.0,
+        -7.0,
+        -7.0,
+        -7.0,
+        4.0,
+        -7.0,
+        -7.0,
+        -5.0,
+        -7.0,
+        -7.0
+      ]
+    }
+  ],
+  "fixed_violations": [],
+  "validation_metrics": {
+    "accuracy": 0.9468599033816425,
+    "macro_precision": 0.938020740210978,
+    "macro_recall": 0.9453398916477764,
+    "macro_f1": 0.9412077801407748,
+    "pytorch_agreement": 0.966183574879227,
+    "confusion": [
+      [
+        25,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        30,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        2,
+        48,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        50,
+        0
+      ],
+      [
+        2,
+        2,
+        0,
+        0,
+        43
+      ]
+    ],
+    "per_class": [
+      {
+        "class": "Alternaria_Leaf",
+        "precision": 0.8928571428571429,
+        "recall": 0.9615384615384616,
+        "f1": 0.9259259259259259,
+        "support": 26
+      },
+      {
+        "class": "Bacterial_Blight",
+        "precision": 0.8823529411764706,
+        "recall": 0.9090909090909091,
+        "f1": 0.8955223880597014,
+        "support": 33
+      },
+      {
+        "class": "Fusarium_Wilt",
+        "precision": 1.0,
+        "recall": 0.9411764705882353,
+        "f1": 0.9696969696969697,
+        "support": 51
+      },
+      {
+        "class": "Healthy_Leaf",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 50
+      },
+      {
+        "class": "Verticillium_Wilt",
+        "precision": 0.9148936170212766,
+        "recall": 0.9148936170212766,
+        "f1": 0.9148936170212766,
+        "support": 47
+      }
+    ]
+  }
+}

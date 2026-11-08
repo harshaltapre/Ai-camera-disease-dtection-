@@ -1,0 +1,154 @@
+{
+  "duplicate_groups_inside_val": [
+    {
+      "sha256": "9963d0341ab96565dcf544f1b8fb5fa66a361eb43b1caa8b775fcdf4049ec56d",
+      "filenames": [
+        "val_00090.jpg",
+        "val_00297.jpg"
+      ],
+      "labels": [
+        "Alternaria_Leaf",
+        "Verticillium_Wilt"
+      ]
+    },
+    {
+      "sha256": "9603272c73e7f95bfd055b5f2a5524bd2d7234a436163e7a8394efa565b01484",
+      "filenames": [
+        "val_00515.jpg",
+        "val_00782.jpg"
+      ],
+      "labels": [
+        "Healthy_Leaf"
+      ]
+    },
+    {
+      "sha256": "5b278690509639c3fc09bfbe5d44c6c6331e96085e23448f4ea54777a6064831",
+      "filenames": [
+        "val_00516.jpg",
+        "val_00801.jpg"
+      ],
+      "labels": [
+        "Healthy_Leaf"
+      ]
+    },
+    {
+      "sha256": "5cd3590d633d8dea0d5bdd3d15ea56ae793531c7ba32aec34b43ddebb026cec4",
+      "filenames": [
+        "val_00527.jpg",
+        "val_00531.jpg"
+      ],
+      "labels": [
+        "Healthy_Leaf"
+      ]
+    }
+  ],
+  "cross_class_duplicate_groups": [
+    [
+      "val_00090.jpg",
+      "val_00297.jpg"
+    ]
+  ],
+  "dropped_as_val_duplicates": [
+    "val_00297.jpg",
+    "val_00531.jpg",
+    "val_00782.jpg",
+    "val_00801.jpg"
+  ],
+  "dropped_as_train_identical": [
+    "val_00578.jpg",
+    "val_00652.jpg",
+    "val_00966.jpg"
+  ],
+  "basis_sizes": {
+    "A_as_reported": 207,
+    "B_deduplicated": 203,
+    "C_dedup_and_leak_free": 200
+  },
+  "metrics": {
+    "pytorch_pred": {
+      "A_as_reported": {
+        "n": 207,
+        "accuracy": 0.9565217391304348,
+        "macro_f1": 0.9535719845569461
+      },
+      "B_deduplicated": {
+        "n": 203,
+        "accuracy": 0.9556650246305419,
+        "macro_f1": 0.9532173746278682
+      },
+      "C_dedup_and_leak_free": {
+        "n": 200,
+        "accuracy": 0.955,
+        "macro_f1": 0.9530973626266681
+      }
+    },
+    "onnx_pred": {
+      "A_as_reported": {
+        "n": 207,
+        "accuracy": 0.9565217391304348,
+        "macro_f1": 0.9535719845569461
+      },
+      "B_deduplicated": {
+        "n": 203,
+        "accuracy": 0.9556650246305419,
+        "macro_f1": 0.9532173746278682
+      },
+      "C_dedup_and_leak_free": {
+        "n": 200,
+        "accuracy": 0.955,
+        "macro_f1": 0.9530973626266681
+      }
+    },
+    "tflite_fp32_pred": {
+      "A_as_reported": {
+        "n": 207,
+        "accuracy": 0.9565217391304348,
+        "macro_f1": 0.9535719845569461
+      },
+      "B_deduplicated": {
+        "n": 203,
+        "accuracy": 0.9556650246305419,
+        "macro_f1": 0.9532173746278682
+      },
+      "C_dedup_and_leak_free": {
+        "n": 200,
+        "accuracy": 0.955,
+        "macro_f1": 0.9530973626266681
+      }
+    },
+    "tflite_int8_pred": {
+      "A_as_reported": {
+        "n": 207,
+        "accuracy": 0.12560386473429952,
+        "macro_f1": 0.04463519313304721
+      },
+      "B_deduplicated": {
+        "n": 203,
+        "accuracy": 0.12807881773399016,
+        "macro_f1": 0.045414847161572056
+      },
+      "C_dedup_and_leak_free": {
+        "n": 200,
+        "accuracy": 0.13,
+        "macro_f1": 0.046017699115044254
+      }
+    },
+    "e01_espdl_prediction": {
+      "A_as_reported": {
+        "n": 207,
+        "accuracy": 0.8888888888888888,
+        "macro_f1": 0.8804242192301894
+      },
+      "B_deduplicated": {
+        "n": 203,
+        "accuracy": 0.8866995073891626,
+        "macro_f1": 0.8797149993720333
+      },
+      "C_dedup_and_leak_free": {
+        "n": 200,
+        "accuracy": 0.885,
+        "macro_f1": 0.8794234238227258
+      }
+    }
+  }
+}

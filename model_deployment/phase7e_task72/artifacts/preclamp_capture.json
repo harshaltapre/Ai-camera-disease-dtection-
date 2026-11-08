@@ -1,0 +1,212 @@
+{
+  "artifact_snapshot": {
+    "source_graph": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7d_task67\\phase1\\graph_full.pkl",
+      "sha256": "5638ccfbc1ce5e4756a8f3ce02df562c470ab98bf580ae69a2f10553af46e225",
+      "bytes": 12348929
+    },
+    "graph_copy_used": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7e_task72\\artifacts\\graph_full.task67.copy.pkl",
+      "sha256": "5638ccfbc1ce5e4756a8f3ce02df562c470ab98bf580ae69a2f10553af46e225"
+    },
+    "production_model_untouched": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\espdl_w8a8_optimized_output\\cotton_disease_espdl_w8a8_optimized.espdl",
+      "sha256": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840",
+      "expected_sha256": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840",
+      "bytes": 1788944
+    },
+    "checkpoint": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\mobilenet_v3_small_best.pt",
+      "sha256": "af830de18e2e543e296652aab8448602b4c3abdb4bac7cc8d4343e874c899a4a"
+    },
+    "task67_val_csv": {
+      "path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7d_task67\\phase1_eval\\held_out_val_predictions.csv",
+      "sha256": "b7c49000c68bfacb623ea7cc6a1dfef990edf9ed31ad4ce0aef822be15e09a03"
+    }
+  },
+  "final_output_tensor_evidence": {
+    "graph_output_var_name": "output",
+    "final_op_name": "node_linear_1",
+    "final_op_type": "Gemm",
+    "final_op_platform": "TargetPlatform.ESPDL_S3_INT8",
+    "final_op_is_quantable": true,
+    "final_op_input_vars": [
+      {
+        "name": "hardswish_18",
+        "is_parameter": false,
+        "shape": [
+          1,
+          1024
+        ]
+      },
+      {
+        "name": "classifier.3.weight",
+        "is_parameter": true,
+        "shape": [
+          5,
+          1024
+        ]
+      },
+      {
+        "name": "classifier.3.bias",
+        "is_parameter": true,
+        "shape": [
+          5
+        ]
+      }
+    ],
+    "n_input_configs": 3,
+    "n_output_configs": 1,
+    "output_quantization_config": {
+      "state": "QuantizationStates.ACTIVATED (ACTIVATED)",
+      "state_is_activated_by_executor": true,
+      "scale_values": [
+        0.015625
+      ],
+      "scale_is_power_of_two": [
+        true
+      ],
+      "exponent": [
+        -6
+      ],
+      "offset_zero_point": [
+        0.0
+      ],
+      "exponent_bits": 0,
+      "mantissa_bits": 7,
+      "num_of_bits": 8,
+      "quant_min": -128,
+      "quant_max": 127,
+      "rounding": "RoundingPolicy.ROUND_HALF_UP",
+      "policy": "<esp_ppq.core.quant.QuantizationPolicy object at 0x0000025D632AAC90>",
+      "channel_axis": null,
+      "visibility": "QuantizationVisibility.EXPORT_WHEN_ACTIVE",
+      "detail": "{'OBSERVER_KL_HIST_BINS_MANUL_OVERRIDE': 4096}"
+    },
+    "input_quantization_configs": [
+      {
+        "state": "QuantizationStates.OVERLAPPED (OVERLAPPED)",
+        "state_is_activated_by_executor": false,
+        "scale_values": [
+          0.0078125
+        ],
+        "scale_is_power_of_two": [
+          true
+        ],
+        "exponent": [
+          -7
+        ],
+        "offset_zero_point": [
+          0.0
+        ],
+        "exponent_bits": 0,
+        "mantissa_bits": 7,
+        "num_of_bits": 8,
+        "quant_min": -128,
+        "quant_max": 127,
+        "rounding": "RoundingPolicy.ROUND_HALF_UP",
+        "policy": "<esp_ppq.core.quant.QuantizationPolicy object at 0x0000025D632AAC90>",
+        "channel_axis": null,
+        "visibility": "QuantizationVisibility.EXPORT_WHEN_ACTIVE",
+        "detail": "{'OBSERVER_KL_HIST_BINS_MANUL_OVERRIDE': 4096}"
+      },
+      {
+        "state": "QuantizationStates.ACTIVATED (ACTIVATED)",
+        "state_is_activated_by_executor": true,
+        "scale_values": [
+          0.0009765625
+        ],
+        "scale_is_power_of_two": [
+          true
+        ],
+        "exponent": [
+          -10
+        ],
+        "offset_zero_point": [
+          0.0
+        ],
+        "exponent_bits": 0,
+        "mantissa_bits": 7,
+        "num_of_bits": 8,
+        "quant_min": -128,
+        "quant_max": 127,
+        "rounding": "RoundingPolicy.ROUND_HALF_UP",
+        "policy": "<esp_ppq.core.quant.QuantizationPolicy object at 0x0000025D632AAC90>",
+        "channel_axis": null,
+        "visibility": "QuantizationVisibility.EXPORT_WHEN_ACTIVE",
+        "detail": "{}"
+      },
+      {
+        "state": "QuantizationStates.PASSIVE (PASSIVE)",
+        "state_is_activated_by_executor": true,
+        "scale_values": [
+          7.62939453125e-06
+        ],
+        "scale_is_power_of_two": [
+          true
+        ],
+        "exponent": [
+          -17
+        ],
+        "offset_zero_point": [
+          0.0
+        ],
+        "exponent_bits": 0,
+        "mantissa_bits": 19,
+        "num_of_bits": 20,
+        "quant_min": -524288,
+        "quant_max": 524287,
+        "rounding": "RoundingPolicy.ROUND_HALF_UP",
+        "policy": "<esp_ppq.core.quant.QuantizationPolicy object at 0x0000025D632AAC90>",
+        "channel_axis": null,
+        "visibility": "QuantizationVisibility.EXPORT_WHEN_ACTIVE",
+        "detail": "{'OBSERVER_KL_HIST_BINS_MANUL_OVERRIDE': 16777216}"
+      }
+    ],
+    "graph_input_var": {
+      "name": "input"
+    },
+    "graph_input": {
+      "graph_input_var": "input",
+      "first_op": "node_Conv_506 (Conv)",
+      "input_scale": 0.015625,
+      "input_exponent": -6,
+      "quant_min": -128,
+      "quant_max": 127,
+      "rounding": "RoundingPolicy.ROUND_HALF_UP"
+    }
+  },
+  "verification": {
+    "a_v1_matches_task67_csv": {
+      "values": "906/925",
+      "images": "166/185",
+      "identical": false
+    },
+    "b_v1_is_round_and_clamp_of_v2": {
+      "values": "925/925",
+      "identical": true
+    },
+    "c_deterministic_second_pass": true,
+    "d_method": "QuantOPRuntimeHook reads executor fp_outputs (pre-quant) and outputs (post-quant) of the final op simultaneously; the hook returns the post-quant list so execution is unmodified"
+  },
+  "pre_clamp_stats": {
+    "min": -6.463962078094482,
+    "max": 13.917951583862305,
+    "percentiles": {
+      "1": -5.792276000976562,
+      "5": -5.173674392700195,
+      "50": -2.0989832878112793,
+      "95": 10.543579101562498,
+      "99": 13.132488937377929
+    },
+    "values_outside_int8_window": 692,
+    "images_with_any_value_outside_window": 185,
+    "window": [
+      -2.0,
+      1.984375
+    ]
+  },
+  "output_exponent": -6,
+  "output_scale": 0.015625,
+  "n_images": 185
+}

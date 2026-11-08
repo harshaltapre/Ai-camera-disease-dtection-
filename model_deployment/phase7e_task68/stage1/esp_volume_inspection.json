@@ -1,0 +1,16 @@
+{
+  "task": "Task #68 Stage 1: is the volume labelled ESP the SD card or the PC's EFI system partition?",
+  "generated": "2026-11-06T11:16:52.931625+00:00",
+  "volume_path": "\\\\?\\Volume{f40a1254-d63b-425e-bb2e-f1deba4c0681}\\",
+  "read_only": "os.listdir/os.stat only; no handle opened for writing anywhere",
+  "entries_seen": 0,
+  "errors": [
+    {
+      "path": "\\\\?\\Volume{f40a1254-d63b-425e-bb2e-f1deba4c0681}\\",
+      "error": "[WinError 5] Access is denied: '\\\\\\\\?\\\\Volume{f40a1254-d63b-425e-bb2e-f1deba4c0681}\\\\'"
+    }
+  ],
+  "project_marker_files": [],
+  "boot_related_paths": [],
+  "tree": []
+}

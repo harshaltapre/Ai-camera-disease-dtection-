@@ -1,0 +1,130 @@
+{
+  "test_name": "SIMULATED_gate_a_comparator_selftest_NOT_device_data",
+  "model_path": "/sdcard/plant_ai/model/E01_shift_fixed.espdl",
+  "model_sha256_expected": "45cff79b75040ce0291f110c14dcbd1ad82501b1096fbe675c0501c65c71fe21",
+  "model_sha256_device": "45cff79b75040ce0291f110c14dcbd1ad82501b1096fbe675c0501c65c71fe21",
+  "model_sha256_computed": true,
+  "model_sha256_matches": true,
+  "model_loaded": true,
+  "embedded_test_passed": true,
+  "parity_input_found": true,
+  "parity_repeated_inference_identical": true,
+  "input_exponent": -6,
+  "output_exponent": -5,
+  "output_scale": 0.03125,
+  "inference_time_us": null,
+  "inference_min_us": null,
+  "inference_max_us": null,
+  "memory": {
+    "internal_used_by_model": null,
+    "psram_used_by_model": null
+  },
+  "parity_samples": [
+    {
+      "index": 0,
+      "found": true,
+      "input_fnv1a": "0x72fb1e27",
+      "repeated_inference_identical": true,
+      "predicted_class": 0,
+      "raw_int8_output": [
+        127,
+        -5,
+        -128,
+        -128,
+        60
+      ],
+      "dequantized_output": [
+        3.96875,
+        -0.15625,
+        -4.0,
+        -4.0,
+        1.875
+      ]
+    },
+    {
+      "index": 1,
+      "found": true,
+      "input_fnv1a": "0x67c7870c",
+      "repeated_inference_identical": true,
+      "predicted_class": 1,
+      "raw_int8_output": [
+        44,
+        127,
+        -57,
+        -128,
+        -77
+      ],
+      "dequantized_output": [
+        1.375,
+        3.96875,
+        -1.78125,
+        -4.0,
+        -2.40625
+      ]
+    },
+    {
+      "index": 2,
+      "found": true,
+      "input_fnv1a": "0x3c0c80f8",
+      "repeated_inference_identical": true,
+      "predicted_class": 2,
+      "raw_int8_output": [
+        -60,
+        -70,
+        127,
+        -121,
+        -128
+      ],
+      "dequantized_output": [
+        -1.875,
+        -2.1875,
+        3.96875,
+        -3.78125,
+        -4.0
+      ]
+    },
+    {
+      "index": 3,
+      "found": true,
+      "input_fnv1a": "0x1353586a",
+      "repeated_inference_identical": true,
+      "predicted_class": 3,
+      "raw_int8_output": [
+        -80,
+        -128,
+        -128,
+        127,
+        3
+      ],
+      "dequantized_output": [
+        -2.5,
+        -4.0,
+        -4.0,
+        3.96875,
+        0.09375
+      ]
+    },
+    {
+      "index": 4,
+      "found": true,
+      "input_fnv1a": "0xd8e26967",
+      "repeated_inference_identical": true,
+      "predicted_class": 4,
+      "raw_int8_output": [
+        -2,
+        -15,
+        -47,
+        -128,
+        127
+      ],
+      "dequantized_output": [
+        -0.0625,
+        -0.46875,
+        -1.46875,
+        -4.0,
+        3.96875
+      ]
+    }
+  ],
+  "error": ""
+}

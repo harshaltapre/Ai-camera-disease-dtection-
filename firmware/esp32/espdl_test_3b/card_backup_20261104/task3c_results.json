@@ -1,0 +1,32 @@
+{
+  "test_name": "Phase7B_Task3E_E01_shift_fixed_hardware",
+  "model_path": "/sdcard/plant_ai/model/E01_shift_fixed.espdl",
+  "model_sha256_expected": "45cff79b75040ce0291f110c14dcbd1ad82501b1096fbe675c0501c65c71fe21",
+  "timestamp_us": 205697,
+  "model_loaded": false,
+  "embedded_test_passed": false,
+  "parity_input_found": false,
+  "parity_repeated_inference_identical": false,
+  "input_exponent": 0,
+  "output_exponent": 0,
+  "output_scale": 1.0000000000,
+  "raw_int8_output": [],
+  "dequantized_output": [],
+  "predicted_class": -1,
+  "predicted_class_name": "UNKNOWN",
+  "confidence": 0.000000,
+  "inference_time_us": 0,
+  "inference_time_ms": 0.000,
+  "inference_min_us": 0,
+  "inference_max_us": 0,
+  "benchmark": { "warmup_runs": 3, "benchmark_runs": 20 },
+  "memory": {
+    "free_internal_before_model_load": 355707,
+    "free_internal_after_model_load": 355707,
+    "internal_used_by_model": 0,
+    "free_psram_before_model_load": 8386156,
+    "free_psram_after_model_load": 8386156,
+    "psram_used_by_model": 0
+  },
+  "error": "Model file not found: /sdcard/plant_ai/model/E01_shift_fixed.espdl"
+}

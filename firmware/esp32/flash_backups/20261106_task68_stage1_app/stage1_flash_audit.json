@@ -1,0 +1,292 @@
+{
+  "task": "Task #68 Stage 1: authoritative flash readback audit",
+  "readback": {
+    "file": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261106_task68_stage1_app\\full_flash_16MB.bin",
+    "bytes": 16777216,
+    "sha256": "4739daa6977a1ee8fed1a425e9054e144b709eb5be1f0d88150467a70002abe1",
+    "command": "esptool --chip esp32s3 -p COM27 -b 460800 --before default_reset --after hard_reset read_flash 0x0 0x1000000 full_flash_16MB.bin",
+    "log": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261106_task68_stage1_app\\read_flash_full_460800_autoreset.log",
+    "device": "ESP32-S3 QFN56 rev v0.2, MAC 1c:db:d4:45:96:10, 16 MB flash, eFuse quad, 3.3 V, 8 MB embedded PSRAM",
+    "operation": "read_flash only -- no write, erase or reset-other-than-hard-reset",
+    "attempts_before_success": [
+      "921600 with --before no_reset: 'Corrupt data, expected 0x1000 bytes but received 0xe40 bytes' (transient serial loss, no file written)",
+      "460800 with --before no_reset: 'No serial data received' (stub left hung by the previous failure)",
+      "460800 with --before default_reset: succeeded in 399.9 s"
+    ]
+  },
+  "partition_table": [
+    {
+      "label": "nvs",
+      "type": "data",
+      "subtype": "nvs",
+      "offset": 36864,
+      "size": 24576,
+      "region_sha256": "7a39207fb7966753e21cee846ef2d23c2edc71f53b73c24b58b593cf2c3372ce"
+    },
+    {
+      "label": "phy_init",
+      "type": "data",
+      "subtype": "phy_init",
+      "offset": 61440,
+      "size": 4096,
+      "region_sha256": "58b59eb397fcc8b699d265a18af84e063dc9bab0bd03632ad2f91e70038aa788"
+    },
+    {
+      "label": "factory",
+      "type": "app",
+      "subtype": "factory",
+      "offset": 65536,
+      "size": 4194304,
+      "region_sha256": "67888574b0be576c47ef2d8d2716ceb672c43dd310e5884b1062971f4597339a"
+    }
+  ],
+  "apps": [
+    {
+      "offset": "0x10000",
+      "magic": "0xe9",
+      "chip_id": "0x4f02",
+      "entry_addr": "0x403754dc",
+      "header_flags_raw": "ee000000",
+      "segment_count": 6,
+      "segments": [
+        {
+          "load": "0x3c100020",
+          "len": 116352
+        },
+        {
+          "load": "0x3fc96f00",
+          "len": 14340
+        },
+        {
+          "load": "0x40374000",
+          "len": 356
+        },
+        {
+          "load": "0x42000020",
+          "len": 1018612
+        },
+        {
+          "load": "0x40374164",
+          "len": 77048
+        },
+        {
+          "load": "0x50000000",
+          "len": 32
+        }
+      ],
+      "image_bytes": 1226848,
+      "simple_checksum_byte": "0xd5",
+      "stored_sha256": "b686c2d47e504086b6fa96195a29be5bb12c2d1da462f49997fbb1ec57ced047",
+      "computed_sha256": "b686c2d47e504086b6fa96195a29be5bb12c2d1da462f49997fbb1ec57ced047",
+      "sha256_digest_valid": true,
+      "image_sha256": "ef3f49d571f8da3039ebccdf724b5f51bc5328e24355137d1a0cc8e7f613b160",
+      "app_desc": {
+        "magic_offset": 32,
+        "printable_strings": {
+          "+0x10": "786b6e94-dirty",
+          "+0x30": "espdl_diag_61",
+          "+0x50": "00:45:09",
+          "+0x60": "Nov  5 2026",
+          "+0x70": "v5.5.6",
+          "+0x100": "app_init",
+          "+0x10c": "I (%lu) %s: Application information:",
+          "+0x134": "I (%lu) %s: Project name:     %s",
+          "+0x158": "I (%lu) "
+        },
+        "elf_sha256_matches": [
+          {
+            "pc_elf": "espdl_diag_61.elf (Task #61 Gate A)",
+            "sha256": "64ced96ad21f5cc98056bc4b6708ab36d762daf7feb9c994c6d30a2e13882da8",
+            "found_at_image_offset": "0xb0",
+            "is_desc_elf_slot": true
+          }
+        ]
+      },
+      "matches_pc_build": [
+        "espdl_diag_61.bin (Task #61 Gate A diagnostic) BYTE-IDENTICAL (1226848 B, sha256 ef3f49d571f8da3039ebccdf724b5f51bc5328e24355137d1a0cc8e7f613b160)"
+      ],
+      "label": "factory",
+      "partition_bytes": 4194304,
+      "partition_sha256": "67888574b0be576c47ef2d8d2716ceb672c43dd310e5884b1062971f4597339a",
+      "erased_fraction": 0.6438,
+      "extracted_image": {
+        "file": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261106_task68_stage1_app\\app_factory_0x10000_1226848B_image.bin",
+        "bytes": 1226848,
+        "sha256": "ef3f49d571f8da3039ebccdf724b5f51bc5328e24355137d1a0cc8e7f613b160"
+      },
+      "extracted_region": {
+        "file": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261106_task68_stage1_app\\app_factory_0x10000_4194304B_region.bin",
+        "bytes": 4194304,
+        "sha256": "67888574b0be576c47ef2d8d2716ceb672c43dd310e5884b1062971f4597339a"
+      }
+    }
+  ],
+  "data_partitions": [
+    {
+      "label": "nvs",
+      "subtype": "nvs",
+      "offset": "0x9000",
+      "size": 24576,
+      "sha256": "7a39207fb7966753e21cee846ef2d23c2edc71f53b73c24b58b593cf2c3372ce",
+      "all_erased": false
+    },
+    {
+      "label": "phy_init",
+      "subtype": "phy_init",
+      "offset": "0xf000",
+      "size": 4096,
+      "sha256": "58b59eb397fcc8b699d265a18af84e063dc9bab0bd03632ad2f91e70038aa788",
+      "all_erased": false
+    }
+  ],
+  "prior_backups": {
+    "20261105_gatea_app/espdl_test_3b_factory_app_0x10000_0x400000_20261105.bin": {
+      "offset": "0x10000",
+      "magic": "0xe9",
+      "chip_id": "0x4f02",
+      "entry_addr": "0x403754dc",
+      "header_flags_raw": "ee000000",
+      "segment_count": 6,
+      "segments": [
+        {
+          "load": "0x3c100020",
+          "len": 107912
+        },
+        {
+          "load": "0x3fc96f00",
+          "len": 14316
+        },
+        {
+          "load": "0x40374000",
+          "len": 8820
+        },
+        {
+          "load": "0x42000020",
+          "len": 1009332
+        },
+        {
+          "load": "0x40376274",
+          "len": 68584
+        },
+        {
+          "load": "0x50000000",
+          "len": 32
+        }
+      ],
+      "image_bytes": 1209104,
+      "simple_checksum_byte": "0xd2",
+      "stored_sha256": "dbb8584b75f2d419cdc67f74df5f601818c1b93ecfa9efb14df33d01cb50d519",
+      "computed_sha256": "dbb8584b75f2d419cdc67f74df5f601818c1b93ecfa9efb14df33d01cb50d519",
+      "sha256_digest_valid": true,
+      "image_sha256": "b09b6649841c435861fb5f75e492e25035e7bebfd2715476204caf85b353be2f",
+      "app_desc": {
+        "magic_offset": 32,
+        "printable_strings": {
+          "+0x10": "786b6e94-dirty",
+          "+0x30": "espdl_test_3b",
+          "+0x50": "01:30:18",
+          "+0x60": "Nov  4 2026",
+          "+0x70": "v5.5.6",
+          "+0x90": "_2r& ",
+          "+0x100": "app_init",
+          "+0x10c": "I (%lu) %s: Application information:",
+          "+0x134": "I (%lu) %s: Project name:     %s",
+          "+0x158": "I (%lu) "
+        },
+        "elf_sha256_matches": []
+      },
+      "matches_pc_build": [],
+      "bytes": 4194304,
+      "sha256": "fabf78679b39106f2f3677c6c36808397a5c809754b319152972e3b75bd64d1b",
+      "extracted_image": {
+        "file": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261106_task68_stage1_app\\prior_backup_images\\espdl_test_3b_factory_app_0x10000_0x400000_20261105_extracted_image.bin",
+        "bytes": 1209104,
+        "sha256": "b09b6649841c435861fb5f75e492e25035e7bebfd2715476204caf85b353be2f"
+      }
+    },
+    "20261106_task63_preflash_app/app_0x10000_0x400000.bin": {
+      "offset": "0x10000",
+      "magic": "0xe9",
+      "chip_id": "0x2f02",
+      "entry_addr": "0x40375d14",
+      "header_flags_raw": "ee000000",
+      "segment_count": 6,
+      "segments": [
+        {
+          "load": "0x3c0c0020",
+          "len": 177404
+        },
+        {
+          "load": "0x3fc96a00",
+          "len": 19188
+        },
+        {
+          "load": "0x42000020",
+          "len": 771144
+        },
+        {
+          "load": "0x3fc9b4f4",
+          "len": 12664
+        },
+        {
+          "load": "0x40374000",
+          "len": 76256
+        },
+        {
+          "load": "0x50000200",
+          "len": 32
+        }
+      ],
+      "image_bytes": 1056800,
+      "simple_checksum_byte": "0x31",
+      "stored_sha256": "59a343de702e46f76cc4881798d2e60c24288f1c45647e2b3206839d5a73b453",
+      "computed_sha256": "59a343de702e46f76cc4881798d2e60c24288f1c45647e2b3206839d5a73b453",
+      "sha256_digest_valid": true,
+      "image_sha256": "1a5c6af312de6b72db577013faf1f188a53be9fc820ea2a83305216ef997165c",
+      "app_desc": {
+        "magic_offset": 32,
+        "printable_strings": {
+          "+0x10": "8cabf2c",
+          "+0x30": "arduino-lib-builder",
+          "+0x50": "19:50:46",
+          "+0x60": "Feb 11 2026",
+          "+0x70": "v5.5.2-729-g87912cd291",
+          "+0x104": "[API] Parsed server: %s:%d",
+          "+0x120": "http://10.148.78.218:8000",
+          "+0x13a": "test_token_12345",
+          "+0x14b": "[API] Error: %s",
+          "+0x15c": "//''"
+        },
+        "elf_sha256_matches": []
+      },
+      "matches_pc_build": [],
+      "bytes": 4194304,
+      "sha256": "6efc8eaa0be5115c9e2e03cbebe063dc92824c1bc50543c52c5d9d8b944345f5",
+      "extracted_image": {
+        "file": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261106_task68_stage1_app\\prior_backup_images\\app_0x10000_0x400000_extracted_image.bin",
+        "bytes": 1056800,
+        "sha256": "1a5c6af312de6b72db577013faf1f188a53be9fc820ea2a83305216ef997165c"
+      }
+    }
+  },
+  "prior_backup_provenance": {
+    "20261105_gatea_app": "Readback logs and backup_verification.txt are present and consistent. Contains a valid espdl_test_3b image (build 01:30:18 Nov 4 2026). It is a genuine device readback of an OLDER firmware state, and since no current PC artifact matches it byte-for-byte, this file is the only surviving copy of that exact build.",
+    "20261106_task63_preflash_app": "NOT USABLE AS A ROLLBACK POINT. Both saved logs show failed attempts (read_flash.log: 'bash: fork: retry: Resource temporarily unavailable' -- the command never started; read_flash_no_reset.log: 'Failed to connect to ESP32-S3: No serial data received'), and no log exists for the run that produced the .bin (file mtime is ~17 min after the logs). Its contents are an Arduino-ESP32 image (project name 'arduino-lib-builder', arduino-esp32 package 3.3.7, board ESP32-S3_DEV, IDF v5.5.2-729-g87912cd291, built Feb 11 2026, embedded strings 'PLANT DISEASE IDENTIFICATION SYSTEM / Phase 2D: Camera + SD + Wi-Fi + Multi-Image Upload', server http://10.148.78.218:8000, token 'test_token_12345'). No ESP-IDF project in this repository produces that image, so it is either a readback of a different board or a mislabelled file; either way it does not represent this device."
+  },
+  "partition_table_matches_our_build": {
+    "file": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\espdl_inference\\build\\partition_table\\partition-table.bin",
+    "sha256": "fd8026bff850ca0dee41c41305160317fffe604dda30a9bd5a701ac82d96fa17",
+    "device_region_identical": true
+  },
+  "independent_verification_by_esptool": {
+    "command": "python -m esptool image_info <file>",
+    "esptool": "v4.12.0 (D:/Espressif/python_env/idf5.5_py3.11_env)",
+    "espdl_diag_61.bin": "File size 1226848, 6 segments, Checksum d5 (valid), Validation Hash b686c2d47e504086b6fa96195a29be5bb12c2d1da462f49997fbb1ec57ced047 (valid)",
+    "espdl_inference.bin": "File size 1408592, 6 segments, Checksum a4 (valid), Validation Hash 45ae217512fb3b30d09b18685d5ecb2a537b425d18c3cdcc048a41aad00e11d8 (valid)",
+    "note": "esptool reads the simple checksum as the byte preceding the trailing 32-byte digest, and the digest covers image[:digest_start]. That is the model find_digest() implements here."
+  },
+  "conclusion": {
+    "what_runs_on_the_device_now": "espdl_diag_61",
+    "detail": "The factory app slot at 0x10000 holds project 'espdl_diag_61', 1226848 bytes, sha256 ef3f49d571f8da3039ebccdf724b5f51bc5328e24355137d1a0cc8e7f613b160, whose own SHA-256 trailer validates. Byte comparison against PC builds: ['espdl_diag_61.bin (Task #61 Gate A diagnostic) BYTE-IDENTICAL (1226848 B, sha256 ef3f49d571f8da3039ebccdf724b5f51bc5328e24355137d1a0cc8e7f613b160)']. Descriptor strings: {'+0x10': '786b6e94-dirty', '+0x30': 'espdl_diag_61', '+0x50': '00:45:09', '+0x60': 'Nov  5 2026', '+0x70': 'v5.5.6', '+0x100': 'app_init', '+0x10c': 'I (%lu) %s: Application information:', '+0x134': 'I (%lu) %s: Project name:     %s', '+0x158': 'I (%lu) '}."
+  }
+}

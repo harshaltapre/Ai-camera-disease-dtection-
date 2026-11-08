@@ -1,0 +1,428 @@
+{
+  "task": "Task #68 Stage 1 item 2: identify the microSD card before reading it",
+  "generated": "2026-11-06T12:18:13.283603+00:00",
+  "elevated_for_raw_imaging": false,
+  "method": "Get-Disk + Get-Partition + Win32_DiskDrive + Win32_Volume (all unprivileged) + GetVolumeInformationW/GetDiskFreeSpaceExW for the read-only flag",
+  "method_rejected": "IOCTL_VOLUME_GET_VOLUME_DISK_EXTENTS -> ERROR_PATH_NOT_FOUND for every volume on this machine; Get-Volume omits the ESP volume entirely, so Win32_Volume is used for volumes",
+  "read_only": "queries only; no lock, no dismount, no drive-letter change, no write",
+  "identification_warning": "task68_mount_esp.txt and task68_assign_drive.txt assumed the FAT32 volume labelled 'ESP' (268,435,456 bytes) was the SD card and planned to mount it as E:. Measurement now: that volume is Disk 0 Partition 1, Type=System, IsSystem=True, Win32_Volume.SystemVolume=True, on an NVMe/SCSI internal SSD -- this PC's UEFI System Partition. Any earlier claim about 'SD card contents' observed through that mount is void, and writing to it would have modified the boot partition.",
+  "how_the_card_will_be_recognised": "the microSD card of this project has never been imaged or hashed, so there is no recorded model/serial to match against. Identification must therefore be argued from exclusion (not the disk that boots Windows or holds the project) plus positive signals (removable media type, USB/SD/MMC bus, card-sized capacity, FAT32 partition containing a plant_ai tree). If the card does not satisfy all three, stop.",
+  "candidate_disk_numbers": [],
+  "disks": {
+    "0": {
+      "disk": {
+        "Number": 0,
+        "FriendlyName": "Phison ESO512GHLCA1-E9C",
+        "BusType": "NVMe",
+        "Size": 512110190592,
+        "AllocatedSize": 512107044864,
+        "IsOffline": false,
+        "IsReadOnly": false,
+        "IsBoot": true,
+        "IsSystem": true,
+        "PartitionStyle": "GPT",
+        "HealthStatus": "Healthy",
+        "OperationalStatus": "Online",
+        "LogicalSectorSize": 512,
+        "PhysicalSectorSize": 4096,
+        "NumberOfPartitions": 6,
+        "LargestFreeExtent": 2097152,
+        "SerialNumber": "6479_A78E_0AD0_09F6.",
+        "FirmwareVersion": "EJFMC0.0",
+        "Manufacturer": null,
+        "Model": "Phison ESO512GHLCA1-E9C",
+        "UniqueId": "eui.6479A78E0AD009F6",
+        "Guid": "{d29731cb-336b-41fd-a016-c447e2b60518}",
+        "Path": "\\\\?\\scsi#disk&ven_nvme&prod_phison_eso512ghl#5&12fb2bce&0&000000#{53f56307-b6bf-11d0-94f2-00a0c91efb8b}",
+        "ProvisioningType": "Fixed",
+        "Location": "PCI Slot 4 : Bus 2 : Device 0 : Function 0 : Adapter 1"
+      },
+      "partitions": [
+        {
+          "DiskNumber": 0,
+          "PartitionNumber": 1,
+          "Offset": 1048576,
+          "Size": 272629760,
+          "Type": "System",
+          "IsSystem": true,
+          "IsBoot": false,
+          "AccessPaths": [
+            "\\\\?\\Volume{f40a1254-d63b-425e-bb2e-f1deba4c0681}\\"
+          ],
+          "NoDefaultDriveLetter": null,
+          "MbrType": null,
+          "GptType": "{c12a7328-f81f-11d2-ba4b-00a0c93ec93b}"
+        },
+        {
+          "DiskNumber": 0,
+          "PartitionNumber": 2,
+          "Offset": 273678336,
+          "Size": 16777216,
+          "Type": "Reserved",
+          "IsSystem": false,
+          "IsBoot": false,
+          "AccessPaths": null,
+          "NoDefaultDriveLetter": null,
+          "MbrType": null,
+          "GptType": "{e3c9e316-0b5c-4db8-817d-f92df00215ae}"
+        },
+        {
+          "DiskNumber": 0,
+          "PartitionNumber": 3,
+          "Offset": 290455552,
+          "Size": 294860619776,
+          "Type": "Basic",
+          "IsSystem": false,
+          "IsBoot": true,
+          "AccessPaths": [
+            "C:\\",
+            "\\\\?\\Volume{dbb6949b-d220-41a4-b2f0-e36524195b1b}\\"
+          ],
+          "NoDefaultDriveLetter": false,
+          "MbrType": null,
+          "GptType": "{ebd0a0a2-b9e5-4433-87c0-68b6b72699c7}"
+        },
+        {
+          "DiskNumber": 0,
+          "PartitionNumber": 4,
+          "Offset": 295151075328,
+          "Size": 1106247680,
+          "Type": "Recovery",
+          "IsSystem": false,
+          "IsBoot": false,
+          "AccessPaths": [
+            "\\\\?\\Volume{04016ff7-4bc5-4e00-b17d-6b3a10244e32}\\"
+          ],
+          "NoDefaultDriveLetter": null,
+          "MbrType": null,
+          "GptType": "{de94bba4-06d1-4d40-a16a-bfd50179d6ac}"
+        },
+        {
+          "DiskNumber": 0,
+          "PartitionNumber": 5,
+          "Offset": 296259420160,
+          "Size": 214775627776,
+          "Type": "Basic",
+          "IsSystem": false,
+          "IsBoot": false,
+          "AccessPaths": [
+            "D:\\",
+            "\\\\?\\Volume{d38f0adc-1718-4e29-8150-49b2e40ea443}\\"
+          ],
+          "NoDefaultDriveLetter": false,
+          "MbrType": null,
+          "GptType": "{ebd0a0a2-b9e5-4433-87c0-68b6b72699c7}"
+        },
+        {
+          "DiskNumber": 0,
+          "PartitionNumber": 6,
+          "Offset": 511036096512,
+          "Size": 1073741824,
+          "Type": "Recovery",
+          "IsSystem": false,
+          "IsBoot": false,
+          "AccessPaths": [
+            "\\\\?\\Volume{ad543116-4f40-49bd-951d-f710f24ddc70}\\"
+          ],
+          "NoDefaultDriveLetter": null,
+          "MbrType": null,
+          "GptType": "{de94bba4-06d1-4d40-a16a-bfd50179d6ac}"
+        }
+      ],
+      "volumes": [
+        {
+          "DeviceID": "\\\\?\\Volume{f40a1254-d63b-425e-bb2e-f1deba4c0681}\\",
+          "Name": "\\\\?\\Volume{f40a1254-d63b-425e-bb2e-f1deba4c0681}\\",
+          "Label": "ESP",
+          "FileSystem": "FAT32",
+          "Capacity": 268435456,
+          "FreeSpace": 198881280,
+          "BlockSize": 4096,
+          "DriveType": 3,
+          "SystemVolume": true,
+          "BootVolume": false,
+          "SegmentId": null,
+          "win32_information": {
+            "readable": true,
+            "label": "ESP",
+            "filesystem": "FAT32",
+            "volume_serial": "0xB885A1E7",
+            "max_component_length": 255,
+            "fs_flags": "0x00020206",
+            "read_only_volume": false,
+            "total_bytes": 268435456,
+            "free_bytes": 198881280,
+            "cluster_free_bytes": 198881280
+          }
+        },
+        {
+          "DeviceID": "\\\\?\\Volume{dbb6949b-d220-41a4-b2f0-e36524195b1b}\\",
+          "Name": "C:\\",
+          "Label": null,
+          "FileSystem": "NTFS",
+          "Capacity": 294860615680,
+          "FreeSpace": 15412121600,
+          "BlockSize": 4096,
+          "DriveType": 3,
+          "SystemVolume": false,
+          "BootVolume": true,
+          "SegmentId": null,
+          "win32_information": {
+            "readable": true,
+            "label": "",
+            "filesystem": "NTFS",
+            "volume_serial": "0x4463FC10",
+            "max_component_length": 255,
+            "fs_flags": "0x03E72EFF",
+            "read_only_volume": false,
+            "total_bytes": 294860615680,
+            "free_bytes": 15412121600,
+            "cluster_free_bytes": 15412121600
+          }
+        },
+        {
+          "DeviceID": "\\\\?\\Volume{04016ff7-4bc5-4e00-b17d-6b3a10244e32}\\",
+          "Name": "\\\\?\\Volume{04016ff7-4bc5-4e00-b17d-6b3a10244e32}\\",
+          "Label": null,
+          "FileSystem": "NTFS",
+          "Capacity": 1106243584,
+          "FreeSpace": 114425856,
+          "BlockSize": 4096,
+          "DriveType": 3,
+          "SystemVolume": false,
+          "BootVolume": false,
+          "SegmentId": null,
+          "win32_information": {
+            "readable": true,
+            "label": "",
+            "filesystem": "NTFS",
+            "volume_serial": "0xFE81BB93",
+            "max_component_length": 255,
+            "fs_flags": "0x03E72EFF",
+            "read_only_volume": false,
+            "total_bytes": 1106243584,
+            "free_bytes": 114425856,
+            "cluster_free_bytes": 114425856
+          }
+        },
+        {
+          "DeviceID": "\\\\?\\Volume{d38f0adc-1718-4e29-8150-49b2e40ea443}\\",
+          "Name": "D:\\",
+          "Label": "New Volume",
+          "FileSystem": "NTFS",
+          "Capacity": 214775623680,
+          "FreeSpace": 148121014272,
+          "BlockSize": 4096,
+          "DriveType": 3,
+          "SystemVolume": false,
+          "BootVolume": false,
+          "SegmentId": null,
+          "win32_information": {
+            "readable": true,
+            "label": "New Volume",
+            "filesystem": "NTFS",
+            "volume_serial": "0x54377500",
+            "max_component_length": 255,
+            "fs_flags": "0x03E72EFF",
+            "read_only_volume": false,
+            "total_bytes": 214775623680,
+            "free_bytes": 148121014272,
+            "cluster_free_bytes": 148121014272
+          }
+        },
+        {
+          "DeviceID": "\\\\?\\Volume{ad543116-4f40-49bd-951d-f710f24ddc70}\\",
+          "Name": "\\\\?\\Volume{ad543116-4f40-49bd-951d-f710f24ddc70}\\",
+          "Label": "Recovery",
+          "FileSystem": "NTFS",
+          "Capacity": 1073737728,
+          "FreeSpace": 506327040,
+          "BlockSize": 4096,
+          "DriveType": 3,
+          "SystemVolume": false,
+          "BootVolume": false,
+          "SegmentId": null,
+          "win32_information": {
+            "readable": true,
+            "label": "Recovery",
+            "filesystem": "NTFS",
+            "volume_serial": "0xB48715AA",
+            "max_component_length": 255,
+            "fs_flags": "0x03E72EFF",
+            "read_only_volume": false,
+            "total_bytes": 1073737728,
+            "free_bytes": 506327040,
+            "cluster_free_bytes": 506327040
+          }
+        }
+      ],
+      "cim_disk": {
+        "Index": 0,
+        "Model": "Phison ESO512GHLCA1-E9C",
+        "InterfaceType": "SCSI",
+        "MediaType": "Fixed hard disk media",
+        "Size": 512105932800,
+        "PartitionCount": null,
+        "Status": "OK",
+        "Capabilities": [
+          3,
+          4
+        ],
+        "SerialNumber": "6479_A78E_0AD0_09F6."
+      },
+      "partition_access_paths": [
+        "\\\\?\\Volume{f40a1254-d63b-425e-bb2e-f1deba4c0681}\\",
+        "C:\\",
+        "\\\\?\\Volume{dbb6949b-d220-41a4-b2f0-e36524195b1b}\\",
+        "\\\\?\\Volume{04016ff7-4bc5-4e00-b17d-6b3a10244e32}\\",
+        "D:\\",
+        "\\\\?\\Volume{d38f0adc-1718-4e29-8150-49b2e40ea443}\\",
+        "\\\\?\\Volume{ad543116-4f40-49bd-951d-f710f24ddc70}\\"
+      ],
+      "hosted_system_letters": [
+        "C:",
+        "D:"
+      ],
+      "system_volume_present": true,
+      "cim_interface_type": "SCSI",
+      "cim_media_type": "Fixed hard disk media",
+      "partitioned_bytes": 512105644032,
+      "unallocated_bytes": 4546560,
+      "candidate_card": false,
+      "excluded_reasons": [
+        "hosts C:/D: (OS or this project)",
+        "Windows marks it IsBoot/IsSystem",
+        "contains a Windows System volume (EFI/boot partition)",
+        "internal bus NVMe",
+        "MediaType reports fixed hard disk"
+      ]
+    }
+  },
+  "volumes": [
+    {
+      "DeviceID": "\\\\?\\Volume{dbb6949b-d220-41a4-b2f0-e36524195b1b}\\",
+      "Name": "C:\\",
+      "Label": null,
+      "FileSystem": "NTFS",
+      "Capacity": 294860615680,
+      "FreeSpace": 15412121600,
+      "BlockSize": 4096,
+      "DriveType": 3,
+      "SystemVolume": false,
+      "BootVolume": true,
+      "SegmentId": null,
+      "win32_information": {
+        "readable": true,
+        "label": "",
+        "filesystem": "NTFS",
+        "volume_serial": "0x4463FC10",
+        "max_component_length": 255,
+        "fs_flags": "0x03E72EFF",
+        "read_only_volume": false,
+        "total_bytes": 294860615680,
+        "free_bytes": 15412121600,
+        "cluster_free_bytes": 15412121600
+      }
+    },
+    {
+      "DeviceID": "\\\\?\\Volume{04016ff7-4bc5-4e00-b17d-6b3a10244e32}\\",
+      "Name": "\\\\?\\Volume{04016ff7-4bc5-4e00-b17d-6b3a10244e32}\\",
+      "Label": null,
+      "FileSystem": "NTFS",
+      "Capacity": 1106243584,
+      "FreeSpace": 114425856,
+      "BlockSize": 4096,
+      "DriveType": 3,
+      "SystemVolume": false,
+      "BootVolume": false,
+      "SegmentId": null,
+      "win32_information": {
+        "readable": true,
+        "label": "",
+        "filesystem": "NTFS",
+        "volume_serial": "0xFE81BB93",
+        "max_component_length": 255,
+        "fs_flags": "0x03E72EFF",
+        "read_only_volume": false,
+        "total_bytes": 1106243584,
+        "free_bytes": 114425856,
+        "cluster_free_bytes": 114425856
+      }
+    },
+    {
+      "DeviceID": "\\\\?\\Volume{d38f0adc-1718-4e29-8150-49b2e40ea443}\\",
+      "Name": "D:\\",
+      "Label": "New Volume",
+      "FileSystem": "NTFS",
+      "Capacity": 214775623680,
+      "FreeSpace": 148121014272,
+      "BlockSize": 4096,
+      "DriveType": 3,
+      "SystemVolume": false,
+      "BootVolume": false,
+      "SegmentId": null,
+      "win32_information": {
+        "readable": true,
+        "label": "New Volume",
+        "filesystem": "NTFS",
+        "volume_serial": "0x54377500",
+        "max_component_length": 255,
+        "fs_flags": "0x03E72EFF",
+        "read_only_volume": false,
+        "total_bytes": 214775623680,
+        "free_bytes": 148121014272,
+        "cluster_free_bytes": 148121014272
+      }
+    },
+    {
+      "DeviceID": "\\\\?\\Volume{ad543116-4f40-49bd-951d-f710f24ddc70}\\",
+      "Name": "\\\\?\\Volume{ad543116-4f40-49bd-951d-f710f24ddc70}\\",
+      "Label": "Recovery",
+      "FileSystem": "NTFS",
+      "Capacity": 1073737728,
+      "FreeSpace": 506327040,
+      "BlockSize": 4096,
+      "DriveType": 3,
+      "SystemVolume": false,
+      "BootVolume": false,
+      "SegmentId": null,
+      "win32_information": {
+        "readable": true,
+        "label": "Recovery",
+        "filesystem": "NTFS",
+        "volume_serial": "0xB48715AA",
+        "max_component_length": 255,
+        "fs_flags": "0x03E72EFF",
+        "read_only_volume": false,
+        "total_bytes": 1073737728,
+        "free_bytes": 506327040,
+        "cluster_free_bytes": 506327040
+      }
+    },
+    {
+      "DeviceID": "\\\\?\\Volume{f40a1254-d63b-425e-bb2e-f1deba4c0681}\\",
+      "Name": "\\\\?\\Volume{f40a1254-d63b-425e-bb2e-f1deba4c0681}\\",
+      "Label": "ESP",
+      "FileSystem": "FAT32",
+      "Capacity": 268435456,
+      "FreeSpace": 198881280,
+      "BlockSize": 4096,
+      "DriveType": 3,
+      "SystemVolume": true,
+      "BootVolume": false,
+      "SegmentId": null,
+      "win32_information": {
+        "readable": true,
+        "label": "ESP",
+        "filesystem": "FAT32",
+        "volume_serial": "0xB885A1E7",
+        "max_component_length": 255,
+        "fs_flags": "0x00020206",
+        "read_only_volume": false,
+        "total_bytes": 268435456,
+        "free_bytes": 198881280,
+        "cluster_free_bytes": 198881280
+      }
+    }
+  ]
+}

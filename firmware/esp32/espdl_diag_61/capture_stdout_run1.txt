@@ -1,0 +1,206 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x2b (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x13ec
+load:0x403c8700,len:0xccc
+load:0x403cb700,len:0x2edc
+entry 0x403c8918
+I (24) boot: ESP-IDF v5.5.6 2nd stage bootloader
+I (25) boot: compile time Nov  4 2026 01:32:08
+I (25) boot: chip revision: v0.2
+I (25) boot.esp32s3: Boot SPI Speed : 80MHz
+I (29) boot.esp32s3: SPI Mode       : DIO
+I (32) boot.esp32s3: SPI Flash Size : 16MB
+I (36) boot: Partition Table:
+I (39) boot: ## Label            Usage          Type ST Offset   Length
+I (45) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (52) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (58) boot:  2 factory          factory app      00 00 00010000 00400000
+I (65) esp_image: segment 0: paddr=00010020 vaddr=3c100020 size=1c620h (116256) map
+I (93) esp_image: segment 1: paddr=0002c648 vaddr=3fc96f00 size=03804h ( 14340) load
+I (96) esp_image: segment 2: paddr=0002fe54 vaddr=40374000 size=001c4h (   452) load
+I (97) esp_image: segment 3: paddr=00030020 vaddr=42000020 size=f8ae8h (1018600) map
+I (287) esp_image: segment 4: paddr=00128b10 vaddr=403741c4 size=12c98h ( 76952) load
+I (304) esp_image: segment 5: paddr=0013b7b0 vaddr=50000000 size=00020h (    32) load
+I (312) boot: Loaded app from partition at offset 0x10000
+I (318) octal_psram: vendor id    : 0x0d (AP)
+I (318) octal_psram: dev id       : 0x02 (generation 3)
+I (318) octal_psram: density      : 0x03 (64 Mbit)
+I (320) octal_psram: good-die     : 0x01 (Pass)
+I (324) octal_psram: Latency      : 0x01 (Fixed)
+I (329) octal_psram: VCC          : 0x01 (3V)
+I (333) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (338) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+I (343) octal_psram: BurstLen     : 0x01 (32 Byte)
+I (347) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (352) octal_psram: DriveStrength: 0x00 (1/1)
+I (357) MSPI Timing: Enter psram timing tuning
+I (361) esp_psram: Found 8MB PSRAM device
+I (364) esp_psram: Speed: 80MHz
+I (367) cpu_start: Multicore app
+I (803) esp_psram: SPI SRAM memory test OK
+I (811) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+I (812) cpu_start: Pro cpu start user code
+I (812) cpu_start: cpu freq: 160000000 Hz
+I (813) app_init: Application information:
+I (817) app_init: Project name:     espdl_diag_61
+I (822) app_init: App version:      786b6e94-dirty
+I (826) app_init: Compile time:     Nov  5 2026 00:45:09
+I (831) app_init: ELF file SHA256:  02b5f45af...
+I (836) app_init: ESP-IDF:          v5.5.6
+I (839) efuse_init: Min chip rev:     v0.0
+I (843) efuse_init: Max chip rev:     v0.99 
+I (847) efuse_init: Chip rev:         v0.2
+I (851) heap_init: Initializing. RAM available for dynamic allocation:
+I (857) heap_init: At 3FC9C6E8 len 0004D028 (308 KiB): RAM
+I (863) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (868) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (873) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (878) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator
+I (886) spi_flash: detected chip: boya
+I (888) spi_flash: flash io: dio
+I (891) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (898) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (905) main_task: Started on CPU0
+I (925) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (925) main_task: Calling app_main()
+I (925) diag61: ========================================
+I (935) diag61: ESP-DL repeated-inference diagnostic
+I (935) diag61: model: E01_shift_fixed  runs/stage: 10
+I (945) diag61: ========================================
+I (945) diag61: [S0] mounting SD card...
+I (955) storage_manager: Initializing SD card...
+I (955) storage_manager: Pins: CLK=39 CMD=38 D0=40 (1-bit SDMMC)
+I (995) storage_manager: SD card mounted at /sdcard
+Name: 00000
+Type: SDHC
+Speed: 20.00 MHz (limit: 20.00 MHz)
+Size: 3790MB
+CSD: ver=2, sector_size=512, capacity=7761920 read_bl_len=9
+SSR: bus_width=1
+I (1005) storage_manager: Free space available on SD card
+I (1035) diag61:   model: /sdcard/plant_ai/model/E01_shift_fixed.espdl (1787920 B)
+I (4295) diag61:   model SHA-256: 45cff79b75040ce0291f110c14dcbd1ad82501b1096fbe675c0501c65c71fe21 -> MATCH
+I (4625) diag61:   staging input: /sdcard/plant_ai/test/parity_input_00.bin, 150528 B, FNV-1a=72fb1e27, SHA-256=ed64f6c32dbea762103e36977081b96d37f272c0e5c5f3c7e50fb97baecb1d96
+I (4625) diag61:   expected       : FNV-1a=72fb1e27 -> MATCH
+I (4635) diag61: [S0] loading model (single instance for S1/S2/S4)...
+I (4635) diag61: model_load: free internal=353755 B, free PSRAM=8207404 B
+I (8075) diag61: model_load: free internal=313615 B, free PSRAM=6041376 B
+I (8085) diag61:   input 'input' @0x3c3072a0 exp=-6 (expected -6)
+I (8085) diag61:   output 'output' @0x3c3072a0 exp=-5 (expected -5) 5 B
+I (8085) diag61:   pre-run buffers: input SHA=0a3f0ee9e3cbab26 output SHA=8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4
+I (8095) diag61:   memory 'fbs_model': 1787904 bytes
+I (8105) diag61:   memory 'others': 26892 bytes
+I (8105) diag61:   memory 'parameter': 1550736 bytes
+I (8115) diag61:   memory 'parameter_copy': 0 bytes
+I (8115) diag61:   memory 'total': 2166028 bytes
+I (8125) diag61:   memory 'variable': 351232 bytes
+E (8125) diag61:   input and output share one buffer
+I (8125) diag61:   S0 output: dtype=int8 size=5 bytes=5
+I (8135) diag61: [S4] alias map...
+I (8145) diag61:   alias scan: 0 runtime tensors, 0 overlap the input buffer
+I (8145) diag61: [S1] 10 runs, input populated once before the loop...
+I (8175) diag61:   memcpy S1 single memcpy: 150528 B, live FNV=72fb1e27 -> VERIFIED
+I (8175) diag61:   S1: input populated once, 150528 bytes (ESP-DL frees graph inputs after their first consumer)
+I (8595) diag61:   S1 r00 lat=300851us in_fnv=32405a3d run_dmg=150355 cum_dmg=150355 regions=171 input-CHANGED
+I (8595) diag61:   S1 r00 ranges=[0+847,848+122,971+412,1384+10313,11698+3982,15681+661,16343+2011,18355+668,19024+747,19772+421,20194+178,20373+221,20595+208,20804+262,21067+1308,22376+678,23055+700,23756+857,24614+576,25191+589,25781+96,25878+1183,27062+14,27077+37,27115+12,27128+135,27264+176,27441+1090,28532+563,29096+104,29201+544,29746+1726,...] out=[44,127,-128,-106,-19] out_diff=0
+I (9025) diag61:   S1 r01 lat=294025us in_fnv=9629fcd6 run_dmg=116117 cum_dmg=150340 regions=23154 input-CHANGED
+I (9035) diag61:   S1 r01 ranges=[0+1,3+17,21+3,25+2,28+28,57+19,77+1,79+12,92+3,96+8,105+4,110+4,115+19,135+4,140+21,162+22,185+11,197+3,201+48,250+26,277+28,306+39,346+7,354+8,363+8,372+37,410+21,432+15,448+12,461+38,500+13,514+4,...] out=[-118,127,-128,-128,75] out_diff=3
+I (9455) diag61:   S1 r02 lat=294074us in_fnv=c84fc527 run_dmg=91031 cum_dmg=150344 regions=32461 input-CHANGED
+I (9455) diag61:   S1 r02 ranges=[0+1,4+4,10+1,12+2,16+8,25+5,32+11,45+12,58+2,61+2,65+1,67+3,71+1,73+1,77+5,83+1,85+3,89+2,92+4,97+2,100+4,105+6,112+6,121+1,123+4,128+5,136+3,140+8,149+4,154+16,171+1,176+1,...] out=[-102,127,-128,-128,61] out_diff=2
+I (9875) diag61:   S1 r03 lat=294038us in_fnv=678e65ab run_dmg=77219 cum_dmg=150316 regions=33420 input-CHANGED
+I (9875) diag61:   S1 r03 ranges=[0+1,4+3,8+1,10+2,13+1,15+1,20+2,24+5,32+2,35+1,38+2,41+2,44+3,48+1,51+1,53+1,55+1,57+1,60+1,62+1,65+1,67+2,70+1,72+1,74+1,77+2,80+2,83+1,85+1,87+1,90+5,96+2,...] out=[-106,127,-128,-128,65] out_diff=2
+I (10295) diag61:   S1 r04 lat=294009us in_fnv=d0539acf run_dmg=74503 cum_dmg=150348 regions=33271 input-CHANGED
+I (10295) diag61:   S1 r04 ranges=[0+1,4+4,13+2,17+1,19+1,21+1,24+6,31+2,36+1,38+1,40+1,42+1,46+1,48+1,51+2,54+1,57+2,61+2,64+2,72+2,76+2,79+4,85+2,90+1,92+3,98+1,100+1,105+2,108+3,113+5,119+3,123+5,...] out=[-102,127,-128,-128,58] out_diff=2
+I (10715) diag61:   S1 r05 lat=294107us in_fnv=6b4e9113 run_dmg=75922 cum_dmg=150320 regions=33226 input-CHANGED
+I (10715) diag61:   S1 r05 ranges=[0+1,4+2,8+1,10+1,13+1,15+1,20+1,24+4,29+1,31+2,35+4,46+1,48+6,55+1,57+6,64+2,68+2,72+6,79+5,85+2,90+2,93+3,97+2,100+1,102+1,104+3,108+3,112+1,115+3,122+1,124+1,126+1,...] out=[-112,127,-128,-128,69] out_diff=2
+I (11125) diag61:   S1 r06 lat=294050us in_fnv=e278b7e4 run_dmg=73546 cum_dmg=150336 regions=33223 input-CHANGED
+I (11135) diag61:   S1 r06 ranges=[0+1,4+3,10+1,12+6,20+3,24+6,31+2,34+5,42+3,47+7,55+1,57+1,59+5,65+1,67+1,70+4,76+2,79+1,83+1,85+4,90+1,94+5,100+1,102+1,105+1,107+4,113+1,115+1,117+2,120+2,123+2,126+4,...] out=[-105,127,-128,-128,65] out_diff=2
+I (11545) diag61:   S1 r07 lat=294065us in_fnv=5ef09e1c run_dmg=73945 cum_dmg=150316 regions=33074 input-CHANGED
+I (11545) diag61:   S1 r07 ranges=[0+1,5+2,8+1,12+3,16+2,21+1,23+2,26+2,34+3,38+1,43+1,46+1,48+2,51+4,57+1,61+3,65+3,69+2,73+3,79+2,87+4,93+6,100+1,104+1,106+8,117+9,128+5,137+1,142+1,146+1,148+1,152+2,...] out=[-114,127,-128,-128,65] out_diff=1
+I (11965) diag61:   S1 r08 lat=294069us in_fnv=6f12a3d9 run_dmg=73831 cum_dmg=150312 regions=33135 input-CHANGED
+I (11965) diag61:   S1 r08 ranges=[0+1,4+1,6+1,12+2,15+1,19+1,21+2,24+2,27+2,34+1,36+1,38+1,41+2,45+2,48+1,51+1,53+1,57+3,61+2,64+5,70+1,72+3,76+2,80+1,83+1,85+1,87+1,89+1,91+1,93+4,98+1,102+1,...] out=[-106,127,-128,-128,64] out_diff=2
+I (12385) diag61:   S1 r09 lat=294083us in_fnv=3e9cf07f run_dmg=75403 cum_dmg=150317 regions=33126 input-CHANGED
+I (12385) diag61:   S1 r09 ranges=[0+1,4+2,8+2,12+2,15+1,20+6,28+1,30+3,36+1,38+1,40+6,47+9,57+5,64+4,69+1,72+2,76+2,79+3,83+1,85+1,87+1,90+1,92+6,101+3,106+5,112+6,120+1,123+2,126+1,128+2,131+3,137+2,...] out=[-113,127,-128,-128,71] out_diff=2
+I (12425) diag61:   staging integrity [after S1]: FNV=72fb1e27 SHA=ed64f6c32dbea762... -> INTACT
+I (12425) diag61: [S2] 10 runs, input re-populated before every run...
+I (12455) diag61:   memcpy S2 per-run memcpy: 150528 B, live FNV=72fb1e27 -> VERIFIED
+I (12855) diag61:   S2 r00 lat=294085us in_fnv=32405a3d run_dmg=150355 cum_dmg=150355 regions=171 input-CHANGED
+I (12855) diag61:   S2 r00 ranges=[0+847,848+122,971+412,1384+10313,11698+3982,15681+661,16343+2011,18355+668,19024+747,19772+421,20194+178,20373+221,20595+208,20804+262,21067+1308,22376+678,23055+700,23756+857,24614+576,25191+589,25781+96,25878+1183,27062+14,27077+37,27115+12,27128+135,27264+176,27441+1090,28532+563,29096+104,29201+544,29746+1726,...] out=[44,127,-128,-106,-19] out_diff=0
+I (12915) diag61:   memcpy S2 per-run memcpy: 150528 B, live FNV=72fb1e27 -> VERIFIED
+E (12915) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (12915) task_wdt:  - IDLE0 (CPU 0)
+E (12915) task_wdt: Tasks currently running:
+E (12915) task_wdt: CPU 0: main
+E (12915) task_wdt: CPU 1: IDLE1
+E (12915) task_wdt: Print CPU 0 (current core) backtrace
+
+
+Backtrace: 0x4208B82E:0x3FC98210 0x4208BC44:0x3FC98230 0x403771A5:0x3FC98260 0x40056F5B:0x3FC9FAB0 0x4200D67D:0x3FC9FAC0 0x4200E320:0x3FC9FE40 0x4200E9AC:0x3FCA00D0 0x420F7D3F:0x3FCA0320 0x4037E53D:0x3FCA0350
+
+I (13345) diag61:   S2 r01 lat=294016us in_fnv=32405a3d run_dmg=150355 cum_dmg=150355 regions=171 input-CHANGED
+I (13345) diag61:   S2 r01 ranges=[0+847,848+122,971+412,1384+10313,11698+3982,15681+661,16343+2011,18355+668,19024+747,19772+421,20194+178,20373+221,20595+208,20804+262,21067+1308,22376+678,23055+700,23756+857,24614+576,25191+589,25781+96,25878+1183,27062+14,27077+37,27115+12,27128+135,27264+176,27441+1090,28532+563,29096+104,29201+544,29746+1726,...] out=[44,127,-128,-106,-19] out_diff=0
+I (13405) diag61:   memcpy S2 per-run memcpy: 150528 B, live FNV=72fb1e27 -> VERIFIED
+I (13805) diag61:   S2 r02 lat=294064us in_fnv=32405a3d run_dmg=150355 cum_dmg=150355 regions=171 input-CHANGED
+I (13805) diag61:   S2 r02 ranges=[0+847,848+122,971+412,1384+10313,11698+3982,15681+661,16343+2011,18355+668,19024+747,19772+421,20194+178,20373+221,20595+208,20804+262,21067+1308,22376+678,23055+700,23756+857,24614+576,25191+589,25781+96,25878+1183,27062+14,27077+37,27115+12,27128+135,27264+176,27441+1090,28532+563,29096+104,29201+544,29746+1726,...] out=[44,127,-128,-106,-19] out_diff=0
+I (13855) diag61:   memcpy S2 per-run memcpy: 150528 B, live FNV=72fb1e27 -> VERIFIED
+I (14255) diag61:   S2 r03 lat=294025us in_fnv=32405a3d run_dmg=150355 cum_dmg=150355 regions=171 input-CHANGED
+I (14255) diag61:   S2 r03 ranges=[0+847,848+122,971+412,1384+10313,11698+3982,15681+661,16343+2011,18355+668,19024+747,19772+421,20194+178,20373+221,20595+208,20804+262,21067+1308,22376+678,23055+700,23756+857,24614+576,25191+589,25781+96,25878+1183,27062+14,27077+37,27115+12,27128+135,27264+176,27441+1090,28532+563,29096+104,29201+544,29746+1726,...] out=[44,127,-128,-106,-19] out_diff=0
+I (14305) diag61:   memcpy S2 per-run memcpy: 150528 B, live FNV=72fb1e27 -> VERIFIED
+I (14705) diag61:   S2 r04 lat=293950us in_fnv=32405a3d run_dmg=150355 cum_dmg=150355 regions=171 input-CHANGED
+I (14705) diag61:   S2 r04 ranges=[0+847,848+122,971+412,1384+10313,11698+3982,15681+661,16343+2011,18355+668,19024+747,19772+421,20194+178,20373+221,20595+208,20804+262,21067+1308,22376+678,23055+700,23756+857,24614+576,25191+589,25781+96,25878+1183,27062+14,27077+37,27115+12,27128+135,27264+176,27441+1090,28532+563,29096+104,29201+544,29746+1726,...] out=[44,127,-128,-106,-19] out_diff=0
+I (14765) diag61:   memcpy S2 per-run memcpy: 150528 B, live FNV=72fb1e27 -> VERIFIED
+I (15165) diag61:   S2 r05 lat=294052us in_fnv=32405a3d run_dmg=150355 cum_dmg=150355 regions=171 input-CHANGED
+I (15165) diag61:   S2 r05 ranges=[0+847,848+122,971+412,1384+10313,11698+3982,15681+661,16343+2011,18355+668,19024+747,19772+421,20194+178,20373+221,20595+208,20804+262,21067+1308,22376+678,23055+700,23756+857,24614+576,25191+589,25781+96,25878+1183,27062+14,27077+37,27115+12,27128+135,27264+176,27441+1090,28532+563,29096+104,29201+544,29746+1726,...] out=[44,127,-128,-106,-19] out_diff=0
+I (15215) diag61:   memcpy S2 per-run memcpy: 150528 B, live FNV=72fb1e27 -> VERIFIED
+I (15615) diag61:   S2 r06 lat=294146us in_fnv=32405a3d run_dmg=150355 cum_dmg=150355 regions=171 input-CHANGED
+I (15615) diag61:   S2 r06 ranges=[0+847,848+122,971+412,1384+10313,11698+3982,15681+661,16343+2011,18355+668,19024+747,19772+421,20194+178,20373+221,20595+208,20804+262,21067+1308,22376+678,23055+700,23756+857,24614+576,25191+589,25781+96,25878+1183,27062+14,27077+37,27115+12,27128+135,27264+176,27441+1090,28532+563,29096+104,29201+544,29746+1726,...] out=[44,127,-128,-106,-19] out_diff=0
+I (15665) diag61:   memcpy S2 per-run memcpy: 150528 B, live FNV=72fb1e27 -> VERIFIED
+I (16065) diag61:   S2 r07 lat=294115us in_fnv=32405a3d run_dmg=150355 cum_dmg=150355 regions=171 input-CHANGED
+I (16065) diag61:   S2 r07 ranges=[0+847,848+122,971+412,1384+10313,11698+3982,15681+661,16343+2011,18355+668,19024+747,19772+421,20194+178,20373+221,20595+208,20804+262,21067+1308,22376+678,23055+700,23756+857,24614+576,25191+589,25781+96,25878+1183,27062+14,27077+37,27115+12,27128+135,27264+176,27441+1090,28532+563,29096+104,29201+544,29746+1726,...] out=[44,127,-128,-106,-19] out_diff=0
+I (16125) diag61:   memcpy S2 per-run memcpy: 150528 B, live FNV=72fb1e27 -> VERIFIED
+I (16525) diag61:   S2 r08 lat=294039us in_fnv=32405a3d run_dmg=150355 cum_dmg=150355 regions=171 input-CHANGED
+I (16525) diag61:   S2 r08 ranges=[0+847,848+122,971+412,1384+10313,11698+3982,15681+661,16343+2011,18355+668,19024+747,19772+421,20194+178,20373+221,20595+208,20804+262,21067+1308,22376+678,23055+700,23756+857,24614+576,25191+589,25781+96,25878+1183,27062+14,27077+37,27115+12,27128+135,27264+176,27441+1090,28532+563,29096+104,29201+544,29746+1726,...] out=[44,127,-128,-106,-19] out_diff=0
+I (16575) diag61:   memcpy S2 per-run memcpy: 150528 B, live FNV=72fb1e27 -> VERIFIED
+I (16975) diag61:   S2 r09 lat=294074us in_fnv=32405a3d run_dmg=150355 cum_dmg=150355 regions=171 input-CHANGED
+I (16975) diag61:   S2 r09 ranges=[0+847,848+122,971+412,1384+10313,11698+3982,15681+661,16343+2011,18355+668,19024+747,19772+421,20194+178,20373+221,20595+208,20804+262,21067+1308,22376+678,23055+700,23756+857,24614+576,25191+589,25781+96,25878+1183,27062+14,27077+37,27115+12,27128+135,27264+176,27441+1090,28532+563,29096+104,29201+544,29746+1726,...] out=[44,127,-128,-106,-19] out_diff=0
+I (17025) diag61:   staging integrity [after S2]: FNV=72fb1e27 SHA=ed64f6c32dbea762... -> INTACT
+I (17035) diag61: [S3] fresh model, one memcpy, one run...
+I (17035) diag61: s3_model_load: free internal=331927 B, free PSRAM=8207404 B
+I (20465) diag61: s3_model_load: free internal=296291 B, free PSRAM=6041376 B
+I (20465) diag61:   S3 buffers: input @0x3c3072a0 output @0x3c3072a0 (S0 was input @0x3c3072a0 output @0x3c3072a0)
+I (20475) diag61:   S3 output: dtype=int8 size=5 bytes=5
+I (20495) diag61:   staging integrity [before S3 memcpy]: FNV=72fb1e27 SHA=ed64f6c32dbea762... -> INTACT
+I (20515) diag61:   memcpy S3 single memcpy: 150528 B, live FNV=72fb1e27 -> VERIFIED
+I (20845) diag61:   S3 input after run: changed=150355 ranges=[0+847,848+122,971+412,1384+10313,11698+3982,15681+661,16343+2011,18355+668,19024+747,19772+421,20194+178,20373+221,20595+208,20804+262,21067+1308,22376+678,23055+700,23756+857,24614+576,25191+589,25781+96,25878+1183,27062+14,27077+37,27115+12,27128+135,27264+176,27441+1090,28532+563,29096+104,29201+544,29746+1726,...]
+I (20865) diag61:   S3 raw=[44,127,-128,-106,-19] lat=300276us SHA=33a5657c9a7a514577078095b363fff6f36998fbfbd817576d620b2b2a5408a1
+I (20885) diag61:   S3 vs PC [127,-5,-128,-128,60] -> MISMATCH
+W (20905) diag61:   could not open /sdcard/plant_ai/diag_61/s3_raw_output.bin for writing
+I (20915) diag61: [S5] fresh model, model->test() on the embedded reference...
+I (20915) diag61: s5_model_load: free internal=330795 B, free PSRAM=8207404 B
+I (24355) diag61: s5_model_load: free internal=295159 B, free PSRAM=6041376 B
+
+I (24355) dl::Model: Test max_error = 0.0005 (default)
+I (24675) dl::Model: Testing output output.
+E (24675) compare_elements: Inconsistent values, ground truth: 127.0000000000, infer: -2.0000000000, epsilon:0.0005000000
+E (24675) compare_elements: The position is: [0, 0]
+E (24675) dl::Model: Test output output does not match
+
+I (24685) diag61:   S5 model->test(): FAILED
+I (24685) diag61:   S5 infer vector: [-2,127,-128,-128,-3]
+I (24705) diag61:   S5 ground truth : [127,-57,-128,-105,-56] (output)
+I (24715) diag61: after_all_stages: free internal=330603 B, free PSRAM=8207336 B
+I (24715) diag61: [report] saving results...
+I (25065) diag61: results written to /sdcard/plant_ai/diag_61/results.json
+I (25065) diag61: ----------------------------------------
+I (25065) diag61: S1 (memcpy once)   : runs mutating input: 10, outputs DIVERGENT
+I (25075) diag61: S2 (memcpy each)   : runs mutate input: YES, outputs IDENTICAL
+I (25075) diag61: S3 (cold, 1 run)   : [44,127,-128,-106,-19] vs PC -> MISMATCH (input damaged by that run: 150355 B)
+I (25085) diag61: S5 (model->test)   : FAILED
+I (25095) diag61: PC reference tensor: INTACT over 3 checks
+W (25095) diag61:   => non-determinism is explained by ESP-DL reusing the graph-input buffer
+I (25105) diag61: ========================================
+
+[capture] wrote D:/Student Projects/Plant_Disease_Identifier -loacal/firmware/esp32/espdl_diag_61/diag_61_run1.log over 150s

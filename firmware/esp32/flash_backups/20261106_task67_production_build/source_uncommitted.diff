@@ -1,0 +1,235 @@
+diff --git a/firmware/esp32/espdl_inference/main/espdl_inference_main.cpp b/firmware/esp32/espdl_inference/main/espdl_inference_main.cpp
+index 62602f2a..2c1110a8 100644
+--- a/firmware/esp32/espdl_inference/main/espdl_inference_main.cpp
++++ b/firmware/esp32/espdl_inference/main/espdl_inference_main.cpp
+@@ -34,6 +34,12 @@ static constexpr const char *kStatsDump = "plant_ai/test/phase62_stats.txt";
+ static constexpr int kPrepRuns = 10;
+ static constexpr int kInferenceRuns = 5;
+ 
++// Input staging buffer for deterministic inference (Task #64)
++// ESP-DL reuses the graph-input buffer as scratch, so we must repopulate
++// before every inference from an immutable staging buffer.
++static int8_t *g_input_staging_buffer = NULL;
++static size_t g_input_staging_size = 0;
++
+ // Phase 6.3A camera stability blocks (consecutive captures, no delay).
+ static constexpr int kStabilityCaptures10 = 10;
+ static constexpr int kStabilityCaptures50 = 50;
+@@ -66,12 +72,28 @@ static const char *kClassNames[5] = {
+ static constexpr int kBenchmarkWarmup = 3;
+ static constexpr int kBenchmarkIterations = 20;
+ 
++// Task #65A: Enhanced memory tracking with minimum free heap tracking
++static size_t g_min_free_internal = SIZE_MAX;
++static size_t g_min_free_psram = SIZE_MAX;
++
+ static void log_memory(const char *stage)
+ {
+-    ESP_LOGI(TAG, "%s: free internal=%u B, free PSRAM=%u B",
++    const size_t free_internal = heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
++    const size_t free_psram = heap_caps_get_free_size(MALLOC_CAP_SPIRAM);
++    
++    if (free_internal < g_min_free_internal) {
++        g_min_free_internal = free_internal;
++    }
++    if (free_psram < g_min_free_psram) {
++        g_min_free_psram = free_psram;
++    }
++    
++    ESP_LOGI(TAG, "%s: free internal=%u B (min=%u B), free PSRAM=%u B (min=%u B)",
+              stage,
+-             (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
+-             (unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
++             (unsigned)free_internal,
++             (unsigned)g_min_free_internal,
++             (unsigned)free_psram,
++             (unsigned)g_min_free_psram);
+ }
+ 
+ static void log_tensors(const char *role, const std::map<std::string, dl::TensorBase *> &tensors)
+@@ -91,6 +113,27 @@ static void log_tensors(const char *role, const std::map<std::string, dl::Tensor
+     }
+ }
+ 
++// Task #65A: Simple FNV-1a hash for model file verification
++static uint32_t fnv1a_hash_file(const char *path)
++{
++    FILE *f = fopen(path, "rb");
++    if (!f) return 0;
++    
++    uint32_t hash = 2166136261u;
++    uint8_t buf[4096];
++    size_t bytes_read;
++    
++    while ((bytes_read = fread(buf, 1, sizeof(buf), f)) > 0) {
++        for (size_t i = 0; i < bytes_read; i++) {
++            hash ^= buf[i];
++            hash *= 16777619u;
++        }
++    }
++    
++    fclose(f);
++    return hash;
++}
++
+ static bool check_model_header()
+ {
+     FILE *f = fopen(kModelPath, "rb");
+@@ -112,6 +155,11 @@ static bool check_model_header()
+     if (strcmp(magic, "EDL2") != 0) {
+         ESP_LOGW(TAG, "Expected EDL2 magic, got '%s'", magic);
+     }
++    
++    // Task #65A: Log model file hash for verification
++    const uint32_t model_hash = fnv1a_hash_file(kModelPath);
++    ESP_LOGI(TAG, "Model FNV-1a hash: 0x%08x", (unsigned)model_hash);
++    
+     return true;
+ }
+ 
+@@ -747,6 +795,27 @@ extern "C" void app_main(void)
+ 
+     log_memory("after model load");
+ 
++    // Allocate input staging buffer for deterministic inference (Task #64)
++    dl::TensorBase *input = model->get_input();
++    if (!input || !input->get_element_ptr()) {
++        ESP_LOGE(TAG, "Model input tensor missing");
++        idle_forever();
++    }
++    g_input_staging_size = (size_t)input->get_bytes();
++    ESP_LOGI(TAG, "Model input tensor: %zu bytes", g_input_staging_size);
++    
++    // Allocate staging buffer in PSRAM first, fallback to internal RAM
++    g_input_staging_buffer = (int8_t *)heap_caps_malloc(g_input_staging_size, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
++    if (!g_input_staging_buffer) {
++        ESP_LOGW(TAG, "PSRAM allocation failed, trying internal RAM");
++        g_input_staging_buffer = (int8_t *)heap_caps_malloc(g_input_staging_size, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
++    }
++    if (!g_input_staging_buffer) {
++        ESP_LOGE(TAG, "Failed to allocate input staging buffer (%zu bytes)", g_input_staging_size);
++        idle_forever();
++    }
++    ESP_LOGI(TAG, "Input staging buffer allocated at %p (%zu bytes)", g_input_staging_buffer, g_input_staging_size);
++
+     // Run model test (Phase 4)
+     ESP_LOGI(TAG, "Running model->test() on the embedded reference input ...");
+     esp_err_t test_result = model->test();
+@@ -857,7 +926,7 @@ extern "C" void app_main(void)
+     const uint32_t jpeg_hash = preprocessing_tensor_hash((const int8_t *)jpeg_data, jpeg_len);
+     ESP_LOGI(TAG, "Phase 6.2: JPEG bytes=%u FNV-1a=0x%08x", (unsigned)jpeg_len, (unsigned)jpeg_hash);
+ 
+-    dl::TensorBase *input = model->get_input();
++    // Input tensor already obtained earlier (line 757) for staging buffer allocation
+     if (!input || !input->get_element_ptr()) {
+         ESP_LOGE(TAG, "Model input tensor missing");
+         free(jpeg_data);
+@@ -1210,8 +1279,8 @@ extern "C" void app_main(void)
+ 
+             log_memory("after capture");
+ 
+-            // Preprocess into model input tensor
+-            ESP_LOGI(TAG, "Phase 6.3: Preprocessing captured image...");
++            // Preprocess into STAGING buffer (Task #64: avoid direct graph-input writes)
++            ESP_LOGI(TAG, "Phase 6.3: Preprocessing captured image into staging buffer...");
+             prep_timings = {};
+             decoded_width = 0;
+             decoded_height = 0;
+@@ -1221,7 +1290,7 @@ extern "C" void app_main(void)
+                                          jpeg_copy_len,
+                                          input_exponent,
+                                          input_zero_point,
+-                                         tensor_data,
++                                         g_input_staging_buffer,  // Stage into staging buffer
+                                          NULL,
+                                          &decoded_width,
+                                          &decoded_height,
+@@ -1255,18 +1324,23 @@ extern "C" void app_main(void)
+                  decoded_height,
+                  PREPROCESS_INPUT_WIDTH,
+                  PREPROCESS_INPUT_HEIGHT,
+-                 prep_us / 1000.0);
+-
+-        // Debug: Verify input tensor was populated
+-        const uint32_t input_hash = preprocessing_tensor_hash(tensor_data, (size_t)tensor_bytes);
+-        ESP_LOGI(TAG, "Phase 6.3: Input tensor hash=0x%08x (should change between runs)", (unsigned)input_hash);
+-
+-        // Sample input tensor values
+-        ESP_LOGI(TAG, "Phase 6.3: Input tensor first8: %d %d %d %d %d %d %d %d",
+-                 (int)tensor_data[0], (int)tensor_data[1], (int)tensor_data[2], (int)tensor_data[3],
+-                 (int)tensor_data[4], (int)tensor_data[5], (int)tensor_data[6], (int)tensor_data[7]);
++                 prep_us / 100.0);
++
++        // Task #64: Repopulate model input tensor from staging buffer before inference
++        ESP_LOGI(TAG, "Phase 6.3: Restoring input from staging buffer...");
++        memcpy(tensor_data, g_input_staging_buffer, g_input_staging_size);
++        
++        // Task #64: Verify copy integrity
++        const uint32_t staging_hash = preprocessing_tensor_hash(g_input_staging_buffer, g_input_staging_size);
++        const uint32_t tensor_hash = preprocessing_tensor_hash(tensor_data, g_input_staging_size);
++        if (staging_hash != tensor_hash) {
++            ESP_LOGE(TAG, "Phase 6.3: INPUT RESTORE FAILED - staging_hash=0x%08x tensor_hash=0x%08x",
++                     (unsigned)staging_hash, (unsigned)tensor_hash);
++            idle_forever();
++        }
++        ESP_LOGI(TAG, "Phase 6.3: Input restore verified (hash=0x%08x)", (unsigned)tensor_hash);
+ 
+-        log_memory("after preprocessing");
++        log_memory("after input restore");
+ 
+         // Run inference
+         ESP_LOGI(TAG, "Phase 6.3: Running ESP-DL inference...");
+@@ -1491,7 +1565,7 @@ extern "C" void app_main(void)
+ 
+         ESP_LOGI(TAG, "Phase 6.4: Saved image: %s", image_filename);
+ 
+-        // Preprocess
++        // Preprocess into STAGING buffer (Task #64)
+         int decoded_width = 0;
+         int decoded_height = 0;
+         preprocessing_timings_t prep_timings = {};
+@@ -1503,7 +1577,7 @@ extern "C" void app_main(void)
+                                      jpeg_copy_len,
+                                      input_exponent,
+                                      input_zero_point,
+-                                     tensor_data,
++                                     g_input_staging_buffer,  // Stage into staging buffer
+                                      NULL,
+                                      &decoded_width,
+                                      &decoded_height,
+@@ -1539,9 +1613,19 @@ extern "C" void app_main(void)
+                  PREPROCESS_INPUT_HEIGHT,
+                  prep_us / 1000.0);
+ 
+-        // Phase 2 diagnostic: Log input tensor hash to check if inputs are identical
+-        const uint32_t input_hash = preprocessing_tensor_hash(tensor_data, (size_t)tensor_bytes);
+-        ESP_LOGI(TAG, "Phase 6.4: Input tensor hash=0x%08x (should differ if camera moved)", (unsigned)input_hash);
++        // Task #64: Repopulate model input tensor from staging buffer before inference
++        ESP_LOGI(TAG, "Phase 6.4: Restoring input from staging buffer...");
++        memcpy(tensor_data, g_input_staging_buffer, g_input_staging_size);
++        
++        // Task #64: Verify copy integrity
++        const uint32_t staging_hash = preprocessing_tensor_hash(g_input_staging_buffer, g_input_staging_size);
++        const uint32_t tensor_hash = preprocessing_tensor_hash(tensor_data, g_input_staging_size);
++        if (staging_hash != tensor_hash) {
++            ESP_LOGE(TAG, "Phase 6.4: INPUT RESTORE FAILED - staging_hash=0x%08x tensor_hash=0x%08x",
++                     (unsigned)staging_hash, (unsigned)tensor_hash);
++            idle_forever();
++        }
++        ESP_LOGI(TAG, "Phase 6.4: Input restore verified (hash=0x%08x)", (unsigned)tensor_hash);
+ 
+         // Run inference
+         const int64_t inference_start_us = esp_timer_get_time();
+@@ -1617,5 +1701,12 @@ extern "C" void app_main(void)
+              (successful_saves == kInspectionRuns) ? "PASS" : "FAIL");
+     ESP_LOGI(TAG, "Phase 6.4 COMPLETE");
+ 
++    // Task #64: Cleanup staging buffer
++    if (g_input_staging_buffer) {
++        heap_caps_free(g_input_staging_buffer);
++        g_input_staging_buffer = NULL;
++        ESP_LOGI(TAG, "Input staging buffer freed");
++    }
++
+     idle_forever();
+ }

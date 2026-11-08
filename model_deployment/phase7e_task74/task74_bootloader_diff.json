@@ -1,0 +1,31 @@
+{
+  "compared": {
+    "task73_preserved": "firmware/esp32/flash_backups/20261107_task74_preaudit_task73_build/bootloader.bin",
+    "task74_regression": "firmware/esp32/espdl_inference/build/bootloader/bootloader.bin"
+  },
+  "sizes": [
+    20464,
+    20464
+  ],
+  "sha256": [
+    "be24e180025b1afe58ac649da3ea4a9a5f947bd22b745df737d29074fd509e14",
+    "85b2455b72cce77fc040937293c7fd4e7737cacca169ad8b00c4935099f069d8"
+  ],
+  "differing_byte_count": 38,
+  "descriptor_build_time_offsets": [
+    "0x55",
+    "0x57",
+    "0x58",
+    "0x5a",
+    "0x5b"
+  ],
+  "descriptor_build_times": [
+    "Nov  6 2026 22:59:44",
+    "Nov  6 2026 23:20:30"
+  ],
+  "trailer_checksum_diff_bytes": 33,
+  "image_trailer_start": "0x4fcf",
+  "differing_bytes_in_program_body": 0,
+  "code_and_rodata_byte_identical": true,
+  "conclusion": "Bootloader differs only in its embedded build timestamp and the final 33-byte image checksum trailer; its program body is byte-identical to the preserved Task #73 bootloader."
+}

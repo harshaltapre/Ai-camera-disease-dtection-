@@ -1,0 +1,595 @@
+{
+  "generated_from": {
+    "header": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\espdl_inference\\main\\prediction_record.h",
+    "main": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\espdl_inference\\main\\espdl_inference_main.cpp"
+  },
+  "source_facts": {
+    "append_count": 5,
+    "append_stages": [
+      "core fields",
+      "prediction fields",
+      "absent prediction fields",
+      "error field",
+      "timing fields"
+    ],
+    "class_names_in_header": [
+      "Alternaria_Leaf",
+      "Bacterial_Blight",
+      "Fusarium_Wilt",
+      "Healthy_Leaf",
+      "Verticillium_Wilt"
+    ],
+    "header_class_names_match_python": true,
+    "kNumClasses": 5,
+    "kModelVersion": "cotton_disease_espdl_w8a8_optimized",
+    "model_version_matches_python": true,
+    "priu32_expansion": "lu",
+    "formats": [
+      {
+        "stage": "core fields",
+        "fmt": "{\n  \"inspection_id\": %d,\n  \"image_filename\": \"%s\",\n  \"timestamp_ms\": %lld,\n  \"predicted_class\": \"%s\",\n  \"status\": \"%s\",\n  \"raw_outputs_int8\": [%d,%d,%d,%d,%d],\n  \"dequantized_outputs\": [%.6f,%.6f,%.6f,%.6f,%.6f],\n  \"output_exponent\": %d"
+      },
+      {
+        "stage": "prediction fields",
+        "fmt": ",\n  \"max_output_int8\": %d,\n  \"tie_count\": %d,\n  \"tied_class_indices\": [%s],\n  \"tied_class_names\": [%s]"
+      },
+      {
+        "stage": "absent prediction fields",
+        "fmt": ",\n  \"max_output_int8\": null,\n  \"tie_count\": null,\n  \"tied_class_indices\": [],\n  \"tied_class_names\": []"
+      },
+      {
+        "stage": "error field",
+        "fmt": ",\n  \"error\": \"%s\""
+      },
+      {
+        "stage": "timing fields",
+        "fmt": ",\n  \"capture_time_ms\": %lu,\n  \"preprocessing_time_ms\": %lu,\n  \"inference_time_ms\": %lu,\n  \"model_version\": \"%s\"\n}\n"
+      }
+    ]
+  },
+  "records": {
+    "normal_valid_no_tie": "{\n  \"inspection_id\": 1,\n  \"image_filename\": \"/sdcard/plant_ai/results/images/inspection_001.jpg\",\n  \"timestamp_ms\": 45120,\n  \"predicted_class\": \"Bacterial_Blight\",\n  \"status\": \"VALID\",\n  \"raw_outputs_int8\": [-128,92,-128,-12,4],\n  \"dequantized_outputs\": [-2.000000,1.437500,-2.000000,-0.187500,0.062500],\n  \"output_exponent\": -6,\n  \"max_output_int8\": 92,\n  \"tie_count\": 1,\n  \"tied_class_indices\": [1],\n  \"tied_class_names\": [\"Bacterial_Blight\"],\n  \"capture_time_ms\": 212,\n  \"preprocessing_time_ms\": 145,\n  \"inference_time_ms\": 1880,\n  \"model_version\": \"cotton_disease_espdl_w8a8_optimized\"\n}\n",
+    "normal_valid_no_tie__parse": "VALID JSON",
+    "normal_valid_no_tie__render_ok": true,
+    "normal_valid_no_tie__fail_stage": null,
+    "normal_valid_no_tie__bytes": 592,
+    "two_class_tie": "{\n  \"inspection_id\": 2,\n  \"image_filename\": \"/sdcard/plant_ai/results/images/inspection_001.jpg\",\n  \"timestamp_ms\": 45120,\n  \"predicted_class\": \"Bacterial_Blight\",\n  \"status\": \"AMBIGUOUS\",\n  \"raw_outputs_int8\": [10,127,-3,127,-128],\n  \"dequantized_outputs\": [0.156250,1.984375,-0.046875,1.984375,-2.000000],\n  \"output_exponent\": -6,\n  \"max_output_int8\": 127,\n  \"tie_count\": 2,\n  \"tied_class_indices\": [1,3],\n  \"tied_class_names\": [\"Bacterial_Blight\",\"Healthy_Leaf\"],\n  \"capture_time_ms\": 212,\n  \"preprocessing_time_ms\": 145,\n  \"inference_time_ms\": 1880,\n  \"model_version\": \"cotton_disease_espdl_w8a8_optimized\"\n}\n",
+    "two_class_tie__parse": "VALID JSON",
+    "two_class_tie__render_ok": true,
+    "two_class_tie__fail_stage": null,
+    "two_class_tie__bytes": 613,
+    "five_class_tie": "{\n  \"inspection_id\": 3,\n  \"image_filename\": \"/sdcard/plant_ai/results/images/inspection_001.jpg\",\n  \"timestamp_ms\": 45120,\n  \"predicted_class\": \"Alternaria_Leaf\",\n  \"status\": \"AMBIGUOUS\",\n  \"raw_outputs_int8\": [127,127,127,127,127],\n  \"dequantized_outputs\": [1.984375,1.984375,1.984375,1.984375,1.984375],\n  \"output_exponent\": -6,\n  \"max_output_int8\": 127,\n  \"tie_count\": 5,\n  \"tied_class_indices\": [0,1,2,3,4],\n  \"tied_class_names\": [\"Alternaria_Leaf\",\"Bacterial_Blight\",\"Fusarium_Wilt\",\"Healthy_Leaf\",\"Verticillium_Wilt\"],\n  \"capture_time_ms\": 212,\n  \"preprocessing_time_ms\": 145,\n  \"inference_time_ms\": 1880,\n  \"model_version\": \"cotton_disease_espdl_w8a8_optimized\"\n}\n",
+    "five_class_tie__parse": "VALID JSON",
+    "five_class_tie__render_ok": true,
+    "five_class_tie__fail_stage": null,
+    "five_class_tie__bytes": 671,
+    "inference_failure_no_prediction": "{\n  \"inspection_id\": 4,\n  \"image_filename\": \"none\",\n  \"timestamp_ms\": 45120,\n  \"predicted_class\": \"unknown\",\n  \"status\": \"capture_failed\",\n  \"raw_outputs_int8\": [0,0,0,0,0],\n  \"dequantized_outputs\": [0.000000,0.000000,0.000000,0.000000,0.000000],\n  \"output_exponent\": 0,\n  \"max_output_int8\": null,\n  \"tie_count\": null,\n  \"tied_class_indices\": [],\n  \"tied_class_names\": [],\n  \"error\": \"maximum capture attempts exceeded\",\n  \"capture_time_ms\": 0,\n  \"preprocessing_time_ms\": 0,\n  \"inference_time_ms\": 0,\n  \"model_version\": \"cotton_disease_espdl_w8a8_optimized\"\n}\n",
+    "inference_failure_no_prediction__parse": "VALID JSON",
+    "inference_failure_no_prediction__render_ok": true,
+    "inference_failure_no_prediction__fail_stage": null,
+    "inference_failure_no_prediction__bytes": 560,
+    "invalid_image_metadata": "{\n  \"inspection_id\": 5,\n  \"image_filename\": \"/sdcard/plant_ai/results/images/inspection_001.jpg\",\n  \"timestamp_ms\": 45120,\n  \"predicted_class\": \"unknown\",\n  \"status\": \"image_save_failed\",\n  \"raw_outputs_int8\": [0,0,0,0,0],\n  \"dequantized_outputs\": [0.000000,0.000000,0.000000,0.000000,0.000000],\n  \"output_exponent\": 0,\n  \"max_output_int8\": null,\n  \"tie_count\": null,\n  \"tied_class_indices\": [],\n  \"tied_class_names\": [],\n  \"error\": \"ESP_ERR_NOT_FOUND\",\n  \"capture_time_ms\": 212,\n  \"preprocessing_time_ms\": 0,\n  \"inference_time_ms\": 0,\n  \"model_version\": \"cotton_disease_espdl_w8a8_optimized\"\n}\n",
+    "invalid_image_metadata__parse": "VALID JSON",
+    "invalid_image_metadata__render_ok": true,
+    "invalid_image_metadata__fail_stage": null,
+    "invalid_image_metadata__bytes": 595,
+    "error_msg_containing_quote": "{\n  \"inspection_id\": 6,\n  \"image_filename\": \"/sdcard/plant_ai/results/images/inspection_001.jpg\",\n  \"timestamp_ms\": 45120,\n  \"predicted_class\": \"unknown\",\n  \"status\": \"weird\",\n  \"raw_outputs_int8\": [0,0,0,0,0],\n  \"dequantized_outputs\": [0.000000,0.000000,0.000000,0.000000,0.000000],\n  \"output_exponent\": 0,\n  \"max_output_int8\": null,\n  \"tie_count\": null,\n  \"tied_class_indices\": [],\n  \"tied_class_names\": [],\n  \"error\": \"path \"a\" not found\",\n  \"capture_time_ms\": 212,\n  \"preprocessing_time_ms\": 145,\n  \"inference_time_ms\": 1880,\n  \"model_version\": \"cotton_disease_espdl_w8a8_optimized\"\n}\n",
+    "error_msg_containing_quote__parse": "JSONDecodeError: Expecting ',' delimiter: line 14 column 19 (char 428)",
+    "error_msg_containing_quote__render_ok": true,
+    "error_msg_containing_quote__fail_stage": null,
+    "error_msg_containing_quote__bytes": 589
+  },
+  "parsed": {
+    "normal_valid_no_tie": {
+      "inspection_id": 1,
+      "image_filename": "/sdcard/plant_ai/results/images/inspection_001.jpg",
+      "timestamp_ms": 45120,
+      "predicted_class": "Bacterial_Blight",
+      "status": "VALID",
+      "raw_outputs_int8": [
+        -128,
+        92,
+        -128,
+        -12,
+        4
+      ],
+      "dequantized_outputs": [
+        -2.0,
+        1.4375,
+        -2.0,
+        -0.1875,
+        0.0625
+      ],
+      "output_exponent": -6,
+      "max_output_int8": 92,
+      "tie_count": 1,
+      "tied_class_indices": [
+        1
+      ],
+      "tied_class_names": [
+        "Bacterial_Blight"
+      ],
+      "capture_time_ms": 212,
+      "preprocessing_time_ms": 145,
+      "inference_time_ms": 1880,
+      "model_version": "cotton_disease_espdl_w8a8_optimized"
+    },
+    "two_class_tie": {
+      "inspection_id": 2,
+      "image_filename": "/sdcard/plant_ai/results/images/inspection_001.jpg",
+      "timestamp_ms": 45120,
+      "predicted_class": "Bacterial_Blight",
+      "status": "AMBIGUOUS",
+      "raw_outputs_int8": [
+        10,
+        127,
+        -3,
+        127,
+        -128
+      ],
+      "dequantized_outputs": [
+        0.15625,
+        1.984375,
+        -0.046875,
+        1.984375,
+        -2.0
+      ],
+      "output_exponent": -6,
+      "max_output_int8": 127,
+      "tie_count": 2,
+      "tied_class_indices": [
+        1,
+        3
+      ],
+      "tied_class_names": [
+        "Bacterial_Blight",
+        "Healthy_Leaf"
+      ],
+      "capture_time_ms": 212,
+      "preprocessing_time_ms": 145,
+      "inference_time_ms": 1880,
+      "model_version": "cotton_disease_espdl_w8a8_optimized"
+    },
+    "five_class_tie": {
+      "inspection_id": 3,
+      "image_filename": "/sdcard/plant_ai/results/images/inspection_001.jpg",
+      "timestamp_ms": 45120,
+      "predicted_class": "Alternaria_Leaf",
+      "status": "AMBIGUOUS",
+      "raw_outputs_int8": [
+        127,
+        127,
+        127,
+        127,
+        127
+      ],
+      "dequantized_outputs": [
+        1.984375,
+        1.984375,
+        1.984375,
+        1.984375,
+        1.984375
+      ],
+      "output_exponent": -6,
+      "max_output_int8": 127,
+      "tie_count": 5,
+      "tied_class_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "tied_class_names": [
+        "Alternaria_Leaf",
+        "Bacterial_Blight",
+        "Fusarium_Wilt",
+        "Healthy_Leaf",
+        "Verticillium_Wilt"
+      ],
+      "capture_time_ms": 212,
+      "preprocessing_time_ms": 145,
+      "inference_time_ms": 1880,
+      "model_version": "cotton_disease_espdl_w8a8_optimized"
+    },
+    "inference_failure_no_prediction": {
+      "inspection_id": 4,
+      "image_filename": "none",
+      "timestamp_ms": 45120,
+      "predicted_class": "unknown",
+      "status": "capture_failed",
+      "raw_outputs_int8": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dequantized_outputs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_exponent": 0,
+      "max_output_int8": null,
+      "tie_count": null,
+      "tied_class_indices": [],
+      "tied_class_names": [],
+      "error": "maximum capture attempts exceeded",
+      "capture_time_ms": 0,
+      "preprocessing_time_ms": 0,
+      "inference_time_ms": 0,
+      "model_version": "cotton_disease_espdl_w8a8_optimized"
+    },
+    "invalid_image_metadata": {
+      "inspection_id": 5,
+      "image_filename": "/sdcard/plant_ai/results/images/inspection_001.jpg",
+      "timestamp_ms": 45120,
+      "predicted_class": "unknown",
+      "status": "image_save_failed",
+      "raw_outputs_int8": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dequantized_outputs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "output_exponent": 0,
+      "max_output_int8": null,
+      "tie_count": null,
+      "tied_class_indices": [],
+      "tied_class_names": [],
+      "error": "ESP_ERR_NOT_FOUND",
+      "capture_time_ms": 212,
+      "preprocessing_time_ms": 0,
+      "inference_time_ms": 0,
+      "model_version": "cotton_disease_espdl_w8a8_optimized"
+    },
+    "error_msg_containing_quote": null
+  },
+  "field_type_map": {
+    "capture_time_ms": {
+      "normal_valid_no_tie": "int",
+      "two_class_tie": "int",
+      "five_class_tie": "int",
+      "inference_failure_no_prediction": "int",
+      "invalid_image_metadata": "int"
+    },
+    "dequantized_outputs": {
+      "normal_valid_no_tie": "list",
+      "two_class_tie": "list",
+      "five_class_tie": "list",
+      "inference_failure_no_prediction": "list",
+      "invalid_image_metadata": "list"
+    },
+    "error": {
+      "normal_valid_no_tie": "absent",
+      "two_class_tie": "absent",
+      "five_class_tie": "absent",
+      "inference_failure_no_prediction": "str",
+      "invalid_image_metadata": "str"
+    },
+    "image_filename": {
+      "normal_valid_no_tie": "str",
+      "two_class_tie": "str",
+      "five_class_tie": "str",
+      "inference_failure_no_prediction": "str",
+      "invalid_image_metadata": "str"
+    },
+    "inference_time_ms": {
+      "normal_valid_no_tie": "int",
+      "two_class_tie": "int",
+      "five_class_tie": "int",
+      "inference_failure_no_prediction": "int",
+      "invalid_image_metadata": "int"
+    },
+    "inspection_id": {
+      "normal_valid_no_tie": "int",
+      "two_class_tie": "int",
+      "five_class_tie": "int",
+      "inference_failure_no_prediction": "int",
+      "invalid_image_metadata": "int"
+    },
+    "max_output_int8": {
+      "normal_valid_no_tie": "int",
+      "two_class_tie": "int",
+      "five_class_tie": "int",
+      "inference_failure_no_prediction": "NoneType",
+      "invalid_image_metadata": "NoneType"
+    },
+    "model_version": {
+      "normal_valid_no_tie": "str",
+      "two_class_tie": "str",
+      "five_class_tie": "str",
+      "inference_failure_no_prediction": "str",
+      "invalid_image_metadata": "str"
+    },
+    "output_exponent": {
+      "normal_valid_no_tie": "int",
+      "two_class_tie": "int",
+      "five_class_tie": "int",
+      "inference_failure_no_prediction": "int",
+      "invalid_image_metadata": "int"
+    },
+    "predicted_class": {
+      "normal_valid_no_tie": "str",
+      "two_class_tie": "str",
+      "five_class_tie": "str",
+      "inference_failure_no_prediction": "str",
+      "invalid_image_metadata": "str"
+    },
+    "preprocessing_time_ms": {
+      "normal_valid_no_tie": "int",
+      "two_class_tie": "int",
+      "five_class_tie": "int",
+      "inference_failure_no_prediction": "int",
+      "invalid_image_metadata": "int"
+    },
+    "raw_outputs_int8": {
+      "normal_valid_no_tie": "list",
+      "two_class_tie": "list",
+      "five_class_tie": "list",
+      "inference_failure_no_prediction": "list",
+      "invalid_image_metadata": "list"
+    },
+    "status": {
+      "normal_valid_no_tie": "str",
+      "two_class_tie": "str",
+      "five_class_tie": "str",
+      "inference_failure_no_prediction": "str",
+      "invalid_image_metadata": "str"
+    },
+    "tie_count": {
+      "normal_valid_no_tie": "int",
+      "two_class_tie": "int",
+      "five_class_tie": "int",
+      "inference_failure_no_prediction": "NoneType",
+      "invalid_image_metadata": "NoneType"
+    },
+    "tied_class_indices": {
+      "normal_valid_no_tie": "list",
+      "two_class_tie": "list",
+      "five_class_tie": "list",
+      "inference_failure_no_prediction": "list",
+      "invalid_image_metadata": "list"
+    },
+    "tied_class_names": {
+      "normal_valid_no_tie": "list",
+      "two_class_tie": "list",
+      "five_class_tie": "list",
+      "inference_failure_no_prediction": "list",
+      "invalid_image_metadata": "list"
+    },
+    "timestamp_ms": {
+      "normal_valid_no_tie": "int",
+      "two_class_tie": "int",
+      "five_class_tie": "int",
+      "inference_failure_no_prediction": "int",
+      "invalid_image_metadata": "int"
+    }
+  },
+  "type_inconsistencies": [
+    {
+      "field": "error",
+      "types": {
+        "normal_valid_no_tie": "absent",
+        "two_class_tie": "absent",
+        "five_class_tie": "absent",
+        "inference_failure_no_prediction": "str",
+        "invalid_image_metadata": "str"
+      }
+    },
+    {
+      "field": "max_output_int8",
+      "types": {
+        "normal_valid_no_tie": "int",
+        "two_class_tie": "int",
+        "five_class_tie": "int",
+        "inference_failure_no_prediction": "NoneType",
+        "invalid_image_metadata": "NoneType"
+      }
+    },
+    {
+      "field": "tie_count",
+      "types": {
+        "normal_valid_no_tie": "int",
+        "two_class_tie": "int",
+        "five_class_tie": "int",
+        "inference_failure_no_prediction": "NoneType",
+        "invalid_image_metadata": "NoneType"
+      }
+    }
+  ],
+  "capacity_ladder": {
+    "normal_valid_no_tie": {
+      "entries": [
+        {
+          "capacity": 512,
+          "render_ok": false,
+          "stage": "timing fields",
+          "bytes": 592
+        },
+        {
+          "capacity": 1024,
+          "render_ok": true,
+          "stage": null,
+          "bytes": 592
+        },
+        {
+          "capacity": 2048,
+          "render_ok": true,
+          "stage": null,
+          "bytes": 592
+        }
+      ],
+      "smallest_failing_capacity": 256,
+      "first_failing_stage": "core fields",
+      "fits_at_firmware_buffer_size": true
+    },
+    "two_class_tie": {
+      "entries": [
+        {
+          "capacity": 512,
+          "render_ok": false,
+          "stage": "timing fields",
+          "bytes": 613
+        },
+        {
+          "capacity": 1024,
+          "render_ok": true,
+          "stage": null,
+          "bytes": 613
+        },
+        {
+          "capacity": 2048,
+          "render_ok": true,
+          "stage": null,
+          "bytes": 613
+        }
+      ],
+      "smallest_failing_capacity": 256,
+      "first_failing_stage": "core fields",
+      "fits_at_firmware_buffer_size": true
+    },
+    "five_class_tie": {
+      "entries": [
+        {
+          "capacity": 512,
+          "render_ok": false,
+          "stage": "prediction fields",
+          "bytes": 523
+        },
+        {
+          "capacity": 1024,
+          "render_ok": true,
+          "stage": null,
+          "bytes": 671
+        },
+        {
+          "capacity": 2048,
+          "render_ok": true,
+          "stage": null,
+          "bytes": 671
+        }
+      ],
+      "smallest_failing_capacity": 256,
+      "first_failing_stage": "core fields",
+      "fits_at_firmware_buffer_size": true
+    },
+    "inference_failure_no_prediction": {
+      "entries": [
+        {
+          "capacity": 512,
+          "render_ok": false,
+          "stage": "timing fields",
+          "bytes": 560
+        },
+        {
+          "capacity": 1024,
+          "render_ok": true,
+          "stage": null,
+          "bytes": 560
+        },
+        {
+          "capacity": 2048,
+          "render_ok": true,
+          "stage": null,
+          "bytes": 560
+        }
+      ],
+      "smallest_failing_capacity": 256,
+      "first_failing_stage": "core fields",
+      "fits_at_firmware_buffer_size": true
+    },
+    "invalid_image_metadata": {
+      "entries": [
+        {
+          "capacity": 512,
+          "render_ok": false,
+          "stage": "timing fields",
+          "bytes": 595
+        },
+        {
+          "capacity": 1024,
+          "render_ok": true,
+          "stage": null,
+          "bytes": 595
+        },
+        {
+          "capacity": 2048,
+          "render_ok": true,
+          "stage": null,
+          "bytes": 595
+        }
+      ],
+      "smallest_failing_capacity": 256,
+      "first_failing_stage": "core fields",
+      "fits_at_firmware_buffer_size": true
+    },
+    "error_msg_containing_quote": {
+      "entries": [
+        {
+          "capacity": 512,
+          "render_ok": false,
+          "stage": "timing fields",
+          "bytes": 589
+        },
+        {
+          "capacity": 1024,
+          "render_ok": true,
+          "stage": null,
+          "bytes": 589
+        },
+        {
+          "capacity": 2048,
+          "render_ok": true,
+          "stage": null,
+          "bytes": 589
+        }
+      ],
+      "smallest_failing_capacity": 256,
+      "first_failing_stage": "core fields",
+      "fits_at_firmware_buffer_size": true
+    }
+  },
+  "serial_suitability": {
+    "json_buffer_referenced_lines": [
+      "    static char json_buffer[2048];",
+      "    if (!build_inspection_json(json_buffer, sizeof(json_buffer), &json_len,",
+      "                                                     (const uint8_t *)json_buffer,"
+    ],
+    "json_buffer_never_logged": true,
+    "record_written_only_to_storage": true,
+    "record_is_multiline_pretty_json": true,
+    "record_ends_with_newline": true,
+    "one_line_per_record_ndjson": false,
+    "timestamp_is_monotonic_since_boot": true,
+    "json_filename_template": true,
+    "no_wallclock_rtc_source": true
+  },
+  "semantics": {
+    "failure_records_report_output_exponent_zero": true,
+    "success_records_report_model_output_exponent": true,
+    "failure_and_success_exponent_field_types_agree": true,
+    "prediction_absence_encoded_as_null_for_scalars": true,
+    "prediction_absence_encoded_as_empty_for_arrays": true,
+    "error_key_only_present_on_failure_records": true,
+    "tie_break_is_lowest_index": true,
+    "ambiguous_status_whenever_tie_count_above_one": true,
+    "all_five_raw_outputs_present_in_every_record": true,
+    "raw_outputs_decode_with_record_exponent": true,
+    "no_zero_padded_bare_numbers": true,
+    "quote_in_free_text_breaks_json": true
+  },
+  "all_boolean_checks_pass": true,
+  "failing_checks": []
+}

@@ -1,0 +1,2 @@
+ef3f49d571f8da3039ebccdf724b5f51bc5328e24355137d1a0cc8e7f613b160 *build/espdl_diag_61.bin
+64ced96ad21f5cc98056bc4b6708ab36d762daf7feb9c994c6d30a2e13882da8 *build/espdl_diag_61.elf

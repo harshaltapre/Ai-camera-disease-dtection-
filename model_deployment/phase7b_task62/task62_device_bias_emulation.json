@@ -1,0 +1,244 @@
+{
+  "model": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7b_task3b\\E01_shift_fixed\\candidate.espdl",
+  "model_sha256": "45cff79b75040ce0291f110c14dcbd1ad82501b1096fbe675c0501c65c71fe21",
+  "device_infer_from_log": [
+    -2,
+    127,
+    -128,
+    -128,
+    -3
+  ],
+  "embedded_gt": [
+    127,
+    -57,
+    -128,
+    -105,
+    -56
+  ],
+  "inconsistent_nodes": [
+    {
+      "index": 5,
+      "op": "Conv",
+      "name": "node_conv2d_3",
+      "data": "relu_1",
+      "filter": "features.1.block.1.fc2.weight",
+      "bias": "features.1.block.1.fc2.bias",
+      "data_exp": -21,
+      "filter_exp": -12,
+      "bias_exp": -39,
+      "payload": [
+        524287,
+        524287,
+        524287,
+        -524288,
+        -524288,
+        524287,
+        -524288,
+        -524288,
+        524287,
+        -524288,
+        524287,
+        -524288,
+        -524288,
+        -524288,
+        524287,
+        -524288
+      ],
+      "delta": 6
+    },
+    {
+      "index": 23,
+      "op": "Conv",
+      "name": "node_conv2d_14",
+      "data": "relu_6",
+      "filter": "features.4.block.2.fc2.weight",
+      "bias": "features.4.block.2.fc2.bias",
+      "data_exp": -10,
+      "filter_exp": -6,
+      "bias_exp": -33,
+      "payload": [
+        524287,
+        524287,
+        524287,
+        524287,
+        -524288,
+        524287,
+        524287,
+        524287,
+        -524288,
+        524287,
+        524287,
+        524287,
+        524287,
+        524287,
+        524287,
+        524287,
+        524287,
+        524287,
+        524287,
+        524287,
+        524287,
+        -524288,
+        -524288,
+        524287,
+        524287,
+        524287,
+        -524288,
+        -524288,
+        524287,
+        524287,
+        524287,
+        524287,
+        524287,
+        524287,
+        524287,
+        524287,
+        524287,
+        524287,
+        524287,
+        524287,
+        -524288,
+        524287,
+        -524288,
+        -524288,
+        524287,
+        524287,
+        524287,
+        -524288,
+        524287,
+        -524288,
+        -524288,
+        524287,
+        524287,
+        524287,
+        524287,
+        -524288,
+        -524288,
+        -524288,
+        524287,
+        524287,
+        524287,
+        524287,
+        -524288,
+        524287,
+        524287,
+        524287,
+        524287,
+        524287,
+        524287,
+        -524288,
+        -524288,
+        524287,
+        524287,
+        -524288,
+        524287,
+        524287,
+        524287,
+        524287,
+        524287,
+        -524288,
+        524287,
+        524287,
+        524287,
+        524287,
+        -524288,
+        524287,
+        524287,
+        -524288,
+        524287,
+        524287,
+        -524288,
+        524287,
+        524287,
+        -524288,
+        -524288,
+        524287
+      ],
+      "delta": 17
+    }
+  ],
+  "results": {
+    "baseline (PC semantics)": {
+      "int8": [
+        127,
+        -57,
+        -128,
+        -105,
+        -56
+      ],
+      "float": [
+        3.96875,
+        -1.78125,
+        -4.0,
+        -3.28125,
+        -1.75
+      ]
+    },
+    "device semantics: both edited nodes": {
+      "int8": [
+        127,
+        -57,
+        -128,
+        -105,
+        -56
+      ],
+      "float": [
+        3.96875,
+        -1.78125,
+        -4.0,
+        -3.28125,
+        -1.75
+      ]
+    },
+    "device semantics: conv2d_3 only": {
+      "int8": [
+        127,
+        -57,
+        -128,
+        -105,
+        -56
+      ],
+      "float": [
+        3.96875,
+        -1.78125,
+        -4.0,
+        -3.28125,
+        -1.75
+      ]
+    },
+    "device semantics: conv2d_14 only": {
+      "int8": [
+        127,
+        -57,
+        -128,
+        -105,
+        -56
+      ],
+      "float": [
+        3.96875,
+        -1.78125,
+        -4.0,
+        -3.28125,
+        -1.75
+      ]
+    }
+  },
+  "verdict": {
+    "baseline (PC semantics)": {
+      "matches_pc_gt": true,
+      "matches_device_infer": false
+    },
+    "device semantics: both edited nodes": {
+      "matches_pc_gt": true,
+      "matches_device_infer": false
+    },
+    "device semantics: conv2d_3 only": {
+      "matches_pc_gt": true,
+      "matches_device_infer": false
+    },
+    "device semantics: conv2d_14 only": {
+      "matches_pc_gt": true,
+      "matches_device_infer": false
+    }
+  }
+}

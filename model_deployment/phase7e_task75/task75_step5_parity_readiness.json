@@ -1,0 +1,246 @@
+{
+  "task": "Task #75 Step 5: PC-side parity preparation requirements",
+  "prerequisites": [
+    {
+      "item": "model artifact identity (SHA-256 of the exact bytes the device loads)",
+      "status": "KNOWN ON PC / NEVER MEASURED ON DEVICE",
+      "measured": {
+        "pc_sha256": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840",
+        "size_bytes": 1788944,
+        "filename": "cotton_disease_espdl_w8a8_optimized.espdl",
+        "on_device_hash_seen_in_any_capture": false
+      },
+      "note": "The test firmware already computes it (mbedtls_sha256 over the file) and compares against a hard-coded constant; that constant is E01's hash, so running it as-is would report a mismatch for this artifact rather than a parity failure."
+    },
+    {
+      "item": "graph input tensor contract",
+      "status": "PRESENT AND CONSISTENT",
+      "measured": {
+        "dims": [
+          1,
+          224,
+          224,
+          3
+        ],
+        "dtype": "INT8",
+        "exponent": -6,
+        "elements": 150528,
+        "zero_point": "not representable in espdl.fbs - schema carries exponents only, so 0 is forced"
+      },
+      "note": "Matches the 150528-byte int8 NHWC files the parity harness already uses, so the input side needs no new work."
+    },
+    {
+      "item": "graph output tensor contract",
+      "status": "PRESENT - AND IT IS THE BINDING CONSTRAINT",
+      "measured": {
+        "dims": [
+          1,
+          5
+        ],
+        "dtype": "INT8",
+        "exponent": -6,
+        "lsb": 0.015625,
+        "max_abs_logit": 1.984375,
+        "expected_test_output_bytes": [
+          -128,
+          127,
+          -128,
+          -128,
+          127
+        ]
+      },
+      "note": "At exponent -6 the five logits live in [-1.984, 1.984]. Two of the artifact's own five expected output bytes are +127 and three are -128, i.e. the exporter's own reference point is fully saturated, so a parity comparison at the output can pass on clamp rails while the interior arithmetic is wrong."
+    },
+    {
+      "item": "identical input tensors for both sides",
+      "status": "PRESENT AND REUSABLE",
+      "measured": {
+        "files": [
+          {
+            "file": "parity_input_00.bin",
+            "exists": true,
+            "size_bytes": 150528,
+            "sha256": "ed64f6c32dbea762103e36977081b96d37f272c0e5c5f3c7e50fb97baecb1d96",
+            "size_matches_this_model_input": true
+          },
+          {
+            "file": "parity_input_01.bin",
+            "exists": true,
+            "size_bytes": 150528,
+            "sha256": "3f3c5ef0a72ebd87b6bccde3190289b6622c5194791bf7fab74c78b3e0ea13a3",
+            "size_matches_this_model_input": true
+          },
+          {
+            "file": "parity_input_02.bin",
+            "exists": true,
+            "size_bytes": 150528,
+            "sha256": "dfffefcc8627bdabca4832f8708b8bd16df7f9ed1deb60bfd600c4cebc60b194",
+            "size_matches_this_model_input": true
+          },
+          {
+            "file": "parity_input_03.bin",
+            "exists": true,
+            "size_bytes": 150528,
+            "sha256": "a41d637cade58b013165f6699d3f033cd2311ca16e8997b423034367773a7cd8",
+            "size_matches_this_model_input": true
+          },
+          {
+            "file": "parity_input_04.bin",
+            "exists": true,
+            "size_bytes": 150528,
+            "sha256": "bcabebda5a24601ffbb430d8a0aed06fdec9582a2329b658993e02f805f060e1",
+            "size_matches_this_model_input": true
+          }
+        ],
+        "input_exponent_of_each_existing_reference": {
+          "parity/E07_shift_fixed": -6,
+          "parity_e01/E01_shift_fixed": -6
+        },
+        "production_input_exponent": -6,
+        "quantization_recipe": "round-half-up floor(x*2^6+0.5) clamp [-128,127] NHWC"
+      },
+      "note": "The bytes are model-independent: they are the ImageNet-normalized float tensor quantized at 2^-6, which is also this artifact's input exponent. No re-export of inputs is needed. What is missing is a PC reference computed for THIS model."
+    },
+    {
+      "item": "a firmware that loads THIS artifact and dumps per-input raw int8 output",
+      "status": "EXISTS FOR A DIFFERENT MODEL - NOT REUSABLE AS-IS",
+      "measured": {
+        "hard_wired_expectations": {
+          "kModelPath": "/sdcard/plant_ai/model/E01_shift_fixed.espdl",
+          "kExpectedInputExponent": "-6",
+          "kExpectedOutputExponent": "-5",
+          "kModelSha256Expected": "45cff79b75040ce0291f110c14dcbd1ad82501b1096fbe675c0501c65c71fe21",
+          "kParityInputPattern": "/sdcard/plant_ai/test/parity_input_%02d.bin",
+          "kParityRawOutputPattern": "/sdcard/plant_ai/test/parity_raw_output_%02d.bin",
+          "kParitySampleCount": "5"
+        },
+        "values_required_for_production_model": {
+          "kModelPath": "/sdcard/plant_ai/model/cotton_disease_espdl_w8a8_optimized.espdl",
+          "kExpectedInputExponent": "-6",
+          "kExpectedOutputExponent": "-6",
+          "kModelSha256Expected": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840"
+        },
+        "mismatched": {
+          "kModelPath": {
+            "build_has": "/sdcard/plant_ai/model/E01_shift_fixed.espdl",
+            "needs": "/sdcard/plant_ai/model/cotton_disease_espdl_w8a8_optimized.espdl"
+          },
+          "kExpectedOutputExponent": {
+            "build_has": "-5",
+            "needs": "-6"
+          },
+          "kModelSha256Expected": {
+            "build_has": "45cff79b75040ce0291f110c14dcbd1ad82501b1096fbe675c0501c65c71fe21",
+            "needs": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840"
+          }
+        },
+        "parity_input_count": "5",
+        "capability_present": true
+      },
+      "note": "The mechanism is complete and already reviewed: on-device SHA-256, five indexed inputs, indexed raw output dumps, results JSON, repeated-inference determinism. Four constants point at the wrong artifact, and kExpectedOutputExponent differs, so it needs a rebuild - which this task forbids."
+    },
+    {
+      "item": "production firmware parity capability",
+      "status": "ABSENT BY DESIGN",
+      "measured": {
+        "loads": [
+          "\"/sdcard/plant_ai/model/cotton_disease_espdl_w8a8_optimized.espdl\""
+        ],
+        "has_parity_input_loop": false,
+        "has_model_sha256": false,
+        "has_test_vectors": true
+      },
+      "note": "The shipping firmware runs the embedded reference input only. Parity has to come from the test build, not from the production app."
+    }
+  ],
+  "existing_parity_references_are_not_hardware_parity": {
+    "parity/E07_shift_fixed": {
+      "model_it_was_computed_for": "E07_shift_fixed (frozen corrected E07)",
+      "model_sha256": "8fabbb832c6d0195fe86aff5ac91f5bc201dc4d8996001219b96ab4c88a042f9",
+      "is_the_production_artifact": false,
+      "output_exponent": -2,
+      "production_output_exponent": -6,
+      "producer_note_verbatim": "PC reference computed by feeding dequantized exported INT8 back through the corrected E07 graph, so executor input quantization reproduces the exact exported bytes. Hardware comparison pending device run (no auto-flash)."
+    },
+    "parity_e01/E01_shift_fixed": {
+      "model_it_was_computed_for": "E01_shift_fixed (per-tensor int8, SE-shift-fixed)",
+      "model_sha256": "45cff79b75040ce0291f110c14dcbd1ad82501b1096fbe675c0501c65c71fe21",
+      "is_the_production_artifact": false,
+      "output_exponent": -5,
+      "production_output_exponent": -6,
+      "producer_note_verbatim": "PC reference computed by feeding dequantized exported INT8 back through the corrected E07 graph, so executor input quantization reproduces the exact exported bytes. Hardware comparison pending device run (no auto-flash)."
+    }
+  },
+  "comparison_rule": {
+    "already_implemented_by": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7b_task3b\\compare_parity_all.py",
+    "tolerance": "0 - raw int8 vectors must be byte-identical for every index",
+    "rejects_averaging": true,
+    "per_index_requirement": "5 raw output bytes x 5 inputs = 25 integers",
+    "determinism_requirement": "repeated inference on the same input must be identical",
+    "additional_checks_it_makes": [
+      "input FNV-1a before/after",
+      "model sha256 vs expected",
+      "repeated runs"
+    ],
+    "what_it_cannot_check": "intermediate tensors. ESP-DL in this component has no per-node debug dump, so a failure tells you the network disagreed, not which operator diverged.",
+    "recommended_additions": [
+      "run the parity inputs through the SAME int8 recipe the device uses and record the input sha256 alongside the output, so an input-side bug cannot masquerade as arithmetic drift",
+      "report exact ties and saturated outputs separately (this artifact's expected output is 5/5 rails)",
+      "keep fake-quant PPQ numbers in a separate, tolerance-based report, never in the Gate A column"
+    ]
+  },
+  "work_required_outside_this_tasks_restrictions": [
+    {
+      "step": 1,
+      "action": "Rebuild the parity test firmware with kModelPath, kExpectedInputExponent, kExpectedOutputExponent and kModelSha256Expected set to the production artifact's values.",
+      "blocked_by": "no firmware changes, no build"
+    },
+    {
+      "step": 2,
+      "action": "Stage cotton_disease_espdl_w8a8_optimized.espdl plus the five existing parity_input_0N.bin onto the card, then flash and capture task3c_results.json and the parity_raw_output_0N.bin files.",
+      "blocked_by": "no flashing, no SD writes"
+    },
+    {
+      "step": 3,
+      "action": "Confirm the on-device model SHA-256 equals a9e8ea14... before reading anything from the run.",
+      "blocked_by": "step 2"
+    },
+    {
+      "step": 4,
+      "action": "Produce the PC integer-side numbers. There is no bit-exact ESP-DL integer emulator here, so this means either writing one for the S3 s8 conv semantics (accumulate in int32, bias preload, EE.SRCMB rounding, half-up, clamp) or accepting a first parity attempt with a documented fake-quant reference and a non-zero tolerance - which is not Gate A.",
+      "blocked_by": "engineering work, not this task's restrictions"
+    },
+    {
+      "step": 5,
+      "action": "Only after 1-4: re-run the four degenerate operators and compare per-node, because nodes 4/5/22/23 are where any divergence must first appear.",
+      "blocked_by": "steps 1-4"
+    }
+  ],
+  "checks": {
+    "parity_inputs_all_150528_bytes": true,
+    "parity_inputs_count": 5,
+    "production_input_exponent_matches_parity_recipe": true,
+    "no_existing_pc_reference_for_the_production_artifact": true,
+    "test_firmware_parity_capability_present": true,
+    "test_firmware_points_at_production_artifact": false,
+    "reusable_input_side_confirmed": true
+  },
+  "why_ppq_fake_quant_is_not_bit_exact_hardware_parity": {
+    "float_executor": "esp_ppq/executor/op/torch/espdl.py implements only GRU/LSTM; Conv/Gemm/Mul run as float with fake-quant, so no integer accumulate/requant sequence is ever executed.",
+    "rounding_differs": "export_parity_input.py quantizes the logits with np.rint, which is round-half-to-even, while ESP-DL on esp32s3 rounds half-up (CONFIG_ROUND_HALF_EVEN_ENABLED is 0 outside P4/S31, dl_define_private.hpp:51-55). Exact ties land on different integers by construction.",
+    "rounding_lines_in_producer": [
+      "        # Round-half-up to match the firmware LUT convention: floor(x * inv_scale + 0.5)",
+      "        q = np.floor(array * inv_scale + 0.5).clip(-128, 127).astype(np.int8)",
+      "        raw_out = np.rint(logits / output_scale + output_zp).astype(np.int64)"
+    ],
+    "bias_layout_repacking_absent": "the device repacks int32 bias through TensorBase::reset_bias_layout (S3-only) before the kernel preloads it; a float reference has no analogue.",
+    "left_shift_semantics_absent": "nodes 4 and 22 need mac_shift -10 and -17, which the TIE728 rounding macros do not implement; a float reference silently computes the ideal value instead.",
+    "verdict": "calling this 'bit-exact hardware parity' would be false. It is a fake-quant estimate, useful for expected-value comparison with a tolerance, not for a tolerance-0 gate."
+  },
+  "degenerate_nodes_that_must_anchor_the_first_comparison": [
+    "node_conv2d_2",
+    "node_conv2d_3",
+    "node_conv2d_13",
+    "node_conv2d_14"
+  ]
+}

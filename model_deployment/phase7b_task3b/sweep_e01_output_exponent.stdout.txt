@@ -1,0 +1,66 @@
+
+    ___________ ____        ____  ____  ____
+   / ____/ ___// __ \      / __ \/ __ \/ __ \
+  / __/  \__ \/ /_/ /_____/ /_/ / /_/ / / / /
+ / /___ ___/ / ____/_____/ ____/ ____/ /_/ /
+/_____//____/_/         /_/   /_/    \___\_\
+
+
+======================================================================
+TASK 3E-3: E01 output-exponent sweep (207-image validation split)
+======================================================================
+
+207 validation images; declared output exponent -5
+
+    exp -6: 50/207
+    exp -6: 100/207
+    exp -6: 150/207
+    exp -6: 200/207
+  exponent -6: acc=83.0918%  F1=0.8202  clip_hi= 247 clip_lo= 523  rail_imgs=207  ties= 41
+    exp -5: 50/207
+    exp -5: 100/207
+    exp -5: 150/207
+    exp -5: 200/207
+  exponent -5: acc=88.8889%  F1=0.8804  clip_hi= 163 clip_lo= 263  rail_imgs=204  ties=  0
+    exp -4: 50/207
+    exp -4: 100/207
+    exp -4: 150/207
+    exp -4: 200/207
+  exponent -4: acc=88.4058%  F1=0.8745  clip_hi=  95 clip_lo=   0  rail_imgs= 95  ties=  1
+    exp -3: 50/207
+    exp -3: 100/207
+    exp -3: 150/207
+    exp -3: 200/207
+  exponent -3: acc=88.4058%  F1=0.8745  clip_hi=   0 clip_lo=   0  rail_imgs=  0  ties=  1
+    exp -2: 50/207
+    exp -2: 100/207
+    exp -2: 150/207
+    exp -2: 200/207
+  exponent -2: acc=88.4058%  F1=0.8731  clip_hi=   0 clip_lo=   0  rail_imgs=  0  ties=  1
+    exp -1: 50/207
+    exp -1: 100/207
+    exp -1: 150/207
+    exp -1: 200/207
+  exponent -1: acc=86.9565%  F1=0.8581  clip_hi=   0 clip_lo=   0  rail_imgs=  0  ties=  5
+    exp +0: 50/207
+    exp +0: 100/207
+    exp +0: 150/207
+    exp +0: 200/207
+  exponent +0: acc=87.9227%  F1=0.8688  clip_hi=   0 clip_lo=   0  rail_imgs=  0  ties= 11
+    exp +1: 50/207
+    exp +1: 100/207
+    exp +1: 150/207
+    exp +1: 200/207
+  exponent +1: acc=84.5411%  F1=0.8339  clip_hi=   0 clip_lo=   0  rail_imgs=  0  ties= 19
+    exp +2: 50/207
+    exp +2: 100/207
+    exp +2: 150/207
+    exp +2: 200/207
+  exponent +2: acc=83.0918%  F1=0.8179  clip_hi=   0 clip_lo=   0  rail_imgs=  0  ties= 38
+
+VERDICT:
+  best accuracy in sweep: exponent -5 (88.8889%)
+  narrowest exponent with zero clipped values: -3 (88.4058%, 1 tie images)
+  narrowest with zero clipping AND zero ties: none in range
+
+Saved: D:\Student Projects\Plant_Disease_Identifier -loacal\model_deployment\phase7b_task3b\sweep_e01_output_exponent.json

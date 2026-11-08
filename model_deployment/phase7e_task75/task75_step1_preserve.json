@@ -1,0 +1,232 @@
+{
+  "task": "Task #75 Step 1: artifact preservation (copies only)",
+  "capture_dir": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261107_task75_preaudit",
+  "groups": {
+    "task73_firmware": {
+      "source_dir": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261107_task74_preaudit_task73_build",
+      "files": [
+        {
+          "file": "espdl_inference.bin",
+          "source_path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261107_task74_preaudit_task73_build\\espdl_inference.bin",
+          "copy_path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261107_task75_preaudit\\task73_firmware\\espdl_inference.bin",
+          "size_bytes": 1410544,
+          "sha256_source_before_copy": "1c1bd4c973b6e38e1edb2de2208a7d7c8ca3cb7368d8f2fda4b4d1b553863fc9",
+          "sha256_source_after_copy": "1c1bd4c973b6e38e1edb2de2208a7d7c8ca3cb7368d8f2fda4b4d1b553863fc9",
+          "sha256_copy": "1c1bd4c973b6e38e1edb2de2208a7d7c8ca3cb7368d8f2fda4b4d1b553863fc9",
+          "copy_matches_source": true,
+          "source_unmodified_by_copy": true,
+          "status": "ALREADY_PRESERVED"
+        },
+        {
+          "file": "espdl_inference.elf",
+          "source_path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261107_task74_preaudit_task73_build\\espdl_inference.elf",
+          "copy_path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261107_task75_preaudit\\task73_firmware\\espdl_inference.elf",
+          "size_bytes": 22987096,
+          "sha256_source_before_copy": "ade43256c451665bd4bccd544bd81f09d9712bc535cf444dd3c0666c97bf4ef3",
+          "sha256_source_after_copy": "ade43256c451665bd4bccd544bd81f09d9712bc535cf444dd3c0666c97bf4ef3",
+          "sha256_copy": "ade43256c451665bd4bccd544bd81f09d9712bc535cf444dd3c0666c97bf4ef3",
+          "copy_matches_source": true,
+          "source_unmodified_by_copy": true,
+          "status": "ALREADY_PRESERVED"
+        },
+        {
+          "file": "bootloader.bin",
+          "source_path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261107_task74_preaudit_task73_build\\bootloader.bin",
+          "copy_path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261107_task75_preaudit\\task73_firmware\\bootloader.bin",
+          "size_bytes": 20464,
+          "sha256_source_before_copy": "be24e180025b1afe58ac649da3ea4a9a5f947bd22b745df737d29074fd509e14",
+          "sha256_source_after_copy": "be24e180025b1afe58ac649da3ea4a9a5f947bd22b745df737d29074fd509e14",
+          "sha256_copy": "be24e180025b1afe58ac649da3ea4a9a5f947bd22b745df737d29074fd509e14",
+          "copy_matches_source": true,
+          "source_unmodified_by_copy": true,
+          "status": "ALREADY_PRESERVED"
+        },
+        {
+          "file": "partition-table.bin",
+          "source_path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261107_task74_preaudit_task73_build\\partition-table.bin",
+          "copy_path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261107_task75_preaudit\\task73_firmware\\partition-table.bin",
+          "size_bytes": 3072,
+          "sha256_source_before_copy": "fd8026bff850ca0dee41c41305160317fffe604dda30a9bd5a701ac82d96fa17",
+          "sha256_source_after_copy": "fd8026bff850ca0dee41c41305160317fffe604dda30a9bd5a701ac82d96fa17",
+          "sha256_copy": "fd8026bff850ca0dee41c41305160317fffe604dda30a9bd5a701ac82d96fa17",
+          "copy_matches_source": true,
+          "source_unmodified_by_copy": true,
+          "status": "ALREADY_PRESERVED"
+        },
+        {
+          "file": "PRESERVE_MANIFEST.json",
+          "source_path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261107_task74_preaudit_task73_build\\PRESERVE_MANIFEST.json",
+          "copy_path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261107_task75_preaudit\\task73_firmware\\PRESERVE_MANIFEST.json",
+          "size_bytes": 2023,
+          "sha256_source_before_copy": "ceb679edf41d766c4ac0703ebdc0ee1257e5258cdc9fa4aa6f03170162d3ec2a",
+          "sha256_source_after_copy": "ceb679edf41d766c4ac0703ebdc0ee1257e5258cdc9fa4aa6f03170162d3ec2a",
+          "sha256_copy": "ceb679edf41d766c4ac0703ebdc0ee1257e5258cdc9fa4aa6f03170162d3ec2a",
+          "copy_matches_source": true,
+          "source_unmodified_by_copy": true,
+          "status": "ALREADY_PRESERVED"
+        }
+      ]
+    },
+    "task74_firmware": {
+      "source_dir": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\espdl_inference\\build",
+      "files": [
+        {
+          "file": "espdl_inference.bin",
+          "source_path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\espdl_inference\\build\\espdl_inference.bin",
+          "copy_path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261107_task75_preaudit\\task74_firmware\\espdl_inference.bin",
+          "size_bytes": 1410544,
+          "sha256_source_before_copy": "2a007eff4ecf79d732ae207762283f6fd817463f3297c51c38bab95b951861ac",
+          "sha256_source_after_copy": "2a007eff4ecf79d732ae207762283f6fd817463f3297c51c38bab95b951861ac",
+          "sha256_copy": "2a007eff4ecf79d732ae207762283f6fd817463f3297c51c38bab95b951861ac",
+          "copy_matches_source": true,
+          "source_unmodified_by_copy": true,
+          "status": "ALREADY_PRESERVED"
+        },
+        {
+          "file": "espdl_inference.elf",
+          "source_path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\espdl_inference\\build\\espdl_inference.elf",
+          "copy_path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261107_task75_preaudit\\task74_firmware\\espdl_inference.elf",
+          "size_bytes": 22987096,
+          "sha256_source_before_copy": "4a5f00af40d11276c830f07880298e76a73d65da425798c15fbad64250c8faef",
+          "sha256_source_after_copy": "4a5f00af40d11276c830f07880298e76a73d65da425798c15fbad64250c8faef",
+          "sha256_copy": "4a5f00af40d11276c830f07880298e76a73d65da425798c15fbad64250c8faef",
+          "copy_matches_source": true,
+          "source_unmodified_by_copy": true,
+          "status": "ALREADY_PRESERVED"
+        },
+        {
+          "file": "bootloader/bootloader.bin",
+          "source_path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\espdl_inference\\build\\bootloader\\bootloader.bin",
+          "copy_path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261107_task75_preaudit\\task74_firmware\\bootloader.bin",
+          "size_bytes": 20464,
+          "sha256_source_before_copy": "85b2455b72cce77fc040937293c7fd4e7737cacca169ad8b00c4935099f069d8",
+          "sha256_source_after_copy": "85b2455b72cce77fc040937293c7fd4e7737cacca169ad8b00c4935099f069d8",
+          "sha256_copy": "85b2455b72cce77fc040937293c7fd4e7737cacca169ad8b00c4935099f069d8",
+          "copy_matches_source": true,
+          "source_unmodified_by_copy": true,
+          "status": "PRESERVED"
+        },
+        {
+          "file": "partition_table/partition-table.bin",
+          "source_path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\espdl_inference\\build\\partition_table\\partition-table.bin",
+          "copy_path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261107_task75_preaudit\\task74_firmware\\partition-table.bin",
+          "size_bytes": 3072,
+          "sha256_source_before_copy": "fd8026bff850ca0dee41c41305160317fffe604dda30a9bd5a701ac82d96fa17",
+          "sha256_source_after_copy": "fd8026bff850ca0dee41c41305160317fffe604dda30a9bd5a701ac82d96fa17",
+          "sha256_copy": "fd8026bff850ca0dee41c41305160317fffe604dda30a9bd5a701ac82d96fa17",
+          "copy_matches_source": true,
+          "source_unmodified_by_copy": true,
+          "status": "PRESERVED"
+        },
+        {
+          "file": "flash_args",
+          "source_path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\espdl_inference\\build\\flash_args",
+          "copy_path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261107_task75_preaudit\\task74_firmware\\flash_args",
+          "size_bytes": 157,
+          "sha256_source_before_copy": "69c2d2b1b4375509f3a8840e51acca6be6167d446222f4056b3aec1e60810ff4",
+          "sha256_source_after_copy": "69c2d2b1b4375509f3a8840e51acca6be6167d446222f4056b3aec1e60810ff4",
+          "sha256_copy": "69c2d2b1b4375509f3a8840e51acca6be6167d446222f4056b3aec1e60810ff4",
+          "copy_matches_source": true,
+          "source_unmodified_by_copy": true,
+          "status": "ALREADY_PRESERVED"
+        }
+      ]
+    },
+    "production_model": {
+      "source_dir": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\espdl_w8a8_optimized_output",
+      "files": [
+        {
+          "file": "cotton_disease_espdl_w8a8_optimized.espdl",
+          "source_path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\espdl_w8a8_optimized_output\\cotton_disease_espdl_w8a8_optimized.espdl",
+          "copy_path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261107_task75_preaudit\\production_model\\cotton_disease_espdl_w8a8_optimized.espdl",
+          "size_bytes": 1788944,
+          "sha256_source_before_copy": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840",
+          "sha256_source_after_copy": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840",
+          "sha256_copy": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840",
+          "copy_matches_source": true,
+          "source_unmodified_by_copy": true,
+          "status": "ALREADY_PRESERVED"
+        },
+        {
+          "file": "cotton_disease_espdl_w8a8_optimized.info",
+          "source_path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\espdl_w8a8_optimized_output\\cotton_disease_espdl_w8a8_optimized.info",
+          "copy_path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261107_task75_preaudit\\production_model\\cotton_disease_espdl_w8a8_optimized.info",
+          "size_bytes": 10699459,
+          "sha256_source_before_copy": "d78e03ec40900535ea61c1fcd0cd9e1b1843aa59f42843cda19292789c7ec458",
+          "sha256_source_after_copy": "d78e03ec40900535ea61c1fcd0cd9e1b1843aa59f42843cda19292789c7ec458",
+          "sha256_copy": "d78e03ec40900535ea61c1fcd0cd9e1b1843aa59f42843cda19292789c7ec458",
+          "copy_matches_source": true,
+          "source_unmodified_by_copy": true,
+          "status": "ALREADY_PRESERVED"
+        },
+        {
+          "file": "cotton_disease_espdl_w8a8_optimized.json",
+          "source_path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\espdl_w8a8_optimized_output\\cotton_disease_espdl_w8a8_optimized.json",
+          "copy_path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261107_task75_preaudit\\production_model\\cotton_disease_espdl_w8a8_optimized.json",
+          "size_bytes": 259293,
+          "sha256_source_before_copy": "fef3a74216ee7156aa8534a36f0ff9f32d19d545c6ecbcf8902f4cfac7b88d4e",
+          "sha256_source_after_copy": "fef3a74216ee7156aa8534a36f0ff9f32d19d545c6ecbcf8902f4cfac7b88d4e",
+          "sha256_copy": "fef3a74216ee7156aa8534a36f0ff9f32d19d545c6ecbcf8902f4cfac7b88d4e",
+          "copy_matches_source": true,
+          "source_unmodified_by_copy": true,
+          "status": "ALREADY_PRESERVED"
+        }
+      ]
+    },
+    "production_model_baseline_copy": {
+      "source_dir": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\baseline_w8a8_optimized",
+      "files": [
+        {
+          "file": "cotton_disease_espdl_w8a8_optimized.espdl",
+          "source_path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\baseline_w8a8_optimized\\cotton_disease_espdl_w8a8_optimized.espdl",
+          "copy_path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261107_task75_preaudit\\production_model_baseline_copy\\cotton_disease_espdl_w8a8_optimized.espdl",
+          "size_bytes": 1788944,
+          "sha256_source_before_copy": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840",
+          "sha256_source_after_copy": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840",
+          "sha256_copy": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840",
+          "copy_matches_source": true,
+          "source_unmodified_by_copy": true,
+          "status": "ALREADY_PRESERVED"
+        },
+        {
+          "file": "cotton_disease_espdl_w8a8_optimized.info",
+          "source_path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\baseline_w8a8_optimized\\cotton_disease_espdl_w8a8_optimized.info",
+          "copy_path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261107_task75_preaudit\\production_model_baseline_copy\\cotton_disease_espdl_w8a8_optimized.info",
+          "size_bytes": 10699459,
+          "sha256_source_before_copy": "d78e03ec40900535ea61c1fcd0cd9e1b1843aa59f42843cda19292789c7ec458",
+          "sha256_source_after_copy": "d78e03ec40900535ea61c1fcd0cd9e1b1843aa59f42843cda19292789c7ec458",
+          "sha256_copy": "d78e03ec40900535ea61c1fcd0cd9e1b1843aa59f42843cda19292789c7ec458",
+          "copy_matches_source": true,
+          "source_unmodified_by_copy": true,
+          "status": "ALREADY_PRESERVED"
+        },
+        {
+          "file": "cotton_disease_espdl_w8a8_optimized.json",
+          "source_path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\baseline_w8a8_optimized\\cotton_disease_espdl_w8a8_optimized.json",
+          "copy_path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\firmware\\esp32\\flash_backups\\20261107_task75_preaudit\\production_model_baseline_copy\\cotton_disease_espdl_w8a8_optimized.json",
+          "size_bytes": 259293,
+          "sha256_source_before_copy": "fef3a74216ee7156aa8534a36f0ff9f32d19d545c6ecbcf8902f4cfac7b88d4e",
+          "sha256_source_after_copy": "fef3a74216ee7156aa8534a36f0ff9f32d19d545c6ecbcf8902f4cfac7b88d4e",
+          "sha256_copy": "fef3a74216ee7156aa8534a36f0ff9f32d19d545c6ecbcf8902f4cfac7b88d4e",
+          "copy_matches_source": true,
+          "source_unmodified_by_copy": true,
+          "status": "ALREADY_PRESERVED"
+        }
+      ]
+    }
+  },
+  "checks": {
+    "all_copies_match_source": true,
+    "no_source_changed_during_copy": true,
+    "production_espdl_hash_matches_expected": true,
+    "production_espdl_size_matches_expected": true,
+    "baseline_copy_is_identical_to_production_copy": true,
+    "task73_and_task74_binaries_are_different_files": true,
+    "task73_bin_size": 1410544,
+    "task74_bin_size": 1410544,
+    "expected_production_sha256": "a9e8ea141e300f4aa79cdebe36f9d275b6ba030740cb5d2790d1e24d777c9840",
+    "firmware_sd_model_path": "/sdcard/plant_ai/model/cotton_disease_espdl_w8a8_optimized.espdl",
+    "total_files_preserved": 16,
+    "every_check_passed": true
+  }
+}

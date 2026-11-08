@@ -1,0 +1,174 @@
+{
+  "task": "Phase7B Task 3C-4 PC-side parity export",
+  "model": {
+    "name": "E01_shift_fixed (per-tensor int8, SE-shift-fixed)",
+    "espdl_path": "D:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_deployment\\phase7b_task3b\\E01_shift_fixed\\candidate.espdl",
+    "espdl_sha256": "45cff79b75040ce0291f110c14dcbd1ad82501b1096fbe675c0501c65c71fe21"
+  },
+  "input_quantization": {
+    "scale": 0.015625,
+    "exponent": -6,
+    "zero_point": 0.0,
+    "layout": "NHWC (224, 224, 3) int8, round-half-up, clamp [-128, 127]",
+    "preprocessing": "PIL Resize((224,224), bilinear) -> ToTensor -> ImageNet Normalize"
+  },
+  "output_quantization": {
+    "scale": 0.03125,
+    "exponent": -5,
+    "zero_point": 0.0
+  },
+  "sd_card_targets": {
+    "primary": "/sdcard/plant_ai/test/parity_input.bin",
+    "per_index": "/sdcard/plant_ai/test/parity_input_{index:02d}.bin",
+    "firmware_output": "/sdcard/plant_ai/test/parity_raw_output.bin",
+    "firmware_results": "/sdcard/plant_ai/test/task3c_results.json"
+  },
+  "samples": [
+    {
+      "index": 0,
+      "bin_file": "parity_input_00.bin",
+      "filename": "val_00002.jpg",
+      "class_name": "Alternaria_Leaf",
+      "true_label": 0,
+      "input_bytes": 150528,
+      "input_fnv1a": "0x72fb1e27",
+      "input_sha256": "ed64f6c32dbea762103e36977081b96d37f272c0e5c5f3c7e50fb97baecb1d96",
+      "input_int8_min": -128,
+      "input_int8_max": 127,
+      "pc_raw_int8_output": [
+        127,
+        -5,
+        -128,
+        -128,
+        60
+      ],
+      "pc_dequantized_output": [
+        3.96875,
+        -0.15625,
+        -4.0,
+        -4.0,
+        1.875
+      ],
+      "pc_predicted_class": 0,
+      "pc_predicted_class_name": "Alternaria_Leaf",
+      "pc_prediction_correct": true
+    },
+    {
+      "index": 1,
+      "bin_file": "parity_input_01.bin",
+      "filename": "val_01160.jpg",
+      "class_name": "Bacterial_Blight",
+      "true_label": 1,
+      "input_bytes": 150528,
+      "input_fnv1a": "0x67c7870c",
+      "input_sha256": "3f3c5ef0a72ebd87b6bccde3190289b6622c5194791bf7fab74c78b3e0ea13a3",
+      "input_int8_min": -117,
+      "input_int8_max": 127,
+      "pc_raw_int8_output": [
+        44,
+        127,
+        -57,
+        -128,
+        -77
+      ],
+      "pc_dequantized_output": [
+        1.375,
+        3.96875,
+        -1.78125,
+        -4.0,
+        -2.40625
+      ],
+      "pc_predicted_class": 1,
+      "pc_predicted_class_name": "Bacterial_Blight",
+      "pc_prediction_correct": true
+    },
+    {
+      "index": 2,
+      "bin_file": "parity_input_02.bin",
+      "filename": "val_00821.jpg",
+      "class_name": "Fusarium_Wilt",
+      "true_label": 2,
+      "input_bytes": 150528,
+      "input_fnv1a": "0x3c0c80f8",
+      "input_sha256": "dfffefcc8627bdabca4832f8708b8bd16df7f9ed1deb60bfd600c4cebc60b194",
+      "input_int8_min": -115,
+      "input_int8_max": 127,
+      "pc_raw_int8_output": [
+        -67,
+        -70,
+        127,
+        -121,
+        -128
+      ],
+      "pc_dequantized_output": [
+        -2.09375,
+        -2.1875,
+        3.96875,
+        -3.78125,
+        -4.0
+      ],
+      "pc_predicted_class": 2,
+      "pc_predicted_class_name": "Fusarium_Wilt",
+      "pc_prediction_correct": true
+    },
+    {
+      "index": 3,
+      "bin_file": "parity_input_03.bin",
+      "filename": "val_00488.jpg",
+      "class_name": "Healthy_Leaf",
+      "true_label": 3,
+      "input_bytes": 150528,
+      "input_fnv1a": "0x1353586a",
+      "input_sha256": "a41d637cade58b013165f6699d3f033cd2311ca16e8997b423034367773a7cd8",
+      "input_int8_min": -119,
+      "input_int8_max": 127,
+      "pc_raw_int8_output": [
+        -80,
+        -128,
+        -128,
+        127,
+        3
+      ],
+      "pc_dequantized_output": [
+        -2.5,
+        -4.0,
+        -4.0,
+        3.96875,
+        0.09375
+      ],
+      "pc_predicted_class": 3,
+      "pc_predicted_class_name": "Healthy_Leaf",
+      "pc_prediction_correct": true
+    },
+    {
+      "index": 4,
+      "bin_file": "parity_input_04.bin",
+      "filename": "val_00179.jpg",
+      "class_name": "Verticillium_Wilt",
+      "true_label": 4,
+      "input_bytes": 150528,
+      "input_fnv1a": "0xd8e26967",
+      "input_sha256": "bcabebda5a24601ffbb430d8a0aed06fdec9582a2329b658993e02f805f060e1",
+      "input_int8_min": -127,
+      "input_int8_max": 127,
+      "pc_raw_int8_output": [
+        -2,
+        -15,
+        -47,
+        -128,
+        127
+      ],
+      "pc_dequantized_output": [
+        -0.0625,
+        -0.46875,
+        -1.46875,
+        -4.0,
+        3.96875
+      ],
+      "pc_predicted_class": 4,
+      "pc_predicted_class_name": "Verticillium_Wilt",
+      "pc_prediction_correct": true
+    }
+  ],
+  "note": "PC reference computed by feeding dequantized exported INT8 back through the corrected E07 graph, so executor input quantization reproduces the exact exported bytes. Hardware comparison pending device run (no auto-flash)."
+}
