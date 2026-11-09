@@ -1,5 +1,8 @@
 #include "camera_driver.h"
 #include "storage_manager.h"
+#include "config_console.h"
+#include "wifi_manager.h"
+#include "nvs_flash.h"
 #include "preprocessing.h"
 #include "prediction_record.h"
 #include "dl_model_base.hpp"
@@ -723,6 +726,21 @@ extern "C" void app_main(void)
     ESP_LOGI(TAG, "Phase 4 test + Phase 5 benchmark + Phase 6.1 camera + Phase 6.2 preprocessing + Phase 6.4 result storage");
     ESP_LOGI(TAG, "========================================");
     log_memory("boot");
+
+    esp_err_t nvs_err = nvs_flash_init();
+    if (nvs_err == ESP_ERR_NVS_NO_FREE_PAGES ||
+        nvs_err == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+        ESP_LOGE(TAG, "NVS requires maintenance; refusing to erase it automatically");
+    } else if (nvs_err != ESP_OK) {
+        ESP_LOGE(TAG, "NVS initialization failed: %s", esp_err_to_name(nvs_err));
+    } else {
+        if (wifi_manager_init() != ESP_OK) {
+            ESP_LOGW(TAG, "Wi-Fi manager unavailable; local inference remains enabled");
+        }
+        if (config_console_start() != ESP_OK) {
+            ESP_LOGW(TAG, "Serial configuration console unavailable");
+        }
+    }
 
     // Initialize SD card using storage_manager
     ESP_LOGI(TAG, "Phase 6.1: Initializing SD card...");
