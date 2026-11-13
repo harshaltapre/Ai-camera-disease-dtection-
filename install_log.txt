@@ -1,1 +1,0 @@
-This .bat file is for Windows CMD.EXE shell only.

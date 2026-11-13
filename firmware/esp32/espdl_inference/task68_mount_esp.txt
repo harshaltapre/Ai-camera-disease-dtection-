@@ -1,3 +1,0 @@
-select volume "\\?\Volume{f40a1254-d63b-425e-bb2e-f1deba4c0681}\"
-assign letter=E
-exit

@@ -1,3 +1,0 @@
-select volume 3
-assign letter=E
-exit

@@ -1,0 +1,42 @@
+{
+  "model": "mobilenet_v2_domain_robust_binary_int8",
+  "espdl_path": "d:\\Student Projects\\Plant_Disease_Identifier -loacal\\model_training\\task109_cotton_gate\\models\\gate_binary_robust_int8.espdl",
+  "espdl_size": 2361712,
+  "espdl_sha256": "2f7056ed377132b0f6d928040f7b02643399d7d58f0637bb2dd310d072fad748",
+  "tuned_T": 0.43,
+  "independent_test": {
+    "total": 2633,
+    "cotton_recall": 99.46,
+    "cotton_ci": [
+      97.0,
+      99.9
+    ],
+    "cotton_hits": "184/185",
+    "non_cotton_far": 1.43,
+    "non_cotton_ci": [
+      1.0,
+      2.03
+    ],
+    "non_cotton_hits": "30/2098",
+    "non_leaf_far": 0.0,
+    "non_leaf_ci": [
+      0.0,
+      1.09
+    ],
+    "non_leaf_hits": "0/350",
+    "precision": 85.98
+  },
+  "external_cotton": {
+    "total": 507,
+    "recall": 91.32,
+    "recall_ci": [
+      88.55,
+      93.47
+    ],
+    "hits": "463/507",
+    "bacterial_blight_recall": 91.6,
+    "bacterial_blight_hits": "229/250",
+    "healthy_leaf_recall": 91.05,
+    "healthy_leaf_hits": "234/257"
+  }
+}

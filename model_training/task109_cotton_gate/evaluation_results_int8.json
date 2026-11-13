@@ -1,0 +1,90 @@
+{
+  "binary": {
+    "mode": "binary",
+    "espdl_bytes": 2361872,
+    "threshold": 0.3,
+    "cotton_recall": 1.0,
+    "cotton_ci": [
+      0.9796570247233661,
+      1.0
+    ],
+    "cotton_precision": 0.9438775510204082,
+    "non_cotton_far": 0.005243088655862726,
+    "non_cotton_ci": [
+      0.0029301617192098732,
+      0.00936458018712598
+    ],
+    "non_leaf_far": 0.0,
+    "non_leaf_ci": [
+      0.0,
+      0.010856835374924824
+    ],
+    "external_cotton_recall": 0.8481262327416174,
+    "external_cotton_ci": [
+      0.8142751394280778,
+      0.876741410516171
+    ],
+    "counts": {
+      "cotton": [
+        185,
+        185
+      ],
+      "non_cotton": [
+        11,
+        2098
+      ],
+      "non_leaf": [
+        0,
+        350
+      ],
+      "ext_cotton": [
+        430,
+        507
+      ]
+    }
+  },
+  "three_class": {
+    "mode": "three_class",
+    "espdl_bytes": 2363792,
+    "threshold": 0.48,
+    "cotton_recall": 1.0,
+    "cotton_ci": [
+      0.9796570247233661,
+      1.0
+    ],
+    "cotton_precision": 0.9113300492610837,
+    "non_cotton_far": 0.008579599618684462,
+    "non_cotton_ci": [
+      0.005433850918963731,
+      0.013521716427310128
+    ],
+    "non_leaf_far": 0.0,
+    "non_leaf_ci": [
+      0.0,
+      0.010856835374924824
+    ],
+    "external_cotton_recall": 0.863905325443787,
+    "external_cotton_ci": [
+      0.8313081344340683,
+      0.8910292789637442
+    ],
+    "counts": {
+      "cotton": [
+        185,
+        185
+      ],
+      "non_cotton": [
+        18,
+        2098
+      ],
+      "non_leaf": [
+        0,
+        350
+      ],
+      "ext_cotton": [
+        438,
+        507
+      ]
+    }
+  }
+}

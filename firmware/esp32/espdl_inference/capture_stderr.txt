@@ -1,2 +1,0 @@
-
-[capture] wrote 65400 bytes to phase63a_serial.log
