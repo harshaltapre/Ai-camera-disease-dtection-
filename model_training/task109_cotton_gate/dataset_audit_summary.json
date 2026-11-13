@@ -1,0 +1,41 @@
+{
+  "provenance": {},
+  "duplicates": {
+    "cotton_processed_within_split_removed": 12,
+    "cotton_processed_cross_split_removed": {
+      "train_val": 3,
+      "train_test": 3,
+      "val_test": 14
+    },
+    "external_cotton_cross_sha256_collisions": 0,
+    "plantvillage_sha256_dups_skipped": 0,
+    "cross_split_overlap": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    }
+  },
+  "splits": {
+    "train": {
+      "cotton": 956,
+      "non_cotton_leaf": 1960,
+      "non_leaf": 1050,
+      "total": 3966
+    },
+    "threshold_val": {
+      "cotton": 200,
+      "non_cotton_leaf": 560,
+      "non_leaf": 280,
+      "total": 1040
+    },
+    "independent_test": {
+      "cotton": 185,
+      "non_cotton_leaf": 2098,
+      "non_leaf": 350,
+      "total": 2633
+    },
+    "external_cotton_heldout": {
+      "cotton": 507
+    }
+  }
+}

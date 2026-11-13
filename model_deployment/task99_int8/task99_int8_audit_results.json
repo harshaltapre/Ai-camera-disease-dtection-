@@ -1,0 +1,636 @@
+{
+  "Task99_PTQ_eq508": {
+    "config": {
+      "eq508": true,
+      "equalization": true,
+      "tqt": false,
+      "out_exp": -2
+    },
+    "duration_s": 93.5,
+    "audit_summary": {
+      "total_ops": 54,
+      "per_channel_count": 0,
+      "bias_violations_count": 0,
+      "negative_shift_count": 0,
+      "shift_gt_15_count": 0,
+      "bias_20bit_clipped_count": 1,
+      "near_zero_ops_count": 0
+    },
+    "val": {
+      "split": "frozen_val",
+      "samples": 207,
+      "fp32_accuracy": 0.9710144927536232,
+      "int8_accuracy": 0.2463768115942029,
+      "fp32_macro_f1": 0.9698263721345431,
+      "int8_macro_f1": 0.13421052631578947,
+      "prediction_agreement": 0.2463768115942029
+    },
+    "test": {
+      "split": "frozen_test",
+      "samples": 207,
+      "fp32_accuracy": 0.9468599033816425,
+      "int8_accuracy": 0.2318840579710145,
+      "fp32_macro_f1": 0.9437218321045214,
+      "int8_macro_f1": 0.10661290322580645,
+      "prediction_agreement": 0.2608695652173913
+    },
+    "external": {
+      "split": "external_field_eval",
+      "samples": 152,
+      "fp32_accuracy": 0.8881578947368421,
+      "int8_accuracy": 0.10526315789473684,
+      "prediction_agreement": 0.10526315789473684,
+      "healthy_leaf_field_stats": {
+        "total": 77,
+        "correct": 6,
+        "recall": 0.07792207792207792,
+        "false_positives": 71,
+        "fpr": 0.922077922077922
+      },
+      "bacterial_blight_field_stats": {
+        "total": 75,
+        "correct": 10,
+        "recall": 0.13333333333333333
+      }
+    }
+  },
+  "Task99_TQT_eq508": {
+    "config": {
+      "eq508": true,
+      "equalization": true,
+      "tqt": true,
+      "steps": 800,
+      "lr": 5e-05,
+      "out_exp": -2
+    },
+    "duration_s": 495.8120596408844,
+    "audit_summary": {
+      "total_ops": 54,
+      "per_channel_count": 0,
+      "bias_violations_count": 0,
+      "negative_shift_count": 0,
+      "shift_gt_15_count": 0,
+      "bias_20bit_clipped_count": 1,
+      "near_zero_ops_count": 1
+    },
+    "val": {
+      "split": "val",
+      "samples": 207,
+      "fp32_accuracy": 0.9710144927536232,
+      "int8_accuracy": 0.9033816425120773,
+      "fp32_macro_f1": 0.9698425925925926,
+      "int8_macro_f1": 0.8880559791086107,
+      "prediction_agreement": 0.9227053140096618,
+      "logit_pearson_correlation": 0.9380668331650925,
+      "confusion_matrix_int8": [
+        [
+          25,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          21,
+          4,
+          0,
+          6
+        ],
+        [
+          0,
+          0,
+          49,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          50,
+          0
+        ],
+        [
+          4,
+          1,
+          0,
+          0,
+          42
+        ]
+      ],
+      "confusion_matrix_fp32": [
+        [
+          26,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          31,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          49,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          50,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          45
+        ]
+      ],
+      "classification_report_int8": {
+        "Alternaria_Leaf": {
+          "precision": 0.8064516129032258,
+          "recall": 0.9615384615384616,
+          "f1-score": 0.8771929824561403,
+          "support": 26
+        },
+        "Bacterial_Blight": {
+          "precision": 0.9545454545454546,
+          "recall": 0.6363636363636364,
+          "f1-score": 0.7636363636363637,
+          "support": 33
+        },
+        "Fusarium_Wilt": {
+          "precision": 0.9245283018867925,
+          "recall": 0.9607843137254902,
+          "f1-score": 0.9423076923076923,
+          "support": 51
+        },
+        "Healthy_Leaf": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 50
+        },
+        "Verticillium_Wilt": {
+          "precision": 0.8235294117647058,
+          "recall": 0.8936170212765957,
+          "f1-score": 0.8571428571428571,
+          "support": 47
+        },
+        "accuracy": 0.9033816425120773,
+        "macro avg": {
+          "precision": 0.9018109562200356,
+          "recall": 0.8904606865808369,
+          "f1-score": 0.8880559791086107,
+          "support": 207
+        }
+      },
+      "classification_report_fp32": {
+        "Alternaria_Leaf": {
+          "precision": 0.9285714285714286,
+          "recall": 1.0,
+          "f1-score": 0.962962962962963,
+          "support": 26
+        },
+        "Bacterial_Blight": {
+          "precision": 1.0,
+          "recall": 0.9393939393939394,
+          "f1-score": 0.96875,
+          "support": 33
+        },
+        "Fusarium_Wilt": {
+          "precision": 1.0,
+          "recall": 0.9607843137254902,
+          "f1-score": 0.98,
+          "support": 51
+        },
+        "Healthy_Leaf": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 50
+        },
+        "Verticillium_Wilt": {
+          "precision": 0.9183673469387755,
+          "recall": 0.9574468085106383,
+          "f1-score": 0.9375000000000001,
+          "support": 47
+        },
+        "accuracy": 0.9710144927536232,
+        "macro avg": {
+          "precision": 0.9693877551020409,
+          "recall": 0.9715250123260135,
+          "f1-score": 0.9698425925925926,
+          "support": 207
+        }
+      },
+      "saturation_stats": {
+        "output_scale": 0.25,
+        "int8_min": -14,
+        "int8_max": 21,
+        "distinct_values": 35,
+        "positive_rail_count": 0,
+        "negative_rail_count": 0,
+        "total_logits": 1035
+      },
+      "healthy_leaf_field_stats": {
+        "total": 50,
+        "correct": 50,
+        "recall": 1.0,
+        "false_positives": 0,
+        "fpr": 0.0
+      },
+      "bacterial_blight_field_stats": {
+        "total": 33,
+        "correct": 21,
+        "recall": 0.6363636363636364
+      }
+    },
+    "test": {
+      "split": "test",
+      "samples": 207,
+      "fp32_accuracy": 0.9468599033816425,
+      "int8_accuracy": 0.9033816425120773,
+      "fp32_macro_f1": 0.9437072213500783,
+      "int8_macro_f1": 0.894201309786151,
+      "prediction_agreement": 0.9468599033816425,
+      "logit_pearson_correlation": 0.9469578458166555,
+      "confusion_matrix_int8": [
+        [
+          24,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          24,
+          3,
+          0,
+          6
+        ],
+        [
+          1,
+          0,
+          47,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          50,
+          0
+        ],
+        [
+          4,
+          1,
+          0,
+          0,
+          42
+        ]
+      ],
+      "confusion_matrix_fp32": [
+        [
+          24,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          30,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          48,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          50,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          44
+        ]
+      ],
+      "classification_report_int8": {
+        "Alternaria_Leaf": {
+          "precision": 0.8275862068965517,
+          "recall": 0.9230769230769231,
+          "f1-score": 0.8727272727272727,
+          "support": 26
+        },
+        "Bacterial_Blight": {
+          "precision": 0.96,
+          "recall": 0.7272727272727273,
+          "f1-score": 0.8275862068965517,
+          "support": 33
+        },
+        "Fusarium_Wilt": {
+          "precision": 0.94,
+          "recall": 0.9215686274509803,
+          "f1-score": 0.9306930693069307,
+          "support": 51
+        },
+        "Healthy_Leaf": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 50
+        },
+        "Verticillium_Wilt": {
+          "precision": 0.7924528301886793,
+          "recall": 0.8936170212765957,
+          "f1-score": 0.8400000000000001,
+          "support": 47
+        },
+        "accuracy": 0.9033816425120773,
+        "macro avg": {
+          "precision": 0.9040078074170461,
+          "recall": 0.8931070598154452,
+          "f1-score": 0.894201309786151,
+          "support": 207
+        }
+      },
+      "classification_report_fp32": {
+        "Alternaria_Leaf": {
+          "precision": 0.9230769230769231,
+          "recall": 0.9230769230769231,
+          "f1-score": 0.9230769230769231,
+          "support": 26
+        },
+        "Bacterial_Blight": {
+          "precision": 0.967741935483871,
+          "recall": 0.9090909090909091,
+          "f1-score": 0.9374999999999999,
+          "support": 33
+        },
+        "Fusarium_Wilt": {
+          "precision": 0.9795918367346939,
+          "recall": 0.9411764705882353,
+          "f1-score": 0.96,
+          "support": 51
+        },
+        "Healthy_Leaf": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 50
+        },
+        "Verticillium_Wilt": {
+          "precision": 0.8627450980392157,
+          "recall": 0.9361702127659575,
+          "f1-score": 0.8979591836734694,
+          "support": 47
+        },
+        "accuracy": 0.9468599033816425,
+        "macro avg": {
+          "precision": 0.9466311586669407,
+          "recall": 0.9419029031044049,
+          "f1-score": 0.9437072213500783,
+          "support": 207
+        }
+      },
+      "saturation_stats": {
+        "output_scale": 0.25,
+        "int8_min": -15,
+        "int8_max": 22,
+        "distinct_values": 37,
+        "positive_rail_count": 0,
+        "negative_rail_count": 0,
+        "total_logits": 1035
+      },
+      "healthy_leaf_field_stats": {
+        "total": 50,
+        "correct": 50,
+        "recall": 1.0,
+        "false_positives": 0,
+        "fpr": 0.0
+      },
+      "bacterial_blight_field_stats": {
+        "total": 33,
+        "correct": 24,
+        "recall": 0.7272727272727273
+      }
+    },
+    "external": {
+      "split": "external_field_eval",
+      "samples": 152,
+      "fp32_accuracy": 0.8881578947368421,
+      "int8_accuracy": 0.875,
+      "fp32_macro_f1": 0.3552457241827235,
+      "int8_macro_f1": 0.34989373237909344,
+      "prediction_agreement": 0.8947368421052632,
+      "logit_pearson_correlation": 0.9151559517480625,
+      "confusion_matrix_int8": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          63,
+          0,
+          12,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          0,
+          70,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "confusion_matrix_fp32": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          66,
+          0,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          8,
+          0,
+          69,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "classification_report_int8": {
+        "Alternaria_Leaf": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0
+        },
+        "Bacterial_Blight": {
+          "precision": 0.9,
+          "recall": 0.84,
+          "f1-score": 0.8689655172413793,
+          "support": 75
+        },
+        "Fusarium_Wilt": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0
+        },
+        "Healthy_Leaf": {
+          "precision": 0.8536585365853658,
+          "recall": 0.9090909090909091,
+          "f1-score": 0.880503144654088,
+          "support": 77
+        },
+        "Verticillium_Wilt": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0
+        },
+        "accuracy": 0.875,
+        "macro avg": {
+          "precision": 0.35073170731707315,
+          "recall": 0.3498181818181818,
+          "f1-score": 0.34989373237909344,
+          "support": 152
+        }
+      },
+      "classification_report_fp32": {
+        "Alternaria_Leaf": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0
+        },
+        "Bacterial_Blight": {
+          "precision": 0.8918918918918919,
+          "recall": 0.88,
+          "f1-score": 0.8859060402684563,
+          "support": 75
+        },
+        "Fusarium_Wilt": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0
+        },
+        "Healthy_Leaf": {
+          "precision": 0.8846153846153846,
+          "recall": 0.8961038961038961,
+          "f1-score": 0.8903225806451613,
+          "support": 77
+        },
+        "Verticillium_Wilt": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0
+        },
+        "accuracy": 0.8881578947368421,
+        "macro avg": {
+          "precision": 0.3553014553014553,
+          "recall": 0.3552207792207792,
+          "f1-score": 0.3552457241827235,
+          "support": 152
+        }
+      },
+      "saturation_stats": {
+        "output_scale": 0.25,
+        "int8_min": -11,
+        "int8_max": 14,
+        "distinct_values": 26,
+        "positive_rail_count": 0,
+        "negative_rail_count": 0,
+        "total_logits": 760
+      },
+      "healthy_leaf_field_stats": {
+        "total": 77,
+        "correct": 70,
+        "recall": 0.9090909090909091,
+        "false_positives": 7,
+        "fpr": 0.09090909090909091
+      },
+      "bacterial_blight_field_stats": {
+        "total": 75,
+        "correct": 63,
+        "recall": 0.84
+      }
+    }
+  },
+  "selected_candidate": "Task99_TQT_eq508",
+  "artifacts": {
+    "espdl_path": "model_deployment\\task99_int8\\candidate_task99.espdl",
+    "espdl_sha256": "9e1e1ac6199d9d5a30a4ae0a3b9bce88707f8b9ecfc99a21ad2f3366c9e0b2ff",
+    "espdl_bytes": 1637856,
+    "info_path": "model_deployment\\task99_int8\\candidate_task99.info",
+    "info_sha256": "337bac0ff324cd458434d1cc7f789db9f64108980ae8f04ca95c03818e732b85",
+    "json_path": "model_deployment\\task99_int8\\candidate_task99.json",
+    "json_sha256": "211bee7cb993593469a791c7086c9fc333e6f7568f5026446cf680fab1a232d4"
+  }
+}

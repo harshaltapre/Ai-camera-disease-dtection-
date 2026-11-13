@@ -1,0 +1,94 @@
+{
+  "name": "T1_tqt_eq508",
+  "cfg": {
+    "eq508": true,
+    "equalization": true,
+    "tqt": true,
+    "steps": 800,
+    "lr": 5e-05
+  },
+  "prep": {
+    "eq508": true,
+    "conv508_wmax_after": 9.180685997009277,
+    "conv508_maxmed_after": 5.4090962409973145,
+    "conv510_wmax_after": 9.180685043334961,
+    "scale_range": [
+      0.1544453501701355,
+      2.846921443939209
+    ],
+    "fp32_max_abs_logit_diff_vs_source": 1.1444091796875e-05
+  },
+  "seconds": 194.7,
+  "accuracy": 0.9178743961352657,
+  "macro_f1": 0.9093434343434342,
+  "agreement": 0.9468599033816425,
+  "confusion": [
+    [
+      25,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      2,
+      26,
+      2,
+      0,
+      3
+    ],
+    [
+      1,
+      2,
+      46,
+      0,
+      2
+    ],
+    [
+      0,
+      0,
+      0,
+      50,
+      0
+    ],
+    [
+      1,
+      3,
+      0,
+      0,
+      43
+    ]
+  ],
+  "outq": {
+    "scale": 0.25,
+    "exponent": -2,
+    "zero_point": 0.0,
+    "dequantized_min": -6.25,
+    "dequantized_max": 13.25,
+    "int8_min": -25,
+    "int8_max": 53,
+    "distinct_int8_values": 78,
+    "clipped_negative_values": 0,
+    "clipped_positive_values": 0,
+    "total_values": 1035,
+    "images_with_positive_rail": 0,
+    "images_with_argmax_tie": 0,
+    "executor_output_note": "TorchExecutor returns dequantized fake-quant logits; int8 values are recovered by dividing by the output scale."
+  },
+  "audit_summary": {
+    "total": 54,
+    "per_channel": 0,
+    "bias_viol": 0,
+    "neg_shift": 0,
+    "shift_gt_15": [],
+    "near_zero": [
+      [
+        "node_conv2d_13",
+        1.09
+      ]
+    ],
+    "bias_clip": [
+      "node_conv2d_3"
+    ]
+  }
+}

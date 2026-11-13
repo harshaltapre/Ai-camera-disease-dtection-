@@ -1,0 +1,112 @@
+[
+  {
+    "filename": "val_00031.jpg",
+    "true_label": 0,
+    "true_class": "Alternaria_Leaf",
+    "pred_label": 0,
+    "pred_class": "Alternaria_Leaf",
+    "pass": true,
+    "raw_int8": [
+      33,
+      -4,
+      -7,
+      -21,
+      -3
+    ],
+    "dequant_logits": [
+      8.25,
+      -1.0,
+      -1.75,
+      -5.25,
+      -0.75
+    ]
+  },
+  {
+    "filename": "val_01307.jpg",
+    "true_label": 1,
+    "true_class": "Bacterial_Blight",
+    "pred_label": 1,
+    "pred_class": "Bacterial_Blight",
+    "pass": true,
+    "raw_int8": [
+      -2,
+      26,
+      -17,
+      -16,
+      -5
+    ],
+    "dequant_logits": [
+      -0.5,
+      6.5,
+      -4.25,
+      -4.0,
+      -1.25
+    ]
+  },
+  {
+    "filename": "val_00897.jpg",
+    "true_label": 2,
+    "true_class": "Fusarium_Wilt",
+    "pred_label": 2,
+    "pred_class": "Fusarium_Wilt",
+    "pass": true,
+    "raw_int8": [
+      -7,
+      3,
+      17,
+      -15,
+      -6
+    ],
+    "dequant_logits": [
+      -1.75,
+      0.75,
+      4.25,
+      -3.75,
+      -1.5
+    ]
+  },
+  {
+    "filename": "val_00794.jpg",
+    "true_label": 3,
+    "true_class": "Healthy_Leaf",
+    "pred_label": 3,
+    "pred_class": "Healthy_Leaf",
+    "pass": true,
+    "raw_int8": [
+      -7,
+      -11,
+      -19,
+      53,
+      0
+    ],
+    "dequant_logits": [
+      -1.75,
+      -2.75,
+      -4.75,
+      13.25,
+      0.0
+    ]
+  },
+  {
+    "filename": "val_00179.jpg",
+    "true_label": 4,
+    "true_class": "Verticillium_Wilt",
+    "pred_label": 4,
+    "pred_class": "Verticillium_Wilt",
+    "pass": true,
+    "raw_int8": [
+      0,
+      0,
+      -14,
+      -14,
+      24
+    ],
+    "dequant_logits": [
+      0.0,
+      0.0,
+      -3.5,
+      -3.5,
+      6.0
+    ]
+  }
+]

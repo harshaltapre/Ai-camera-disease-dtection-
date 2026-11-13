@@ -1,0 +1,297 @@
+{
+  "T_1.0": {
+    "genuine": {
+      "Task 80 (25cm leaf + perimeter edge)": {
+        "passed": 30,
+        "total": 30,
+        "rate_pct": 100.0
+      },
+      "Task 85 (Close-up 100% leaf fill, room light)": {
+        "passed": 30,
+        "total": 30,
+        "rate_pct": 100.0
+      },
+      "Task 86 (Corrected 100% leaf fill, room light)": {
+        "passed": 30,
+        "total": 30,
+        "rate_pct": 100.0
+      },
+      "Task 87 (Daylight full-frame leaf)": {
+        "passed": 27,
+        "total": 30,
+        "rate_pct": 90.0
+      }
+    },
+    "negative": {
+      "Task 85 Covered Lens Baseline": {
+        "false_positives": 0,
+        "total": 40,
+        "fp_rate_pct": 0.0
+      },
+      "Task 84 Covered Lens Baseline": {
+        "false_positives": 0,
+        "total": 17,
+        "fp_rate_pct": 0.0
+      },
+      "Task 77 Room/Desk Background": {
+        "false_positives": 0,
+        "total": 35,
+        "fp_rate_pct": 0.0
+      },
+      "Live1 Covered Lens Baseline": {
+        "false_positives": 0,
+        "total": 10,
+        "fp_rate_pct": 0.0
+      },
+      "Live2 Covered Lens Baseline": {
+        "false_positives": 0,
+        "total": 14,
+        "fp_rate_pct": 0.0
+      }
+    },
+    "summary": {
+      "genuine_passed": 117,
+      "genuine_total": 120,
+      "tpr_pct": 97.5,
+      "negative_fp": 0,
+      "negative_total": 116,
+      "fpr_pct": 0.0
+    }
+  },
+  "T_1.2": {
+    "genuine": {
+      "Task 80 (25cm leaf + perimeter edge)": {
+        "passed": 30,
+        "total": 30,
+        "rate_pct": 100.0
+      },
+      "Task 85 (Close-up 100% leaf fill, room light)": {
+        "passed": 30,
+        "total": 30,
+        "rate_pct": 100.0
+      },
+      "Task 86 (Corrected 100% leaf fill, room light)": {
+        "passed": 30,
+        "total": 30,
+        "rate_pct": 100.0
+      },
+      "Task 87 (Daylight full-frame leaf)": {
+        "passed": 26,
+        "total": 30,
+        "rate_pct": 86.67
+      }
+    },
+    "negative": {
+      "Task 85 Covered Lens Baseline": {
+        "false_positives": 0,
+        "total": 40,
+        "fp_rate_pct": 0.0
+      },
+      "Task 84 Covered Lens Baseline": {
+        "false_positives": 0,
+        "total": 17,
+        "fp_rate_pct": 0.0
+      },
+      "Task 77 Room/Desk Background": {
+        "false_positives": 0,
+        "total": 35,
+        "fp_rate_pct": 0.0
+      },
+      "Live1 Covered Lens Baseline": {
+        "false_positives": 0,
+        "total": 10,
+        "fp_rate_pct": 0.0
+      },
+      "Live2 Covered Lens Baseline": {
+        "false_positives": 0,
+        "total": 14,
+        "fp_rate_pct": 0.0
+      }
+    },
+    "summary": {
+      "genuine_passed": 116,
+      "genuine_total": 120,
+      "tpr_pct": 96.67,
+      "negative_fp": 0,
+      "negative_total": 116,
+      "fpr_pct": 0.0
+    }
+  },
+  "T_1.5": {
+    "genuine": {
+      "Task 80 (25cm leaf + perimeter edge)": {
+        "passed": 30,
+        "total": 30,
+        "rate_pct": 100.0
+      },
+      "Task 85 (Close-up 100% leaf fill, room light)": {
+        "passed": 30,
+        "total": 30,
+        "rate_pct": 100.0
+      },
+      "Task 86 (Corrected 100% leaf fill, room light)": {
+        "passed": 30,
+        "total": 30,
+        "rate_pct": 100.0
+      },
+      "Task 87 (Daylight full-frame leaf)": {
+        "passed": 18,
+        "total": 30,
+        "rate_pct": 60.0
+      }
+    },
+    "negative": {
+      "Task 85 Covered Lens Baseline": {
+        "false_positives": 0,
+        "total": 40,
+        "fp_rate_pct": 0.0
+      },
+      "Task 84 Covered Lens Baseline": {
+        "false_positives": 0,
+        "total": 17,
+        "fp_rate_pct": 0.0
+      },
+      "Task 77 Room/Desk Background": {
+        "false_positives": 0,
+        "total": 35,
+        "fp_rate_pct": 0.0
+      },
+      "Live1 Covered Lens Baseline": {
+        "false_positives": 0,
+        "total": 10,
+        "fp_rate_pct": 0.0
+      },
+      "Live2 Covered Lens Baseline": {
+        "false_positives": 0,
+        "total": 14,
+        "fp_rate_pct": 0.0
+      }
+    },
+    "summary": {
+      "genuine_passed": 108,
+      "genuine_total": 120,
+      "tpr_pct": 90.0,
+      "negative_fp": 0,
+      "negative_total": 116,
+      "fpr_pct": 0.0
+    }
+  },
+  "T_1.8": {
+    "genuine": {
+      "Task 80 (25cm leaf + perimeter edge)": {
+        "passed": 30,
+        "total": 30,
+        "rate_pct": 100.0
+      },
+      "Task 85 (Close-up 100% leaf fill, room light)": {
+        "passed": 28,
+        "total": 30,
+        "rate_pct": 93.33
+      },
+      "Task 86 (Corrected 100% leaf fill, room light)": {
+        "passed": 26,
+        "total": 30,
+        "rate_pct": 86.67
+      },
+      "Task 87 (Daylight full-frame leaf)": {
+        "passed": 15,
+        "total": 30,
+        "rate_pct": 50.0
+      }
+    },
+    "negative": {
+      "Task 85 Covered Lens Baseline": {
+        "false_positives": 0,
+        "total": 40,
+        "fp_rate_pct": 0.0
+      },
+      "Task 84 Covered Lens Baseline": {
+        "false_positives": 0,
+        "total": 17,
+        "fp_rate_pct": 0.0
+      },
+      "Task 77 Room/Desk Background": {
+        "false_positives": 0,
+        "total": 35,
+        "fp_rate_pct": 0.0
+      },
+      "Live1 Covered Lens Baseline": {
+        "false_positives": 0,
+        "total": 10,
+        "fp_rate_pct": 0.0
+      },
+      "Live2 Covered Lens Baseline": {
+        "false_positives": 0,
+        "total": 14,
+        "fp_rate_pct": 0.0
+      }
+    },
+    "summary": {
+      "genuine_passed": 99,
+      "genuine_total": 120,
+      "tpr_pct": 82.5,
+      "negative_fp": 0,
+      "negative_total": 116,
+      "fpr_pct": 0.0
+    }
+  },
+  "T_3.0": {
+    "genuine": {
+      "Task 80 (25cm leaf + perimeter edge)": {
+        "passed": 30,
+        "total": 30,
+        "rate_pct": 100.0
+      },
+      "Task 85 (Close-up 100% leaf fill, room light)": {
+        "passed": 0,
+        "total": 30,
+        "rate_pct": 0.0
+      },
+      "Task 86 (Corrected 100% leaf fill, room light)": {
+        "passed": 0,
+        "total": 30,
+        "rate_pct": 0.0
+      },
+      "Task 87 (Daylight full-frame leaf)": {
+        "passed": 1,
+        "total": 30,
+        "rate_pct": 3.33
+      }
+    },
+    "negative": {
+      "Task 85 Covered Lens Baseline": {
+        "false_positives": 0,
+        "total": 40,
+        "fp_rate_pct": 0.0
+      },
+      "Task 84 Covered Lens Baseline": {
+        "false_positives": 0,
+        "total": 17,
+        "fp_rate_pct": 0.0
+      },
+      "Task 77 Room/Desk Background": {
+        "false_positives": 0,
+        "total": 35,
+        "fp_rate_pct": 0.0
+      },
+      "Live1 Covered Lens Baseline": {
+        "false_positives": 0,
+        "total": 10,
+        "fp_rate_pct": 0.0
+      },
+      "Live2 Covered Lens Baseline": {
+        "false_positives": 0,
+        "total": 14,
+        "fp_rate_pct": 0.0
+      }
+    },
+    "summary": {
+      "genuine_passed": 31,
+      "genuine_total": 120,
+      "tpr_pct": 25.83,
+      "negative_fp": 0,
+      "negative_total": 116,
+      "fpr_pct": 0.0
+    }
+  }
+}

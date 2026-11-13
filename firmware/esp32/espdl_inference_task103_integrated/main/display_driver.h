@@ -1,0 +1,92 @@
+#ifndef DISPLAY_DRIVER_H
+#define DISPLAY_DRIVER_H
+
+#include <stdbool.h>
+#include <stdint.h>
+#include "esp_err.h"
+#include "esp_lcd_panel_io.h"
+#include "esp_lcd_panel_ops.h"
+#include "display_config.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+/**
+ * @brief Initialize the shared SPI bus (SPI2_HOST)
+ *
+ * Configures SCK (GPIO 21), MOSI (GPIO 1), and MISO (GPIO 14) with DMA enabled.
+ *
+ * @return esp_err_t ESP_OK on success
+ */
+esp_err_t display_spi_bus_init(void);
+
+/**
+ * @brief Initialize the ST7789 TFT display panel
+ *
+ * Creates panel IO device on SPI bus, resets panel, initializes registers,
+ * and sets 320x240 landscape orientation.
+ *
+ * @return esp_err_t ESP_OK on success
+ */
+esp_err_t display_panel_init(void);
+
+/**
+ * @brief Initialize and set the display backlight
+ *
+ * @param enable True to illuminate backlight, false to turn off
+ * @return esp_err_t ESP_OK on success
+ */
+esp_err_t display_backlight_init(bool enable);
+
+/**
+ * @brief Set backlight state
+ *
+ * @param enable True to illuminate, false to extinguish
+ */
+void display_backlight_set(bool enable);
+
+/**
+ * @brief Fill a rectangular area on the display with a single RGB565 color
+ *
+ * @param x_start Top-left X coordinate (0 .. LCD_H_RES - 1)
+ * @param y_start Top-left Y coordinate (0 .. LCD_V_RES - 1)
+ * @param x_end Bottom-right X coordinate (inclusive)
+ * @param y_end Bottom-right Y coordinate (inclusive)
+ * @param color RGB565 color value
+ * @return esp_err_t ESP_OK on success
+ */
+esp_err_t display_fill_rect(int x_start, int y_start, int x_end, int y_end, uint16_t color);
+
+/**
+ * @brief Fill the entire screen with a single RGB565 color
+ *
+ * @param color RGB565 color value
+ * @return esp_err_t ESP_OK on success
+ */
+esp_err_t display_clear(uint16_t color);
+
+/**
+ * @brief Draw a bitmap buffer to the specified region
+ *
+ * @param x_start Top-left X
+ * @param y_start Top-left Y
+ * @param x_end Bottom-right X
+ * @param y_end Bottom-right Y
+ * @param color_data Pointer to RGB565 buffer (bytes must be byte-swapped for ST7789)
+ * @return esp_err_t ESP_OK on success
+ */
+esp_err_t display_draw_bitmap(int x_start, int y_start, int x_end, int y_end, const void *color_data);
+
+/**
+ * @brief Get the initialized panel handle
+ *
+ * @return esp_lcd_panel_handle_t
+ */
+esp_lcd_panel_handle_t display_get_panel_handle(void);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif // DISPLAY_DRIVER_H

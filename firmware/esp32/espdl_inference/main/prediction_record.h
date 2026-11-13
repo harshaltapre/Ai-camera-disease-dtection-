@@ -22,7 +22,7 @@ static const char *kClassNames[kNumClasses] = {
     "Verticillium_Wilt"
 };
 
-static constexpr const char *kModelVersion = "cotton_disease_espdl_w8a8_optimized";
+static constexpr const char *kModelVersion = "E01_shift_fixed";
 
 // Prediction status reported on serial and in the result JSON.  A tie at the
 // maximum INT8 output is not a confident prediction, so it is reported as

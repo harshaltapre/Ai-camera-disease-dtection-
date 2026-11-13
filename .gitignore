@@ -106,3 +106,15 @@ coverage.xml
 *.tmp
 *.temp
 .cache/
+
+# Raw external datasets & generated synthetic negatives (regenerate from scripts)
+Cotton Leaf Image Dataset for Disease Classificati/
+SAR-CLD-2024 A Comprehensive Dataset for Cotton Leaf Disease Detection/
+datasets/external/
+model_training/task109_cotton_gate/non_leaf_data/
+model_training/task109_cotton_gate/models/test_*
+
+# ESP-IDF / ESP-PPQ build & debug artifacts
+build_live/
+*.info
+scratch/

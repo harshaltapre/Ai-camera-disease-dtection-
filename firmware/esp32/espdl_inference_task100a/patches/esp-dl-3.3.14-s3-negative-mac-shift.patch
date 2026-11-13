@@ -1,0 +1,23 @@
+--- patches/dl_tie728_s8.S.orig	2026-11-03 00:25:47.398006600 +0530
++++ managed_components/espressif__esp-dl/dl/base/isa/tie728/dl_tie728_s8.S	2026-11-03 00:25:52.621293300 +0530
+@@ -384,13 +384,17 @@
+ 
+ 
+ .macro tie728_s8_unaligned_conv2d_operation_type operation_type mac_shift bias_ptr activation_shift activation_alpha args
++    // ConvOpArgs encodes per-channel as mac_shift == INT_MIN. A negative
++    // per-tensor mac_shift is a valid left shift and must stay per-layer,
++    // otherwise this reads the never-allocated compare pointer (NULL).
++    movi \operation_type, 1
++    slli \operation_type, \operation_type, 31 // INT_MIN
++    beq \mac_shift, \operation_type, 1f
+     movi \operation_type, 0
+-0: // per-layer or per-channel
+-    bltz \mac_shift, 1f
+     j 2f
+     1: //per_channel
+         l32i \mac_shift, \args, 104 // filter_channel_factor address
+-        addi \operation_type, \operation_type, 6
++        movi \operation_type, 6
+ 
+ 2: // bias
+     beqz \bias_ptr, 3f // no bias

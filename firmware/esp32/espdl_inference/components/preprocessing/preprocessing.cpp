@@ -514,3 +514,133 @@ uint32_t preprocessing_tensor_hash(const int8_t *tensor, size_t count)
     }
     return hash;
 }
+
+void preprocessing_detect_leaf(const uint8_t *rgb888,
+                               int width,
+                               int height,
+                               preprocessing_leaf_metrics_t *metrics)
+{
+    if (!metrics) {
+        return;
+    }
+    std::memset(metrics, 0, sizeof(*metrics));
+    metrics->reject_reason = "INVALID_INPUT";
+
+    if (!rgb888 || width <= 1 || height <= 1) {
+        return;
+    }
+
+    const int total_pixels = width * height;
+    const int roi_x0 = width / 8;          // 28 for 224
+    const int roi_x1 = width - roi_x0;     // 196 for 224
+    const int roi_y0 = height / 8;         // 28 for 224
+    const int roi_y1 = height - roi_y0;    // 196 for 224
+    const int center_pixels = (roi_x1 - roi_x0) * (roi_y1 - roi_y0);
+
+    int32_t chloro_count = 0;
+    int32_t center_chloro_count = 0;
+    int32_t foliage_count = 0;
+    int32_t center_foliage_count = 0;
+    int64_t luma_sum = 0;
+    int64_t grad_x_sum = 0;
+    int64_t grad_y_sum = 0;
+
+    for (int y = 0; y < height; y++) {
+        const bool in_y = (y >= roi_y0 && y < roi_y1);
+        const uint8_t *row = rgb888 + (size_t)y * (size_t)width * 3u;
+        const uint8_t *next_row = (y + 1 < height) ? (row + (size_t)width * 3u) : NULL;
+
+        for (int x = 0; x < width; x++) {
+            const uint8_t *px = row + (size_t)x * 3u;
+            const int32_t R = px[0];
+            const int32_t G = px[1];
+            const int32_t B = px[2];
+
+            luma_sum += (R + G + B);
+
+            int32_t max_c = R > G ? R : G;
+            if (B > max_c) max_c = B;
+            int32_t min_c = R < G ? R : G;
+            if (B < min_c) min_c = B;
+            const int32_t chroma = max_c - min_c;
+
+            // Green/yellow-green chlorophyll tissue:
+            // G >= 0.78*R, G >= B + 8, chroma >= 10, brightness in [20..252]
+            const bool is_chloro = (G * 100 >= R * 78) &&
+                                   (G >= B + 8) &&
+                                   (chroma >= 10) &&
+                                   (max_c >= 20) &&
+                                   (max_c <= 252);
+
+            // Chlorotic / necrotic leaf tissue:
+            // R > G, G >= 0.58*R, G >= B + 12, chroma >= 18, brightness in [25..245]
+            const bool is_necrotic = (R > G) &&
+                                     (G * 100 >= R * 58) &&
+                                     (G >= B + 12) &&
+                                     (chroma >= 18) &&
+                                     (max_c >= 25) &&
+                                     (max_c <= 245);
+
+            const bool is_foliage = is_chloro || is_necrotic;
+            const bool in_center = in_y && (x >= roi_x0 && x < roi_x1);
+
+            if (is_chloro) {
+                ++chloro_count;
+                if (in_center) {
+                    ++center_chloro_count;
+                }
+            }
+            if (is_foliage) {
+                ++foliage_count;
+                if (in_center) {
+                    ++center_foliage_count;
+                }
+            }
+
+            if (x + 1 < width) {
+                const uint8_t *px_right = px + 3u;
+                grad_x_sum += std::abs((int)R - (int)px_right[0]) +
+                              std::abs((int)G - (int)px_right[1]) +
+                              std::abs((int)B - (int)px_right[2]);
+            }
+            if (next_row) {
+                const uint8_t *px_down = next_row + (size_t)x * 3u;
+                grad_y_sum += std::abs((int)R - (int)px_down[0]) +
+                              std::abs((int)G - (int)px_down[1]) +
+                              std::abs((int)B - (int)px_down[2]);
+            }
+        }
+    }
+
+    const float inv_total = 1.0f / (float)total_pixels;
+    const float inv_center = center_pixels > 0 ? (1.0f / (float)center_pixels) : 0.0f;
+    const float mean_gx = (float)grad_x_sum / (float)((width - 1) * height * 3);
+    const float mean_gy = (float)grad_y_sum / (float)(width * (height - 1) * 3);
+
+    metrics->chlorophyll_ratio = (float)chloro_count * inv_total;
+    metrics->center_chlorophyll_ratio = (float)center_chloro_count * inv_center;
+    metrics->foliage_ratio = (float)foliage_count * inv_total;
+    metrics->center_foliage_ratio = (float)center_foliage_count * inv_center;
+    metrics->spatial_gradient = mean_gx + mean_gy;
+    metrics->mean_luma = (float)luma_sum / (float)(total_pixels * 3);
+
+    if (metrics->mean_luma < 15.0f) {
+        metrics->leaf_detected = false;
+        metrics->reject_reason = "DARK_OR_COVERED_LENS";
+    } else if (metrics->mean_luma > 248.0f) {
+        metrics->leaf_detected = false;
+        metrics->reject_reason = "OVEREXPOSED_FRAME";
+    } else if (metrics->spatial_gradient < 3.0f) {
+        metrics->leaf_detected = false;
+        metrics->reject_reason = "UNIFORM_OR_BLURRED_BACKGROUND";
+    } else if (metrics->chlorophyll_ratio < 0.020f || metrics->center_chlorophyll_ratio < 0.030f) {
+        metrics->leaf_detected = false;
+        metrics->reject_reason = "INSUFFICIENT_LEAF_CHLOROPHYLL";
+    } else if (metrics->foliage_ratio < 0.080f || metrics->center_foliage_ratio < 0.110f) {
+        metrics->leaf_detected = false;
+        metrics->reject_reason = "INSUFFICIENT_LEAF_AREA";
+    } else {
+        metrics->leaf_detected = true;
+        metrics->reject_reason = "NONE";
+    }
+}

@@ -1,0 +1,302 @@
+{
+  "STR_APP_TITLE": {
+    "en": "PlantCare AI",
+    "hi": "प्लांटकेयर एआई",
+    "mr": "प्लांटकेअर एआय"
+  },
+  "STR_SUBTITLE_ID": {
+    "en": "Disease Identification",
+    "hi": "रोग पहचान",
+    "mr": "रोग ओळख"
+  },
+  "STR_CROP_COTTON": {
+    "en": "Cotton",
+    "hi": "कपास",
+    "mr": "कापूस"
+  },
+  "STR_CROP_TOMATO": {
+    "en": "Tomato",
+    "hi": "टमाटर",
+    "mr": "टोमॅटो"
+  },
+  "STR_CROP_CHILLI": {
+    "en": "Chilli",
+    "hi": "मिर्च",
+    "mr": "मिरची"
+  },
+  "STR_CROP_SOYBEAN": {
+    "en": "Soybean",
+    "hi": "सोयाबीन",
+    "mr": "सोयाबीन"
+  },
+  "STR_COMING_SOON": {
+    "en": "Coming Soon",
+    "hi": "शीघ्र उपलब्ध",
+    "mr": "लवकरच येत आहे"
+  },
+  "STR_READY": {
+    "en": "Ready",
+    "hi": "तैयार",
+    "mr": "तयार"
+  },
+  "STR_NAV_HOME": {
+    "en": "Home",
+    "hi": "होम",
+    "mr": "मुख्य"
+  },
+  "STR_NAV_HISTORY": {
+    "en": "History",
+    "hi": "इतिहास",
+    "mr": "इतिहास"
+  },
+  "STR_NAV_STATS": {
+    "en": "Stats",
+    "hi": "आंकड़े",
+    "mr": "आकडेवारी"
+  },
+  "STR_NAV_SETTINGS": {
+    "en": "Settings",
+    "hi": "सेटिंग्स",
+    "mr": "सेटिंग्ज"
+  },
+  "STR_MENU_TREATMENT": {
+    "en": "Treatment",
+    "hi": "उपचार",
+    "mr": "उपचार"
+  },
+  "STR_MENU_LIGHTING": {
+    "en": "Camera/LED",
+    "hi": "कैमरा/लाइट",
+    "mr": "कॅमेरा/लाइट"
+  },
+  "STR_SELECT_MODE": {
+    "en": "Select Scan Mode",
+    "hi": "स्कैन मोड चुनें",
+    "mr": "स्कॅन मोड निवडा"
+  },
+  "STR_MODE_STANDARD": {
+    "en": "Standard Scan",
+    "hi": "सामान्य स्कैन",
+    "mr": "मानक स्कॅन"
+  },
+  "STR_MODE_PRECISION": {
+    "en": "Precision (5x)",
+    "hi": "सटीक स्कैन (5x)",
+    "mr": "अचूक स्कॅन (5x)"
+  },
+  "STR_MODE_LOWLIGHT": {
+    "en": "Low-Light Scan",
+    "hi": "कम रोशनी स्कैन",
+    "mr": "कमी प्रकाश स्कॅन"
+  },
+  "STR_MODE_BATCH": {
+    "en": "Batch Inspect",
+    "hi": "बैच निरीक्षण",
+    "mr": "बॅच तपासणी"
+  },
+  "STR_TAB_DIAGNOSIS": {
+    "en": "Diagnosis",
+    "hi": "निदान",
+    "mr": "निदान"
+  },
+  "STR_TAB_TREATMENT": {
+    "en": "Treatment",
+    "hi": "उपचार",
+    "mr": "उपचार"
+  },
+  "STR_TAB_DETAILS": {
+    "en": "Details",
+    "hi": "विवरण",
+    "mr": "तपशील"
+  },
+  "STR_BTN_SCAN_AGAIN": {
+    "en": "Scan Again",
+    "hi": "पुनः स्कैन",
+    "mr": "पुन्हा स्कॅन"
+  },
+  "STR_BTN_HOME": {
+    "en": "Home",
+    "hi": "होम",
+    "mr": "मुख्य"
+  },
+  "STR_BTN_RETRY": {
+    "en": "Retry",
+    "hi": "पुनः प्रयास",
+    "mr": "पुन्हा प्रयत्न"
+  },
+  "STR_BTN_CANCEL": {
+    "en": "Cancel",
+    "hi": "रद्द करें",
+    "mr": "रद्द करा"
+  },
+  "STR_BTN_BACK": {
+    "en": "Back",
+    "hi": "पीछे",
+    "mr": "मागे"
+  },
+  "STR_BTN_START_SCAN": {
+    "en": "Start Scan",
+    "hi": "स्कैन शुरू",
+    "mr": "स्कॅन सुरू"
+  },
+  "STR_DIS_ALTERNARIA": {
+    "en": "Alternaria Leaf",
+    "hi": "अल्टरनेरिया पत्ती रोग",
+    "mr": "अल्टरनेरिया पान रोग"
+  },
+  "STR_DIS_BACTERIAL": {
+    "en": "Bacterial Blight",
+    "hi": "जीवाणु झुलसा रोग",
+    "mr": "जिवाणू करपा रोग"
+  },
+  "STR_DIS_FUSARIUM": {
+    "en": "Fusarium Wilt",
+    "hi": "फ्यूजेरियम उकठा",
+    "mr": "फ्युझेरियम मर रोग"
+  },
+  "STR_DIS_HEALTHY": {
+    "en": "Healthy Leaf",
+    "hi": "स्वस्थ पत्ती",
+    "mr": "निरोगी पान"
+  },
+  "STR_DIS_VERTICILLIUM": {
+    "en": "Verticillium Wilt",
+    "hi": "वर्टिसिलियम उकठा",
+    "mr": "व्हर्टिसिलियम मर रोग"
+  },
+  "STR_DIS_UNCERTAIN": {
+    "en": "Uncertain Result",
+    "hi": "अनिश्चित परिणाम",
+    "mr": "अनिश्चित निकाल"
+  },
+  "STR_NO_LEAF": {
+    "en": "NO LEAF DETECTED",
+    "hi": "पत्ती नहीं मिली",
+    "mr": "पान आढळले नाही"
+  },
+  "STR_POOR_QUALITY": {
+    "en": "POOR IMAGE QUALITY",
+    "hi": "खराब छवि गुणवत्ता",
+    "mr": "खराब प्रतिमा गुणवत्ता"
+  },
+  "STR_TREAT_UNAVAILABLE": {
+    "en": "Verified treatment information is not available.",
+    "hi": "सत्यापित उपचार जानकारी उपलब्ध नहीं है।",
+    "mr": "पडताळलेली उपचार माहिती उपलब्ध नाही."
+  },
+  "STR_AI_DISCLAIMER": {
+    "en": "AI-Predicted Results (Not Lab Diagnosis)",
+    "hi": "एआई अनुमानित परिणाम (लैब निदान नहीं)",
+    "mr": "एआय अंदाजित निकाल (लॅब निदान नाही)"
+  },
+  "STR_LANG_EN": {
+    "en": "English",
+    "hi": "English",
+    "mr": "English"
+  },
+  "STR_LANG_HI": {
+    "en": "हिन्दी",
+    "hi": "हिन्दी",
+    "mr": "हिन्दी"
+  },
+  "STR_LANG_MR": {
+    "en": "मराठी",
+    "hi": "मराठी",
+    "mr": "मराठी"
+  },
+  "STR_LANGUAGE": {
+    "en": "Language",
+    "hi": "भाषा",
+    "mr": "भाषा"
+  },
+  "STR_BRIGHTNESS": {
+    "en": "Backlight",
+    "hi": "चमक",
+    "mr": "तेजस्वीपणा"
+  },
+  "STR_SCANNING": {
+    "en": "Scanning Leaf...",
+    "hi": "पत्ती स्कैन हो रही है...",
+    "mr": "पान स्कॅन होत आहे..."
+  },
+  "STR_PROCESSING": {
+    "en": "Analyzing Image...",
+    "hi": "छवि विश्लेषण...",
+    "mr": "प्रतिमा विश्लेषण..."
+  },
+  "STR_EMPTY_HISTORY": {
+    "en": "No saved scans on SD card",
+    "hi": "एसडी कार्ड पर कोई रिकॉर्ड नहीं",
+    "mr": "एसडी कार्डवर नोंदी नाहीत"
+  },
+  "STR_MODEL_NOT_AVAIL": {
+    "en": "Model not yet available",
+    "hi": "मॉडल अभी उपलब्ध नहीं है",
+    "mr": "मॉडेल अद्याप उपलब्ध नाही"
+  },
+  "STR_ABOUT_TITLE": {
+    "en": "About PlantCare AI",
+    "hi": "प्लांटकेयर एआई के बारे में",
+    "mr": "प्लांटकेअर एआय बद्दल"
+  },
+  "STR_LOADING_MODEL": {
+    "en": "Loading Model...",
+    "hi": "मॉडल लोड हो रहा है...",
+    "mr": "मॉडेल लोड होत आहे..."
+  },
+  "STR_MODEL_VERIFIED": {
+    "en": "Model Verified",
+    "hi": "मॉडल सत्यापित",
+    "mr": "मॉडेल पडताळले"
+  },
+  "STR_LED_NOT_FITTED": {
+    "en": "LED HW Not Fitted",
+    "hi": "एलईडी हार्डवेयर नहीं",
+    "mr": "एलईडी हार्डवेअर नाही"
+  },
+  "STR_PREVIEW": {
+    "en": "Preview",
+    "hi": "पूर्वावलोकन",
+    "mr": "पूर्वावलोकन"
+  },
+  "STR_LIGHTING_AUTO": {
+    "en": "Auto",
+    "hi": "स्वतः",
+    "mr": "स्वयंचलित"
+  },
+  "STR_LIGHTING_MANUAL": {
+    "en": "Manual",
+    "hi": "मैनुअल",
+    "mr": "मॅन्युअल"
+  },
+  "STR_BATCH_SUMMARY": {
+    "en": "Batch Summary",
+    "hi": "बैच सारांश",
+    "mr": "बॅच सारांश"
+  },
+  "STR_NEXT_LEAF": {
+    "en": "Next Leaf",
+    "hi": "अगली पत्ती",
+    "mr": "पुढील पान"
+  },
+  "STR_FINISH_BATCH": {
+    "en": "Finish Batch",
+    "hi": "बैच समाप्त",
+    "mr": "बॅच पूर्ण"
+  },
+  "STR_STATS_TITLE": {
+    "en": "Offline Statistics",
+    "hi": "ऑफ़लाइन आंकड़े",
+    "mr": "ऑफलाइन आकडेवारी"
+  },
+  "STR_TOTAL_SCANS": {
+    "en": "Total Scans",
+    "hi": "कुल स्कैन",
+    "mr": "एकूण स्कॅन"
+  },
+  "STR_HEALTHY_COUNT": {
+    "en": "Healthy Leaves",
+    "hi": "स्वस्थ पत्तियां",
+    "mr": "निरोगी पाने"
+  }
+}

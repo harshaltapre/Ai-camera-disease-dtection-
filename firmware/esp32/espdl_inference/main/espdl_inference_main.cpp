@@ -2,6 +2,7 @@
 #include "storage_manager.h"
 #include "config_console.h"
 #include "wifi_manager.h"
+#include "gemini_client.h"
 #include "nvs_flash.h"
 #include "preprocessing.h"
 #include "prediction_record.h"
@@ -13,6 +14,7 @@
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+#include "mbedtls/sha256.h"
 
 #include <cmath>
 #include <cstdio>
@@ -25,65 +27,53 @@
 
 static const char *TAG = "espdl_inference";
 
+// Task 77 Isolated Experimental Model Path (copied from original /sdcard/plant_ai/model/E01.espdl)
+static constexpr const char *kPreservedShiftFixedPath =
+    "/sdcard/plant_ai/model/E01_shift_fixed.espdl";
+static constexpr const char *kOriginalE01SourcePath =
+    "/sdcard/plant_ai/model/E01.espdl";
 static constexpr const char *kModelPath =
-    "/sdcard/plant_ai/model/cotton_disease_espdl_w8a8_optimized.espdl";
+    "/sdcard/plant_ai/model/E01_task77_exp.espdl";
+static constexpr const char *kExpectedModelSha256 =
+    "67d11c623764317510b07081400027acd852d732ab13d4328790fc288af170b5";
+static constexpr long kExpectedModelBytes = 1787920L;
 
 static constexpr const char *kTestDir = "/sdcard/plant_ai/test";
-static constexpr const char *kFixedTestJpeg = "/sdcard/plant_ai/test/ov3660_800x600.jpg";
-static constexpr const char *kCapturedJpeg = "phase61_test_capture.jpg";
-static constexpr const char *kSourceDump = "plant_ai/test/phase62_source.jpg";
-static constexpr const char *kTensorDump = "plant_ai/test/phase62_tensor_int8.bin";
-static constexpr const char *kResizedDump = "plant_ai/test/phase62_resized_rgb.bin";
-static constexpr const char *kStatsDump = "plant_ai/test/phase62_stats.txt";
-static constexpr int kPrepRuns = 10;
-static constexpr int kInferenceRuns = 5;
+static constexpr const char *kImagesDir = "plant_ai/images";
+static constexpr const char *kResultsDir = "plant_ai/results";
 
-// Input staging buffer for deterministic inference (Task #64)
-// ESP-DL reuses the graph-input buffer as scratch, so we must repopulate
-// before every inference from an immutable staging buffer.
+static constexpr int kStageBCaptureCount = 10;
+static constexpr int kStageEDeterminismRuns = 3;
+static constexpr int kMaxCaptureDecodeAttempts = 3;
+static constexpr int kRollingStorageSlots = 20;
+static constexpr uint32_t kLoopIntervalMs = 500;
+
+// Immutable staging buffer in PSRAM used to restore model->get_input() before every inference
 static int8_t *g_input_staging_buffer = NULL;
 static size_t g_input_staging_size = 0;
 
-// Phase 6.3A camera stability blocks (consecutive captures, no delay).
-static constexpr int kStabilityCaptures10 = 10;
-static constexpr int kStabilityCaptures50 = 50;
-static constexpr int kStabilityCaptures100 = 100;
-// Stress block at a higher JPEG bitrate to push frame sizes past the camera
-// component's old 96,000-byte auto buffer.
-static constexpr int kStressQuality = 5;
-static constexpr int kStressCaptures = 20;
-static constexpr int kMaxConsecutiveCaptureFailures = 5;
-// A rare frame can arrive truncated/corrupt even though it carries SOI/EOI.
-// Recapture rather than propagating a decode failure into the pipeline.
-static constexpr int kMaxCaptureDecodeAttempts = 3;
-static constexpr int kMaxDecodeDumpsPerBlock = 2;
-
-// Phase 6.4 result storage configuration
-static constexpr int kInspectionRuns = 10;
-static constexpr const char *kImagesDir = "plant_ai/images";
-static constexpr const char *kResultsDir = "plant_ai/results";
-// Class mapping (kClassNames), model version and the prediction/record helpers
-// live in prediction_record.h so that the host self-test compiles the same code.
-
-static constexpr int kBenchmarkWarmup = 3;
-static constexpr int kBenchmarkIterations = 20;
-
-// Task #65A: Enhanced memory tracking with minimum free heap tracking
 static size_t g_min_free_internal = SIZE_MAX;
 static size_t g_min_free_psram = SIZE_MAX;
 
-static void log_memory(const char *stage)
+static void update_memory_watermarks(size_t *out_internal, size_t *out_psram)
 {
     const size_t free_internal = heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
     const size_t free_psram = heap_caps_get_free_size(MALLOC_CAP_SPIRAM);
-    
     if (free_internal < g_min_free_internal) {
         g_min_free_internal = free_internal;
     }
     if (free_psram < g_min_free_psram) {
         g_min_free_psram = free_psram;
     }
-    
+    if (out_internal) *out_internal = free_internal;
+    if (out_psram) *out_psram = free_psram;
+}
+
+static void log_memory(const char *stage)
+{
+    size_t free_internal = 0;
+    size_t free_psram = 0;
+    update_memory_watermarks(&free_internal, &free_psram);
     ESP_LOGI(TAG, "%s: free internal=%u B (min=%u B), free PSRAM=%u B (min=%u B)",
              stage,
              (unsigned)free_internal,
@@ -96,9 +86,7 @@ static void log_tensors(const char *role, const std::map<std::string, dl::Tensor
 {
     for (const auto &entry : tensors) {
         dl::TensorBase *tensor = entry.second;
-        if (!tensor) {
-            continue;
-        }
+        if (!tensor) continue;
         ESP_LOGI(TAG, "%s '%s': shape=%s dtype=%s exponent=%d bytes=%d",
                  role,
                  entry.first.c_str(),
@@ -109,560 +97,179 @@ static void log_tensors(const char *role, const std::map<std::string, dl::Tensor
     }
 }
 
-// Task #65A: Simple FNV-1a hash for model file verification
-static uint32_t fnv1a_hash_file(const char *path)
+static bool compute_file_sha256(const char *path, char hex_out[65], uint32_t *fnv_out)
 {
     FILE *f = fopen(path, "rb");
-    if (!f) return 0;
-    
-    uint32_t hash = 2166136261u;
-    uint8_t buf[4096];
-    size_t bytes_read;
-    
-    while ((bytes_read = fread(buf, 1, sizeof(buf), f)) > 0) {
-        for (size_t i = 0; i < bytes_read; i++) {
-            hash ^= buf[i];
-            hash *= 16777619u;
+    if (!f) {
+        return false;
+    }
+
+    uint8_t *buf = (uint8_t *)heap_caps_malloc(16384, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+    if (!buf) {
+        buf = (uint8_t *)malloc(4096);
+    }
+    const size_t buf_cap = buf ? 4096 : 0;
+    if (!buf) {
+        fclose(f);
+        return false;
+    }
+
+    mbedtls_sha256_context ctx;
+    mbedtls_sha256_init(&ctx);
+    mbedtls_sha256_starts(&ctx, 0);
+
+    uint32_t fnv = 2166136261u;
+    size_t n = 0;
+    while ((n = fread(buf, 1, buf_cap, f)) > 0) {
+        mbedtls_sha256_update(&ctx, buf, n);
+        for (size_t i = 0; i < n; i++) {
+            fnv ^= buf[i];
+            fnv *= 16777619u;
         }
     }
-    
     fclose(f);
-    return hash;
+    free(buf);
+
+    uint8_t digest[32];
+    mbedtls_sha256_finish(&ctx, digest);
+    mbedtls_sha256_free(&ctx);
+
+    for (int i = 0; i < 32; i++) {
+        snprintf(hex_out + i * 2, 3, "%02x", digest[i]);
+    }
+    hex_out[64] = '\0';
+    if (fnv_out) {
+        *fnv_out = fnv;
+    }
+    return true;
 }
 
-static bool check_model_header()
+static bool copy_file_sdcard(const char *src_path, const char *dst_path)
 {
+    FILE *src = fopen(src_path, "rb");
+    if (!src) return false;
+    FILE *dst = fopen(dst_path, "wb");
+    if (!dst) {
+        fclose(src);
+        return false;
+    }
+    uint8_t *buf = (uint8_t *)heap_caps_malloc(16384, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+    const size_t cap = buf ? 16384 : 0;
+    bool ok = (buf != NULL);
+    size_t n = 0;
+    while (ok && (n = fread(buf, 1, cap, src)) > 0) {
+        if (fwrite(buf, 1, n, dst) != n) {
+            ok = false;
+        }
+    }
+    if (buf) free(buf);
+    fclose(dst);
+    fclose(src);
+    return ok;
+}
+
+static bool verify_model_file(void)
+{
+    struct stat st_pres = {};
+    if (stat(kPreservedShiftFixedPath, &st_pres) == 0) {
+        ESP_LOGI(TAG, "Preserved model intact: %s (%ld bytes)",
+                 kPreservedShiftFixedPath, (long)st_pres.st_size);
+    }
+
+    struct stat st_src = {};
+    if (stat(kOriginalE01SourcePath, &st_src) != 0) {
+        ESP_LOGE(TAG, "Original E01 model not found on SD card: %s", kOriginalE01SourcePath);
+        return false;
+    }
+    char src_sha[65] = {};
+    uint32_t src_fnv = 0;
+    if (!compute_file_sha256(kOriginalE01SourcePath, src_sha, &src_fnv)) {
+        ESP_LOGE(TAG, "Failed to compute SHA-256 of %s", kOriginalE01SourcePath);
+        return false;
+    }
+    ESP_LOGI(TAG, "Original E01 source: %s (%ld bytes) SHA-256=%s FNV=0x%08x",
+             kOriginalE01SourcePath, (long)st_src.st_size, src_sha, (unsigned)src_fnv);
+    if (strcmp(src_sha, kExpectedModelSha256) != 0) {
+        ESP_LOGE(TAG, "Original E01 SHA-256 mismatch! Expected: %s", kExpectedModelSha256);
+        return false;
+    }
+
+    // Create isolated experimental copy /sdcard/plant_ai/model/E01_task77_exp.espdl if needed
+    struct stat st = {};
+    bool need_copy = (stat(kModelPath, &st) != 0 || (long)st.st_size != kExpectedModelBytes);
+    if (!need_copy) {
+        char existing_sha[65] = {};
+        if (!compute_file_sha256(kModelPath, existing_sha, NULL) ||
+            strcmp(existing_sha, kExpectedModelSha256) != 0) {
+            need_copy = true;
+        }
+    }
+    if (need_copy) {
+        ESP_LOGI(TAG, "Copying %s -> isolated experimental path %s ...",
+                 kOriginalE01SourcePath, kModelPath);
+        if (!copy_file_sdcard(kOriginalE01SourcePath, kModelPath)) {
+            ESP_LOGE(TAG, "Failed to copy %s -> %s", kOriginalE01SourcePath, kModelPath);
+            return false;
+        }
+    }
+
+    if (stat(kModelPath, &st) != 0) {
+        ESP_LOGE(TAG, "Model file not found on SD card: %s", kModelPath);
+        return false;
+    }
+    ESP_LOGI(TAG, "Model file: %s (%ld bytes)", kModelPath, (long)st.st_size);
+    if ((long)st.st_size != kExpectedModelBytes) {
+        ESP_LOGW(TAG, "Model size (%ld B) differs from expected %ld B",
+                 (long)st.st_size, kExpectedModelBytes);
+    }
+
     FILE *f = fopen(kModelPath, "rb");
     if (!f) {
         ESP_LOGE(TAG, "Cannot open %s", kModelPath);
         return false;
     }
-
     char magic[5] = {};
-    size_t read = fread(magic, 1, 4, f);
+    const size_t r = fread(magic, 1, 4, f);
     fclose(f);
-
-    if (read != 4) {
-        ESP_LOGE(TAG, "Model file shorter than 4 bytes");
+    if (r != 4 || strcmp(magic, "EDL2") != 0) {
+        ESP_LOGE(TAG, "Invalid model magic '%s' (expected 'EDL2')", magic);
         return false;
     }
 
-    ESP_LOGI(TAG, "Model magic: '%s'", magic);
-    if (strcmp(magic, "EDL2") != 0) {
-        ESP_LOGW(TAG, "Expected EDL2 magic, got '%s'", magic);
-    }
-    
-    // Task #65A: Log model file hash for verification
-    const uint32_t model_hash = fnv1a_hash_file(kModelPath);
-    ESP_LOGI(TAG, "Model FNV-1a hash: 0x%08x", (unsigned)model_hash);
-    
-    return true;
-}
-
-static void idle_forever()
-{
-    while (true) {
-        vTaskDelay(pdMS_TO_TICKS(1000));
-    }
-}
-
-static void fill_deterministic_input(dl::TensorBase *input)
-{
-    auto *data = static_cast<int8_t *>(input->get_element_ptr());
-    const int bytes = input->get_bytes();
-    for (int i = 0; i < bytes; ++i) {
-        data[i] = static_cast<int8_t>((i * 37 + 11) & 0xFF);
-    }
-}
-
-static std::vector<int8_t> snapshot_output(dl::TensorBase *output)
-{
-    const auto *values = static_cast<const int8_t *>(output->get_element_ptr());
-    return std::vector<int8_t>(values, values + output->get_bytes());
-}
-
-static void log_output_values(const char *stage, dl::TensorBase *output)
-{
-    if (!output || output->get_dtype() != dl::DATA_TYPE_INT8) {
-        ESP_LOGW(TAG, "%s: output is missing or not int8; skipping value log", stage);
-        return;
-    }
-
-    std::string text;
-    const auto *values = static_cast<const int8_t *>(output->get_element_ptr());
-    for (int i = 0; i < output->get_bytes(); ++i) {
-        char item[8];
-        snprintf(item, sizeof(item), "%s%d", i ? "," : "", (int)values[i]);
-        text += item;
-    }
-    ESP_LOGI(TAG, "%s: output=[%s] exponent=%d", stage, text.c_str(), output->get_exponent());
-}
-
-static void benchmark_model(dl::Model *model)
-{
-    dl::TensorBase *input = model->get_input();
-    dl::TensorBase *output = model->get_output();
-    if (!input || !output) {
-        ESP_LOGE(TAG, "Phase 5 benchmark skipped: model input/output tensor missing");
-        return;
-    }
-
-    fill_deterministic_input(input);
-    ESP_LOGI(TAG, "Phase 5: benchmark (%d warm-up + %d measured, single core)",
-             kBenchmarkWarmup, kBenchmarkIterations);
-    ESP_LOGI(TAG, "CPU frequency: %u MHz", (unsigned)esp_rom_get_cpu_ticks_per_us());
-
-    for (int i = 0; i < kBenchmarkWarmup; ++i) {
-        fill_deterministic_input(input);
-        model->run(dl::RUNTIME_MODE_SINGLE_CORE);
-        vTaskDelay(1);
-    }
-
-    const std::vector<int8_t> reference_output = snapshot_output(output);
-    log_output_values("warm-up output", output);
-    log_memory("before benchmark");
-
-    int64_t min_us = -1;
-    int64_t max_us = 0;
-    int64_t total_us = 0;
-    int output_variations = 0;
-
-    for (int i = 0; i < kBenchmarkIterations; ++i) {
-        // The memory planner reuses the graph input buffer as scratch once the
-        // first layer has consumed it, so the input must be restored per run.
-        fill_deterministic_input(input);
-
-        int64_t start_us = esp_timer_get_time();
-        model->run(dl::RUNTIME_MODE_SINGLE_CORE);
-        int64_t elapsed_us = esp_timer_get_time() - start_us;
-
-        if (min_us < 0 || elapsed_us < min_us) {
-            min_us = elapsed_us;
-        }
-        if (elapsed_us > max_us) {
-            max_us = elapsed_us;
-        }
-        total_us += elapsed_us;
-
-        if (snapshot_output(output) != reference_output) {
-            ++output_variations;
-        }
-
-        ESP_LOGI(TAG, "iteration %2d/%d: %lld us | free internal=%u B free PSRAM=%u B",
-                 i + 1,
-                 kBenchmarkIterations,
-                 (long long)elapsed_us,
-                 (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
-                 (unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
-        vTaskDelay(1);
-    }
-
-    log_output_values("final output", output);
-    log_memory("after benchmark");
-    ESP_LOGI(TAG, "Phase 5 summary: min=%.2f ms max=%.2f ms avg=%.2f ms throughput=%.1f FPS output_variations=%d",
-             min_us / 1000.0f,
-             max_us / 1000.0f,
-             (total_us / (float)kBenchmarkIterations) / 1000.0f,
-             1000000.0f * kBenchmarkIterations / (float)total_us,
-             output_variations);
-}
-
-static bool ensure_test_dir()
-{
-    struct stat st = {};
-    if (stat(kTestDir, &st) == 0) {
-        return true;
-    }
-    if (mkdir(kTestDir, 0777) == 0) {
-        ESP_LOGI(TAG, "Created test directory %s", kTestDir);
-        return true;
-    }
-    ESP_LOGE(TAG, "Failed to create test directory %s", kTestDir);
-    return false;
-}
-
-static bool file_exists_absolute(const char *path, size_t *size_out)
-{
-    struct stat st = {};
-    if (stat(path, &st) != 0) {
+    char sha_hex[65] = {};
+    uint32_t fnv_hash = 0;
+    if (!compute_file_sha256(kModelPath, sha_hex, &fnv_hash)) {
+        ESP_LOGE(TAG, "Failed to compute SHA-256 of %s", kModelPath);
         return false;
     }
-    if (size_out) {
-        *size_out = (size_t)st.st_size;
+
+    ESP_LOGI(TAG, "Experimental copy magic: '%s', FNV-1a: 0x%08x", magic, (unsigned)fnv_hash);
+    ESP_LOGI(TAG, "Experimental copy SHA-256: %s", sha_hex);
+    if (strcmp(sha_hex, kExpectedModelSha256) != 0) {
+        ESP_LOGE(TAG, "Model SHA-256 mismatch! Expected: %s", kExpectedModelSha256);
+        return false;
     }
+    ESP_LOGI(TAG, "Isolated experimental E01_task77_exp.espdl SHA-256 verified against original E01.espdl");
     return true;
 }
 
-static void log_tensor_samples(const int8_t *tensor, size_t count)
-{
-    static char line[512];
-
-    int n = snprintf(line, sizeof(line), "first16:");
-    for (size_t i = 0; i < 16 && i < count; i++) {
-        n += snprintf(line + n, sizeof(line) - (size_t)n, " %d", (int)tensor[i]);
-    }
-    ESP_LOGI(TAG, "Phase 6.2 tensor %s", line);
-
-    n = snprintf(line, sizeof(line), "strided:");
-    for (int i = 0; i < 8; i++) {
-        const size_t idx = (count - 1) * (size_t)i / 7;
-        n += snprintf(line + n, sizeof(line) - (size_t)n, " %d", (int)tensor[idx]);
-    }
-    ESP_LOGI(TAG, "Phase 6.2 tensor %s", line);
-
-    n = snprintf(line, sizeof(line), "last16:");
-    for (size_t i = (count > 16 ? count - 16 : 0); i < count; i++) {
-        n += snprintf(line + n, sizeof(line) - (size_t)n, " %d", (int)tensor[i]);
-    }
-    ESP_LOGI(TAG, "Phase 6.2 tensor %s", line);
-}
-
-static esp_err_t write_stats_file(const char *jpeg_path,
-                                  size_t jpeg_len,
-                                  uint32_t jpeg_hash,
-                                  int decoded_width,
-                                  int decoded_height,
-                                  int exponent,
-                                  int32_t zero_point,
-                                  uint32_t tensor_hash,
-                                  const preprocessing_tensor_stats_t &stats,
-                                  const preprocessing_timings_t &timings,
-                                  int runs,
-                                  bool deterministic)
-{
-    static char text[2048];
-    const int n = snprintf(
-        text,
-        sizeof(text),
-        "phase62_stats\n"
-        "jpeg_path=%s\n"
-        "jpeg_bytes=%u\n"
-        "jpeg_hash=0x%08x\n"
-        "decoded=%dx%d\n"
-        "resized=%dx%dx3\n"
-        "input_exponent=%d\n"
-        "input_zero_point=%d\n"
-        "tensor_bytes=%d\n"
-        "tensor_hash=0x%08x\n"
-        "tensor_min=%d\n"
-        "tensor_max=%d\n"
-        "tensor_mean=%.6f\n"
-        "tensor_stddev=%.6f\n"
-        "tensor_neg128=%d\n"
-        "tensor_pos127=%d\n"
-        "tensor_zero=%d\n"
-        "runs=%d\n"
-        "deterministic=%d\n"
-        "decode_ms=%.3f\n"
-        "resize_ms=%.3f\n"
-        "quantize_ms=%.3f\n"
-        "total_ms=%.3f\n"
-        "internal_free_before=%u\n"
-        "psram_free_before=%u\n"
-        "internal_peak_used=%u\n"
-        "psram_peak_used=%u\n",
-        jpeg_path,
-        (unsigned)jpeg_len,
-        (unsigned)jpeg_hash,
-        decoded_width,
-        decoded_height,
-        PREPROCESS_INPUT_WIDTH,
-        PREPROCESS_INPUT_HEIGHT,
-        exponent,
-        (int)zero_point,
-        PREPROCESS_INPUT_ELEMENTS,
-        (unsigned)tensor_hash,
-        (int)stats.min_value,
-        (int)stats.max_value,
-        stats.mean,
-        stats.stddev,
-        (int)stats.count_neg128,
-        (int)stats.count_pos127,
-        (int)stats.count_zero,
-        runs,
-        deterministic ? 1 : 0,
-        timings.decode_us / 1000.0,
-        timings.resize_us / 1000.0,
-        timings.quantize_us / 1000.0,
-        timings.total_us / 1000.0,
-        (unsigned)timings.internal_free_before,
-        (unsigned)timings.psram_free_before,
-        (unsigned)(timings.internal_free_before - timings.internal_free_min),
-        (unsigned)(timings.psram_free_before - timings.psram_free_min));
-
-    if (n < 0 || n >= (int)sizeof(text)) {
-        ESP_LOGW(TAG, "Stats buffer truncated");
-    }
-    ESP_LOGI(TAG, "Phase 6.2 stats:\n%s", text);
-    return storage_manager_save_file(kStatsDump, (const uint8_t *)text, (size_t)n);
-}
-
-struct stability_block_result_t {
-    int requested;
-    int captured;                    // frames delivered (captured + decoded)
-    int raw_captures;                // JPEGs returned by the sensor
-    int capture_failures;            // fb_get attempts that returned nothing
-    int fb_get_retries;              // internal retries inside capture_copy
-    int first_attempt_decode_failures;
-    int decode_failures;             // across all attempts
-    int retries;                     // extra capture attempts after a failure
-    int recovered_frames;            // frames delivered on attempt > 1
-    int unrecovered_failures;        // frames with no successful attempt
-    int dimension_mismatches;
-    size_t jpeg_min;
-    size_t jpeg_max;
-    size_t jpeg_sum;
-    size_t internal_free_before;
-    size_t internal_free_min;
-    size_t psram_free_before;
-    size_t psram_free_min;
-    int64_t elapsed_us;
-};
-
-// Hex dump used only for a failing JPEG. The serial capture reconstructs the
-// file so the exact bytes can be checked with a PC decoder.
-static void dump_hex_to_log(const char *name, const uint8_t *data, size_t len)
-{
-    ESP_LOGI(TAG, "HEXDUMP_BEGIN %s %u", name, (unsigned)len);
-    char line[3 * 32 + 1];
-    for (size_t offset = 0; offset < len; offset += 32) {
-        int n = 0;
-        const size_t chunk = (len - offset < 32) ? (len - offset) : 32;
-        for (size_t k = 0; k < chunk; ++k) {
-            n += snprintf(line + n, sizeof(line) - (size_t)n, "%02x", data[offset + k]);
-        }
-        line[n] = '\0';
-        ESP_LOGI(TAG, "HEX %04x %s", (unsigned)offset, line);
-    }
-    ESP_LOGI(TAG, "HEXDUMP_END %s", name);
-}
-
-// Back-to-back capture/decode loops used to validate camera stability.
-// Each frame is copied and the camera buffer is returned before decoding.
-static bool run_camera_capture_block(int captures, const char *label,
-                                     stability_block_result_t *result)
-{
-    memset(result, 0, sizeof(*result));
-    result->requested = captures;
-    result->jpeg_min = (size_t)-1;
-    result->internal_free_before =
-        heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
-    result->internal_free_min = result->internal_free_before;
-    result->psram_free_before = heap_caps_get_free_size(MALLOC_CAP_SPIRAM);
-    result->psram_free_min = result->psram_free_before;
-
-    ESP_LOGI(TAG, "Phase 6.3A: block '%s' starting (%d consecutive captures)",
-             label, captures);
-    const int64_t start_us = esp_timer_get_time();
-    int decode_dumps = 0;
-
-    for (int i = 0; i < captures; ++i) {
-        bool delivered = false;
-
-        // A rare frame reaches the HAL truncated or corrupted while still
-        // carrying SOI/EOI. Recapture instead of failing the whole block, but
-        // count every attempt so the bad-frame rate stays visible.
-        for (int attempt = 1; attempt <= kMaxCaptureDecodeAttempts; ++attempt) {
-            if (attempt > 1) {
-                ++result->retries;
-            }
-
-            uint8_t *jpeg = NULL;
-            size_t jpeg_len = 0;
-            uint32_t width = 0;
-            uint32_t height = 0;
-            uint32_t capture_ms = 0;
-            int fb_failures = 0;
-
-            const esp_err_t err =
-                camera_driver_capture_copy(&jpeg, &jpeg_len, &width, &height,
-                                           &capture_ms, &fb_failures);
-            result->fb_get_retries += fb_failures;
-
-            if (err != ESP_OK) {
-                ++result->capture_failures;
-                ESP_LOGE(TAG,
-                         "Phase 6.3A: block '%s' frame %d/%d attempt %d capture FAILED (%s)",
-                         label, i + 1, captures, attempt, esp_err_to_name(err));
-                continue;
-            }
-
-            ++result->raw_captures;
-            if (width != 800 || height != 600) {
-                ++result->dimension_mismatches;
-                ESP_LOGW(TAG, "Phase 6.3A: block '%s' unexpected dimensions %ux%u",
-                         label, (unsigned)width, (unsigned)height);
-            }
-
-            uint8_t *decoded_rgb = NULL;
-            int decoded_w = 0;
-            int decoded_h = 0;
-            const esp_err_t decode_err = preprocessing_decode_jpeg(
-                jpeg, jpeg_len, &decoded_rgb, &decoded_w, &decoded_h);
-            if (decode_err != ESP_OK) {
-                ++result->decode_failures;
-                if (attempt == 1) {
-                    ++result->first_attempt_decode_failures;
-                }
-                const uint32_t hash =
-                    preprocessing_tensor_hash((const int8_t *)jpeg, jpeg_len);
-                ESP_LOGE(TAG,
-                         "Phase 6.3A: block '%s' frame %d/%d attempt %d decode FAILED (%s), "
-                         "jpeg=%u bytes hash=0x%08x",
-                         label, i + 1, captures, attempt,
-                         esp_err_to_name(decode_err), (unsigned)jpeg_len,
-                         (unsigned)hash);
-
-                if (decode_dumps < kMaxDecodeDumpsPerBlock) {
-                    char dump_name[96];
-                    snprintf(dump_name, sizeof(dump_name),
-                             "plant_ai/test/phase63a_decode_fail_%s_%03d_a%d.jpg",
-                             label, i + 1, attempt);
-                    const esp_err_t save_err =
-                        storage_manager_save_file(dump_name, jpeg, jpeg_len);
-                    ESP_LOGE(TAG, "Phase 6.3A: saved failing JPEG to %s (%s)",
-                             dump_name, save_err == ESP_OK ? "ok" : "failed");
-                    if (jpeg_len <= 65536) {
-                        dump_hex_to_log(label, jpeg, jpeg_len);
-                    }
-                    ++decode_dumps;
-                }
-                preprocessing_free_rgb(decoded_rgb);
-                heap_caps_free(jpeg);
-                continue;
-            }
-            preprocessing_free_rgb(decoded_rgb);
-            heap_caps_free(jpeg);
-
-            ++result->captured;
-            result->jpeg_sum += jpeg_len;
-            if (jpeg_len < result->jpeg_min) {
-                result->jpeg_min = jpeg_len;
-            }
-            if (jpeg_len > result->jpeg_max) {
-                result->jpeg_max = jpeg_len;
-            }
-            if (attempt > 1) {
-                ++result->recovered_frames;
-            }
-            delivered = true;
-            break;
-        }
-
-        if (!delivered) {
-            ++result->unrecovered_failures;
-            ESP_LOGE(TAG, "Phase 6.3A: block '%s' frame %d/%d unrecovered after %d attempts",
-                     label, i + 1, captures, kMaxCaptureDecodeAttempts);
-            if (result->unrecovered_failures >= kMaxConsecutiveCaptureFailures) {
-                ESP_LOGE(TAG, "Phase 6.3A: aborting block after %d unrecovered frames",
-                         result->unrecovered_failures);
-                break;
-            }
-        } else if (result->capture_failures >= kMaxConsecutiveCaptureFailures) {
-            ESP_LOGE(TAG, "Phase 6.3A: aborting block after %d capture failures",
-                     result->capture_failures);
-            break;
-        }
-
-        const size_t internal_now =
-            heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
-        const size_t psram_now = heap_caps_get_free_size(MALLOC_CAP_SPIRAM);
-        if (internal_now < result->internal_free_min) {
-            result->internal_free_min = internal_now;
-        }
-        if (psram_now < result->psram_free_min) {
-            result->psram_free_min = psram_now;
-        }
-
-        if ((i + 1) % 10 == 0 || i + 1 == captures) {
-            ESP_LOGI(TAG,
-                     "Phase 6.3A: block '%s' progress %d/%d (delivered=%d capture_fail=%d "
-                     "decode_fail=%d retries=%d)",
-                     label, i + 1, captures, result->captured,
-                     result->capture_failures, result->decode_failures,
-                     result->retries);
-        }
-    }
-
-    result->elapsed_us = esp_timer_get_time() - start_us;
-    if (result->captured == 0) {
-        result->jpeg_min = 0;
-        result->jpeg_max = 0;
-    }
-    const size_t avg = (result->captured > 0)
-                           ? result->jpeg_sum / (size_t)result->captured
-                           : 0;
-    const bool pass = (result->captured == captures &&
-                       result->capture_failures == 0 &&
-                       result->unrecovered_failures == 0 &&
-                       result->dimension_mismatches == 0);
-
-    ESP_LOGI(TAG,
-             "Phase 6.3A SUMMARY block=%s requested=%d delivered=%d raw_captures=%d "
-             "capture_fail=%d fb_get_retries=%d first_decode_fail=%d decode_fail=%d "
-             "retries=%d recovered=%d unrecovered=%d dim_mismatch=%d jpeg_min=%u "
-             "jpeg_max=%u jpeg_avg=%u internal_free_before=%u internal_free_min=%u "
-             "psram_free_before=%u psram_free_min=%u elapsed_ms=%.2f result=%s",
-             label, captures, result->captured, result->raw_captures,
-             result->capture_failures, result->fb_get_retries,
-             result->first_attempt_decode_failures, result->decode_failures,
-             result->retries, result->recovered_frames,
-             result->unrecovered_failures, result->dimension_mismatches,
-             (unsigned)result->jpeg_min, (unsigned)result->jpeg_max, (unsigned)avg,
-             (unsigned)result->internal_free_before,
-             (unsigned)result->internal_free_min,
-             (unsigned)result->psram_free_before,
-             (unsigned)result->psram_free_min,
-             result->elapsed_us / 1000.0,
-             pass ? "PASS" : "FAIL");
-    return pass;
-}
-
-// Phase 6.4: Ensure result storage directories exist
-static bool ensure_result_directories()
+static void ensure_directories(void)
 {
     struct stat st = {};
-    const char *mount_point = "/sdcard";
-
-    // Create plant_ai directory if needed
-    char plant_ai_path[64];
-    snprintf(plant_ai_path, sizeof(plant_ai_path), "%s/plant_ai", mount_point);
-    if (stat(plant_ai_path, &st) != 0) {
-        if (mkdir(plant_ai_path, 0777) != 0) {
-            ESP_LOGE(TAG, "Failed to create plant_ai directory");
-            return false;
-        }
-        ESP_LOGI(TAG, "Created plant_ai directory");
+    if (stat("/sdcard/plant_ai", &st) != 0) {
+        mkdir("/sdcard/plant_ai", 0775);
     }
-
-    // Create images directory
-    char images_path[64];
-    snprintf(images_path, sizeof(images_path), "%s/%s", mount_point, kImagesDir);
-    if (stat(images_path, &st) != 0) {
-        if (mkdir(images_path, 0777) != 0) {
-            ESP_LOGE(TAG, "Failed to create %s directory", kImagesDir);
-            return false;
-        }
-        ESP_LOGI(TAG, "Created %s directory", kImagesDir);
+    if (stat(kTestDir, &st) != 0) {
+        mkdir(kTestDir, 0775);
     }
-
-    // Create results directory
-    char results_path[64];
-    snprintf(results_path, sizeof(results_path), "%s/%s", mount_point, kResultsDir);
-    if (stat(results_path, &st) != 0) {
-        if (mkdir(results_path, 0777) != 0) {
-            ESP_LOGE(TAG, "Failed to create %s directory", kResultsDir);
-            return false;
-        }
-        ESP_LOGI(TAG, "Created %s directory", kResultsDir);
+    if (stat("/sdcard/plant_ai/images", &st) != 0) {
+        mkdir("/sdcard/plant_ai/images", 0775);
     }
-
-    return true;
+    if (stat("/sdcard/plant_ai/results", &st) != 0) {
+        mkdir("/sdcard/plant_ai/results", 0775);
+    }
 }
 
-// Phase 6.4: Save inspection result as JSON.  Rendering lives in
-// prediction_record.h (build_inspection_json); this function only stamps the
-// time and writes the rendered record to storage.
 static bool save_inspection_result(int inspection_id,
                                    const char *image_filename,
                                    const char *predicted_class,
@@ -673,15 +280,18 @@ static bool save_inspection_result(int inspection_id,
                                    uint32_t prep_ms,
                                    uint32_t inference_ms,
                                    const char *status,
-                                   const PredictionSummary *prediction,
+                                   const PredictionSummary *prediction = NULL,
                                    const char *error_msg = NULL)
 {
-    static char json_buffer[2048];
+    char json_filename[64];
+    snprintf(json_filename, sizeof(json_filename),
+             "%s/inspection_%03d.json", kResultsDir, inspection_id);
 
+    const long long timestamp_us = esp_timer_get_time();
     const InspectionRecord record = {
         inspection_id,
         image_filename,
-        (long long)esp_timer_get_time(),
+        timestamp_us,
         predicted_class,
         status,
         raw_outputs,
@@ -691,1060 +301,742 @@ static bool save_inspection_result(int inspection_id,
         error_msg,
         capture_ms,
         prep_ms,
-        inference_ms
+        inference_ms,
     };
 
+    char json_buffer[1536];
     size_t json_len = 0;
     const char *fail_stage = NULL;
     if (!build_inspection_json(json_buffer, sizeof(json_buffer), &json_len,
                                record, &fail_stage)) {
-        ESP_LOGE(TAG, "JSON record not written, buffer too small (%s)",
-                 fail_stage ? fail_stage : "unknown stage");
+        ESP_LOGE(TAG, "JSON record not written (%s)", fail_stage ? fail_stage : "overflow");
         return false;
     }
 
-    char json_filename[64];
-    snprintf(json_filename, sizeof(json_filename),
-             "%s/inspection_%03d.json", kResultsDir, inspection_id);
+    return storage_manager_save_file(json_filename,
+                                     (const uint8_t *)json_buffer,
+                                     json_len) == ESP_OK;
+}
 
-    const esp_err_t err = storage_manager_save_file(json_filename,
-                                                     (const uint8_t *)json_buffer,
-                                                     json_len);
-    if (err != ESP_OK) {
-        ESP_LOGE(TAG, "Failed to save JSON result: %s", esp_err_to_name(err));
+static bool capture_jpeg_copy_psram(uint8_t **jpeg_out,
+                                    size_t *jpeg_len_out,
+                                    int *width_out,
+                                    int *height_out,
+                                    int64_t *capture_us_out)
+{
+    *jpeg_out = NULL;
+    *jpeg_len_out = 0;
+
+    const int64_t t0 = esp_timer_get_time();
+    camera_fb_t *fb = NULL;
+    if (camera_driver_capture(&fb) != ESP_OK || !fb || !fb->buf || fb->len < 4) {
+        if (fb) camera_driver_release_fb(fb);
+        return false;
+    }
+    const int64_t elapsed_us = esp_timer_get_time() - t0;
+
+    uint8_t *copy = (uint8_t *)heap_caps_malloc(fb->len, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+    if (!copy) {
+        camera_driver_release_fb(fb);
         return false;
     }
 
-    ESP_LOGI(TAG, "Saved inspection result: %s", json_filename);
+    memcpy(copy, fb->buf, fb->len);
+    *jpeg_out = copy;
+    *jpeg_len_out = fb->len;
+    if (width_out) *width_out = fb->width;
+    if (height_out) *height_out = fb->height;
+    if (capture_us_out) *capture_us_out = elapsed_us;
+
+    camera_driver_release_fb(fb);
     return true;
 }
 
+static void compute_logit_margin(const float dequantized[5],
+                                 int max_idx,
+                                 float *top1_out,
+                                 float *top2_out,
+                                 float *margin_out)
+{
+    const float top1 = dequantized[max_idx];
+    float top2 = -1e9f;
+    for (int i = 0; i < 5; i++) {
+        if (i != max_idx && dequantized[i] > top2) {
+            top2 = dequantized[i];
+        }
+    }
+    if (top1_out) *top1_out = top1;
+    if (top2_out) *top2_out = top2;
+    if (margin_out) *margin_out = top1 - top2;
+}
+
+// ============================================================================
+// Stage B: Physical OV3660 Camera Validation
+// ============================================================================
+static bool run_stage_b_camera_validation(uint8_t **sample_jpeg_out, size_t *sample_jpeg_len_out)
+{
+    ESP_LOGI(TAG, "========================================");
+    ESP_LOGI(TAG, "STAGE B: Physical OV3660 Camera Validation (%d captures)", kStageBCaptureCount);
+    ESP_LOGI(TAG, "========================================");
+
+    sensor_t *s = esp_camera_sensor_get();
+    if (!s) {
+        ESP_LOGE(TAG, "STAGE B FAIL: esp_camera_sensor_get() returned NULL");
+        return false;
+    }
+    ESP_LOGI(TAG, "OV3660 Sensor Verified: PID=0x%04x VER=0x%02x MIDH=0x%02x MIDL=0x%02x",
+             s->id.PID, s->id.VER, s->id.MIDH, s->id.MIDL);
+
+    int valid_captures = 0;
+    size_t min_bytes = SIZE_MAX;
+    size_t max_bytes = 0;
+    int64_t total_capture_us = 0;
+
+    for (int i = 0; i < kStageBCaptureCount; i++) {
+        uint8_t *jpeg = NULL;
+        size_t jpeg_len = 0;
+        int fb_w = 0, fb_h = 0;
+        int64_t cap_us = 0;
+
+        if (!capture_jpeg_copy_psram(&jpeg, &jpeg_len, &fb_w, &fb_h, &cap_us)) {
+            ESP_LOGE(TAG, "Stage B capture %d/%d FAILED", i + 1, kStageBCaptureCount);
+            continue;
+        }
+
+        const bool soi_ok = (jpeg[0] == 0xFF && jpeg[1] == 0xD8);
+        const bool eoi_ok = (jpeg[jpeg_len - 2] == 0xFF && jpeg[jpeg_len - 1] == 0xD9);
+
+        uint8_t *rgb = NULL;
+        int dec_w = 0, dec_h = 0;
+        const esp_err_t dec_err = preprocessing_decode_jpeg(jpeg, jpeg_len, &rgb, &dec_w, &dec_h);
+        preprocessing_free_rgb(rgb);
+
+        if (soi_ok && eoi_ok && dec_err == ESP_OK && dec_w == 800 && dec_h == 600) {
+            valid_captures++;
+            if (jpeg_len < min_bytes) min_bytes = jpeg_len;
+            if (jpeg_len > max_bytes) max_bytes = jpeg_len;
+            total_capture_us += cap_us;
+
+            ESP_LOGI(TAG, "Stage B [%2d/%d]: PASS len=%u B dim=%dx%d SOI=0xFFD8 EOI=0xFFD9 capture=%.2f ms",
+                     i + 1, kStageBCaptureCount, (unsigned)jpeg_len, dec_w, dec_h, cap_us / 1000.0);
+
+            if (sample_jpeg_out && !*sample_jpeg_out) {
+                *sample_jpeg_out = jpeg;
+                *sample_jpeg_len_out = jpeg_len;
+                jpeg = NULL;
+            }
+        } else {
+            ESP_LOGE(TAG, "Stage B [%2d/%d]: FAIL len=%u soi=%d eoi=%d dec=%s (%dx%d)",
+                     i + 1, kStageBCaptureCount, (unsigned)jpeg_len,
+                     (int)soi_ok, (int)eoi_ok, esp_err_to_name(dec_err), dec_w, dec_h);
+        }
+
+        if (jpeg) {
+            heap_caps_free(jpeg);
+        }
+    }
+
+    log_memory("after Stage B");
+    const bool passed = (valid_captures == kStageBCaptureCount);
+    ESP_LOGI(TAG, "STAGE_B_CAMERA_VALIDATION: %s (%d/%d valid, size=%u..%u B, avg_cap=%.2f ms)",
+             passed ? "PASS" : "FAIL",
+             valid_captures, kStageBCaptureCount,
+             (unsigned)(min_bytes == SIZE_MAX ? 0 : min_bytes),
+             (unsigned)max_bytes,
+             valid_captures > 0 ? (total_capture_us / 1000.0 / valid_captures) : 0.0);
+    return passed;
+}
+
+// ============================================================================
+// Stage C & Stage E: Live Camera Preprocessing & Determinism Validation
+// ============================================================================
+static bool run_stage_c_and_e_validation(dl::Model *model,
+                                         const uint8_t *live_jpeg,
+                                         size_t live_jpeg_len)
+{
+    ESP_LOGI(TAG, "========================================");
+    ESP_LOGI(TAG, "STAGE C & E: Live Camera Preprocessing & Determinism Validation");
+    ESP_LOGI(TAG, "========================================");
+
+    dl::TensorBase *input = model->get_input();
+    dl::TensorBase *output = model->get_output();
+    if (!input || !output) {
+        ESP_LOGE(TAG, "Model input/output tensor missing");
+        return false;
+    }
+
+    const int input_exponent = input->get_exponent();
+    const int32_t input_zero_point = 0;
+    const int tensor_bytes = input->get_bytes();
+    int8_t *tensor_data = static_cast<int8_t *>(input->get_element_ptr());
+
+    uint8_t *resized_rgb = NULL;
+    int decoded_w = 0, decoded_h = 0;
+    preprocessing_timings_t timings = {};
+
+    const esp_err_t prep_err = preprocessing_run(live_jpeg,
+                                                 live_jpeg_len,
+                                                 input_exponent,
+                                                 input_zero_point,
+                                                 g_input_staging_buffer,
+                                                 &resized_rgb,
+                                                 &decoded_w,
+                                                 &decoded_h,
+                                                 &timings);
+    if (prep_err != ESP_OK || !resized_rgb) {
+        ESP_LOGE(TAG, "STAGE_C_PREPROCESSING_VALIDATION: FAIL (%s)", esp_err_to_name(prep_err));
+        preprocessing_free_rgb(resized_rgb);
+        return false;
+    }
+
+    preprocessing_leaf_metrics_t live_leaf = {};
+    preprocessing_detect_leaf(resized_rgb, PREPROCESS_INPUT_WIDTH, PREPROCESS_INPUT_HEIGHT, &live_leaf);
+    preprocessing_free_rgb(resized_rgb);
+    resized_rgb = NULL;
+
+    preprocessing_tensor_stats_t stats = {};
+    preprocessing_tensor_stats(g_input_staging_buffer, (size_t)tensor_bytes, &stats);
+    const uint32_t expected_staging_hash =
+        preprocessing_tensor_hash(g_input_staging_buffer, (size_t)tensor_bytes);
+
+    ESP_LOGI(TAG, "Stage C: decoded=%dx%d -> resized=%dx%dx3, exp=%d, zp=%d, bytes=%d",
+             decoded_w, decoded_h, PREPROCESS_INPUT_WIDTH, PREPROCESS_INPUT_HEIGHT,
+             input_exponent, (int)input_zero_point, tensor_bytes);
+    ESP_LOGI(TAG, "Stage C: INT8 stats min=%d max=%d mean=%.2f std=%.2f hash=0x%08x "
+                  "(decode=%.2f ms, resize=%.2f ms, quant=%.2f ms, total=%.2f ms)",
+             (int)stats.min_value, (int)stats.max_value, stats.mean, stats.stddev,
+             (unsigned)expected_staging_hash,
+             timings.decode_us / 1000.0, timings.resize_us / 1000.0,
+             timings.quantize_us / 1000.0, timings.total_us / 1000.0);
+    ESP_LOGI(TAG, "Stage C Live Frame Leaf Gate: leaf_detected=%s (reason=%s, chloro=%.1f%%, foliage=%.1f%%, grad=%.2f, luma=%.1f)",
+             live_leaf.leaf_detected ? "TRUE" : "FALSE",
+             live_leaf.reject_reason,
+             live_leaf.chlorophyll_ratio * 100.0f,
+             live_leaf.foliage_ratio * 100.0f,
+             live_leaf.spatial_gradient,
+             live_leaf.mean_luma);
+    ESP_LOGI(TAG, "STAGE_C_PREPROCESSING_VALIDATION: PASS");
+
+    int8_t ref_out[5] = {};
+    bool deterministic = true;
+
+    for (int run = 0; run < kStageEDeterminismRuns; run++) {
+        memcpy(tensor_data, g_input_staging_buffer, g_input_staging_size);
+        const uint32_t staging_hash = preprocessing_tensor_hash(g_input_staging_buffer, g_input_staging_size);
+        const uint32_t tensor_hash = preprocessing_tensor_hash(tensor_data, g_input_staging_size);
+        if (staging_hash != expected_staging_hash || tensor_hash != expected_staging_hash) {
+            ESP_LOGE(TAG, "Stage E run %d: staging restore hash mismatch!", run + 1);
+            return false;
+        }
+
+        const int64_t t0 = esp_timer_get_time();
+        model->run(dl::RUNTIME_MODE_SINGLE_CORE);
+        const int64_t inf_us = esp_timer_get_time() - t0;
+
+        const int8_t *out_ptr = static_cast<const int8_t *>(output->get_element_ptr());
+        if (run == 0) {
+            memcpy(ref_out, out_ptr, 5);
+        } else if (memcmp(ref_out, out_ptr, 5) != 0) {
+            deterministic = false;
+        }
+
+        ESP_LOGI(TAG, "Stage E Determinism Run %d/%d: out=[%d, %d, %d, %d, %d] exp=%d time=%.2f ms restore_hash=0x%08x",
+                 run + 1, kStageEDeterminismRuns,
+                 (int)out_ptr[0], (int)out_ptr[1], (int)out_ptr[2], (int)out_ptr[3], (int)out_ptr[4],
+                 output->get_exponent(), inf_us / 1000.0, (unsigned)tensor_hash);
+    }
+
+    ESP_LOGI(TAG, "STAGE_E_CAMERA_INFERENCE_VALIDATION: %s (deterministic=%s across %d runs)",
+             deterministic ? "PASS" : "FAIL",
+             deterministic ? "TRUE" : "FALSE",
+             kStageEDeterminismRuns);
+    return deterministic;
+}
+
+// ============================================================================
+// Stage D & Stage J: On-Device No-Leaf Gate & All-5-Class Verification Suite
+// ============================================================================
+static void run_stage_d_and_j_verification_suite(dl::Model *model)
+{
+    ESP_LOGI(TAG, "========================================");
+    ESP_LOGI(TAG, "STAGE D & J: On-Device No-Leaf Gate & 5-Class Disease Verification");
+    ESP_LOGI(TAG, "========================================");
+
+    dl::TensorBase *input = model->get_input();
+    dl::TensorBase *output = model->get_output();
+    const int input_exponent = input->get_exponent();
+    const int32_t input_zero_point = 0;
+    int8_t *tensor_data = static_cast<int8_t *>(input->get_element_ptr());
+
+    // 1. Verify No-Leaf rejection on synthetic non-leaf RGB888 scenes (dark, white wall, wood/skin tone)
+    uint8_t *test_rgb = (uint8_t *)heap_caps_malloc(PREPROCESS_INPUT_ELEMENTS, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+    if (test_rgb) {
+        struct NonLeafCase {
+            const char *name;
+            uint8_t r, g, b;
+            uint8_t noise_amp;
+        };
+        const NonLeafCase non_leaf_cases[3] = {
+            {"dark_covered_lens", 5, 5, 5, 2},
+            {"bright_neutral_wall", 220, 220, 220, 8},
+            {"warm_wood_or_skin_surface", 175, 125, 85, 18},
+        };
+        int non_leaf_rejected = 0;
+        for (int c = 0; c < 3; c++) {
+            for (int y = 0; y < PREPROCESS_INPUT_HEIGHT; y++) {
+                for (int x = 0; x < PREPROCESS_INPUT_WIDTH; x++) {
+                    const int idx = (y * PREPROCESS_INPUT_WIDTH + x) * 3;
+                    const int delta = ((x * 7 + y * 13) % (2 * non_leaf_cases[c].noise_amp + 1)) - non_leaf_cases[c].noise_amp;
+                    const int r = std::min(255, std::max(0, (int)non_leaf_cases[c].r + delta));
+                    const int g = std::min(255, std::max(0, (int)non_leaf_cases[c].g + delta));
+                    const int b = std::min(255, std::max(0, (int)non_leaf_cases[c].b + delta));
+                    test_rgb[idx + 0] = (uint8_t)r;
+                    test_rgb[idx + 1] = (uint8_t)g;
+                    test_rgb[idx + 2] = (uint8_t)b;
+                }
+            }
+            preprocessing_leaf_metrics_t m = {};
+            preprocessing_detect_leaf(test_rgb, PREPROCESS_INPUT_WIDTH, PREPROCESS_INPUT_HEIGHT, &m);
+            if (!m.leaf_detected) {
+                non_leaf_rejected++;
+            }
+            printf("\n------------------------------------\n");
+            printf("[Stage D Non-Leaf Test: %s]\n", non_leaf_cases[c].name);
+            printf("Result: %s (reason=%s, chloro=%.1f%%, foliage=%.1f%%, grad=%.2f, luma=%.1f)\n",
+                   m.leaf_detected ? "LEAF DETECTED (UNEXPECTED)" : "NO LEAF DETECTED",
+                   m.reject_reason,
+                   m.chlorophyll_ratio * 100.0f,
+                   m.foliage_ratio * 100.0f,
+                   m.spatial_gradient,
+                   m.mean_luma);
+            printf("------------------------------------\n");
+        }
+        heap_caps_free(test_rgb);
+        ESP_LOGI(TAG, "STAGE_D_NO_LEAF_REJECTION: %s (%d/3 non-leaf scenes rejected)",
+                 non_leaf_rejected == 3 ? "PASS" : "FAIL", non_leaf_rejected);
+    }
+
+    // 2. Verify all 5 cotton leaf disease classes through the full on-device JPEG -> RGB -> Leaf Gate -> INT8 -> ESP-DL pipeline
+    struct SdValSample {
+        int class_idx;
+        const char *class_name;
+        const char *filename;
+        const char *sd_rel_path;
+        int8_t pc_ref_int8[5];
+    };
+    static const SdValSample kSdValSamples[5] = {
+        {0, "Alternaria_Leaf",   "val_00031.jpg", "plant_ai/test/val_class_0_Alternaria_Leaf.jpg",   {127, -7, 10, -128, -36}},
+        {1, "Bacterial_Blight",  "val_01307.jpg", "plant_ai/test/val_class_1_Bacterial_Blight.jpg",  {59, 127, -128, -128, -35}},
+        {2, "Fusarium_Wilt",     "val_00897.jpg", "plant_ai/test/val_class_2_Fusarium_Wilt.jpg",     {-96, 6, 101, -117, 22}},
+        {3, "Healthy_Leaf",      "val_00794.jpg", "plant_ai/test/val_class_3_Healthy_Leaf.jpg",      {-67, -128, -128, 127, 18}},
+        {4, "Verticillium_Wilt", "val_00179.jpg", "plant_ai/test/val_class_4_Verticillium_Wilt.jpg", {-32, 13, -28, -128, 108}},
+    };
+
+    int leaf_detected_count = 0;
+    int correct_class_count = 0;
+
+    for (int i = 0; i < 5; i++) {
+        const SdValSample &sample = kSdValSamples[i];
+
+        uint8_t *sample_data = NULL;
+        size_t sample_len = 0;
+        if (storage_manager_read_file(sample.sd_rel_path, &sample_data, &sample_len) != ESP_OK || !sample_data) {
+            ESP_LOGE(TAG, "Failed to read %s from SD card", sample.sd_rel_path);
+            continue;
+        }
+
+        uint8_t *resized_rgb = NULL;
+        int dec_w = 0, dec_h = 0;
+        preprocessing_timings_t timings = {};
+
+        const int64_t prep_t0 = esp_timer_get_time();
+        const esp_err_t prep_err = preprocessing_run(sample_data,
+                                                     sample_len,
+                                                     input_exponent,
+                                                     input_zero_point,
+                                                     g_input_staging_buffer,
+                                                     &resized_rgb,
+                                                     &dec_w,
+                                                     &dec_h,
+                                                     &timings);
+        const int64_t prep_us = esp_timer_get_time() - prep_t0;
+        free(sample_data);
+
+        if (prep_err != ESP_OK || !resized_rgb) {
+            ESP_LOGE(TAG, "Class %d (%s) preprocessing failed: %s",
+                     sample.class_idx, sample.class_name, esp_err_to_name(prep_err));
+            preprocessing_free_rgb(resized_rgb);
+            continue;
+        }
+
+        preprocessing_leaf_metrics_t leaf_m = {};
+        preprocessing_detect_leaf(resized_rgb, PREPROCESS_INPUT_WIDTH, PREPROCESS_INPUT_HEIGHT, &leaf_m);
+        preprocessing_free_rgb(resized_rgb);
+        resized_rgb = NULL;
+
+        if (leaf_m.leaf_detected) {
+            leaf_detected_count++;
+        }
+
+        // Restore input tensor from immutable staging buffer before inference
+        memcpy(tensor_data, g_input_staging_buffer, g_input_staging_size);
+        const uint32_t staging_hash = preprocessing_tensor_hash(g_input_staging_buffer, g_input_staging_size);
+        const uint32_t tensor_hash = preprocessing_tensor_hash(tensor_data, g_input_staging_size);
+        if (staging_hash != tensor_hash) {
+            ESP_LOGE(TAG, "Input staging restore failed on class %d", sample.class_idx);
+            continue;
+        }
+
+        const int64_t inf_t0 = esp_timer_get_time();
+        model->run(dl::RUNTIME_MODE_SINGLE_CORE);
+        const int64_t inf_us = esp_timer_get_time() - inf_t0;
+
+        const int8_t *out_data = static_cast<const int8_t *>(output->get_element_ptr());
+        const int out_exp = output->get_exponent();
+        float deq[5];
+        for (int k = 0; k < 5; k++) {
+            deq[k] = out_data[k] * powf(2.0f, out_exp);
+        }
+
+        const PredictionSummary pred = summarize_prediction(out_data);
+        const char *pred_name = kClassNames[pred.max_idx];
+        const char *pred_status = (pred.tie_count > 1) ? kStatusAmbiguous : kStatusValid;
+        float top1_l = 0, top2_l = 0, margin_l = 0;
+        compute_logit_margin(deq, pred.max_idx, &top1_l, &top2_l, &margin_l);
+
+        const bool match = (pred.max_idx == sample.class_idx);
+        if (match) {
+            correct_class_count++;
+        }
+
+        printf("\n====================================\n");
+        printf("ON-DEVICE 5-CLASS VERIFICATION [Sample %d/5: %s (%s)]\n",
+               i + 1, sample.class_name, sample.filename);
+        printf("Leaf Gate         : %s (chloro=%.1f%%, foliage=%.1f%%, grad=%.2f)\n",
+               leaf_m.leaf_detected ? "LEAF DETECTED" : "NO LEAF DETECTED",
+               leaf_m.chlorophyll_ratio * 100.0f,
+               leaf_m.foliage_ratio * 100.0f,
+               leaf_m.spatial_gradient);
+        printf("Predicted Disease : %s (Expected: %s -> %s)\n",
+               pred_name, sample.class_name, match ? "MATCH" : "MISMATCH");
+        printf("Raw INT8 Output   : [%d, %d, %d, %d, %d] (exp=%d) | PC Ref: [%d, %d, %d, %d, %d]\n",
+               (int)out_data[0], (int)out_data[1], (int)out_data[2], (int)out_data[3], (int)out_data[4],
+               out_exp,
+               (int)sample.pc_ref_int8[0], (int)sample.pc_ref_int8[1], (int)sample.pc_ref_int8[2],
+               (int)sample.pc_ref_int8[3], (int)sample.pc_ref_int8[4]);
+        printf("Dequantized Out   : [%.4f, %.4f, %.4f, %.4f, %.4f]\n",
+               deq[0], deq[1], deq[2], deq[3], deq[4]);
+        int pos_rail_cnt = 0, neg_rail_cnt = 0;
+        for (int k = 0; k < 5; k++) {
+            if (out_data[k] == 127) pos_rail_cnt++;
+            if (out_data[k] == -128) neg_rail_cnt++;
+        }
+        printf("Saturation & Marg : status=%s | pos_rail_127=%d | neg_rail_-128=%d | top1=%.4f | top2=%.4f | margin=%.4f\n",
+               pred_status, pos_rail_cnt, neg_rail_cnt, top1_l, top2_l, margin_l);
+        printf("Timings           : Preprocess=%.2f ms | Inference=%.2f ms\n",
+               prep_us / 1000.0, inf_us / 1000.0);
+        printf("====================================\n");
+
+        vTaskDelay(pdMS_TO_TICKS(20));
+    }
+
+    // Also run binary parity input parity_input_00.bin (val_00002.jpg, Class 0) if present on SD card
+    uint8_t *parity_bin = NULL;
+    size_t parity_len = 0;
+    if (storage_manager_read_file("plant_ai/test/parity_input_00.bin", &parity_bin, &parity_len) == ESP_OK &&
+        parity_bin && parity_len == g_input_staging_size) {
+        memcpy(g_input_staging_buffer, parity_bin, g_input_staging_size);
+        free(parity_bin);
+        memcpy(tensor_data, g_input_staging_buffer, g_input_staging_size);
+        const int64_t t0 = esp_timer_get_time();
+        model->run(dl::RUNTIME_MODE_SINGLE_CORE);
+        const int64_t p_us = esp_timer_get_time() - t0;
+        const int8_t *p_out = static_cast<const int8_t *>(output->get_element_ptr());
+        const PredictionSummary p_pred = summarize_prediction(p_out);
+        ESP_LOGI(TAG, "Parity Input 00 (val_00002.jpg, Alternaria_Leaf): device_int8=[%d, %d, %d, %d, %d] "
+                      "pc_ref=[127, -5, -128, -128, 60] pred=%s (%d) time=%.2f ms",
+                 (int)p_out[0], (int)p_out[1], (int)p_out[2], (int)p_out[3], (int)p_out[4],
+                 kClassNames[p_pred.max_idx], p_pred.max_idx, p_us / 1000.0);
+    } else if (parity_bin) {
+        free(parity_bin);
+    }
+
+    ESP_LOGI(TAG, "STAGE_J_FIVE_CLASS_ON_DEVICE_VERIFICATION: leaf_gate=%d/5 class_match=%d/5",
+             leaf_detected_count, correct_class_count);
+}
+
+// ============================================================================
+// Main Entry Point: Hardware Init + Validation + Continuous Real-Time Loop
+// ============================================================================
 extern "C" void app_main(void)
 {
     ESP_LOGI(TAG, "========================================");
-    ESP_LOGI(TAG, "Phase 6.3: Camera-to-Model Local Inference");
-    ESP_LOGI(TAG, "Phase 4 test + Phase 5 benchmark + Phase 6.1 camera + Phase 6.2 preprocessing + Phase 6.4 result storage");
+    ESP_LOGI(TAG, "Cotton Leaf Disease Identification System (ESP32-S3 + OV3660 + ESP-DL)");
     ESP_LOGI(TAG, "========================================");
     log_memory("boot");
 
+    // 1. Initialize NVS, optional async Wi-Fi, and non-blocking serial config console
     esp_err_t nvs_err = nvs_flash_init();
     if (nvs_err == ESP_ERR_NVS_NO_FREE_PAGES ||
         nvs_err == ESP_ERR_NVS_NEW_VERSION_FOUND) {
-        ESP_LOGE(TAG, "NVS requires maintenance; refusing to erase it automatically");
-    } else if (nvs_err != ESP_OK) {
-        ESP_LOGE(TAG, "NVS initialization failed: %s", esp_err_to_name(nvs_err));
-    } else {
+        ESP_LOGW(TAG, "NVS requires maintenance; continuing without erasing NVS");
+    } else if (nvs_err == ESP_OK) {
         if (wifi_manager_init() != ESP_OK) {
-            ESP_LOGW(TAG, "Wi-Fi manager unavailable; local inference remains enabled");
+            ESP_LOGW(TAG, "Wi-Fi manager unavailable; standalone local inference active");
         }
         if (config_console_start() != ESP_OK) {
             ESP_LOGW(TAG, "Serial configuration console unavailable");
         }
     }
 
-    // Initialize SD card using storage_manager
-    ESP_LOGI(TAG, "Phase 6.1: Initializing SD card...");
-    if (storage_manager_init() != ESP_OK) {
-        ESP_LOGE(TAG, "SD card initialization failed");
-        idle_forever();
+    // 2. Verify PSRAM
+    const size_t psram_free_boot = heap_caps_get_free_size(MALLOC_CAP_SPIRAM);
+    const bool psram_ready = (psram_free_boot > 4 * 1024 * 1024);
+
+    // 3. Initialize SD Card & Verify Production Model (E01_shift_fixed.espdl)
+    const bool sd_ready = (storage_manager_init() == ESP_OK);
+    if (!sd_ready) {
+        printf("ERROR: SD CARD FAILED TO MOUNT\n");
+        while (true) { vTaskDelay(pdMS_TO_TICKS(1000)); }
+    }
+    ensure_directories();
+
+    if (!verify_model_file()) {
+        printf("ERROR: PRODUCTION MODEL VERIFICATION FAILED (%s)\n", kModelPath);
+        while (true) { vTaskDelay(pdMS_TO_TICKS(1000)); }
     }
 
-    // Check model file
-    struct stat st = {};
-    if (stat(kModelPath, &st) != 0) {
-        ESP_LOGE(TAG, "Model file not found: %s", kModelPath);
-        idle_forever();
-    }
-    ESP_LOGI(TAG, "Model file: %s (%ld bytes)", kModelPath, (long)st.st_size);
-
-    if (!check_model_header()) {
-        idle_forever();
-    }
-
-    // Load ESP-DL model
+    // 4. Load Production ESP-DL Model
     log_memory("before model load");
-    ESP_LOGI(TAG, "Loading model from SD card ...");
-
     const int64_t load_start_us = esp_timer_get_time();
     dl::Model *model = new dl::Model(kModelPath, fbs::MODEL_LOCATION_IN_SDCARD);
-    if (!model || !model->get_input()) {
-        ESP_LOGE(TAG, "Model load/build failed");
-        idle_forever();
+    if (!model || !model->get_input() || !model->get_output()) {
+        printf("ERROR: ESP-DL MODEL LOAD FAILED\n");
+        while (true) { vTaskDelay(pdMS_TO_TICKS(1000)); }
     }
-    ESP_LOGI(TAG, "Model load time: %.2f ms", (esp_timer_get_time() - load_start_us) / 1000.0f);
-
-    ESP_LOGI(TAG, "Model loaded: %u input(s), %u output(s)",
-             (unsigned)model->get_inputs().size(),
-             (unsigned)model->get_outputs().size());
+    const float model_load_ms = (esp_timer_get_time() - load_start_us) / 1000.0f;
+    ESP_LOGI(TAG, "Loaded %s in %.2f ms", kModelPath, model_load_ms);
     log_tensors("input", model->get_inputs());
     log_tensors("output", model->get_outputs());
 
-    for (const auto &entry : model->get_memory_info()) {
-        ESP_LOGI(TAG, "memory %-14s internal=%u B psram=%u B flash=%u B",
-                 entry.first.c_str(),
-                 (unsigned)entry.second.internal,
-                 (unsigned)entry.second.psram,
-                 (unsigned)entry.second.flash);
-    }
-
-    log_memory("after model load");
-
-    // Allocate input staging buffer for deterministic inference (Task #64)
     dl::TensorBase *input = model->get_input();
-    if (!input || !input->get_element_ptr()) {
-        ESP_LOGE(TAG, "Model input tensor missing");
-        idle_forever();
-    }
+    dl::TensorBase *output = model->get_output();
+    const int input_exponent = input->get_exponent();
+    const int32_t input_zero_point = 0;
+    int8_t *tensor_data = static_cast<int8_t *>(input->get_element_ptr());
+
     g_input_staging_size = (size_t)input->get_bytes();
-    ESP_LOGI(TAG, "Model input tensor: %zu bytes", g_input_staging_size);
-    
-    // Allocate staging buffer in PSRAM first, fallback to internal RAM
-    const char *staging_region = "psram";
-    g_input_staging_buffer = (int8_t *)heap_caps_malloc(g_input_staging_size, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+    g_input_staging_buffer = (int8_t *)heap_caps_malloc(
+        g_input_staging_size, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
     if (!g_input_staging_buffer) {
-        staging_region = "internal_ram";
-        ESP_LOGW(TAG, "PSRAM allocation failed, trying internal RAM");
-        g_input_staging_buffer = (int8_t *)heap_caps_malloc(g_input_staging_size, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
+        g_input_staging_buffer = (int8_t *)heap_caps_malloc(
+            g_input_staging_size, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
     }
-    if (!g_input_staging_buffer) {
-        ESP_LOGE(TAG, "Failed to allocate input staging buffer (%zu bytes)", g_input_staging_size);
-        idle_forever();
+    if (!g_input_staging_buffer || g_input_staging_size != PREPROCESS_INPUT_ELEMENTS) {
+        printf("ERROR: STAGING BUFFER ALLOCATION FAILED\n");
+        while (true) { vTaskDelay(pdMS_TO_TICKS(1000)); }
     }
-    ESP_LOGI(TAG, "Input staging buffer allocated at %p (%zu bytes) in %s",
-             g_input_staging_buffer, g_input_staging_size, staging_region);
-    log_memory("after staging alloc");
+    log_memory("after model + staging alloc");
 
-    // Run model test (Phase 4)
-    ESP_LOGI(TAG, "Running model->test() on the embedded reference input ...");
-    esp_err_t test_result = model->test();
-    ESP_LOGI(TAG, "Model test result: %s", esp_err_to_name(test_result));
-    if (test_result == ESP_OK) {
-        ESP_LOGI(TAG, "Phase 4 model execution test PASSED");
-    } else {
-        ESP_LOGE(TAG, "Phase 4 model execution test FAILED");
-    }
-
-    // Run benchmark (Phase 5)
-    benchmark_model(model);
-
-    // Initialize camera (Phase 6.1)
-    log_memory("before camera init");
-    ESP_LOGI(TAG, "Phase 6.1: Initializing camera...");
-    if (camera_driver_init() != ESP_OK) {
-        ESP_LOGE(TAG, "Camera initialization failed");
-        idle_forever();
+    // 5. Initialize OV3660 Camera
+    const bool camera_ready = (camera_driver_init() == ESP_OK);
+    if (!camera_ready) {
+        printf("ERROR: CAMERA INITIALIZATION FAILED\n");
+        while (true) { vTaskDelay(pdMS_TO_TICKS(1000)); }
     }
     log_memory("after camera init");
 
-    // Capture one image and save to SD card
-    ESP_LOGI(TAG, "Phase 6.1: Capturing image...");
-    camera_fb_t *fb = NULL;
-    esp_err_t capture_err = camera_driver_capture(&fb);
-    if (capture_err != ESP_OK) {
-        ESP_LOGE(TAG, "Image capture failed");
-        idle_forever();
+    // Print required startup banner
+    printf("\n====================================\n");
+    printf("COTTON LEAF DETECTION SYSTEM\n");
+    printf("Camera: %s\n", camera_ready ? "READY" : "FAILED");
+    printf("PSRAM: %s\n", psram_ready ? "READY" : "FAILED");
+    printf("SD CARD: %s\n", sd_ready ? "READY" : "FAILED");
+    printf("ESP-DL MODEL: LOADED (%s)\n", kModelPath);
+    printf("====================================\n\n");
+
+    // 6. Execute Stage B (Physical Camera Validation) & Stage C/E (Live Preprocessing + Determinism)
+    uint8_t *stage_b_sample_jpeg = NULL;
+    size_t stage_b_sample_len = 0;
+    run_stage_b_camera_validation(&stage_b_sample_jpeg, &stage_b_sample_len);
+    if (stage_b_sample_jpeg && stage_b_sample_len > 0) {
+        run_stage_c_and_e_validation(model, stage_b_sample_jpeg, stage_b_sample_len);
+        heap_caps_free(stage_b_sample_jpeg);
+        stage_b_sample_jpeg = NULL;
     }
 
-    // Save captured image to SD card
-    const char *test_filename = "phase61_test_capture.jpg";
-    ESP_LOGI(TAG, "Phase 6.1: Saving image to SD card as %s...", test_filename);
-    esp_err_t save_err = storage_manager_save_jpeg(test_filename, fb->buf, fb->len);
-    camera_driver_release_fb(fb);
+    // 7. Execute Stage D & J On-Device No-Leaf & 5-Class Verification Suite
+    run_stage_d_and_j_verification_suite(model);
 
-    if (save_err != ESP_OK) {
-        ESP_LOGE(TAG, "Failed to save image to SD card");
-        idle_forever();
-    }
+    // 8. Stage F & G: Continuous Real-Time Camera Capture, Leaf Detection & Classification Loop
+    ESP_LOGI(TAG, "Entering continuous real-time cotton leaf disease identification loop...");
+    uint32_t frame_counter = 0;
+    int rolling_slot = 0;
 
-    // Verify saved file
-    ESP_LOGI(TAG, "Phase 6.1: Verifying saved image...");
-    size_t saved_size = 0;
-    if (storage_manager_get_file_size(test_filename, &saved_size) == ESP_OK) {
-        ESP_LOGI(TAG, "Phase 6.1: Saved image verified: %zu bytes", saved_size);
-    } else {
-        ESP_LOGE(TAG, "Phase 6.1: Failed to verify saved image");
-    }
+    while (true) {
+        frame_counter++;
 
-    // Verify model file still accessible
-    if (stat(kModelPath, &st) == 0) {
-        ESP_LOGI(TAG, "Model file still accessible after camera test: %ld bytes", (long)st.st_size);
-    } else {
-        ESP_LOGE(TAG, "Model file no longer accessible after camera test");
-    }
+        uint8_t *jpeg_copy = NULL;
+        size_t jpeg_len = 0;
+        int fb_w = 0, fb_h = 0;
+        int64_t capture_us = 0;
 
-    log_memory("final");
+        bool captured_and_decoded = false;
+        uint8_t *resized_rgb = NULL;
+        int decoded_w = 0, decoded_h = 0;
+        preprocessing_timings_t prep_timings = {};
+        int64_t prep_us = 0;
 
-    ESP_LOGI(TAG, "========================================");
-    ESP_LOGI(TAG, "Phase 6.1 COMPLETE");
-    ESP_LOGI(TAG, "========================================");
-    ESP_LOGI(TAG, "Camera: Initialized and captured successfully");
-    ESP_LOGI(TAG, "SD Card: Image saved and verified");
-    ESP_LOGI(TAG, "ESP-DL Model: Loaded and tested successfully");
-    ESP_LOGI(TAG, "Benchmark: Completed successfully");
-
-    // ================================================================
-    // Phase 6.2: Preprocessing validation (no inference on this tensor)
-    // ================================================================
-    ESP_LOGI(TAG, "========================================");
-    ESP_LOGI(TAG, "Phase 6.2: Preprocessing Validation");
-    ESP_LOGI(TAG, "========================================");
-
-    if (!ensure_test_dir()) {
-        idle_forever();
-    }
-
-    // Prefer a fixed 800x600 OV3660 capture so repeated boots preprocess the
-    // exact same bytes. Fall back to the frame captured in Phase 6.1 so the
-    // pipeline still runs on a fresh SD card.
-    const char *jpeg_path = kFixedTestJpeg;
-    size_t jpeg_size = 0;
-    if (!file_exists_absolute(kFixedTestJpeg, &jpeg_size)) {
-        ESP_LOGW(TAG, "Fixed test image missing: %s", kFixedTestJpeg);
-        ESP_LOGW(TAG, "Falling back to %s captured this boot", kCapturedJpeg);
-        jpeg_path = "/sdcard/phase61_test_capture.jpg";
-        if (!file_exists_absolute(jpeg_path, &jpeg_size)) {
-            ESP_LOGE(TAG, "No test JPEG available on SD card");
-            idle_forever();
-        }
-    }
-    ESP_LOGI(TAG, "Phase 6.2: Test JPEG: %s (%u bytes)", jpeg_path, (unsigned)jpeg_size);
-
-    static const char kMountPrefix[] = "/sdcard/";
-    const char *jpeg_name = jpeg_path;
-    if (strncmp(jpeg_path, kMountPrefix, sizeof(kMountPrefix) - 1) == 0) {
-        jpeg_name = jpeg_path + sizeof(kMountPrefix) - 1;
-    }
-
-    uint8_t *jpeg_data = NULL;
-    size_t jpeg_len = 0;
-    if (storage_manager_read_file(jpeg_name, &jpeg_data, &jpeg_len) != ESP_OK) {
-        ESP_LOGE(TAG, "Failed to read test JPEG from SD card");
-        idle_forever();
-    }
-    const uint32_t jpeg_hash = preprocessing_tensor_hash((const int8_t *)jpeg_data, jpeg_len);
-    ESP_LOGI(TAG, "Phase 6.2: JPEG bytes=%u FNV-1a=0x%08x", (unsigned)jpeg_len, (unsigned)jpeg_hash);
-
-    // Input tensor already obtained earlier (line 757) for staging buffer allocation
-    if (!input || !input->get_element_ptr()) {
-        ESP_LOGE(TAG, "Model input tensor missing");
-        free(jpeg_data);
-        idle_forever();
-    }
-
-    const int input_exponent = input->get_exponent();
-    // Model metadata (.info input INT8 exponent -6) and the PPQ export .json
-    // (scale 0.015625, zero_point 0.0) both give zero_point = 0.
-    const int32_t input_zero_point = 0;
-    const int tensor_bytes = input->get_bytes();
-    ESP_LOGI(TAG, "Phase 6.2: Model input shape=%s exponent=%d zero_point=%d bytes=%d",
-             dl::vector_to_string(input->get_shape()).c_str(),
-             input_exponent,
-             (int)input_zero_point,
-             tensor_bytes);
-    if (input_exponent != -6) {
-        ESP_LOGW(TAG, "Unexpected input exponent %d (expected -6); using model metadata",
-                 input_exponent);
-    }
-    if (tensor_bytes != PREPROCESS_INPUT_ELEMENTS) {
-        ESP_LOGE(TAG, "Input tensor size %d does not match expected %d",
-                 tensor_bytes,
-                 PREPROCESS_INPUT_ELEMENTS);
-        free(jpeg_data);
-        idle_forever();
-    }
-
-    // Keep a copy of the exact input next to the dumps so the PC reference
-    // always evaluates the same bytes.
-    if (storage_manager_save_file(kSourceDump, jpeg_data, jpeg_len) != ESP_OK) {
-        ESP_LOGW(TAG, "Failed to save source JPEG copy");
-    }
-
-    int8_t *tensor_data = static_cast<int8_t *>(input->get_element_ptr());
-    uint8_t *resized_rgb = NULL;
-    preprocessing_timings_t timings = {};
-    preprocessing_tensor_stats_t stats = {};
-    int64_t decode_us[kPrepRuns] = {};
-    int64_t resize_us[kPrepRuns] = {};
-    int64_t quantize_us[kPrepRuns] = {};
-    int64_t total_us[kPrepRuns] = {};
-    uint32_t reference_hash = 0;
-    int decoded_width = 0;
-    int decoded_height = 0;
-    int hash_mismatches = 0;
-    size_t psram_after_first_run = 0;
-    size_t psram_after_last_run = 0;
-
-    log_memory("before preprocessing");
-
-    for (int run = 0; run < kPrepRuns; run++) {
-        preprocessing_timings_t run_timings = {};
-        int run_width = 0;
-        int run_height = 0;
-
-        const esp_err_t prep_err = preprocessing_run(jpeg_data,
-                                                     jpeg_len,
-                                                     input_exponent,
-                                                     input_zero_point,
-                                                     tensor_data,
-                                                     run == 0 ? &resized_rgb : NULL,
-                                                     &run_width,
-                                                     &run_height,
-                                                     &run_timings);
-        if (prep_err != ESP_OK) {
-            ESP_LOGE(TAG, "Preprocessing run %d failed: %s", run, esp_err_to_name(prep_err));
-            preprocessing_free_rgb(resized_rgb);
-            free(jpeg_data);
-            idle_forever();
-        }
-
-        decode_us[run] = run_timings.decode_us;
-        resize_us[run] = run_timings.resize_us;
-        quantize_us[run] = run_timings.quantize_us;
-        total_us[run] = run_timings.total_us;
-        const uint32_t hash = preprocessing_tensor_hash(tensor_data, (size_t)tensor_bytes);
-
-        if (run == 0) {
-            timings = run_timings;
-            decoded_width = run_width;
-            decoded_height = run_height;
-            reference_hash = hash;
-            preprocessing_tensor_stats(tensor_data, (size_t)tensor_bytes, &stats);
-
-            if (!resized_rgb) {
-                ESP_LOGE(TAG, "Run 0 did not return the resized RGB buffer");
-                free(jpeg_data);
-                idle_forever();
+        for (int attempt = 1; attempt <= kMaxCaptureDecodeAttempts; attempt++) {
+            if (!capture_jpeg_copy_psram(&jpeg_copy, &jpeg_len, &fb_w, &fb_h, &capture_us)) {
+                vTaskDelay(pdMS_TO_TICKS(50));
+                continue;
             }
 
-            ESP_LOGI(TAG, "Phase 6.2: decoded=%dx%d resized=%dx%dx3",
-                     decoded_width,
-                     decoded_height,
-                     PREPROCESS_INPUT_WIDTH,
-                     PREPROCESS_INPUT_HEIGHT);
+            const int64_t prep_t0 = esp_timer_get_time();
+            const esp_err_t prep_err = preprocessing_run(jpeg_copy,
+                                                         jpeg_len,
+                                                         input_exponent,
+                                                         input_zero_point,
+                                                         g_input_staging_buffer,
+                                                         &resized_rgb,
+                                                         &decoded_w,
+                                                         &decoded_h,
+                                                         &prep_timings);
+            prep_us = esp_timer_get_time() - prep_t0;
 
-            if (storage_manager_save_file(kTensorDump,
-                                          (const uint8_t *)tensor_data,
-                                          (size_t)tensor_bytes) != ESP_OK ||
-                storage_manager_save_file(kResizedDump,
-                                          resized_rgb,
-                                          (size_t)PREPROCESS_INPUT_ELEMENTS) != ESP_OK) {
-                ESP_LOGW(TAG, "Failed to save preprocessing dumps");
-            } else {
-                ESP_LOGI(TAG, "Phase 6.2: Dumps written to %s", kTestDir);
+            if (prep_err == ESP_OK && resized_rgb) {
+                captured_and_decoded = true;
+                break;
             }
 
             preprocessing_free_rgb(resized_rgb);
             resized_rgb = NULL;
-        } else if (hash != reference_hash) {
-            ++hash_mismatches;
-        }
-
-        const size_t psram_now = heap_caps_get_free_size(MALLOC_CAP_SPIRAM);
-        if (run == 0) {
-            psram_after_first_run = psram_now;
-        }
-        if (run == kPrepRuns - 1) {
-            psram_after_last_run = psram_now;
-        }
-
-        ESP_LOGI(TAG,
-                 "run %2d/%d: decode=%.2f ms resize=%.2f ms quantize=%.2f ms total=%.2f ms "
-                 "hash=0x%08x free_internal=%u B free_psram=%u B",
-                 run + 1,
-                 kPrepRuns,
-                 run_timings.decode_us / 1000.0,
-                 run_timings.resize_us / 1000.0,
-                 run_timings.quantize_us / 1000.0,
-                 run_timings.total_us / 1000.0,
-                 (unsigned)hash,
-                 (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
-                 (unsigned)psram_now);
-    }
-
-    const bool deterministic = (hash_mismatches == 0);
-    const bool memory_stable = (psram_after_first_run == psram_after_last_run);
-    const bool dimensions_ok = (decoded_width == 800 && decoded_height == 600);
-    const size_t saturating = (size_t)stats.count_neg128 + (size_t)stats.count_pos127;
-
-    log_tensor_samples(tensor_data, (size_t)tensor_bytes);
-    ESP_LOGI(TAG,
-             "Phase 6.2 tensor: min=%d max=%d mean=%.3f stddev=%.3f "
-             "neg128=%d (%.2f%%) pos127=%d (%.2f%%) zero=%d",
-             (int)stats.min_value,
-             (int)stats.max_value,
-             stats.mean,
-             stats.stddev,
-             (int)stats.count_neg128,
-             100.0 * stats.count_neg128 / tensor_bytes,
-             (int)stats.count_pos127,
-             100.0 * stats.count_pos127 / tensor_bytes,
-             (int)stats.count_zero);
-
-    int64_t min_decode = decode_us[0];
-    int64_t max_decode = decode_us[0];
-    int64_t min_resize = resize_us[0];
-    int64_t max_resize = resize_us[0];
-    int64_t min_quantize = quantize_us[0];
-    int64_t max_quantize = quantize_us[0];
-    int64_t min_total = total_us[0];
-    int64_t max_total = total_us[0];
-    int64_t sum_decode = 0;
-    int64_t sum_resize = 0;
-    int64_t sum_quantize = 0;
-    int64_t sum_total = 0;
-
-    for (int run = 0; run < kPrepRuns; run++) {
-        if (decode_us[run] < min_decode) min_decode = decode_us[run];
-        if (decode_us[run] > max_decode) max_decode = decode_us[run];
-        if (resize_us[run] < min_resize) min_resize = resize_us[run];
-        if (resize_us[run] > max_resize) max_resize = resize_us[run];
-        if (quantize_us[run] < min_quantize) min_quantize = quantize_us[run];
-        if (quantize_us[run] > max_quantize) max_quantize = quantize_us[run];
-        if (total_us[run] < min_total) min_total = total_us[run];
-        if (total_us[run] > max_total) max_total = total_us[run];
-        sum_decode += decode_us[run];
-        sum_resize += resize_us[run];
-        sum_quantize += quantize_us[run];
-        sum_total += total_us[run];
-    }
-
-    ESP_LOGI(TAG,
-             "Phase 6.2 timing: decode avg=%.2f min=%.2f max=%.2f ms | "
-             "resize avg=%.2f min=%.2f max=%.2f ms | "
-             "quantize avg=%.2f min=%.2f max=%.2f ms | "
-             "total avg=%.2f min=%.2f max=%.2f ms",
-             sum_decode / (1000.0 * kPrepRuns),
-             min_decode / 1000.0,
-             max_decode / 1000.0,
-             sum_resize / (1000.0 * kPrepRuns),
-             min_resize / 1000.0,
-             max_resize / 1000.0,
-             sum_quantize / (1000.0 * kPrepRuns),
-             min_quantize / 1000.0,
-             max_quantize / 1000.0,
-             sum_total / (1000.0 * kPrepRuns),
-             min_total / 1000.0,
-             max_total / 1000.0);
-
-    const size_t internal_peak = timings.internal_free_before - timings.internal_free_min;
-    const size_t psram_peak = timings.psram_free_before - timings.psram_free_min;
-    ESP_LOGI(TAG,
-             "Phase 6.2 memory: internal free before=%u B peak used=%u B | "
-             "PSRAM free before=%u B peak used=%u B",
-             (unsigned)timings.internal_free_before,
-             (unsigned)internal_peak,
-             (unsigned)timings.psram_free_before,
-             (unsigned)psram_peak);
-    ESP_LOGI(TAG,
-             "Phase 6.2 stability: runs=%d hashes=%s psram_after_first=%u B psram_after_last=%u B delta=%d B",
-             kPrepRuns,
-             deterministic ? "identical" : "MISMATCH",
-             (unsigned)psram_after_first_run,
-             (unsigned)psram_after_last_run,
-             (int)(psram_after_last_run - psram_after_first_run));
-
-    const bool pass = deterministic && memory_stable && dimensions_ok &&
-                      saturating < (size_t)(tensor_bytes / 2);
-    ESP_LOGI(TAG, "Phase 6.2 format: JPEG -> RGB888 -> antialiased bilinear 224x224 -> "
-                  "ImageNet normalize -> int8 (floor(x*2^%d + 0.5), clamp [-128,127]) NHWC",
-             -input_exponent);
-    ESP_LOGI(TAG, "Phase 6.2 checks: dimensions=%s determinism=%s memory=%s saturation=%s",
-             dimensions_ok ? "PASS" : "WARN(not 800x600)",
-             deterministic ? "PASS" : "FAIL",
-             memory_stable ? "PASS" : "FAIL",
-             saturating < (size_t)(tensor_bytes / 2) ? "PASS" : "FAIL");
-    ESP_LOGI(TAG, "Phase 6.2 RESULT: %s", pass ? "PASS" : "FAIL");
-
-    write_stats_file(jpeg_path,
-                     jpeg_len,
-                     jpeg_hash,
-                     decoded_width,
-                     decoded_height,
-                     input_exponent,
-                     input_zero_point,
-                     reference_hash,
-                     stats,
-                     timings,
-                     kPrepRuns,
-                     deterministic);
-
-    free(jpeg_data);
-
-    log_memory("after preprocessing");
-
-    ESP_LOGI(TAG, "========================================");
-    ESP_LOGI(TAG, "Phase 6.2 COMPLETE");
-    ESP_LOGI(TAG, "========================================");
-    ESP_LOGI(TAG, "Artifacts: %s, %s, %s, %s",
-             kSourceDump,
-             kTensorDump,
-             kResizedDump,
-             kStatsDump);
-    ESP_LOGI(TAG, "No inference was run on the preprocessed camera image.");
-
-    // ================================================================
-    // Phase 6.3: Camera-to-Model Local Inference Integration
-    // ================================================================
-    ESP_LOGI(TAG, "========================================");
-    ESP_LOGI(TAG, "Phase 6.3: Camera-to-Model Local Inference");
-    ESP_LOGI(TAG, "========================================");
-
-    // Reuse input, input_exponent, input_zero_point, tensor_bytes, tensor_data from Phase 6.2
-    dl::TensorBase *output = model->get_output();
-    if (!input || !output) {
-        ESP_LOGE(TAG, "Phase 6.3: Model input/output tensors missing");
-        idle_forever();
-    }
-
-    const int output_bytes = output->get_bytes();
-
-    ESP_LOGI(TAG, "Phase 6.3: Input shape=%s exponent=%d bytes=%d",
-             dl::vector_to_string(input->get_shape()).c_str(),
-             input_exponent,
-             tensor_bytes);
-    ESP_LOGI(TAG, "Phase 6.3: Output shape=%s dtype=%s exponent=%d bytes=%d",
-             dl::vector_to_string(output->get_shape()).c_str(),
-             output->get_dtype_string(),
-             output->get_exponent(),
-             output_bytes);
-
-    if (output_bytes != 5) {
-        ESP_LOGE(TAG, "Phase 6.3: Expected 5 output bytes, got %d", output_bytes);
-        idle_forever();
-    }
-
-    const int8_t *output_data = NULL;
-
-    ESP_LOGI(TAG, "Phase 6.3: Will perform %d inference runs on captured images",
-             kInferenceRuns);
-    ESP_LOGI(TAG, "Phase 6.3: Reposition camera for each test image");
-
-    for (int run = 0; run < kInferenceRuns; run++) {
-        ESP_LOGI(TAG, "========================================");
-        ESP_LOGI(TAG, "Phase 6.3: Inference run %d/%d", run + 1, kInferenceRuns);
-        ESP_LOGI(TAG, "========================================");
-
-        log_memory("before capture");
-
-        // Capture fresh image from camera. The driver copies the JPEG and
-        // returns the frame buffer immediately so the camera can keep draining.
-        ESP_LOGI(TAG, "Phase 6.3: Capturing image from camera...");
-        uint8_t *jpeg_copy = NULL;
-        size_t jpeg_copy_len = 0;
-        uint32_t jpeg_width = 0;
-        uint32_t jpeg_height = 0;
-        uint32_t capture_ms = 0;
-        int fb_get_failures = 0;
-        int64_t capture_us = 0;
-        int64_t prep_us = 0;
-        int decoded_width = 0;
-        int decoded_height = 0;
-        preprocessing_timings_t prep_timings = {};
-        esp_err_t capture_err = ESP_FAIL;
-        esp_err_t prep_err = ESP_FAIL;
-
-        // A corrupt frame is rare but would otherwise abort the whole run.
-        // Recapture up to the same bound used by the stability blocks.
-        for (int attempt = 1; attempt <= kMaxCaptureDecodeAttempts; ++attempt) {
+            heap_caps_free(jpeg_copy);
             jpeg_copy = NULL;
-            jpeg_copy_len = 0;
-            jpeg_width = 0;
-            jpeg_height = 0;
-            capture_ms = 0;
-            fb_get_failures = 0;
+        }
 
-            const int64_t capture_start_us = esp_timer_get_time();
-            capture_err = camera_driver_capture_copy(&jpeg_copy,
-                                                     &jpeg_copy_len,
-                                                     &jpeg_width,
-                                                     &jpeg_height,
-                                                     &capture_ms,
-                                                     &fb_get_failures);
-            capture_us = esp_timer_get_time() - capture_start_us;
+        if (!captured_and_decoded) {
+            printf("\n[Frame #%lu] Camera: CAPTURE/DECODE RETRY FAILED\n", (unsigned long)frame_counter);
+            vTaskDelay(pdMS_TO_TICKS(kLoopIntervalMs));
+            continue;
+        }
 
-            if (capture_err != ESP_OK) {
-                ESP_LOGE(TAG, "Phase 6.3: run %d capture attempt %d failed: %s",
-                         run + 1, attempt, esp_err_to_name(capture_err));
-                continue;
-            }
+        // Evaluate Stage D Leaf-Presence Gate on the 224x224 RGB888 image
+        preprocessing_leaf_metrics_t leaf_metrics = {};
+        preprocessing_detect_leaf(resized_rgb, PREPROCESS_INPUT_WIDTH, PREPROCESS_INPUT_HEIGHT, &leaf_metrics);
+        preprocessing_free_rgb(resized_rgb);
+        resized_rgb = NULL;
 
-            ESP_LOGI(TAG, "Phase 6.3: Captured %ux%u JPEG (%u bytes) in %.2f ms (retries=%d)",
-                     (unsigned)jpeg_width,
-                     (unsigned)jpeg_height,
-                     (unsigned)jpeg_copy_len,
-                     capture_us / 1000.0,
-                     fb_get_failures);
+        size_t free_int = 0, free_psram = 0;
+        update_memory_watermarks(&free_int, &free_psram);
 
-            log_memory("after capture");
-
-            // Preprocess into STAGING buffer (Task #64: avoid direct graph-input writes)
-            ESP_LOGI(TAG, "Phase 6.3: Preprocessing captured image into staging buffer...");
-            prep_timings = {};
-            decoded_width = 0;
-            decoded_height = 0;
-
-            const int64_t prep_start_us = esp_timer_get_time();
-            prep_err = preprocessing_run(jpeg_copy,
-                                         jpeg_copy_len,
-                                         input_exponent,
-                                         input_zero_point,
-                                         g_input_staging_buffer,  // Stage into staging buffer
-                                         NULL,
-                                         &decoded_width,
-                                         &decoded_height,
-                                         &prep_timings);
-            prep_us = esp_timer_get_time() - prep_start_us;
-
+        if (!leaf_metrics.leaf_detected) {
             heap_caps_free(jpeg_copy);
             jpeg_copy = NULL;
 
-            if (prep_err == ESP_OK) {
-                if (attempt > 1) {
-                    ESP_LOGW(TAG, "Phase 6.3: run %d recovered on capture attempt %d",
-                             run + 1, attempt);
-                }
-                break;
-            }
+            printf("\n====================================\n");
+            printf("COTTON LEAF DETECTION SYSTEM [Live Frame #%lu]\n", (unsigned long)frame_counter);
+            printf("Camera: READY | PSRAM: READY | SD CARD: READY | ESP-DL MODEL: LOADED\n");
+            printf("NO LEAF DETECTED\n");
+            printf("Gate Metrics   : reason=%s | chloro=%.1f%% (ctr=%.1f%%) | foliage=%.1f%% (ctr=%.1f%%) | grad=%.2f | luma=%.1f\n",
+                   leaf_metrics.reject_reason,
+                   leaf_metrics.chlorophyll_ratio * 100.0f,
+                   leaf_metrics.center_chlorophyll_ratio * 100.0f,
+                   leaf_metrics.foliage_ratio * 100.0f,
+                   leaf_metrics.center_foliage_ratio * 100.0f,
+                   leaf_metrics.spatial_gradient,
+                   leaf_metrics.mean_luma);
+            printf("Timings        : Capture=%.1f ms | Preprocess=%.1f ms\n",
+                   capture_us / 1000.0, prep_us / 1000.0);
+            printf("Memory         : internal=%u B (min=%u B) | psram=%u B (min=%u B)\n",
+                   (unsigned)free_int, (unsigned)g_min_free_internal,
+                   (unsigned)free_psram, (unsigned)g_min_free_psram);
+            printf("====================================\n");
 
-            ESP_LOGE(TAG, "Phase 6.3: run %d preprocessing attempt %d failed: %s (jpeg=%u bytes)",
-                     run + 1, attempt, esp_err_to_name(prep_err),
-                     (unsigned)jpeg_copy_len);
-        }
-
-        if (capture_err != ESP_OK || prep_err != ESP_OK) {
-            ESP_LOGE(TAG, "Phase 6.3: run %d could not obtain a decodable frame after %d attempts",
-                     run + 1, kMaxCaptureDecodeAttempts);
-            idle_forever();
-        }
-
-        ESP_LOGI(TAG, "Phase 6.3: Preprocessed %dx%d -> %dx%dx3 in %.2f ms",
-                 decoded_width,
-                 decoded_height,
-                 PREPROCESS_INPUT_WIDTH,
-                 PREPROCESS_INPUT_HEIGHT,
-                 prep_us / 100.0);
-
-        // Task #64: Repopulate model input tensor from staging buffer before inference
-        ESP_LOGI(TAG, "Phase 6.3: Restoring input from staging buffer...");
-        memcpy(tensor_data, g_input_staging_buffer, g_input_staging_size);
-        
-        // Task #64: Verify copy integrity
-        const uint32_t staging_hash = preprocessing_tensor_hash(g_input_staging_buffer, g_input_staging_size);
-        const uint32_t tensor_hash = preprocessing_tensor_hash(tensor_data, g_input_staging_size);
-        if (staging_hash != tensor_hash) {
-            ESP_LOGE(TAG, "Phase 6.3: INPUT RESTORE FAILED - staging_hash=0x%08x tensor_hash=0x%08x",
-                     (unsigned)staging_hash, (unsigned)tensor_hash);
-            idle_forever();
-        }
-        ESP_LOGI(TAG, "Phase 6.3: Input restore verified (hash=0x%08x)", (unsigned)tensor_hash);
-
-        log_memory("after input restore");
-
-        // Run inference
-        ESP_LOGI(TAG, "Phase 6.3: Running ESP-DL inference...");
-        int64_t inference_start_us = esp_timer_get_time();
-        model->run(dl::RUNTIME_MODE_SINGLE_CORE);
-        int64_t inference_us = esp_timer_get_time() - inference_start_us;
-
-        ESP_LOGI(TAG, "Phase 6.3: Inference completed in %.2f ms", inference_us / 1000.0);
-
-        log_memory("after inference");
-
-        // Read output values
-        output_data = static_cast<const int8_t *>(output->get_element_ptr());
-        const int output_exponent = output->get_exponent();
-
-        ESP_LOGI(TAG, "Phase 6.3: Raw output values (int8, exponent=%d):", output_exponent);
-        for (int i = 0; i < 5; i++) {
-            const float dequantized = output_data[i] * powf(2.0f, output_exponent);
-            ESP_LOGI(TAG, "  [%d] %s: %d (dequantized: %.6f)",
-                     i,
-                     kClassNames[i],
-                     (int)output_data[i],
-                     dequantized);
-        }
-
-        // Find predicted class (argmax) with tie detection (Task #70 / Task #73)
-        const PredictionSummary prediction = summarize_prediction(output_data);
-        char tied_indices_log[24];
-        char tied_names_log[160];
-        format_tied_indices(prediction, tied_indices_log, sizeof(tied_indices_log));
-        format_tied_names(prediction, tied_names_log, sizeof(tied_names_log));
-
-        if (prediction.tie_count > 1) {
-            ESP_LOGW(TAG, "Phase 6.3: AMBIGUOUS PREDICTION - %d classes tied at max value %d",
-                     prediction.tie_count, (int)prediction.max_val);
-            ESP_LOGW(TAG, "Phase 6.3: Tied class indices: [%s] (tie-break selects lowest index)",
-                     tied_indices_log);
-            ESP_LOGW(TAG, "Phase 6.3: Tied class names: [%s]", tied_names_log);
-            for (int i = 0; i < prediction.tie_count; i++) {
-                ESP_LOGW(TAG, "Phase 6.3:   Tied class %d: %s (value %d)",
-                         prediction.tied_indices[i], kClassNames[prediction.tied_indices[i]],
-                         (int)output_data[prediction.tied_indices[i]]);
-            }
-        }
-
-        ESP_LOGI(TAG, "Phase 6.3: Predicted class: %s (index %d, raw value %d, tie_count=%d, status=%s)",
-                 kClassNames[prediction.max_idx],
-                 prediction.max_idx,
-                 (int)prediction.max_val,
-                 prediction.tie_count,
-                 prediction.tie_count > 1 ? kStatusAmbiguous : kStatusValid);
-
-        // Summary timing
-        ESP_LOGI(TAG, "Phase 6.3: Timing summary - capture=%.2f ms, preprocessing=%.2f ms, inference=%.2f ms, total=%.2f ms",
-                 capture_us / 1000.0,
-                 prep_us / 1000.0,
-                 inference_us / 1000.0,
-                 (capture_us + prep_us + inference_us) / 1000.0);
-
-        // Delay before next capture to allow user to reposition camera
-        if (run < kInferenceRuns - 1) {
-            ESP_LOGI(TAG, "Phase 6.3: Waiting 5 seconds before next capture (reposition camera now)...");
-            vTaskDelay(pdMS_TO_TICKS(5000));
-        }
-    }
-
-    // ================================================================
-    // Phase 6.3A: Camera stability validation (Workstream A)
-    // ================================================================
-    ESP_LOGI(TAG, "========================================");
-    ESP_LOGI(TAG, "Phase 6.3A: Camera Stability Validation");
-    ESP_LOGI(TAG, "========================================");
-    log_memory("before stability blocks");
-
-    stability_block_result_t block10 = {};
-    stability_block_result_t block50 = {};
-    stability_block_result_t block100 = {};
-    stability_block_result_t stress = {};
-
-    const bool pass10 =
-        run_camera_capture_block(kStabilityCaptures10, "10", &block10);
-    const bool pass50 =
-        run_camera_capture_block(kStabilityCaptures50, "50", &block50);
-    const bool pass100 =
-        run_camera_capture_block(kStabilityCaptures100, "100", &block100);
-
-    // Push JPEG sizes well past the old 96,000-byte auto buffer. Production
-    // quality stays at 10; this block is a headroom test only.
-    bool pass_stress = true;
-    bool stress_ran = false;
-    if (camera_driver_set_quality(kStressQuality) == ESP_OK) {
-        stress_ran = true;
-        pass_stress =
-            run_camera_capture_block(kStressCaptures, "q5_stress", &stress);
-        camera_driver_set_quality(10);
-    } else {
-        ESP_LOGW(TAG, "Phase 6.3A: could not set JPEG quality %d; skipping stress block",
-                 kStressQuality);
-    }
-
-    log_memory("after stability blocks");
-
-    const bool stability_pass = pass10 && pass50 && pass100 && pass_stress;
-    ESP_LOGI(TAG,
-             "Phase 6.3A RESULT: %s (10=%s 50=%s 100=%s q5_stress=%s)",
-             stability_pass ? "PASS" : "FAIL",
-             pass10 ? "PASS" : "FAIL",
-             pass50 ? "PASS" : "FAIL",
-             pass100 ? "PASS" : "FAIL",
-             stress_ran ? (pass_stress ? "PASS" : "FAIL") : "SKIP");
-    ESP_LOGI(TAG, "Phase 6.3A COMPLETE");
-
-    ESP_LOGI(TAG, "========================================");
-    ESP_LOGI(TAG, "Phase 6.3 COMPLETE");
-    ESP_LOGI(TAG, "========================================");
-    ESP_LOGI(TAG, "All %d inference runs completed", kInferenceRuns);
-    ESP_LOGI(TAG, "See serial output above for predictions and timings");
-
-    // ================================================================
-    // Phase 6.4: SD Card Disease Prediction Result Storage
-    // ================================================================
-    ESP_LOGI(TAG, "========================================");
-    ESP_LOGI(TAG, "Phase 6.4: SD Card Result Storage");
-    ESP_LOGI(TAG, "========================================");
-
-    if (!ensure_result_directories()) {
-        ESP_LOGE(TAG, "Failed to create result directories");
-        idle_forever();
-    }
-
-    ESP_LOGI(TAG, "Phase 6.4: Will perform %d consecutive inspection storage tests",
-             kInspectionRuns);
-    ESP_LOGI(TAG, "Phase 6.4: Reposition camera for each inspection");
-
-    int successful_saves = 0;
-    int failed_saves = 0;
-
-    for (int run = 0; run < kInspectionRuns; run++) {
-        ESP_LOGI(TAG, "========================================");
-        ESP_LOGI(TAG, "Phase 6.4: Inspection %d/%d", run + 1, kInspectionRuns);
-        ESP_LOGI(TAG, "========================================");
-
-        const int inspection_id = run + 1;
-
-        log_memory("before capture");
-
-        // Capture image
-        uint8_t *jpeg_copy = NULL;
-        size_t jpeg_copy_len = 0;
-        uint32_t jpeg_width = 0;
-        uint32_t jpeg_height = 0;
-        uint32_t capture_ms = 0;
-        int fb_get_failures = 0;
-        int64_t capture_us = 0;
-        esp_err_t capture_err = ESP_FAIL;
-
-        for (int attempt = 1; attempt <= kMaxCaptureDecodeAttempts; ++attempt) {
-            jpeg_copy = NULL;
-            jpeg_copy_len = 0;
-            jpeg_width = 0;
-            jpeg_height = 0;
-            capture_ms = 0;
-            fb_get_failures = 0;
-
-            const int64_t capture_start_us = esp_timer_get_time();
-            capture_err = camera_driver_capture_copy(&jpeg_copy,
-                                                     &jpeg_copy_len,
-                                                     &jpeg_width,
-                                                     &jpeg_height,
-                                                     &capture_ms,
-                                                     &fb_get_failures);
-            capture_us = esp_timer_get_time() - capture_start_us;
-
-            if (capture_err == ESP_OK) {
-                break;
-            }
-            ESP_LOGW(TAG, "Phase 6.4: capture attempt %d failed: %s",
-                     attempt, esp_err_to_name(capture_err));
-        }
-
-        if (capture_err != ESP_OK) {
-            ESP_LOGE(TAG, "Phase 6.4: Inspection %d capture failed after %d attempts",
-                     inspection_id, kMaxCaptureDecodeAttempts);
-            ++failed_saves;
-
-            // Save error result without image
-            save_inspection_result(inspection_id,
-                                  "none",
-                                  "unknown",
-                                  (const int8_t[]){0,0,0,0,0},
-                                  (const float[]){0,0,0,0,0},
-                                  0,
-                                  0,
-                                  0,
-                                  0,
-                                  "capture_failed",
-                                  NULL,
-                                  "maximum capture attempts exceeded");
+            vTaskDelay(pdMS_TO_TICKS(kLoopIntervalMs));
             continue;
         }
 
-        ESP_LOGI(TAG, "Phase 6.4: Captured %ux%u JPEG (%u bytes) in %.2f ms",
-                 (unsigned)jpeg_width,
-                 (unsigned)jpeg_height,
-                 (unsigned)jpeg_copy_len,
-                 capture_us / 1000.0);
-
-        // Save JPEG image
-        char image_filename[64];
-        snprintf(image_filename, sizeof(image_filename),
-                 "%s/inspection_%03d.jpg", kImagesDir, inspection_id);
-
-        esp_err_t save_err = storage_manager_save_file(image_filename,
-                                                       jpeg_copy,
-                                                       jpeg_copy_len);
-        if (save_err != ESP_OK) {
-            ESP_LOGE(TAG, "Phase 6.4: Failed to save image: %s",
-                     esp_err_to_name(save_err));
+        // Leaf IS detected -> Restore input tensor from immutable staging buffer and run ESP-DL inference
+        memcpy(tensor_data, g_input_staging_buffer, g_input_staging_size);
+        const uint32_t staging_hash = preprocessing_tensor_hash(g_input_staging_buffer, g_input_staging_size);
+        const uint32_t tensor_hash = preprocessing_tensor_hash(tensor_data, g_input_staging_size);
+        if (staging_hash != tensor_hash) {
+            printf("ERROR: INPUT STAGING BUFFER RESTORE MISMATCH (0x%08x != 0x%08x)\n",
+                   (unsigned)staging_hash, (unsigned)tensor_hash);
             heap_caps_free(jpeg_copy);
-            ++failed_saves;
-
-            save_inspection_result(inspection_id,
-                                  image_filename,
-                                  "unknown",
-                                  (const int8_t[]){0,0,0,0,0},
-                                  (const float[]){0,0,0,0,0},
-                                  0,
-                                  (uint32_t)(capture_us / 1000),
-                                  0,
-                                  0,
-                                  "image_save_failed",
-                                  NULL,
-                                  esp_err_to_name(save_err));
+            vTaskDelay(pdMS_TO_TICKS(kLoopIntervalMs));
             continue;
         }
 
-        ESP_LOGI(TAG, "Phase 6.4: Saved image: %s", image_filename);
-
-        // Preprocess into STAGING buffer (Task #64)
-        int decoded_width = 0;
-        int decoded_height = 0;
-        preprocessing_timings_t prep_timings = {};
-        esp_err_t prep_err = ESP_FAIL;
-        int64_t prep_us = 0;
-
-        const int64_t prep_start_us = esp_timer_get_time();
-        prep_err = preprocessing_run(jpeg_copy,
-                                     jpeg_copy_len,
-                                     input_exponent,
-                                     input_zero_point,
-                                     g_input_staging_buffer,  // Stage into staging buffer
-                                     NULL,
-                                     &decoded_width,
-                                     &decoded_height,
-                                     &prep_timings);
-        prep_us = esp_timer_get_time() - prep_start_us;
-
-        heap_caps_free(jpeg_copy);
-        jpeg_copy = NULL;
-
-        if (prep_err != ESP_OK) {
-            ESP_LOGE(TAG, "Phase 6.4: Preprocessing failed: %s",
-                     esp_err_to_name(prep_err));
-            ++failed_saves;
-
-            save_inspection_result(inspection_id,
-                                  image_filename,
-                                  "unknown",
-                                  (const int8_t[]){0,0,0,0,0},
-                                  (const float[]){0,0,0,0,0},
-                                  0,
-                                  (uint32_t)(capture_us / 1000),
-                                  (uint32_t)(prep_us / 1000),
-                                  0,
-                                  "preprocessing_failed",
-                                  NULL,
-                                  esp_err_to_name(prep_err));
-            continue;
-        }
-
-        ESP_LOGI(TAG, "Phase 6.4: Preprocessed %dx%d -> %dx%dx3 in %.2f ms",
-                 decoded_width,
-                 decoded_height,
-                 PREPROCESS_INPUT_WIDTH,
-                 PREPROCESS_INPUT_HEIGHT,
-                 prep_us / 1000.0);
-
-        // Task #64: Repopulate model input tensor from staging buffer before inference
-        ESP_LOGI(TAG, "Phase 6.4: Restoring input from staging buffer...");
-        memcpy(tensor_data, g_input_staging_buffer, g_input_staging_size);
-        
-        // Task #64: Verify copy integrity
-        const uint32_t staging_hash = preprocessing_tensor_hash(g_input_staging_buffer, g_input_staging_size);
-        const uint32_t tensor_hash = preprocessing_tensor_hash(tensor_data, g_input_staging_size);
-        if (staging_hash != tensor_hash) {
-            ESP_LOGE(TAG, "Phase 6.4: INPUT RESTORE FAILED - staging_hash=0x%08x tensor_hash=0x%08x",
-                     (unsigned)staging_hash, (unsigned)tensor_hash);
-            idle_forever();
-        }
-        ESP_LOGI(TAG, "Phase 6.4: Input restore verified (hash=0x%08x)", (unsigned)tensor_hash);
-
-        // Run inference
-        const int64_t inference_start_us = esp_timer_get_time();
+        const int64_t inf_start_us = esp_timer_get_time();
         model->run(dl::RUNTIME_MODE_SINGLE_CORE);
-        const int64_t inference_us = esp_timer_get_time() - inference_start_us;
+        const int64_t inference_us = esp_timer_get_time() - inf_start_us;
 
-        ESP_LOGI(TAG, "Phase 6.4: Inference completed in %.2f ms",
-                 inference_us / 1000.0);
-
-        // Read outputs
-        output_data = static_cast<const int8_t *>(output->get_element_ptr());
+        const int8_t *output_data = static_cast<const int8_t *>(output->get_element_ptr());
         const int output_exponent = output->get_exponent();
-
         float dequantized[5];
         for (int i = 0; i < 5; i++) {
             dequantized[i] = output_data[i] * powf(2.0f, output_exponent);
         }
 
-        ESP_LOGI(TAG, "Phase 6.4: Raw output values (int8, exponent=%d):", output_exponent);
-        for (int i = 0; i < 5; i++) {
-            ESP_LOGI(TAG, "Phase 6.4:   [%d] %s: %d (dequantized: %.6f)",
-                     i,
-                     kClassNames[i],
-                     (int)output_data[i],
-                     dequantized[i]);
-        }
-
-        // Find predicted class with the same tie detection as Phase 6.3
         const PredictionSummary prediction = summarize_prediction(output_data);
-        char tied_indices_log[24];
-        char tied_names_log[160];
-        format_tied_indices(prediction, tied_indices_log, sizeof(tied_indices_log));
-        format_tied_names(prediction, tied_names_log, sizeof(tied_names_log));
-        const char *prediction_status =
-            prediction.tie_count > 1 ? kStatusAmbiguous : kStatusValid;
-
-        if (prediction.tie_count > 1) {
-            ESP_LOGW(TAG, "Phase 6.4: AMBIGUOUS PREDICTION - %d classes tied at max value %d",
-                     prediction.tie_count, (int)prediction.max_val);
-            ESP_LOGW(TAG, "Phase 6.4: Tied class indices: [%s] (tie-break selects lowest index)",
-                     tied_indices_log);
-            ESP_LOGW(TAG, "Phase 6.4: Tied class names: [%s]", tied_names_log);
-        }
-
         const char *predicted_class = kClassNames[prediction.max_idx];
-        ESP_LOGI(TAG, "Phase 6.4: Predicted class: %s (index %d, raw value %d, tie_count=%d, status=%s)",
-                 predicted_class,
-                 prediction.max_idx,
-                 (int)prediction.max_val,
-                 prediction.tie_count,
-                 prediction_status);
+        const char *prediction_status = (prediction.tie_count > 1) ? kStatusAmbiguous : kStatusValid;
+        float top1_logit = 0.0f, top2_logit = 0.0f, logit_margin = 0.0f;
+        compute_logit_margin(dequantized, prediction.max_idx, &top1_logit, &top2_logit, &logit_margin);
 
-        // Save JSON result
-        const bool saved = save_inspection_result(inspection_id,
-                                                  image_filename,
-                                                  predicted_class,
-                                                  output_data,
-                                                  dequantized,
-                                                  output_exponent,
-                                                  (uint32_t)(capture_us / 1000),
-                                                  (uint32_t)(prep_us / 1000),
-                                                  (uint32_t)(inference_us / 1000),
-                                                  prediction_status,
-                                                  &prediction);
+        // Save rolling inspection image & JSON record on SD card
+        const int slot_id = rolling_slot % kRollingStorageSlots;
+        rolling_slot++;
+        char image_filename[64];
+        snprintf(image_filename, sizeof(image_filename), "%s/inspection_%03d.jpg", kImagesDir, slot_id);
+        storage_manager_save_file(image_filename, jpeg_copy, jpeg_len);
+        heap_caps_free(jpeg_copy);
+        jpeg_copy = NULL;
 
-        if (saved) {
-            ++successful_saves;
-        } else {
-            ++failed_saves;
-        }
+        save_inspection_result(slot_id,
+                               image_filename,
+                               predicted_class,
+                               output_data,
+                               dequantized,
+                               output_exponent,
+                               (uint32_t)(capture_us / 1000),
+                               (uint32_t)(prep_us / 1000),
+                               (uint32_t)(inference_us / 1000),
+                               prediction_status,
+                               &prediction);
 
-        log_memory("after inspection");
+        update_memory_watermarks(&free_int, &free_psram);
+        const wifi_manager_state_t wifi_st = wifi_manager_get_state();
 
-        // Delay before next inspection
-        if (run < kInspectionRuns - 1) {
-            ESP_LOGI(TAG, "Phase 6.4: Waiting 3 seconds before next inspection...");
-            vTaskDelay(pdMS_TO_TICKS(3000));
-        }
+        printf("\n====================================\n");
+        printf("COTTON LEAF DETECTION SYSTEM [Live Frame #%lu]\n", (unsigned long)frame_counter);
+        printf("Camera: READY | PSRAM: READY | SD CARD: READY | ESP-DL MODEL: LOADED\n");
+        printf("LEAF DETECTED (chloro=%.1f%%, foliage=%.1f%%, grad=%.2f, luma=%.1f)\n",
+               leaf_metrics.chlorophyll_ratio * 100.0f,
+               leaf_metrics.foliage_ratio * 100.0f,
+               leaf_metrics.spatial_gradient,
+               leaf_metrics.mean_luma);
+        printf("Predicted Disease : %s\n", predicted_class);
+        printf("Prediction Status : %s (raw_int8=%d, dequant_logit=%.4f, top1_top2_margin=%.4f)\n",
+               prediction_status, (int)prediction.max_val, top1_logit, logit_margin);
+        printf("Class Outputs     : [0] Alternaria=%d (%.2f) | [1] Bacterial=%d (%.2f) | [2] Fusarium=%d (%.2f) | [3] Healthy=%d (%.2f) | [4] Verticillium=%d (%.2f)\n",
+               (int)output_data[0], dequantized[0],
+               (int)output_data[1], dequantized[1],
+               (int)output_data[2], dequantized[2],
+               (int)output_data[3], dequantized[3],
+               (int)output_data[4], dequantized[4]);
+        printf("Inference Time    : %.2f ms (Capture: %.2f ms, Preprocess: %.2f ms)\n",
+               inference_us / 1000.0, capture_us / 1000.0, prep_us / 1000.0);
+        printf("Connectivity      : Wi-Fi=%s | Mode=Standalone Local Primary\n",
+               wifi_manager_state_name(wifi_st));
+        printf("Memory            : internal=%u B (min=%u B) | psram=%u B (min=%u B)\n",
+               (unsigned)free_int, (unsigned)g_min_free_internal,
+               (unsigned)free_psram, (unsigned)g_min_free_psram);
+        printf("====================================\n");
+
+        vTaskDelay(pdMS_TO_TICKS(kLoopIntervalMs));
     }
-
-    log_memory("after phase 6.4");
-
-    ESP_LOGI(TAG, "========================================");
-    ESP_LOGI(TAG, "Phase 6.4 SUMMARY");
-    ESP_LOGI(TAG, "========================================");
-    ESP_LOGI(TAG, "Requested inspections: %d", kInspectionRuns);
-    ESP_LOGI(TAG, "Successful saves: %d", successful_saves);
-    ESP_LOGI(TAG, "Failed saves: %d", failed_saves);
-    ESP_LOGI(TAG, "Success rate: %.1f%%",
-             100.0 * successful_saves / kInspectionRuns);
-    ESP_LOGI(TAG, "Images directory: %s", kImagesDir);
-    ESP_LOGI(TAG, "Results directory: %s", kResultsDir);
-    ESP_LOGI(TAG, "Phase 6.4 RESULT: %s",
-             (successful_saves == kInspectionRuns) ? "PASS" : "FAIL");
-    ESP_LOGI(TAG, "Phase 6.4 COMPLETE");
-
-    // Task #64: Cleanup staging buffer
-    if (g_input_staging_buffer) {
-        heap_caps_free(g_input_staging_buffer);
-        g_input_staging_buffer = NULL;
-        ESP_LOGI(TAG, "Input staging buffer freed");
-        log_memory("after staging free");
-    }
-
-    ESP_LOGI(TAG, "Worst-case free heap: internal=%u B, psram=%u B",
-             (unsigned)g_min_free_internal, (unsigned)g_min_free_psram);
-
-    idle_forever();
 }
