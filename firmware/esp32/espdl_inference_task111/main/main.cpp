@@ -43,6 +43,176 @@
 
 static const char *TAG = "plantcare_t111";
 
+#define PLANTCARE_TASK111_FIRMWARE_ID "PLANTCARE_TASK111_UNIFIED"
+#define RUN_DISPLAY_ONLY_DIAGNOSTIC 0
+
+#if RUN_DISPLAY_ONLY_DIAGNOSTIC
+static void run_display_only_diagnostic(void)
+{
+    ESP_LOGI(TAG, "=========================================================");
+    ESP_LOGI(TAG, "  FIRMWARE: %s", PLANTCARE_TASK111_FIRMWARE_ID);
+    ESP_LOGI(TAG, "  STAGE 1: ISOLATED DISPLAY-ONLY DIAGNOSTIC SUITE");
+    ESP_LOGI(TAG, "=========================================================");
+
+    /* Record initial memory */
+    ESP_LOGI(TAG, "Initial Memory: Free Internal Heap = %u bytes, Free PSRAM = %u bytes",
+             (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL),
+             (unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
+
+    /* Initialize SPI bus and ST7789 display panel */
+    esp_err_t err = display_spi_bus_init();
+    ESP_LOGI(TAG, "SPI Bus Init: %s (code 0x%X)", esp_err_to_name(err), err);
+
+    err = display_panel_init();
+    ESP_LOGI(TAG, "ST7789 Panel Init: %s (code 0x%X)", esp_err_to_name(err), err);
+
+    err = display_backlight_init(true);
+    display_backlight_set_brightness(100);
+    ESP_LOGI(TAG, "Backlight Init: %s (100%% brightness)", esp_err_to_name(err));
+
+    /* Test 1: Solid RED Screen */
+    ESP_LOGI(TAG, "--- TEST 1: Solid RED Screen (0xF800) ---");
+    err = display_clear(COLOR_RED);
+    ESP_LOGI(TAG, "TEST 1 Result: %s, Free Heap: %u, Free PSRAM: %u",
+             esp_err_to_name(err),
+             (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL),
+             (unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
+    vTaskDelay(pdMS_TO_TICKS(2500));
+
+    /* Test 2: Solid GREEN Screen */
+    ESP_LOGI(TAG, "--- TEST 2: Solid GREEN Screen (0x07E0) ---");
+    err = display_clear(COLOR_GREEN);
+    ESP_LOGI(TAG, "TEST 2 Result: %s, Free Heap: %u, Free PSRAM: %u",
+             esp_err_to_name(err),
+             (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL),
+             (unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
+    vTaskDelay(pdMS_TO_TICKS(2500));
+
+    /* Test 3: Solid BLUE Screen */
+    ESP_LOGI(TAG, "--- TEST 3: Solid BLUE Screen (0x001F) ---");
+    err = display_clear(COLOR_BLUE);
+    ESP_LOGI(TAG, "TEST 3 Result: %s, Free Heap: %u, Free PSRAM: %u",
+             esp_err_to_name(err),
+             (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL),
+             (unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
+    vTaskDelay(pdMS_TO_TICKS(2500));
+
+    /* Test 4: Solid BLACK Screen */
+    ESP_LOGI(TAG, "--- TEST 4: Solid BLACK Screen (0x0000) ---");
+    err = display_clear(COLOR_BLACK);
+    ESP_LOGI(TAG, "TEST 4 Result: %s, Free Heap: %u, Free PSRAM: %u",
+             esp_err_to_name(err),
+             (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL),
+             (unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
+    vTaskDelay(pdMS_TO_TICKS(2500));
+
+    /* Test 5: Solid WHITE Screen */
+    ESP_LOGI(TAG, "--- TEST 5: Solid WHITE Screen (0xFFFF) ---");
+    err = display_clear(COLOR_WHITE);
+    ESP_LOGI(TAG, "TEST 5 Result: %s, Free Heap: %u, Free PSRAM: %u",
+             esp_err_to_name(err),
+             (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL),
+             (unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
+    vTaskDelay(pdMS_TO_TICKS(2500));
+
+    /* Test 6: Color Bars (8 vertical bars across 320x240) */
+    ESP_LOGI(TAG, "--- TEST 6: SMPTE Color Bars (8 Vertical Stripes) ---");
+    const uint16_t bar_colors[8] = {
+        COLOR_WHITE,    // White
+        COLOR_YELLOW,   // Yellow
+        COLOR_CYAN,     // Cyan
+        COLOR_GREEN,    // Green
+        COLOR_MAGENTA,  // Magenta
+        COLOR_RED,      // Red
+        COLOR_BLUE,     // Blue
+        COLOR_BLACK     // Black
+    };
+    display_begin_frame();
+    for (int i = 0; i < 8; i++) {
+        int x_start = i * 40;
+        int x_end = (i == 7) ? 319 : (x_start + 39);
+        display_fill_rect(x_start, 0, x_end, 239, bar_colors[i]);
+    }
+    err = display_end_frame();
+    ESP_LOGI(TAG, "TEST 6 Result: %s (Frame Flushed), Free Heap: %u, Free PSRAM: %u",
+             esp_err_to_name(err),
+             (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL),
+             (unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
+    vTaskDelay(pdMS_TO_TICKS(4000));
+
+    /* Test 7: Test Grid with Coordinates and Text */
+    ESP_LOGI(TAG, "--- TEST 7: Test Grid & Alignment Markers ---");
+    display_begin_frame();
+    display_clear(COLOR_BLACK);
+    // Draw grid lines every 20 pixels
+    for (int x = 0; x < 320; x += 20) {
+        display_fill_rect(x, 0, x, 239, COLOR_DARKGREY);
+    }
+    for (int y = 0; y < 240; y += 20) {
+        display_fill_rect(0, y, 319, y, COLOR_DARKGREY);
+    }
+    // Outer border
+    display_fill_rect(0, 0, 319, 1, COLOR_WHITE);
+    display_fill_rect(0, 238, 319, 239, COLOR_WHITE);
+    display_fill_rect(0, 0, 1, 239, COLOR_WHITE);
+    display_fill_rect(318, 0, 319, 239, COLOR_WHITE);
+
+    // Text labels
+    ui_draw_string(6, 6, "(0,0)", COLOR_GREEN, COLOR_BLACK, 1);
+    ui_draw_string(250, 6, "(319,0)", COLOR_GREEN, COLOR_BLACK, 1);
+    ui_draw_string(6, 224, "(0,239)", COLOR_GREEN, COLOR_BLACK, 1);
+    ui_draw_string(234, 224, "(319,239)", COLOR_GREEN, COLOR_BLACK, 1);
+
+    ui_draw_string(40, 70, "PLANTCARE TASK111", COLOR_WHITE, COLOR_BLACK, 2);
+    ui_draw_string(40, 95, "DISPLAY DIAGNOSTIC", COLOR_CYAN, COLOR_BLACK, 2);
+    ui_draw_string(48, 130, "ST7789 320x240 RGB565", COLOR_YELLOW, COLOR_BLACK, 1);
+    ui_draw_string(48, 145, "SPI: 20MHz | DMA: OK", COLOR_GREENYELLOW, COLOR_BLACK, 1);
+    ui_draw_string(48, 160, "PSRAM Backbuffer: OK", COLOR_ORANGE, COLOR_BLACK, 1);
+
+    err = display_end_frame();
+    ESP_LOGI(TAG, "TEST 7 Result: %s (Grid & Text Drawn), Free Heap: %u, Free PSRAM: %u",
+             esp_err_to_name(err),
+             (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL),
+             (unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
+    vTaskDelay(pdMS_TO_TICKS(5000));
+
+    /* Test 8: Continuous Refresh Test with Live Frame Counter & Heartbeat */
+    ESP_LOGI(TAG, "--- TEST 8: Continuous Display Refresh & Heartbeat Test ---");
+    uint32_t frame_count = 0;
+    uint32_t start_time = (uint32_t)(esp_timer_get_time() / 1000000ULL);
+
+    while (1) {
+        display_begin_frame();
+        // Background card
+        ui_draw_rect(20, 185, 300, 215, COLOR_FIGMA_FOREST);
+
+        uint32_t elapsed = (uint32_t)(esp_timer_get_time() / 1000000ULL) - start_time;
+        char stats_buf[48];
+        snprintf(stats_buf, sizeof(stats_buf), "Up: %02um:%02us | Frm: %u | FPS: %.1f",
+                 (unsigned)(elapsed / 60), (unsigned)(elapsed % 60),
+                 (unsigned)frame_count,
+                 elapsed > 0 ? (float)frame_count / elapsed : 0.0f);
+        ui_draw_string(26, 195, stats_buf, COLOR_WHITE, COLOR_FIGMA_FOREST, 1);
+
+        // Blinking heartbeat indicator
+        uint16_t hb_color = (frame_count % 2 == 0) ? COLOR_GREEN : COLOR_RED;
+        display_fill_rect(280, 192, 292, 204, hb_color);
+
+        err = display_end_frame();
+        frame_count++;
+
+        if (frame_count % 50 == 0 || frame_count == 1) {
+            ESP_LOGI(TAG, "[TEST 8 REFRESH] Frame=%u, Elapsed=%us, Result=%s, FreeHeap=%u, FreePSRAM=%u",
+                     (unsigned)frame_count, (unsigned)elapsed, esp_err_to_name(err),
+                     (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL),
+                     (unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
+        }
+
+        vTaskDelay(pdMS_TO_TICKS(100)); // ~10 FPS refresh
+    }
+}
+#endif
+
 /* Two-Stage Cotton AI Models on MicroSD */
 static const char *kGateModelPath = "/sdcard/plant_ai/model/gate_binary_robust_espdl_int8.espdl";
 static const char *kExpectedGateSha256 = "5aa6b57149059da7c60f48f477623c44cf1c296c46bf36b86777b34bc1e8bd38";
@@ -730,9 +900,15 @@ static void capture_lighting_preview(void)
 
 extern "C" void app_main(void)
 {
-    ESP_LOGI(TAG, "=== PlantCare AI (Task 108 Wi-Fi & Cotton Validation) Starting ===");
+    ESP_LOGI(TAG, "=== %s Starting ===", PLANTCARE_TASK111_FIRMWARE_ID);
     ESP_LOGI(TAG, "Reset reason: %d", (int)esp_reset_reason());
     log_memory_watermark("boot_start");
+    nvs_flash_init();
+
+#if RUN_DISPLAY_ONLY_DIAGNOSTIC
+    run_display_only_diagnostic();
+    return;
+#endif
 
     nvs_flash_init();
     wifi_manager_init();
@@ -747,13 +923,13 @@ extern "C" void app_main(void)
 
     display_spi_bus_init();
     display_panel_init();
-    display_backlight_init(true);
-    display_backlight_set_brightness(80);
     touch_driver_init();
     ui_events_init();
 
     g_boot_diag.touch_ok = true;
     ui_render_screen_boot(&g_boot_diag);
+    display_backlight_init(true);
+    display_backlight_set_brightness(80);
     ui_render_boot_anim_step(10, "Mounting SD Card...");
     vTaskDelay(pdMS_TO_TICKS(600));
 

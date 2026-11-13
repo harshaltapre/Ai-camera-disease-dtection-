@@ -154,6 +154,7 @@ esp_err_t display_panel_init(void)
         ESP_LOGE(TAG, "Failed to init panel: %s", esp_err_to_name(ret));
         return ret;
     }
+    vTaskDelay(pdMS_TO_TICKS(120));
 
     /* Configure Landscape Orientation (320 x 240) */
     ESP_LOGI(TAG, "Configuring Landscape Orientation (320x240): swap_xy=true, mirror_x=false, mirror_y=true");
@@ -162,13 +163,6 @@ esp_err_t display_panel_init(void)
 
     /* Normal (non-inverted) color polarity for SBT240-W01 ST7789 panel */
     esp_lcd_panel_invert_color(s_panel_handle, false);
-
-    /* Turn display on */
-    ret = esp_lcd_panel_disp_on_off(s_panel_handle, true);
-    if (ret != ESP_OK) {
-        ESP_LOGE(TAG, "Failed to turn on display: %s", esp_err_to_name(ret));
-        return ret;
-    }
 
     /* Allocate line buffer in DMA-capable internal RAM (16 lines = 10,240 bytes) */
     s_line_buffer_size = LCD_H_RES * FILL_BUFFER_LINES * sizeof(uint16_t);
@@ -191,6 +185,16 @@ esp_err_t display_panel_init(void)
         } else {
             ESP_LOGW(TAG, "PSRAM backbuffer allocation failed, using direct SPI");
         }
+    }
+
+    /* Pre-clear GRAM before enabling display output to prevent white-screen flash */
+    display_clear(COLOR_FIGMA_CANVAS);
+
+    /* Turn display on */
+    ret = esp_lcd_panel_disp_on_off(s_panel_handle, true);
+    if (ret != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to turn on display: %s", esp_err_to_name(ret));
+        return ret;
     }
 
     ESP_LOGI(TAG, "ST7789 panel initialized successfully (320x240 RGB565)");

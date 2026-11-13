@@ -164,12 +164,15 @@ ui_event_t ui_poll_events(app_state_t current_state)
     }
 
     if (touch_is_pressed()) {
-        touch_point_t pt;
-        if (touch_read_point(&pt) == ESP_OK && pt.is_pressed) {
+        touch_point_t pt = {0};
+        esp_err_t terr = touch_read_point(&pt);
+        if (terr == ESP_OK && pt.is_pressed) {
             if (s_touch_was_pressed) {
                 return UI_EVENT_NONE; /* Debounce until release across all screens */
             }
             s_touch_was_pressed = true;
+            ESP_LOGI(TAG, "Touch press: x=%u y=%u (raw_x=%u raw_y=%u) state=%d",
+                     pt.x, pt.y, pt.raw_x, pt.raw_y, (int)current_state);
 
             if (current_state == STATE_SETTINGS_WIFI_KEYBOARD) {
                 if (pt.y < 24 && pt.x < 90) {
@@ -383,6 +386,11 @@ ui_event_t ui_poll_events(app_state_t current_state)
                     break;
             }
         } else {
+            static uint32_t s_err_cnt = 0;
+            if ((s_err_cnt++ % 25) == 0) {
+                ESP_LOGW(TAG, "Touch IRQ active but touch_read_point failed: %s (raw_x=%u raw_y=%u)",
+                         esp_err_to_name(terr), pt.raw_x, pt.raw_y);
+            }
             s_touch_was_pressed = false;
         }
     } else {

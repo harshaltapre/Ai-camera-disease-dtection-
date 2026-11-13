@@ -73,15 +73,31 @@ esp_err_t touch_driver_init(void)
     }
 
     s_touch_initialized = true;
+    uint16_t probe_z1 = touch_read_raw_channel(CMD_READ_Z1);
+    uint16_t probe_x = touch_read_raw_channel(CMD_READ_X);
+    uint16_t probe_y = touch_read_raw_channel(CMD_READ_Y);
     ESP_LOGI(TAG, "HR2046 touch controller initialized successfully (Calibrated: X[%d..%d], Y[%d..%d])",
              s_cal.x_min, s_cal.x_max, s_cal.y_min, s_cal.y_max);
+    ESP_LOGI(TAG, "HR2046 probe: IRQ=%d, Z1=%u, raw_x=%u, raw_y=%u",
+             gpio_get_level(PIN_NUM_TOUCH_IRQ), probe_z1, probe_x, probe_y);
     return ESP_OK;
 }
 
 bool touch_is_pressed(void)
 {
     /* T_IRQ is active LOW when pen/touch is detected */
-    return (gpio_get_level(PIN_NUM_TOUCH_IRQ) == 0);
+    if (gpio_get_level(PIN_NUM_TOUCH_IRQ) == 0) {
+        return true;
+    }
+
+    /* Fallback: poll Z1 pressure over SPI in case T_IRQ wire is not pulled low */
+    if (s_touch_initialized) {
+        uint16_t z1 = touch_read_raw_channel(CMD_READ_Z1);
+        if (z1 > 120 && z1 < 4000) {
+            return true;
+        }
+    }
+    return false;
 }
 
 uint16_t touch_read_raw_channel(uint8_t cmd)
@@ -149,14 +165,15 @@ esp_err_t touch_read_point(touch_point_t *point)
     uint16_t raw_x = touch_read_filtered(CMD_READ_X);
     uint16_t raw_y = touch_read_filtered(CMD_READ_Y);
 
+    point->raw_x = raw_x;
+    point->raw_y = raw_y;
+
     /* Verify if reading is in plausible ADC range */
     if (raw_x < 50 || raw_x > 4050 || raw_y < 50 || raw_y > 4050) {
         point->is_pressed = false;
         return ESP_ERR_INVALID_RESPONSE;
     }
 
-    point->raw_x = raw_x;
-    point->raw_y = raw_y;
     point->is_pressed = true;
 
     /* Apply calibration & coordinate transformation */
