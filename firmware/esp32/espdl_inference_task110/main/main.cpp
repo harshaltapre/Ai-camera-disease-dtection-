@@ -23,6 +23,7 @@
 #include "ui_render.h"
 
 #include "esp_camera.h"
+#include "driver/gpio.h"
 #include "esp_heap_caps.h"
 #include "esp_log.h"
 #include "esp_system.h"
@@ -39,6 +40,8 @@
 #include <sys/stat.h>
 
 static const char *TAG = "plantcare_t110";
+
+#define PIN_NUM_ENCLOSURE_LED GPIO_NUM_45 /* BC547 NPN transistor base for enclosure LED strip */
 
 /* Two-Stage Cotton AI Models on MicroSD */
 static const char *kGateModelPath = "/sdcard/plant_ai/model/gate_binary_robust_espdl_int8.espdl";
@@ -147,15 +150,26 @@ static bool verify_model_integrity(const char *path, long expected_bytes, const 
     mbedtls_sha256_init(&ctx);
     mbedtls_sha256_starts(&ctx, 0);
 
-    uint8_t buf[1024];
+    size_t buf_sz = 32768;
+    uint8_t *buf = (uint8_t *)heap_caps_malloc(buf_sz, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
+    if (!buf) {
+        buf_sz = 4096;
+        buf = (uint8_t *)malloc(buf_sz);
+    }
+    if (!buf) {
+        mbedtls_sha256_free(&ctx);
+        fclose(f);
+        return false;
+    }
     size_t r;
     uint32_t chunks = 0;
-    while ((r = fread(buf, 1, sizeof(buf), f)) > 0) {
+    while ((r = fread(buf, 1, buf_sz, f)) > 0) {
         mbedtls_sha256_update(&ctx, buf, r);
-        if ((++chunks % 64) == 0) {
+        if ((++chunks % 8) == 0) {
             vTaskDelay(pdMS_TO_TICKS(1));
         }
     }
+    free(buf);
     fclose(f);
 
     uint8_t digest[32];
@@ -497,6 +511,27 @@ static void capture_lighting_preview(void)
     heap_caps_free(jpeg_copy);
 }
 
+static void enclosure_led_init(void)
+{
+    gpio_config_t io_conf = {};
+    io_conf.pin_bit_mask = (1ULL << PIN_NUM_ENCLOSURE_LED);
+    io_conf.mode = GPIO_MODE_OUTPUT;
+    io_conf.pull_up_en = GPIO_PULLUP_DISABLE;
+    io_conf.pull_down_en = GPIO_PULLDOWN_DISABLE;
+    io_conf.intr_type = GPIO_INTR_DISABLE;
+    gpio_config(&io_conf);
+    gpio_set_level(PIN_NUM_ENCLOSURE_LED, 0);
+    g_light.led_hw_fitted = true;
+    g_light.led_on = false;
+    ESP_LOGI(TAG, "Enclosure LED strip initialized on GPIO%d (OFF)", (int)PIN_NUM_ENCLOSURE_LED);
+}
+
+static void enclosure_led_set(bool on)
+{
+    gpio_set_level(PIN_NUM_ENCLOSURE_LED, on ? 1 : 0);
+    g_light.led_on = on;
+}
+
 extern "C" void app_main(void)
 {
     ESP_LOGI(TAG, "=== PlantCare AI (Task 108 Wi-Fi & Cotton Validation) Starting ===");
@@ -509,8 +544,7 @@ extern "C" void app_main(void)
     crop_registry_init();
     i18n_set_lang(LANG_EN);
 
-    g_light.led_hw_fitted = false; /* Keyestudio MB0184 has no illumination LED GPIO */
-    g_light.led_on = false;
+    enclosure_led_init();
     g_light.auto_lighting = true;
     g_light.manual_brightness_pct = 50;
 
@@ -524,12 +558,12 @@ extern "C" void app_main(void)
     g_boot_diag.touch_ok = true;
     ui_render_screen_boot(&g_boot_diag);
     ui_render_boot_anim_step(10, "Mounting SD Card...");
-    vTaskDelay(pdMS_TO_TICKS(600));
+    vTaskDelay(pdMS_TO_TICKS(50));
 
     g_boot_diag.sd_ok = (storage_manager_init() == ESP_OK);
     ui_render_screen_boot(&g_boot_diag);
     ui_render_boot_anim_step(35, "Verifying Cotton INT8 SHA-256...");
-    vTaskDelay(pdMS_TO_TICKS(600));
+    vTaskDelay(pdMS_TO_TICKS(50));
 
     char gate_hash[65] = {0};
     char model_hash[65] = {0};
@@ -560,7 +594,7 @@ extern "C" void app_main(void)
 
     ui_render_screen_boot(&g_boot_diag);
     ui_render_boot_anim_step(65, "Initializing OV3660 Camera...");
-    vTaskDelay(pdMS_TO_TICKS(600));
+    vTaskDelay(pdMS_TO_TICKS(50));
 
     g_boot_diag.camera_ok = (camera_driver_init() == ESP_OK);
     g_light.camera_ok = g_boot_diag.camera_ok;
@@ -572,11 +606,8 @@ extern "C" void app_main(void)
         history_stats_refresh(&g_history_view, &g_stats);
     }
 
-    ui_render_screen_boot(&g_boot_diag);
-    for (int pct = 75; pct <= 100; pct += 5) {
-        ui_render_boot_anim_step(pct, "Starting PlantCare AI...");
-        vTaskDelay(pdMS_TO_TICKS(200));
-    }
+    ui_render_boot_anim_step(100, "Ready");
+    vTaskDelay(pdMS_TO_TICKS(50));
 
     ui_render_set_status_context(wifi_manager_get_status(), g_boot_diag.sd_ok);
 
@@ -719,7 +750,7 @@ extern "C" void app_main(void)
 
                 case STATE_CAMERA_LIGHTING:
                     if (ev == UI_EVENT_LED_TOGGLE) {
-                        g_light.led_on = false; /* Hardware not fitted on MB0184 */
+                        enclosure_led_set(!g_light.led_on);
                         ui_render_screen_camera_lighting(&g_light, g_pred_data.thumbnail, g_light.preview_valid);
                     } else if (ev == UI_EVENT_LIGHTING_AUTO_TOGGLE) {
                         g_light.auto_lighting = !g_light.auto_lighting;
@@ -748,10 +779,15 @@ extern "C" void app_main(void)
 
                 case STATE_CAPTURING: {
                     if (!crop_registry_can_run_inference(g_selected_crop)) {
+                        enclosure_led_set(false);
                         g_state = STATE_HOME;
                         ui_render_screen_home(&g_boot_diag, &g_stats);
                         break;
                     }
+
+                    /* Turn enclosure LED strip ON before scan and keep ON until done */
+                    enclosure_led_set(true);
+                    vTaskDelay(pdMS_TO_TICKS(100));
 
                     memset(&g_pred_data, 0, sizeof(g_pred_data));
                     memset(&g_rej_data, 0, sizeof(g_rej_data));
@@ -797,6 +833,7 @@ extern "C" void app_main(void)
                         log_memory_watermark("post_precision");
 
                         if (cancelled) {
+                            enclosure_led_set(false);
                             if (last_jpeg) heap_caps_free(last_jpeg);
                             g_state = STATE_HOME;
                             ui_render_screen_home(&g_boot_diag, &g_stats);
@@ -804,6 +841,7 @@ extern "C" void app_main(void)
                         }
 
                         if (g_prec.accepted_frames == 0) {
+                            enclosure_led_set(false);
                             if (last_jpeg) heap_caps_free(last_jpeg);
                             g_state = STATE_REJECT;
                             ui_render_screen_reject(&g_rej_data);
@@ -841,6 +879,7 @@ extern "C" void app_main(void)
                         );
 
                         if (!ok) {
+                            enclosure_led_set(false);
                             if (g_scan_mode == SCAN_MODE_BATCH) {
                                 g_batch.total_scanned++;
                                 g_batch.rejected_count++;
@@ -851,6 +890,7 @@ extern "C" void app_main(void)
                         }
 
                         if (g_scan_mode == SCAN_MODE_LOW_LIGHT && lm.mean_luma < 35.0f) {
+                            enclosure_led_set(false);
                             heap_caps_free(jbuf);
                             g_rej_data.reject_reason = "LOW_LIGHT_WARNING";
                             g_rej_data.is_low_light = true;
@@ -886,6 +926,7 @@ extern "C" void app_main(void)
                         }
                     }
 
+                    enclosure_led_set(false);
                     history_stats_refresh(&g_history_view, &g_stats);
                     treatment_kb_lookup(g_pred_data.crop, g_pred_data.class_name, i18n_get_lang(), &g_active_treat);
                     g_result_tab = RESULT_TAB_DIAGNOSIS;

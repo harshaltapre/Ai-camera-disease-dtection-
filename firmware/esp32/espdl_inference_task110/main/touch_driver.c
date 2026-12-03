@@ -73,8 +73,13 @@ esp_err_t touch_driver_init(void)
     }
 
     s_touch_initialized = true;
-    ESP_LOGI(TAG, "HR2046 touch controller initialized successfully (Calibrated: X[%d..%d], Y[%d..%d])",
-             s_cal.x_min, s_cal.x_max, s_cal.y_min, s_cal.y_max);
+    vTaskDelay(pdMS_TO_TICKS(10));
+    /* Arm HR2046 PENIRQ (PD1:PD0 = 00) on cold power-on so touch works without manual reset */
+    (void)touch_read_raw_channel(CMD_READ_X);
+    (void)touch_read_raw_channel(CMD_READ_Y);
+    ESP_LOGI(TAG, "HR2046 touch controller initialized successfully (Calibrated: X[%d..%d], Y[%d..%d], IRQ=%d)",
+             s_cal.x_min, s_cal.x_max, s_cal.y_min, s_cal.y_max,
+             gpio_get_level(PIN_NUM_TOUCH_IRQ));
     return ESP_OK;
 }
 
@@ -146,11 +151,20 @@ esp_err_t touch_read_point(touch_point_t *point)
         return ESP_ERR_NOT_FOUND;
     }
 
-    uint16_t raw_x = touch_read_filtered(CMD_READ_X);
-    uint16_t raw_y = touch_read_filtered(CMD_READ_Y);
+    uint16_t raw_x = 0;
+    uint16_t raw_y = 0;
+    if (spi_device_acquire_bus(s_touch_spi_handle, portMAX_DELAY) == ESP_OK) {
+        raw_x = touch_read_filtered(CMD_READ_X);
+        raw_y = touch_read_filtered(CMD_READ_Y);
+        spi_device_release_bus(s_touch_spi_handle);
+    } else {
+        raw_x = touch_read_filtered(CMD_READ_X);
+        raw_y = touch_read_filtered(CMD_READ_Y);
+    }
 
     /* Verify if reading is in plausible ADC range */
-    if (raw_x < 50 || raw_x > 4050 || raw_y < 50 || raw_y > 4050) {
+    if (raw_x < 20 || raw_x > 4075 || raw_y < 20 || raw_y > 4075) {
+        ESP_LOGW(TAG, "Touch out of range: raw=(%u, %u)", (unsigned)raw_x, (unsigned)raw_y);
         point->is_pressed = false;
         return ESP_ERR_INVALID_RESPONSE;
     }

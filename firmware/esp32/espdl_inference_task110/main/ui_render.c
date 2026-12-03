@@ -1226,7 +1226,11 @@ void ui_render_screen_settings_camera(const settings_info_t *info, const lightin
     draw_screen_header("Camera & capture");
 
     draw_list_row(66,  "OV3660 Sensor", (light && light->camera_ok) ? "Initialized - SVGA crop" : "Not detected", NULL, false, false);
-    draw_list_row(114, "Illumination LED", "Not fitted on MB0184", NULL, false, true);
+    draw_list_row(114, "Illumination LED",
+                  (light && light->led_hw_fitted)
+                      ? (light->led_on ? "GPIO45 PWM - ON" : "GPIO45 PWM - Auto on scan")
+                      : "Not fitted on MB0184",
+                  NULL, false, !(light && light->led_hw_fitted));
     draw_nav_footer("Scanner", true);
     display_end_frame();
 }

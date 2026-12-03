@@ -169,6 +169,8 @@ ui_event_t ui_poll_events(app_state_t current_state)
                 return UI_EVENT_NONE; /* Debounce until release across all screens */
             }
             s_touch_was_pressed = true;
+            ESP_LOGI(TAG, "Touch press: screen=(%u,%u) raw=(%u,%u) state=%d",
+                     (unsigned)pt.x, (unsigned)pt.y, (unsigned)pt.raw_x, (unsigned)pt.raw_y, (int)current_state);
 
             if (current_state == STATE_SETTINGS_WIFI_KEYBOARD) {
                 if (pt.y < 24 && pt.x < 90) {
