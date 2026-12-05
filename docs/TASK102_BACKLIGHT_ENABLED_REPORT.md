@@ -15,14 +15,14 @@
 ## 1. Targeted Backlight Modification Summary
 
 In strict accordance with Step 1 instructions:
-- **File Modified:** [`firmware/esp32/espdl_inference_task102_display/main/display_config.h`](file:///D:/Student%20Projects/Plant_Disease_Identifier%20-loacal/firmware/esp32/espdl_inference_task102_display/main/display_config.h#L37-L38)
+- **File Modified:** [`firmware/esp32/espdl_inference_task102_display/main/display_config.h`](../firmware/esp32/espdl_inference_task102_display/main/display_config.h#L37-L38)
 - **Settings Applied:**
   ```c
   #define LCD_BCKL_ON_LEVEL      1            /* 1 = Active HIGH, 0 = Active LOW */
   #define LCD_BCKL_ENABLE_CTRL   1            /* 1 = Driven by GPIO, 0 = Disabled/Safely High-Z */
   ```
 - **Execution Order Confirmation:**
-  In [`main/main.c`](file:///D:/Student%20Projects/Plant_Disease_Identifier%20-loacal/firmware/esp32/espdl_inference_task102_display/main/main.c#L44-L72), `display_backlight_init(true)` executes at **Step 2** (immediately after SPI bus initialization and before panel setup and `display_run_color_bar_test()`). When called, `gpio_config()` sets `GPIO 47` as an output and `gpio_set_level(GPIO_NUM_47, 1)` pulls `GPIO 47` HIGH ($3.3\text{V}$) to saturate the confirmed onboard `Q1` NPN transistor via base resistor `R6`.
+  In [`main/main.c`](../firmware/esp32/espdl_inference_task102_display/main/main.c#L44-L72), `display_backlight_init(true)` executes at **Step 2** (immediately after SPI bus initialization and before panel setup and `display_run_color_bar_test()`). When called, `gpio_config()` sets `GPIO 47` as an output and `gpio_set_level(GPIO_NUM_47, 1)` pulls `GPIO 47` HIGH ($3.3\text{V}$) to saturate the confirmed onboard `Q1` NPN transistor via base resistor `R6`.
 
 ---
 

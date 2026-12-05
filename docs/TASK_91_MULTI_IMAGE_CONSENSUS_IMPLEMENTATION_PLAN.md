@@ -236,7 +236,7 @@ A candidate firmware will only be recommended for deployment if:
 
 ## Deliverables Generated in Task 91A
 
-1. [TASK_91_MULTI_IMAGE_CONSENSUS_IMPLEMENTATION_PLAN.md](file:///D:/Student%20Projects/Plant_Disease_Identifier%20-loacal/TASK_91_MULTI_IMAGE_CONSENSUS_IMPLEMENTATION_PLAN.md): Revised implementation plan incorporating all engineering corrections.
+1. [TASK_91_MULTI_IMAGE_CONSENSUS_IMPLEMENTATION_PLAN.md](TASK_91_MULTI_IMAGE_CONSENSUS_IMPLEMENTATION_PLAN.md): Revised implementation plan incorporating all engineering corrections.
 2. Preserved all previous artifacts from Tasks 84 through 90.
 
 ---

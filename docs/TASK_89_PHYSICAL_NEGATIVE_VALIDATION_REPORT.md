@@ -188,13 +188,13 @@ Task 89 demonstrated that even when healthy leaves pass the gate under optimal l
 
 ## Deliverables Generated in Task 89
 
-1. [task89_capture_object.py](file:///D:/Student%20Projects/Plant_Disease_Identifier%20-loacal/firmware/esp32/espdl_inference_task84_t1/task89_capture_object.py): Dedicated multi-object live capture script with reset-free serial connection.
-2. [task89_green_paper_20frames.log](file:///D:/Student%20Projects/Plant_Disease_Identifier%20-loacal/firmware/esp32/espdl_inference_task84_t1/task89_green_paper_20frames.log) & [.json](file:///D:/Student%20Projects/Plant_Disease_Identifier%20-loacal/firmware/esp32/espdl_inference_task84_t1/task89_green_paper_20frames.json): 20 live frames of green paper.
-3. [task89_human_palm_20frames.log](file:///D:/Student%20Projects/Plant_Disease_Identifier%20-loacal/firmware/esp32/espdl_inference_task84_t1/task89_human_palm_20frames.log) & [.json](file:///D:/Student%20Projects/Plant_Disease_Identifier%20-loacal/firmware/esp32/espdl_inference_task84_t1/task89_human_palm_20frames.json): 20 live frames of open human palm.
-4. [task89_wooden_surface_20frames.log](file:///D:/Student%20Projects/Plant_Disease_Identifier%20-loacal/firmware/esp32/espdl_inference_task84_t1/task89_wooden_surface_20frames.log) & [.json](file:///D:/Student%20Projects/Plant_Disease_Identifier%20-loacal/firmware/esp32/espdl_inference_task84_t1/task89_wooden_surface_20frames.json): 20 live frames of wooden desk surface.
-5. [task89_healthy_leaf_30frames.log](file:///D:/Student%20Projects/Plant_Disease_Identifier%20-loacal/firmware/esp32/espdl_inference_task84_t1/task89_healthy_leaf_30frames.log) & [.json](file:///D:/Student%20Projects/Plant_Disease_Identifier%20-loacal/firmware/esp32/espdl_inference_task84_t1/task89_healthy_leaf_30frames.json): 30 live frames of healthy cotton leaf.
-6. [task89_summary_results.json](file:///D:/Student%20Projects/Plant_Disease_Identifier%20-loacal/firmware/esp32/espdl_inference_task84_t1/task89_summary_results.json): Full quantitative comparison matrix.
-7. [TASK_89_PHYSICAL_NEGATIVE_VALIDATION_REPORT.md](file:///D:/Student%20Projects/Plant_Disease_Identifier%20-loacal/TASK_89_PHYSICAL_NEGATIVE_VALIDATION_REPORT.md): This report.
+1. [task89_capture_object.py](../firmware/esp32/espdl_inference_task84_t1/task89_capture_object.py): Dedicated multi-object live capture script with reset-free serial connection.
+2. [task89_green_paper_20frames.log](../firmware/esp32/espdl_inference_task84_t1/task89_green_paper_20frames.log) & [.json](../firmware/esp32/espdl_inference_task84_t1/task89_green_paper_20frames.json): 20 live frames of green paper.
+3. [task89_human_palm_20frames.log](../firmware/esp32/espdl_inference_task84_t1/task89_human_palm_20frames.log) & [.json](../firmware/esp32/espdl_inference_task84_t1/task89_human_palm_20frames.json): 20 live frames of open human palm.
+4. [task89_wooden_surface_20frames.log](../firmware/esp32/espdl_inference_task84_t1/task89_wooden_surface_20frames.log) & [.json](../firmware/esp32/espdl_inference_task84_t1/task89_wooden_surface_20frames.json): 20 live frames of wooden desk surface.
+5. [task89_healthy_leaf_30frames.log](../firmware/esp32/espdl_inference_task84_t1/task89_healthy_leaf_30frames.log) & [.json](../firmware/esp32/espdl_inference_task84_t1/task89_healthy_leaf_30frames.json): 30 live frames of healthy cotton leaf.
+6. [task89_summary_results.json](../firmware/esp32/espdl_inference_task84_t1/task89_summary_results.json): Full quantitative comparison matrix.
+7. [TASK_89_PHYSICAL_NEGATIVE_VALIDATION_REPORT.md](TASK_89_PHYSICAL_NEGATIVE_VALIDATION_REPORT.md): This report.
 
 ---
 **Antigravity has strictly adhered to all task constraints: no source code or firmware was modified, no thresholds were altered, no flashing or erasing was performed, and no model or SD card files were changed. Antigravity is stopped and awaiting user approval before taking any further action.**

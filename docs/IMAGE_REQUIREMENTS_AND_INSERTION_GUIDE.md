@@ -1,22 +1,26 @@
-# Image Requirements and Insertion Guide — 50% Project Progress Report
+# Image Requirements and Insertion Guide
 
-This checklist tracks every figure referenced in [AI_Based_Cotton_Leaf_Disease_Identification_System_50_Percent_Report.docx](file:///d:/Student%20Projects/Plant_Disease_Identifier%20-loacal/docs/AI_Based_Cotton_Leaf_Disease_Identification_System_50_Percent_Report.docx).
+This checklist lists every diagram, embedded hardware photo, and user photo placeholder across:
+- **IEEE Research Paper:** [AI_Based_Cotton_Leaf_Disease_Identification_Research_Paper.docx](./AI_Based_Cotton_Leaf_Disease_Identification_Research_Paper.docx)
+- **Final Project Report:** [AI_Based_Cotton_Leaf_Disease_Identification_Final_Report.docx](./AI_Based_Cotton_Leaf_Disease_Identification_Final_Report.docx)
+- **Final Presentation:** [AI_Based_Cotton_Leaf_Disease_Identification_Final_Presentation.pptx](./AI_Based_Cotton_Leaf_Disease_Identification_Final_Presentation.pptx)
 
-| Fig. No. | Required Image / Diagram | Report Chapter | Figure Caption | Current Status |
-|---|---|---|---|---|
-| **Fig. 3.1** | Overall proposed system architecture diagram | Chapter 3 (Sec. 3.2) | *Fig. 3.1: Overall functional block diagram of the offline-first cotton leaf disease identification system.* | **Exists & Embedded** (`docs/diagrams/fig_3_1_system_architecture.png`) |
-| **Fig. 3.2** | ESP32-S3 operational & UI workflow flowchart | Chapter 3 (Sec. 3.5) | *Fig. 3.2: ESP32-S3 offline inspection, two-stage AI and UI operational flowchart.* | **Exists & Embedded** (`docs/diagrams/fig_3_2_device_workflow_flowchart.png`) |
-| **Fig. 3.3** | ML training, quantization & ESP-DL pipeline flowchart | Chapter 3 (Sec. 3.4) | *Fig. 3.3: Machine learning training, INT8 quantization and ESP-DL deployment pipeline.* | **Exists & Embedded** (`docs/diagrams/fig_3_3_ml_pipeline_flowchart.png`) |
-| **Fig. 3.4** | ESP32-S3-CAM (MB0184) & OV3660 hardware photo | Chapter 3 (Sec. 3.6) | *Fig. 3.4: ESP32-S3-CAM (MB0184) development board and OV3660 camera module bench setup.* | **Placeholder — Supply Photo** |
-| **Fig. 3.5** | Implemented PlantCare AI UI on 2.4" ST7789 TFT display | Chapter 3 (Sec. 3.9) | *Fig. 3.5: Implemented PlantCare AI Home UI running on the 2.4-inch ST7789 TFT display with HR2046 touch.* | **Exists & Embedded** (`docs/diagrams/fig_3_5_tft_ui_hardware.jpg`) |
-| **Fig. 3.6** | Dataset sample grid (5 cotton leaf classes) | Chapter 3 (Sec. 3.9) | *Fig. 3.6: Representative dataset samples for Alternaria Leaf, Bacterial Blight, Fusarium Wilt, Healthy Leaf and Verticillium Wilt.* | **Placeholder — Supply Collage** (from `datasets/` / `Cotton Leaf Image Dataset`) |
-| **Fig. 3.7** | Model training curves & ESP-PPQ quantization evidence | Chapter 3 (Sec. 3.9) | *Fig. 3.7: Training convergence curves and ESP-PPQ INT8 quantization logs.* | **Placeholder — Supply Screenshot** |
-| **Fig. 3.8** | ESP32-S3 serial monitor boot, SD & inference output | Chapter 3 (Sec. 3.9) | *Fig. 3.8: Serial monitor log showing boot diagnostics, SD mount, SHA-256 verification and inference output.* | **Placeholder — Supply Screenshot** |
-| **Fig. 3.9** | Proposed portable imaging enclosure & mounting layout | Chapter 3 (Sec. 3.9) | *Fig. 3.9: Proposed portable enclosure/frame design showing camera, LED diffuser, leaf tray and TFT mounting.* | **Placeholder — Supply CAD / Sketch** |
+## Complete Figure & Image Slot Matrix
 
-## How to Replace Placeholders in Word
-1. Open `docs/AI_Based_Cotton_Leaf_Disease_Identification_System_50_Percent_Report.docx` in Microsoft Word.
-2. Search for `[INSERT FIGURE` to jump directly to each dashed placeholder box.
-3. Delete the placeholder table/box and insert your photograph or screenshot above the corresponding italic `Fig. 3.x:` caption.
-4. Re-export to PDF (`File -> Save As -> PDF`).
+| Report Fig. | Paper Fig. | PPT Slide | Required Image / Asset | Suggested Filename (`docs/diagrams/`) | Status |
+|---|---|---|---|---|---|
+| **Fig. 3.1** | **Fig. 1** | Slide 5 | Overall offline-first system architecture block diagram | `fig_3_1_system_architecture.png` | **Embedded** |
+| **Fig. 3.2** | **Fig. 2** | Slide 8 | ESP32-S3 operational, two-stage AI & GPIO 45 LED flowchart | `fig_3_2_device_workflow_flowchart.png` | **Embedded** |
+| **Fig. 3.3** | **Fig. 3** | Slide 7 | ML training, ESP-PPQ INT8 quantization & ESP-DL pipeline | `fig_3_3_ml_pipeline_flowchart.png` | **Embedded** |
+| **Fig. 3.4** | — | Slide 6 | ESP32-S3-CAM (MB0184) & OV3660 hardware bench photo | `user_hw_board.jpg` | **Placeholder — Insert Photo** |
+| **Fig. 3.5** | **Fig. 4** | Slide 9 | Implemented PlantCare AI Home UI on 2.4" ST7789 TFT | `fig_3_5_tft_ui_hardware.jpg` | **Embedded** |
+| **Fig. 3.6** | — | Slide 6 | GPIO 45 + 1 kΩ resistor + BC547 enclosure LED strip circuit photo | `user_led_circuit.jpg` | **Placeholder — Insert Photo** |
+| **Fig. 3.7** | **Fig. 6** | Slide 10 | PC FP32 per-class F1 & ESP32-S3 bench stage latency chart | `fig_results_benchmark.png` | **Embedded** |
+| **Fig. 3.8** | — | Slide 11 | 5-class cotton leaf dataset sample collage | `user_dataset_collage.jpg` | **Placeholder — Insert Photo** |
+| **Fig. 3.9** | — | Slide 11 | ESP32-S3 serial monitor boot, SHA-256 & inference screenshot | `user_serial_output.png` | **Placeholder — Insert Screenshot** |
+| **Fig. 3.10** | **Fig. 5** | Slide 11 | Final assembled portable enclosure prototype photograph | `user_final_enclosure.jpg` | **Placeholder — Insert Photo** |
 
+## How to Insert Your Images Later
+1. **Word Documents (`.docx`):** Press `Ctrl+F` and search `[INSERT FIGURE` to jump directly to each dashed placeholder box. Delete the placeholder table and insert your image above the matching italic caption, then re-export via `File -> Save As -> PDF`.
+2. **PowerPoint Slides (`.pptx`):** Click any `[INSERT IMAGE]` mint-green box on **Slide 6** or **Slide 11**, replace it with your photo (`Insert -> Pictures`), resize to fit the box frame, and re-export to PDF.
+3. **Privacy Reminder Before Git Upload:** Do not include screenshots showing personal Wi-Fi SSIDs/passwords, private API keys, device MAC addresses, or local computer usernames.

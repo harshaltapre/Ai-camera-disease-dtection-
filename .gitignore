@@ -118,3 +118,6 @@ model_training/task109_cotton_gate/models/test_*
 build_live/
 *.info
 scratch/
+venv_esp_ppq/
+recovery/
+firmware/esp32/flash_backups/

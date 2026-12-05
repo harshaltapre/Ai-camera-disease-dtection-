@@ -68,7 +68,7 @@ The official Kaggle CLI tool (`kaggle 2.2.5`) has been successfully installed in
 2. Go to **Settings** (`https://www.kaggle.com/settings/api`) and click **"Create New Token"**.
 3. A file named `kaggle.json` will be downloaded.
 4. Place this file in your user directory:
-   `C:\Users\Acer\.kaggle\kaggle.json`
+   `<LOCAL_USER_DIR>\.kaggle\kaggle.json`
 
 ### Option B: Set Environment Variables
 Alternatively, in your PowerShell or system environment:

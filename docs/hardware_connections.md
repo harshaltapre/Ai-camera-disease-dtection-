@@ -329,11 +329,31 @@ Before proceeding with firmware implementation:
 - [ ] Install required Arduino libraries
 - [ ] Configure Arduino IDE for ESP32-S3-WROOM-1-N16R8
 
-## Unresolved Hardware Questions
+## Verified Display, Touch & Enclosure LED Pin Assignments (Final Implementation)
 
-1. **Button GPIO:** Which GPIO will be used for the external push button? (Must select from available GPIOs: 14, 19, 20, 21, 35-42, verify exposed pins)
-2. **TFT Model:** Which TFT display will be purchased?
-3. **TFT Pins:** What are the GPIO assignments for the chosen TFT?
+### 2.4" ST7789 SPI TFT + HR2046 Touch (`SPI2_HOST` Shared Bus)
+
+| Signal | ESP32-S3 GPIO | Notes |
+|---|---|---|
+| `SCK` / `T_CLK` | **GPIO 21** | Shared SPI2 clock (`20 MHz` Display, `2 MHz` Touch) |
+| `MOSI` / `T_DIN` | **GPIO 1** | Shared SPI2 MOSI |
+| `MISO` / `T_DO` | **GPIO 14** | Shared SPI2 MISO |
+| `TFT_CS` | **GPIO 42** | Display Chip Select (Active LOW) |
+| `TFT_DC` | **GPIO 2** | Display Data / Command |
+| `TFT_RST` | **GPIO 41** | Display Hardware Reset (Active LOW) |
+| `TFT_BCKL` | **GPIO 47** | PWM Backlight Control (Active HIGH) |
+| `T_CS` | **GPIO 48** | HR2046 Touch Chip Select (Active LOW) |
+| `T_IRQ` | **GPIO 3** | HR2046 Pen Interrupt (Active LOW, internal pull-up; `PENIRQ` armed at boot) |
+
+### Automated Enclosure LED Strip (`GPIO 45` + BC547 NPN Switch)
+
+| Connection | Detail |
+|---|---|
+| **ESP32-S3 GPIO 45 → Base** | `1 kΩ` series resistor (Brown–Black–Red) to BC547 Base (middle pin) |
+| **Base → GND** | Optional `10 kΩ` pull-down resistor (ensures `GPIO 45` stays `LOW` at reset so `VDD_SPI = 3.3V`) |
+| **BC547 Emitter** | Common `GND` |
+| **BC547 Collector** | LED strip negative (`−`); LED strip positive (`+`) to 5V/VCC |
+| **Firmware Behavior** | Initialized `OFF` at boot; turns `ON` before capture (`100 ms` settle) in Standard/Precision/Low-Light/Batch scans and turns `OFF` upon completion, rejection, or cancel. *(Note: BC547 max continuous current is `100 mA`; use a 2N2222A or logic-level N-MOSFET for higher-current strips.)* |
 
 ## References
 

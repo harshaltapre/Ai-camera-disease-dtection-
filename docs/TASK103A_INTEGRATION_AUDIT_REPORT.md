@@ -138,7 +138,7 @@ To resolve unit discrepancies (MiB vs MB) and provide byte-level reconciliation 
 
 Hardware port enumeration was inspected via Windows Plug-and-Play Device Manager without sending any serial traffic or resetting the board:
 - **COM27 History:** Assigned to external USB-to-UART bridge `WCH CH343` (`VID_1A86&PID_55D3`, Serial `5B3E133979`).
-- **COM13 History:** Assigned to ESP32-S3 native USB-JTAG/Serial interface (`VID_303A&PID_1001`, Serial MAC `1c:db:d4:45:96:10`).
+- **COM13 History:** Assigned to ESP32-S3 native USB-JTAG/Serial interface (`VID_303A&PID_1001`, Serial MAC `<REDACTED_MAC>`).
 - **Current PnP State:** Neither COM13 nor COM27 is currently present on the system. The ESP32-S3 board is currently **physically unplugged or powered down**.
 - **Action for Hardware Phase:** When connecting the board for deployment, verify whether connection is established via the native USB port (which binds to `COM13`) or the external CH343 UART adapter (which binds to `COM27`) using read-only device enumeration.
 

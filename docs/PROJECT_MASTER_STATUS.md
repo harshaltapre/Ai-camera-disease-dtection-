@@ -355,7 +355,7 @@ Recomputed on three bases (no model retraining):
 
 **Command:** 
 ```powershell
-Get-Content "D:\Student Projects\Plant_Disease_Identifier -loacal\firmware\esp32\espdl_test_3b\serial_capture_e01_shifted.log"
+Get-Content "./firmware\esp32\espdl_test_3b\serial_capture_e01_shifted.log"
 ```
 
 **Output Required:** Full serial output from E01_shift_fixed hardware test
@@ -751,7 +751,7 @@ Get-Content "D:\Student Projects\Plant_Disease_Identifier -loacal\firmware\esp32
 
 **Immediate Action:**
 ```powershell
-Get-Content "D:\Student Projects\Plant_Disease_Identifier -loacal\firmware\esp32\espdl_test_3b\serial_capture_e01_shifted.log"
+Get-Content "./firmware\esp32\espdl_test_3b\serial_capture_e01_shifted.log"
 ```
 
 **Alternative:** Copy and paste the file content from your IDE

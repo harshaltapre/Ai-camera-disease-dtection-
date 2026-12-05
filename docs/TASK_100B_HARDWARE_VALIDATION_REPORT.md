@@ -2,7 +2,7 @@
 
 **Status:** COMPLETED & AUDITED  
 **Execution Timestamp:** 2026-11-12T16:20:00+05:30  
-**Target Hardware:** ESP32-S3 CAM MB0184 (Rev v0.2, MAC: `1c:db:d4:45:96:10`, 8MB Octal PSRAM)  
+**Target Hardware:** ESP32-S3 CAM MB0184 (Rev v0.2, MAC: `<REDACTED_MAC>`, 8MB Octal PSRAM)  
 **Target Port:** `COM27` (USB-Enhanced-SERIAL CH343)  
 **Deployed Firmware Binary:** `firmware/esp32/espdl_inference_task100a/build/espdl_inference.bin`  
 - Size: `1,309,552 bytes` (`0x13fb70`) | Offset: `0x10000` (Factory App Partition only)  
@@ -34,7 +34,7 @@ Task 100B executed controlled, end-to-end physical hardware validation of the fi
 
 ```
 Target:               ESP32-S3 (QFN56) revision v0.2
-MAC Address:          1c:db:d4:45:96:10
+MAC Address:          <REDACTED_MAC>
 Flash Size / Mode:    16MB Flash / DIO 80MHz
 Factory App Offset:   0x10000 (Partition Capacity: 0x400000 = 4,194,304 bytes)
 Flash Operation:      Compressed 1309552 bytes to 761463... (16.9s at 460800 baud)
